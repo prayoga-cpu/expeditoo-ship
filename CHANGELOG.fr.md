@@ -18,6 +18,12 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.99.4] - 2026-12-01 · fix
+
+Le titre de la page d'accueil change à nouveau, avec les nouveaux mots du client.
+
+- **Titre de la page d'accueil : « Le transport rapide et sécurisé au meilleur prix ».** En anglais : « Fast, secure transport at the best price ».
+
 ## [2.99.3] - 2026-11-26 · fix
 
 Payer pour accepter une offre se passe mieux quand une carte est refusée et quand on revient de PayPal.

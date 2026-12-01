@@ -710,6 +710,20 @@ than leaving it in a chat message.
 
 ---
 
+## ✅ 2026-12-01 — Home headline: « Le transport rapide et sécurisé au meilleur prix » (2.99.4)
+
+*« update the title to be le transport rapide et sécurisé au meilleur prix » · « then push to main ».*
+
+`marketing.hero.title` (the home page `<h1>`, `LandingHero.tsx`) is now « Le transport rapide et sécurisé au meilleur prix »;
+EN « Fast, secure transport at the best price » is my translation, not the owner's words — confirm it. It replaces « Ajouter
+partagé après transport » (2.99.2); the assertion in `client-feedback-2026-11-25.test.ts` moved with it. Copy only: no
+migration, endpoint or variable. Shipped through `dev` → pull request → `main` (gotcha 25), not by a direct push.
+
+**Known limits.** The hero badge still says « Transport partagé… » and `docs/specs/client_feedback_2026_11_25_spec.md` still
+describes the old headline as current; left as they were because only the title was asked for.
+
+---
+
 ## ✅ 2026-11-26 — The first real payment, and the five findings it left (2.99.3)
 
 *« do the real €1 payment test on production, and finish up everything that still yellow » · « fix the five code findings ».*
