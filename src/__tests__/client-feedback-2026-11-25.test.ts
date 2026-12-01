@@ -17,11 +17,11 @@ describe("the hero's words", () => {
     );
   });
 
-  // The owner, three times, with the headline on screen: « edit this title to
-  // be "Ajouter partagé après transport" », « exacly like this ».
+  // The owner, 2026-12-01: « update the title to be "le transport rapide et
+  // sécurisé au meilleur prix" » (supersedes « Ajouter partagé après transport »).
   it("sets the headline to the client's words, exactly", () => {
-    expect(fr.marketing.hero.title).toBe("Ajouter partagé après transport");
-    expect(en.marketing.hero.title).toBe("Add shared after transport");
+    expect(fr.marketing.hero.title).toBe("Le transport rapide et sécurisé au meilleur prix");
+    expect(en.marketing.hero.title).toBe("Fast, secure transport at the best price");
   });
 
   it("says « Des transporteurs vous envoient leur prix », with no « vérifiés »", () => {

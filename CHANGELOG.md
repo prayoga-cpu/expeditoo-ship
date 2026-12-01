@@ -14,6 +14,12 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.99.4] - 2026-12-01 · fix
+
+The home page headline changes again, to the client's new words.
+
+- **Home page headline: « Fast, secure transport at the best price ».** In French it reads « Le transport rapide et sécurisé au meilleur prix ».
+
 ## [2.99.3] - 2026-11-26 · fix
 
 Paying to accept an offer behaves better when a card is refused and when you come back from PayPal.
