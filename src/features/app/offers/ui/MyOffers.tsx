@@ -79,7 +79,7 @@ export function MyOffers() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-3xl space-y-3 p-4 sm:p-6">
+    <div className="mx-auto w-full max-w-3xl space-y-3 p-0 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
         <Button asChild variant="outline" size="sm">
@@ -209,11 +209,7 @@ function OfferRow({ offer }: { offer: Offer }) {
       {/* The counter-offer is answered where the driver lands, not only on
           /carrier/trips (2.101.0, B1). Nothing renders without a counter or a
           recommendation. */}
-      {offer.status === "pending" && (
-        <div className="mt-3">
-          <CounterResponse offer={offer} />
-        </div>
-      )}
+      {offer.status === "pending" && <CounterResponse offer={offer} className="mt-3" />}
     </Card>
   );
 }

@@ -1,26 +1,26 @@
 # STATUS.md
 
-## Client feedback monitor — WhatsApp batch of late November – 1 December 2026 (33 rows)
+## Client feedback monitor — WhatsApp batch of late November – 1 December 2026 (36 rows)
 
 _Owner: this section is for you. One row per point Nicolas and Evan sent between the last days of November and 1 December while testing 2.99.4
 (WhatsApp + the in-app feedback console, tickets `#-W82_9L8` and `#DLGSIYBD`). Spec: `docs/specs/client_feedback_2026_12_01_spec.md`;
-plan: `docs/plans/plan_client_feedback_2026_12_01.md`. Built in **2.101.0**. Root causes were read from the code, not reproduced on a
+plan: `docs/plans/plan_client_feedback_2026_12_01.md`. Built in **2.101.0** and **2.102.0**. Root causes were read from the code, not reproduced on a
 device: « Not reproduced » means exactly that. The 19 November monitor below stays until its own open points close._
 
-**Legend:** 🔵 built in 2.101.0 · 🟠 built or analysed, with a check or a decision left · ⚪ already shipped / answer only ·
+**Legend:** 🔵 built in 2.101.0 or 2.102.0 · 🟠 built or analysed, with a check or a decision left · ⚪ already shipped / answer only ·
 ❓ waits on the client · 🔍 waits on a device check · ⚖️ waits on a decision
 
-**Counts:** 🔵 12 (B1, B5, B6, C2, C3, C5, C6, C10, C11, C12, C15, C17) · 🟠 9 (B2, B3, B4, C7, C8, C13, C14, C16, C18) ·
-⚪ 5 · ❓ 5 (B8, C4, C9, Q5, Q6) · 🔍 1 (B7) · ⚖️ 1 (B9)
+**Counts:** 🔵 18 (B1, B2, B3, B5, B6, C2, C3, C5, C6, C10, C11, C12, C15, C17, Q4, D1, D2, D3) · 🟠 7 (B4, C7, C8, C13, C14, C16, C18) ·
+⚪ 4 · ❓ 5 (B8, C4, C9, Q5, Q6) · 🔍 1 (B7) · ⚖️ 1 (B9)
 
 | # | The client's point | Root cause / reading | State | Waits on / what was done |
 |---|---|---|---|---|
 | B1 | Driver cannot accept the requester's 1,10 € counter-offer (Evan; feedback #-W82_9L8) | The accept / keep / revise buttons (`CounterResponse`) lived only in `PendingOfferCard`, i.e. `/carrier/trips?tab=pending`. The counter notification links to `/listing/:id`, « Mes offres » to `/carrier/offers`; neither had them, nor the chat bubble | 🔵 2.101.0 | `CounterResponse` now in `MyOffers` (`OfferRow`) and `MyOfferCard` (`JobBidSection`). Chat bubble still has none — the CTA there goes to the job page |
-| B2 | Requester's second counter-offer « nothing can be applied » (Evan) | Server state is correct (answers clear the counter, cap 5 rounds). Probable: B1, plus stale screens — nothing pushes offers, `staleTime` 60 s, no refetch on focus | 🟠 2.101.0 | `refetchOnWindowFocus` on the job, job-offers and carrier-offers queries. **Retest on two devices**; a push event (Ably) is not built |
-| B3 | Chat card shows 1,20 € « En attente » / « Refusée » after a counter (Evan's screenshots) | The bubble printed the thread offer's frozen price; `respondToCounter` writes only the `offers` row. On a refused card the driver was offered « Retirer et proposer un autre prix », which withdraws the bid and the pending counter with it | 🟠 2.101.0 | Bubble reads the bid's live price (`messages.dal.ts` join). The withdraw-and-repropose button on a refused-but-live card is **unchanged** — decide whether it should warn |
+| B2 | Requester's second counter-offer « nothing can be applied » (Evan) | Server state is correct (answers clear the counter, cap 5 rounds). Probable: B1, plus stale screens — nothing pushes offers, `staleTime` 60 s, no refetch on focus | 🔵 2.101.0 · checked 2.102.0 | `refetchOnWindowFocus` on the job, job-offers and carrier-offers queries. **Retested 2026-12-02 on Galaxy S24 and iPhone 15** (`testing/devices/negotiation.spec.ts`): the first fix did nothing — `true` refetches only *stale* data and the query's `staleTime` is 60 s — so it is `"always"` now, and the test passes; a push event (Ably) is not built |
+| B3 | Chat card shows 1,20 € « En attente » / « Refusée » after a counter (Evan's screenshots) | The bubble printed the thread offer's frozen price; `respondToCounter` writes only the `offers` row. On a refused card the driver was offered « Retirer et proposer un autre prix », which withdraws the bid and the pending counter with it | 🔵 2.101.0 · checked 2.102.0 | Bubble reads the bid's live price (`messages.dal.ts` join). The withdraw-and-repropose button on a refused-but-live card is **unchanged** — decide whether it should warn Card price checked on Galaxy S24 and iPhone 15. |
 | B4 | A driver's price does not appear in Messages (Nicolas) | (a) A bid withdrawn outside the chat left its card `pending`, so `announceBid` stopped at `getPendingBySender` and a chat offer failed `THREAD_OFFER_LIVE`. (b) A driver's revised price never makes a card. (c) escalated jobs skipped by design. (d) failures swallowed. Realtime: `publishNewMessage` is fire-and-forget on Vercel | 🟠 2.101.0 | (a) fixed: `withdrawOffer` closes linked cards. (b) now visible through B3 on an existing card; no new card is created. Realtime drop **not confirmed** |
 | B5 | Same-day delivery does not work (Evan; feedback #DLGSIYBD) | Submit refuses a slot only once it has ended; accept (`bookedSlot`) refused one whose start had passed — contradictory. After 12:00 only « evening » was bookable; after 18:00 nothing | 🔵 2.101.0 | `bookedSlot` tests `endsAt` and books `max(startsAt, now)`; `OfferCard` mirrors it. 3 fixtures + 1 test |
-| B6 | « Mes offres » unreadable on a Galaxy S26 (Nicolas) | `MyOffers.tsx`: text column `flex-1` (base width 0) beside non-shrinking buttons in a wrapping row — ~36 px left for the text | 🔵 2.101.0 | Row stacks below `sm`. Needs eyes on a phone |
+| B6 | « Mes offres » unreadable on a Galaxy S26 (Nicolas) | `MyOffers.tsx`: text column `flex-1` (base width 0) beside non-shrinking buttons in a wrapping row — ~36 px left for the text | 🔵 2.101.0 | Row stacks below `sm`. Checked 2026-12-02 on Galaxy S24, iPhone 15: the title and the route each stay on one line |
 | B7 | Clicking a driver's message does nothing (Nicolas) | `MessageRow` always pushes the conversation. Only cancels: a text selection on the page, or `SwipeableItem` swallowing a click after > 5 px of sideways movement. No viewport or impersonation branch | 🔍 | **Not reproduced.** Needs his device. Smallest fix if it recurs: make the row a `<Link>` |
 | B8 | « Should appear a field to fill for answer » in a thread (Nicolas) | The composer always renders (only absent when the thread fails to load). Possible: the fixed bottom bar covers it on a phone; or he meant the counter-offer answer (= B1) | ❓ | Ask which. If the bar: hide it on `/messages/[id]` |
 | B9 | Same-day job with a precise hour: 30 minutes of bidding | Deliberate: bidding closes pickup − 6 h; a job posted < 6 h before pickup gets `now + 30 min` (`listing-window.ts`; `publication_timing_spec.md` §1) | ⚖️ | Does the client want a shorter lead for same-day jobs? Not touched |
@@ -42,14 +42,17 @@ device: « Not reproduced » means exactly that. The 19 November monitor below s
 | C16 | Registration at the end of the transport request | `/create` redirects a signed-out visitor to sign-in first | 🟠 | Largest item: guest form, where the draft lives, e-mail verification mid-flow. Needs a spec |
 | C17 | Admin payments: a field for the concerned add | Columns were ID, user, amount, status, date | 🔵 2.101.0 | « Demande » column: title, `#reference`, route, linked; « Demande supprimée » when the job is gone |
 | C18 | Admin users: asked / accepted counts, ad title and dates, and what changed between inscription and agreement | `/admin/users/[id]/activity` lists requests, offers, conversations. No counts in the table; no change history stored anywhere | 🟠 | Counts are a query. The history needs a new table and a decision on which fields to record |
+| D1 | Owner, 2 Dec: Google shows no favicon; improve SEO, AEO, GEO and engagement | Old `favicon.ico` 416 KB, no `icons` metadata; no sitemap, `robots.txt`, share image, structured data | 🔵 2.102.0 | Icons at 48/96/144/192 + SVG + 1.9 KB `.ico`; sitemap; robots (production only); `llms.txt`; JSON-LD (Organization, WebSite, Service, FAQPage); share image; noindex on account screens. 13 unit + 30 browser tests per device. Engagement ideas are **proposed, not built** (`seo_aeo_geo_spec.md` §7) |
+| D2 | Owner, 2 Dec: container margin to the screen 2 px, then 8 / 4 px like Instagram | Shell `p-4` + page `p-4 sm:p-6` ≈ 32 px | 🔵 2.102.0 | 8 px on every signed-in screen below `sm`; bare titles +4 px; `mobile_gutter_and_chrome_spec.md` §1. Auth and marketing screens untouched |
+| D3 | Owner, 2 Dec: align the top bar's padding; hide the bars when scrolling down, show on scroll up | Fixed bars took ~140 px of a phone | 🔵 2.102.0 | `useScrollChrome`; below `lg` only; short pages never hide. **Check once on a real phone** (iOS Safari's own URL bar is not emulated) |
 | Q1 | How does Stripe Connect work; is the amount shared? | Client pays Expeditop's account in full; driver share = price − 10 % (`COMMISSION_RATE`), recorded at delivery; payouts by hand, Connect transfers built but off pending the lawyer | ⚪ | Reply to Nicolas |
 | Q2 | Evan: « 2 transports tomorrow, I'll tell you if I receive the earnings » | He will see the payout recorded; no money moves until an operator pays it | ⚪ | Tell Evan before he concludes it is broken |
 | Q3 | PayPal (Evan to Nicolas) | Supported since 2.77.0; the Stripe Dashboard is the switch | ⚪ | Switch it on in the Dashboard |
-| Q4 | Google shows « Transport Marketplace » in English (Nicolas) | Stale index: the French title shipped 25 Nov (2.98.0). No sitemap, robots file or social preview image | ⚪ | Optional: add them to speed re-indexing |
+| Q4 | Google shows « Transport Marketplace » in English (Nicolas) | Stale index: the French title shipped 25 Nov (2.98.0). No sitemap, robots file or social preview image | ⚪ → 🔵 2.102.0 | **Built in 2.102.0**: the favicon (the old file was 416 KB and undeclared), `robots.txt`, `sitemap.xml`, a social image, JSON-LD, `llms.txt` — `docs/specs/seo_aeo_geo_spec.md`. Yours: Search Console verification and « Request indexing » |
 | Q5 | « L'image est à revoir » | Unclear which image | ❓ | Ask: Google result, home hero, or another? |
 | Q6 | « Transporteurs professionnels seulement contrôlés » | Probably the home claim « Chauffeurs Expeditop et transporteurs professionnels, contrôlés… » | ❓ | Should it say only professionals are checked? |
 
-**Order of work left:** retest B2/B3/B4/B6 on two real devices → ask Nicolas C4, C9, Q5, Q6 and B8 → spec C16 (with C7, C8) → C13 + C14
+**Order of work left:** B4(b) and the refused-card warning → ask Nicolas C4, C9, Q5, Q6 and B8 → spec C16 (with C7, C8) → C13 + C14
 (one migration) → C18.
 
 ---
@@ -761,6 +764,57 @@ than leaving it in a chat message.
       after approval (the 2.61.0 entry, "What was wrong" item 4). To restore them, open
       `/admin/users`, then the roles dialog for that account, and add both.
       Until then its application page says driver access is off.
+
+---
+
+## ✅ 2026-12-02 — Favicon and search visibility, a phone's 8 px margin, bars that hide on scroll, the retests (2.102.0)
+
+*« I see on google that this website doesn't have the favicon, pls fix it and improve the SEO, AEO, GEO… » · « reduce the container margin to the screen… 8 px / 4 px like Instagram » · « align the top navbar… auto-hide the navbar and topbar once the user scrolls down » · « install the testable Playwright that can check any devices… do all of the test from here ».*
+
+Spec: `docs/specs/seo_aeo_geo_spec.md`, `docs/specs/mobile_gutter_and_chrome_spec.md`. Rows D1–D3 of the monitor at the top of this file.
+
+**Why Google had no icon.** `public/favicon.ico` was 416 KB (seven entries, two at 256 px) and the root layout declared no `icons`, so a crawler
+had nothing to follow. It is now 1.9 KB (16/32/48) with PNGs at 48/96/144/192 and an SVG, all declared in `metadata.icons`. Google's rule is a
+multiple of 48 px at a stable URL; it re-crawls on its own clock, so « Request indexing » in Search Console is the lever.
+
+**SEO / AEO / GEO.** `src/lib/seo/` owns the site's own description once (`site.ts`) for `robots.ts`, `sitemap.ts`, `llms.txt`, the JSON-LD and
+the metadata. `robots.txt` allows crawling only in production — elsewhere it is `Disallow: /`, agreeing with the `X-Robots-Tag` header already in
+`next.config.mjs`. The FAQPage markup is produced from the **visible** FAQ (`faq-items.ts` + the catalogue), not a copy: a test fails if the counts
+differ. **Gotcha found in the browser, not by a unit test:** a page's own `openGraph` *replaces* the root's object, and the `opengraph-image` file
+convention attaches only to its own segment, so the home page lost `og:image`, `og:locale` and `og:site_name`. Every page that sets `openGraph`
+spreads `OG_BASE`, which names the image. Canonicals are per page — a root canonical would be inherited by all of them.
+**Not built, on purpose:** review/rating markup (there are no real reviews), and the engagement list in the spec §7 (route pages, share button,
+re-engagement mail, referral) — each needs a yes. **Yours:** Search Console and Bing verification (`GOOGLE_SITE_VERIFICATION`,
+`BING_SITE_VERIFICATION` in Vercel Production), submit the sitemap, check `https://www.expeditop.fr/robots.txt` once after the launch.
+
+**A phone's margin and its bars.** The shells gave `p-4` and most pages added `p-4 sm:p-6` — about 32 px a side. Shells are `p-2` below `md`,
+page containers `p-0` below `sm`, bare page titles +4 px (`globals.css`), top bars `px-2`. `JobDetail`'s pinned bar and carousel and the
+`Reviews` header bled to the edge by the old 16 px and now use `-mx-2`. `useScrollChrome` (`use-scroll-chrome.tsx`) hides the top bar and the tab
+bar on a scroll down and returns them on 10 px up, below `lg`, through `data-chrome` on a `group/shell` root — the three bottom navs needed no edit.
+Mistakes made and fixed on the way: the hook sat after `MainLayout`'s early return (« rendered more hooks »; the existing test caught it); its
+ref was an object and so missed a `<main>` that mounts after the loader (now a callback ref); and Playwright measured the `<header>`, which keeps
+its height inside the clipped row, so the first test said the bar had not hidden when it had. Collapsing resizes `<main>` and clamps `scrollTop`
+at a page's end, which would re-show the bar — events in the 380 ms after a toggle are ignored.
+
+**The retests (B2, B3, B6).** Playwright 1.57 device matrix at `playwright.devices.config.ts` (`pnpm test:devices`): Galaxy S24, a 320 px phone,
+iPhone 15, iPad Pro 11, desktop Chrome, desktop Safari, desktop Firefox; it signs in as the seeded demo accounts (`testing/devices/accounts.ts`)
+against a local build on a scratch database. B2 was **not** fixed by 2.101.0: `refetchOnWindowFocus: true` refetches only stale data and the
+global `staleTime` is 60 s; `"always"` is what works. The test dispatches `visibilitychange` on `window` — TanStack listens there only — and the
+first version dispatched it on `document` and « failed » a working fix. WebKit refuses the `__Secure-` session cookie over plain `http://localhost`,
+which left every iPhone/Safari run on the sign-in page; `signedInContext` lifts the flag for WebKit on an http base URL only. B6's width
+assertion was wrong (a box is as wide as its text): it counts lines now. `MyOffers` rendered an empty `mt-3` wrapper under an offer with no
+counter; `CounterResponse` takes a `className` instead.
+
+**Not done / environment limits.** Firefox cannot start inside Claude Code's macOS sandbox (its `plugin-container` is refused a sandbox
+extension), so every Firefox test waits out the 180 s launch timeout — run `--project=desktop-firefox` from a normal terminal. The local server is
+a non-production build, so `robots.txt` there is `Disallow: /`; the production branch is unit-tested only. A screenshot of « Mes offres » fails
+now and then with « Unable to capture screenshot » (passes on retry). The six design rows (C7, C8, C13, C14, C16, C18) and B4(b) were **not**
+started: each needs a decision or a spec first (see the monitor).
+
+**Verification.** `npx tsc --noEmit` 0 errors · lint 0 errors on every changed file (existing warnings only) · 4,919 unit tests pass (369 files; 20 new: 13 `seo.test.ts`, 7 `use-scroll-chrome.test.tsx`; on the full run five files timed out or raced my own mid-run edits and all pass alone) ·
+Playwright, local production build: SEO 30/30 on Galaxy S24, iPhone 15, desktop Chrome and 29/30 on the other devices run (one
+timeout under load, passing alone); negotiation 6/6 on Galaxy S24 and iPhone 15; gutter 10/10 on Galaxy S24 and iPad, one screenshot flake on the
+320 px phone; chrome 10 passed, 6 skipped where a page had too little to scroll.
 
 ---
 

@@ -60,7 +60,7 @@ export function DeliveryDetail({
   const router = useRouter();
 
   return (
-    <div className="mx-auto w-full max-w-3xl space-y-6 p-4 pb-24 sm:p-6">
+    <div className="mx-auto w-full max-w-3xl space-y-6 p-0 pb-24 sm:p-6">
       <header className="flex items-start gap-3">
         <Button
           variant="ghost"

@@ -70,7 +70,7 @@ export function useMyOffers(status?: string, options: { enabled?: boolean } = {}
     enabled: options.enabled ?? true,
     // A counter-price arrives from the other side with nothing pushing it
     // (2.101.0, B2): coming back to the tab must read it, not a minute-old copy.
-    refetchOnWindowFocus: true,
+    refetchOnWindowFocus: "always",
   });
 }
 

@@ -5,23 +5,11 @@ import { useId, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowRight, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { FAQ_ITEMS } from "../faq-items";
 import { SectionHeading } from "./LandingSectionHeading";
 import { H_CONTAINER, H_SECTION_Y, LP_ANCHOR_OFFSET } from "./styles";
 
-/**
- * Six questions, answered from what the app does. Four are `/help`'s own
- * (`help.faq.*`), word for word, so the two pages cannot drift apart; two are
- * the landing's, for people who have not signed up yet: what it costs and
- * who the carriers are (landing_2026_11_spec.md §3).
- */
-export const FAQ_ITEMS = [
-  { source: "help", key: "q2" },
-  { source: "landing", key: "cost" },
-  { source: "landing", key: "carriers" },
-  { source: "help", key: "q5" },
-  { source: "help", key: "q3" },
-  { source: "help", key: "q1" },
-] as const;
+export { FAQ_ITEMS };
 
 function FaqItem({
   id,

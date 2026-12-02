@@ -7,6 +7,7 @@ import { BadgeCheck, MessageSquareReply } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { NumericInput } from "@/components/ui/numeric-input";
+import { cn } from "@/lib/utils";
 import { formatCurrency } from "@/lib/currency";
 import { NUMERIC_RULES, parseCents } from "@/lib/numeric-input";
 import { MAX_OFFER_CENTS, MIN_OFFER_CENTS } from "@/server/dto/offers.dto";
@@ -18,7 +19,7 @@ import type { Offer } from "@/features/app/listing/types";
  * §B6): the client's price, and three answers — take it, keep yours, or
  * answer with another. Also says when Expeditop recommended this offer (§B1).
  */
-export function CounterResponse({ offer }: { offer: Offer }) {
+export function CounterResponse({ offer, className }: { offer: Offer; className?: string }) {
   const t = useTranslations("negotiation");
   const respond = useRespondToCounter();
   const [revising, setRevising] = useState(false);
@@ -33,7 +34,7 @@ export function CounterResponse({ offer }: { offer: Offer }) {
     cents !== null && cents >= MIN_OFFER_CENTS && cents <= MAX_OFFER_CENTS;
 
   return (
-    <div className="space-y-2 rounded-md border border-primary/30 bg-primary/5 p-3">
+    <div className={cn("space-y-2 rounded-md border border-primary/30 bg-primary/5 p-3", className)}>
       {proposed && (
         <p className="flex items-start gap-1.5 text-sm">
           <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />

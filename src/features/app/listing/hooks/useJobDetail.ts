@@ -20,7 +20,9 @@ export function useJobDetail(listingId: string) {
     enabled: Boolean(listingId),
     // The other party's counter-price or revised bid is not pushed (2.101.0,
     // B2): returning to the tab refreshes the page instead of showing a stale one.
-    refetchOnWindowFocus: true,
+    // "always", not `true`: `true` refetches only data older than the 60 s
+    // stale time, so a tab opened a moment ago would still show nothing new.
+    refetchOnWindowFocus: "always",
   });
 }
 
@@ -29,7 +31,7 @@ export function useJobOffers(listingId: string, sort = "price_asc") {
     queryKey: jobKeys.offers(listingId, sort),
     queryFn: () => listingsApi.getOffers(listingId, sort),
     enabled: Boolean(listingId),
-    refetchOnWindowFocus: true,
+    refetchOnWindowFocus: "always",
   });
 }
 

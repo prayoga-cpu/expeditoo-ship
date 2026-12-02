@@ -143,7 +143,7 @@ export function JobDetail({
   );
 
   return (
-    <div className="mx-auto w-full max-w-3xl p-4 sm:p-6">
+    <div className="mx-auto w-full max-w-3xl p-0 sm:p-6">
       {/* A direct child of the page, not of a tab: a sticky element only
           sticks while its parent is on screen. */}
       <JobIdentityBar job={job} />
@@ -387,7 +387,7 @@ function JobIdentityBar({ job }: { job: Job }) {
   return (
     <div
       data-testid="job-identity-bar"
-      className="sticky top-0 z-20 -mx-4 border-b bg-background px-4 py-2 sm:-mx-6 sm:px-6 sm:py-2.5"
+      className="sticky top-0 z-20 -mx-2 border-b bg-background px-3 py-2 sm:-mx-6 sm:px-6 sm:py-2.5"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 space-y-0.5">
@@ -643,7 +643,7 @@ function JobRoute({ job, canEdit }: { job: Job; canEdit: boolean }) {
       <p className="text-xs text-muted-foreground sm:hidden">{t("swipeHint")}</p>
       <div
         data-testid="route-endpoints"
-        className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0"
+        className="-mx-2 flex snap-x snap-mandatory gap-3 overflow-x-auto px-2 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0"
       >
         <EndpointSlide>
           <Endpoint

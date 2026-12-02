@@ -37,9 +37,9 @@ export function Reviews({ userId }: { userId?: string }) {
   if (isError) return <LoadErrorState variant="page" onRetry={retry} />;
 
   return (
-    <div className="w-full mx-auto px-4 md:px-6 md:py-6 pb-24 md:pb-6">
+    <div className="w-full mx-auto px-0 md:px-6 md:py-6 pb-24 md:pb-6">
       {/* Header */}
-      <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm flex items-center gap-3 py-4 md:py-6 md:static md:bg-transparent -mx-4 px-4 md:mx-0 md:px-0 border-b md:border-b-0 border-border/40">
+      <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm flex items-center gap-3 py-4 md:py-6 md:static md:bg-transparent -mx-2 px-3 md:mx-0 md:px-0 border-b md:border-b-0 border-border/40">
         {showBackButton && (
           <Link href="/profile">
             <Button variant="ghost" size="icon" className="rounded-lg">

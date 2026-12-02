@@ -18,6 +18,19 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.102.0] - 2026-12-02 · feat
+
+Google peut afficher l'icône du site, le site se trouve et se partage plus facilement, et sur un téléphone les pages utilisent tout l'écran.
+
+- **L'icône du site est corrigée pour les résultats de recherche.** L'ancien fichier d'icône pesait 416 Ko et rien n'indiquait à Google lequel utiliser ; c'est maintenant un fichier léger, dans les tailles que Google demande. Google actualise les icônes à son rythme : l'affichage peut prendre de quelques jours à quelques semaines.
+- **Un lien vers EXPEDITOP s'affiche avec un aperçu soigné** quand il est partagé sur WhatsApp, LinkedIn, iMessage ou X : le nom, une description en une ligne et une image.
+- **Les moteurs de recherche et les assistants IA peuvent comprendre ce qu'est EXPEDITOP.** La page d'accueil porte désormais une définition claire, les questions de la FAQ sous une forme que les moteurs peuvent afficher en réponses, un plan du site, et une présentation en texte brut pour les assistants IA.
+- **Les écrans de compte restent hors des résultats de recherche**, tout comme le site de test.
+- **Sur un téléphone, les pages se placent à 8 px du bord de l'écran au lieu d'environ 32 px**, sur tous les écrans de l'application, afin que listes et cartes disposent de la largeur utile. Les titres de page gardent un peu plus d'air.
+- **La barre du haut s'aligne sur la page :** son logo et ses boutons commencent là où commencent les cartes.
+- **La barre du haut et la barre d'onglets se masquent quand on fait défiler vers le bas et reviennent quand on remonte** (téléphones et tablettes), pour que toute la page soit lisible. Elles restent quand la page est trop courte pour défiler, et un utilisateur au clavier qui les atteint les fait revenir.
+- **Une contre-proposition s'affiche dès que l'on revient sur l'onglet**, même si la page a été chargée il y a une minute, et « Mes offres » ne laisse plus de vide sous une offre sans contre-proposition.
+
 ## [2.101.0] - 2026-12-02 · fix
 
 Les retours du client du 1er décembre : un chauffeur peut répondre à une contre-proposition là où il arrive, une course le jour même peut être acceptée, et « Mes offres » se lit sur un téléphone.

@@ -1,6 +1,6 @@
 {
   "name": "expeditoo-ship",
-  "version": "2.101.0",
+  "version": "2.102.0",
   "packageManager": "pnpm@10.10.0",
   "private": true,
   "scripts": {
@@ -37,6 +37,7 @@
     "test:e2e": "playwright test",
     "test:e2e:headed": "playwright test --headed",
     "test:e2e:ui": "playwright test --ui",
+    "test:devices": "playwright test -c playwright.devices.config.ts",
     "changelog:check": "tsx scripts/check-changelog.ts"
   },
   "dependencies": {

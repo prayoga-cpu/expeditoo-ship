@@ -746,3 +746,17 @@
 .maplibregl-marker {
   filter: none !important;
 }
+
+/*
+ * A phone gives the page 8 px of margin (the shells' `p-2`, about what a feed
+ * app leaves): a card or a table may sit that close, bare text wants a little
+ * more. A page title, and the line of explanation that follows it, belong to
+ * no container, so they alone get 4 px extra — 12 px from the screen. Not
+ * inside a card or dialog, whose own padding already does it; `.no-gutter`
+ * opts a heading out. (Asked for 2 px on 2026-12-02, then « too tight »: 8 px.)
+ */
+@media (max-width: 639.98px) {
+  main :where(h1, h1 + p):not([data-slot="card"] *, [role="dialog"] *, .no-gutter) {
+    padding-inline: 0.25rem;
+  }
+}

@@ -24,6 +24,7 @@ import { PageLoader } from "@/components/ui/page-loader";
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { ChromeCollapse, useScrollChrome } from "@/components/layouts/use-scroll-chrome";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import { useUnreadMessages } from "@/features/app/messages/hooks";
@@ -106,6 +107,7 @@ export function MainLayout({ children }: MainLayoutProps) {
   const tStatus = useTranslations("carrier.onboarding.status");
   const [onboardingOpen, setOnboardingOpen] = useState(false);
   const rail = useSidebarRail();
+  const chrome = useScrollChrome();
   // User mode renders the driver entry below. Driver mode carries « Mon dossier »
   // only while the file is not approved: once it is, the application lives in
   // Profile, and a suspended or deregistered driver — who still needs it, to
@@ -265,7 +267,8 @@ export function MainLayout({ children }: MainLayoutProps) {
 
   return (
     <div 
-      className="flex h-screen bg-background"
+      className="group/shell flex h-screen bg-background"
+      {...chrome.rootProps}
       style={{
         '--loader-offset-mobile': '8.5rem',
         '--loader-offset-desktop': '7rem',
@@ -327,7 +330,9 @@ export function MainLayout({ children }: MainLayoutProps) {
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col overflow-hidden">
-        <Header rail={rail} />
+        <ChromeCollapse hidden={chrome.hidden}>
+          <Header rail={rail} />
+        </ChromeCollapse>
 
         {/* Content Area - Wrapper provides consistent padding.
             `relative` makes this the containing block for every absolutely
@@ -336,13 +341,14 @@ export function MainLayout({ children }: MainLayoutProps) {
             stretches the document to wherever it sits, and a second, page-level
             scrollbar appears that slides the whole shell up over blank space. */}
         <main
+          ref={chrome.mainRef}
           className={cn(
             "relative flex-1 min-h-0 overflow-y-auto overflow-x-hidden lg:pb-0",
             !hideBottomNav && "pb-[calc(88px_+_env(safe-area-inset-bottom))]"
           )}
           style={{ scrollbarGutter: "stable" }}
         >
-          <div className="p-4 md:p-6">{children}</div>
+          <div className="p-2 md:p-6">{children}</div>
         </main>
 
         {/* Mobile Bottom Nav - Moved inside flex column */}
@@ -357,7 +363,7 @@ export function MainLayout({ children }: MainLayoutProps) {
 function Header({ rail }: { rail: SidebarRail }) {
   return (
     <header className="border-b border-border bg-card sticky top-0 z-40">
-      <div className="flex items-center justify-between px-4 md:px-6 py-2 h-12">
+      <div className="flex items-center justify-between px-2 md:px-6 py-2 h-12">
         {/* Mobile logo. Uses the shared lockup so the mark is present here too
             — this used to be a bare heading, which is why mobile showed the
             wordmark with no mark beside it.

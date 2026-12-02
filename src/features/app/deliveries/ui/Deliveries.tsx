@@ -33,7 +33,7 @@ export function Deliveries({
   const next = useTranslations("common.nextSteps");
 
   return (
-    <div className="mx-auto flex h-full w-full max-w-3xl flex-col p-4 sm:p-6">
+    <div className="mx-auto flex h-full w-full max-w-3xl flex-col p-0 sm:p-6">
       <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
 
       <Tabs

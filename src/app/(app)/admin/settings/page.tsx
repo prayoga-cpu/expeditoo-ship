@@ -12,7 +12,7 @@ import {
  */
 export default function AdminSettingsPage() {
   return (
-    <div className="mx-auto w-full max-w-2xl space-y-6 p-4 sm:p-6">
+    <div className="mx-auto w-full max-w-2xl space-y-6 p-0 sm:p-6">
       <PlatformSettingsPanel />
       <StripeStatusPanel />
       <CronStatusPanel />

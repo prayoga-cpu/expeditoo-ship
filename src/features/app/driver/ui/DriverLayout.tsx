@@ -3,6 +3,7 @@
 import { NotificationBell } from "@/components/NotificationBell";
 import { HeaderToolbox } from "@/components/layouts/HeaderToolbox";
 import { usePathname, useRouter } from "next/navigation";
+import { ChromeCollapse, useScrollChrome } from "@/components/layouts/use-scroll-chrome";
 import {
   LayoutDashboard,
   Package,
@@ -37,6 +38,7 @@ export function DriverLayout({ children }: DriverLayoutProps) {
   const { qualifiedModes, setMode } = useActiveAccessMode();
   const rail = useSidebarRail();
   const hideBottomNav = pathname?.startsWith("/driver/shipments/");
+  const chrome = useScrollChrome();
 
   // Same fix as AdminLayout's Back button: an account that also holds admin
   // (or another staff role) can land here with `mode` still "admin" from an
@@ -116,7 +118,8 @@ export function DriverLayout({ children }: DriverLayoutProps) {
 
   return (
     <div 
-      className="flex h-screen bg-background"
+      className="group/shell flex h-screen bg-background"
+      {...chrome.rootProps}
       style={{
         '--loader-offset-mobile': '8.5rem', // Header (3rem) + Nav (5.5rem)
         '--loader-offset-desktop': '7rem',  // Header + Padding buffer
@@ -128,8 +131,9 @@ export function DriverLayout({ children }: DriverLayoutProps) {
       {/* Main Content */}
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Header - Always visible like MainLayout */}
+        <ChromeCollapse hidden={chrome.hidden}>
         <header className="border-b border-border bg-card sticky top-0 z-40">
-          <div className="flex items-center justify-between px-4 md:px-6 py-2 h-12">
+          <div className="flex items-center justify-between px-2 md:px-6 py-2 h-12">
             <div className="flex min-w-0 items-center gap-3">
               <SidebarToggle rail={rail} />
               <h1 className="text-lg font-bold text-foreground">{t("panelTitle")}</h1>
@@ -149,18 +153,20 @@ export function DriverLayout({ children }: DriverLayoutProps) {
             </div>
           </div>
         </header>
+        </ChromeCollapse>
 
         {/* Content Area - Wrapper provides consistent padding. `relative`
             keeps absolutely positioned descendants inside this scroller — see
             MainLayout, where their escape showed up as a second scrollbar. */}
         <main
+          ref={chrome.mainRef}
           className={cn(
             "relative flex-1 min-h-0 overflow-y-auto overflow-x-hidden lg:pb-0",
             !hideBottomNav && "pb-[calc(88px_+_env(safe-area-inset-bottom))]"
           )}
           style={{ scrollbarGutter: "stable" }}
         >
-          <div className="p-4 md:p-6">{children}</div>
+          <div className="p-2 md:p-6">{children}</div>
         </main>
 
         {/* Mobile Bottom Nav - INSIDE flex-col like MainLayout */}

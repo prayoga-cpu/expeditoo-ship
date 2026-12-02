@@ -69,7 +69,7 @@ function NavSlot() {
  * a phone's tab bar on a 1024–1279px laptop.
  */
 export const FLOATING_NAV_OUTER =
-  "pointer-events-none fixed inset-x-0 bottom-0 z-50 px-2 pb-[calc(12px_+_env(safe-area-inset-bottom))] sm:px-4 lg:hidden";
+  "pointer-events-none fixed inset-x-0 bottom-0 z-50 px-2 pb-[calc(12px_+_env(safe-area-inset-bottom))] motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out group-data-[chrome=hidden]/shell:translate-y-full sm:px-4 lg:hidden";
 /** The label under an icon: 12px, two lines at most, broken between words; a
  * single word too long for the item breaks rather than disappearing. Below
  * 360px (the first iPhone SE) 12px no longer fits one word. */
