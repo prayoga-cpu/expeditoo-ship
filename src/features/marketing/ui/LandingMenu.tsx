@@ -9,6 +9,7 @@ import { BrandWordmark } from "@/components/ui/brand-mark";
 import { LandingGatedButton } from "./LandingGatedButton";
 import { LandingLangToggle, LandingThemeSwitch } from "./LandingControls";
 import { LP_BTN_GHOST, LP_BTN_PRIMARY } from "./styles";
+import { NAV_GROUPS } from "./nav-groups";
 
 /**
  * Sections of the home page, largest first in the menu. Every `href` must
@@ -23,13 +24,6 @@ export const MENU_SECTIONS = [
   { href: "/#app", key: "tour" },
   { href: "/#carriers", key: "carriers" },
   { href: "/#faq", key: "faq" },
-] as const;
-
-/** Real routes only: each has a page behind it (`LandingMenu.test.tsx`). */
-const MENU_ROUTES = [
-  { href: "/create", key: "request" },
-  { href: "/help", key: "help" },
-  { href: "/contact", key: "contact" },
 ] as const;
 
 const BIG_LINK =
@@ -93,16 +87,28 @@ function SideColumn({ onNavigate }: { onNavigate: () => void }) {
   const t = useTranslations("marketing.navbar");
   return (
     <div className={`${ARRIVE} flex flex-col gap-8 lg:pt-3`} style={stagger(MENU_SECTIONS.length)}>
-      <ul className="m-0 flex list-none flex-col gap-3.5 p-0">
-        {MENU_ROUTES.map((route) => (
-          <li key={route.href}>
-            <Link href={route.href} onClick={onNavigate} className={SMALL_LINK}>
-              {t(route.key)}
-              <ArrowUpRight className="h-4 w-4 text-[var(--lp-dim)]" aria-hidden />
-            </Link>
-          </li>
+      {/* The same three groups as the bar's dropdowns (`NAV_GROUPS`). The
+          home page's own sections are the big list on the left, so an
+          anchor into it is not repeated here. */}
+      <div className="flex flex-col gap-6">
+        {NAV_GROUPS.map((group) => (
+          <nav key={group.key} aria-label={t(group.key)} className="flex flex-col gap-2.5">
+            <span className="text-[12px] font-semibold tracking-[0.08em] text-[var(--lp-dim)] uppercase">{t(group.key)}</span>
+            <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
+              {group.links
+                .filter((link) => !link.href.startsWith("/#"))
+                .map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} onClick={onNavigate} className={SMALL_LINK}>
+                      {t(link.key)}
+                      <ArrowUpRight className="h-4 w-4 text-[var(--lp-dim)]" aria-hidden />
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+          </nav>
         ))}
-      </ul>
+      </div>
       <AccountLinks onNavigate={onNavigate} />
       <div className="flex flex-col gap-3">
         <span className="text-[13px] font-medium text-[var(--lp-muted)]">{t("menuPreferences")}</span>

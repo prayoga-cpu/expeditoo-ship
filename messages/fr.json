@@ -2094,7 +2094,18 @@
       "request": "Créer une demande",
       "help": "Aide",
       "contact": "Contact",
-      "tour": "L'application"
+      "tour": "L'application",
+      "guides": "Guides",
+      "routes": "Trajets fréquents",
+      "blog": "Blog et guides",
+      "groupSend": "Expédier",
+      "groupCarry": "Transporter",
+      "groupResources": "Ressources",
+      "auctionHouses": "Maisons de vente",
+      "verification": "Vérification des transporteurs",
+      "carrierGuide": "Guide du transporteur",
+      "changelog": "Journal des versions",
+      "menuMore": "Aller plus loin"
     },
     "cta": {
       "title": "Quelque chose à faire transporter ?",
@@ -2112,7 +2123,7 @@
       "expedionBuyers": "Expedion — acheteurs aux enchères",
       "auctionHouses": "Maisons de vente",
       "routes": "Trajets fréquents",
-      "guides": "Guides",
+      "guides": "Blog et guides",
       "contact": "Contact",
       "terms": "CGU",
       "legalNotice": "Mentions légales",
@@ -2125,8 +2136,10 @@
       "request": "Publier une demande",
       "recent": "Demandes récentes",
       "becomeCarrier": "Devenir transporteur",
-      "helpLegal": "Aide et légal",
-      "help": "Aide"
+      "helpLegal": "Contact et légal",
+      "help": "Aide",
+      "resources": "Ressources",
+      "carrierGuide": "Guide du transporteur"
     },
     "actions": {
       "bid": {

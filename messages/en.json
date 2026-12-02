@@ -2040,7 +2040,18 @@
       "request": "Create a request",
       "help": "Help",
       "contact": "Contact",
-      "tour": "The app"
+      "tour": "The app",
+      "guides": "Guides",
+      "routes": "Popular routes",
+      "blog": "Blog & guides",
+      "groupSend": "Send",
+      "groupCarry": "Carry",
+      "groupResources": "Resources",
+      "auctionHouses": "Auction houses",
+      "verification": "How carriers are vetted",
+      "carrierGuide": "Carrier guide",
+      "changelog": "Changelog",
+      "menuMore": "Explore"
     },
     "cta": {
       "title": "Something to move?",
@@ -2058,7 +2069,7 @@
       "expedionBuyers": "Expedion — auction buyers",
       "auctionHouses": "Auction houses",
       "routes": "Popular routes",
-      "guides": "Guides",
+      "guides": "Blog & guides",
       "contact": "Contact",
       "terms": "Terms",
       "legalNotice": "Legal notice",
@@ -2071,8 +2082,10 @@
       "request": "Post a request",
       "recent": "Recent requests",
       "becomeCarrier": "Become a carrier",
-      "helpLegal": "Help and legal",
-      "help": "Help"
+      "helpLegal": "Contact and legal",
+      "help": "Help",
+      "resources": "Resources",
+      "carrierGuide": "Carrier guide"
     },
     "actions": {
       "bid": {

@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -81,10 +81,13 @@ describe("LandingNavbar, signed out", () => {
     expect(visibleFrom(signUp)).toEqual({ phone: false, desktop: true });
   });
 
-  it("offers two doors and no third button: « Become a carrier » is a link in the bar", () => {
+  it("offers two doors and no third button: « Become a carrier » is a link in the Carry group", () => {
     renderNavbar();
 
     expect(screen.queryByRole("button", { name: "Become a carrier" })).not.toBeInTheDocument();
+    // Closed, the group's links are not in the page at all.
+    expect(screen.queryByRole("link", { name: "Become a carrier" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Carry" }));
     // The way in is the application page; the section keeps its own link.
     expect(screen.getByRole("link", { name: "Become a carrier" })).toHaveAttribute(
       "href",
@@ -115,6 +118,84 @@ describe("LandingNavbar, signed out", () => {
   });
 });
 
+describe("LandingNavbar, grouped (2.105.0)", () => {
+  const group = (name: string) => screen.getByRole("button", { name });
+
+  it("shows three groups, not a row of loose links", () => {
+    renderNavbar();
+    const bar = screen.getByRole("navigation", { name: "Principal" });
+    expect(within(bar).getAllByRole("button").map((b) => b.textContent)).toEqual(["Send", "Carry", "Resources"]);
+    expect(within(bar).queryAllByRole("link")).toEqual([]);
+    for (const name of ["Send", "Carry", "Resources"]) expect(group(name)).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("lists everything in the groups, so nothing has to be in the bar", () => {
+    renderNavbar();
+    const hrefs: Record<string, string[]> = {};
+    for (const name of ["Send", "Carry", "Resources"]) {
+      fireEvent.click(group(name));
+      hrefs[name] = within(screen.getByRole("navigation", { name: "Principal" }))
+        .getAllByRole("link")
+        .map((l) => l.getAttribute("href")!);
+      fireEvent.click(group(name));
+    }
+    expect(hrefs.Send).toEqual(["/create", "/#how", "/#recent", "/transport", "/auction-houses"]);
+    expect(hrefs.Carry).toEqual(["/carrier/application", "/#carriers", "/verification", "/blog/devenir-transporteur-occasionnel"]);
+    expect(hrefs.Resources).toEqual(["/blog", "/help", "/changelog", "/contact"]);
+  });
+
+  it("links the blog from the Resources group, signed out and signed in", () => {
+    for (const signedIn of [false, true]) {
+      auth.isAuthenticated = signedIn;
+      const { unmount } = renderNavbar();
+      fireEvent.click(group("Resources"));
+      expect(screen.getByRole("link", { name: "Blog & guides" })).toHaveAttribute("href", "/blog");
+      unmount();
+    }
+  });
+
+  it("opens one group at a time on click, and closes it on a second click", () => {
+    renderNavbar();
+    fireEvent.click(group("Send"));
+    expect(group("Send")).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("link", { name: "Create a request" })).toHaveAttribute("href", "/create");
+    fireEvent.click(group("Send"));
+    expect(group("Send")).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("closes on Escape, on a click outside, and when a link is chosen", () => {
+    renderNavbar();
+    fireEvent.click(group("Resources"));
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(group("Resources")).toHaveAttribute("aria-expanded", "false");
+    expect(document.activeElement).toBe(group("Resources"));
+
+    fireEvent.click(group("Resources"));
+    fireEvent.pointerDown(document.body);
+    expect(group("Resources")).toHaveAttribute("aria-expanded", "false");
+
+    fireEvent.click(group("Resources"));
+    fireEvent.click(screen.getByRole("link", { name: "Help" }));
+    expect(group("Resources")).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("opens on a mouse hover and closes when it leaves, but not for a touch", () => {
+    renderNavbar();
+    const wrapper = group("Send").parentElement!;
+    fireEvent.pointerEnter(wrapper, { pointerType: "touch" });
+    expect(group("Send")).toHaveAttribute("aria-expanded", "false");
+    fireEvent.pointerEnter(wrapper, { pointerType: "mouse" });
+    expect(group("Send")).toHaveAttribute("aria-expanded", "true");
+    fireEvent.pointerLeave(wrapper, { pointerType: "mouse" });
+    expect(group("Send")).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("is a bar from `xl` only: below it the burger menu carries everything", () => {
+    renderNavbar();
+    expect(screen.getByRole("navigation", { name: "Principal" }).className).toMatch(/\bhidden\b.*\bxl:flex\b/);
+  });
+});
+
 describe("LandingNavbar, 2.97.0 floating bar", () => {
   it("keeps the language and theme controls in the bar from `lg`, and in the menu below it", () => {
     renderNavbar();
@@ -141,6 +222,8 @@ describe("LandingNavbar, signed in", () => {
     expect(screen.queryByText("Sign up")).not.toBeInTheDocument();
     // The client asked for the way in to the application page beside
     // « Carriers » (1 Dec) — signed in too: the page shows an applicant's status.
+    // It is the first line of the Carry group since 2.105.0.
+    fireEvent.click(screen.getByRole("button", { name: "Carry" }));
     expect(screen.getByRole("link", { name: "Become a carrier" })).toHaveAttribute(
       "href",
       "/carrier/application"

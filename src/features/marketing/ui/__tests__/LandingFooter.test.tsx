@@ -7,6 +7,7 @@ import { describe, expect, it, vi } from "vitest";
 import en from "../../../../../messages/en.json";
 import fr from "../../../../../messages/fr.json";
 import { LandingFooter } from "../LandingFooter";
+import { articleBySlug } from "@/content/blog";
 
 /**
  * The footer is the site's only route into the legal and information pages,
@@ -38,6 +39,8 @@ const APP_DIR = join(process.cwd(), "src/app");
 const ROUTE_GROUPS = ["(marketing)", "(app)/(main)", ""];
 
 function pageExists(pathname: string): boolean {
+  // A guide is a `[slug]` page: it exists when that guide does.
+  if (pathname.startsWith("/blog/")) return articleBySlug(pathname.slice(6)) !== undefined;
   return ROUTE_GROUPS.some((group) =>
     existsSync(join(APP_DIR, group, pathname, "page.tsx"))
   );
@@ -109,14 +112,18 @@ describe("LandingFooter", () => {
     expect(hrefs.filter((href) => href?.startsWith("mailto:"))).toEqual([]);
   });
 
-  it("groups the links in three columns, help and the legal pages together", () => {
+  it("groups the links in four columns: guides and help together, contact and the legal pages together", () => {
     renderFooter(en);
 
     const columns = screen.getAllByRole("navigation").map((nav) => nav.getAttribute("aria-label"));
-    expect(columns).toEqual(["Send something", "Carry", "Help and legal"]);
-    const help = screen.getByRole("navigation", { name: "Help and legal" });
-    const hrefs = Array.from(help.querySelectorAll("a")).map((link) => link.getAttribute("href"));
-    expect(hrefs).toEqual(["/help", "/contact", "/changelog", "/terms", "/legal-notice", "/privacy"]);
+    expect(columns).toEqual(["Send something", "Carry", "Resources", "Contact and legal"]);
+    const hrefsOf = (name: string) =>
+      Array.from(screen.getByRole("navigation", { name }).querySelectorAll("a")).map((link) => link.getAttribute("href"));
+    // The blog has a column of its own (2.105.0): it sat as the last line of
+    // « Send something », where a visitor looking for it did not find it.
+    expect(hrefsOf("Resources")).toEqual(["/blog", "/transport", "/help", "/changelog"]);
+    expect(hrefsOf("Contact and legal")).toEqual(["/contact", "/terms", "/legal-notice", "/privacy"]);
+    expect(screen.getByRole("link", { name: "Blog & guides" })).toHaveAttribute("href", "/blog");
   });
 
   it("offers the language and theme controls", () => {

@@ -4,6 +4,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { articleBySlug } from "@/content/blog";
 import en from "../../../../../messages/en.json";
 import { LandingNavbar } from "../LandingNavbar";
 import { MENU_SECTIONS } from "../LandingMenu";
@@ -31,9 +32,12 @@ vi.mock("next-themes", () => ({
 
 const APP_DIR = join(process.cwd(), "src/app");
 const pageExists = (pathname: string) =>
-  ["(marketing)", "(app)/(main)", "(auth)", ""].some((group) =>
-    existsSync(join(APP_DIR, group, pathname, "page.tsx"))
-  );
+  // A guide is a `[slug]` page: it exists when that guide does.
+  pathname.startsWith("/blog/")
+    ? articleBySlug(pathname.slice(6)) !== undefined
+    : ["(marketing)", "(app)", "(app)/(main)", "(auth)", ""].some((group) =>
+        existsSync(join(APP_DIR, group, pathname, "page.tsx"))
+      );
 
 function renderNavbar() {
   return render(
@@ -129,9 +133,24 @@ describe("the full-screen menu", () => {
     const routes = Array.from(menu.querySelectorAll("a"))
       .map((link) => link.getAttribute("href") ?? "")
       .filter((href) => href.startsWith("/") && !href.startsWith("/#"));
-    expect(routes).toEqual(expect.arrayContaining(["/create", "/help", "/contact", "/signin", "/signup"]));
+    expect(routes).toEqual(expect.arrayContaining(["/create", "/blog", "/transport", "/help", "/contact", "/signin", "/signup"]));
     expect(routes.filter((href) => !pageExists(href.split("?")[0]))).toEqual([]);
     expect(menu.querySelector('a[href^="http"], a[href^="mailto:"]')).toBeNull();
+  });
+
+  it("lists the same three groups as the bar, without repeating the page's own sections", () => {
+    const { menu } = openMenu();
+    for (const name of ["Send", "Carry", "Resources"]) {
+      expect(within(menu).getByRole("navigation", { name })).toBeInTheDocument();
+    }
+    const grouped = ["Send", "Carry", "Resources"].flatMap((name) =>
+      within(within(menu).getByRole("navigation", { name })).getAllByRole("link").map((l) => l.getAttribute("href"))
+    );
+    expect(grouped).toEqual([
+      "/create", "/transport", "/auction-houses",
+      "/carrier/application", "/verification", "/blog/devenir-transporteur-occasionnel",
+      "/blog", "/help", "/changelog", "/contact",
+    ]);
   });
 
   it("offers the carrier flow to a signed-out visitor, and the app to a signed-in one", () => {

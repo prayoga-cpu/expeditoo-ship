@@ -767,6 +767,21 @@ than leaving it in a chat message.
 
 ---
 
+## ✅ 2026-12-02 — Grouped site navigation and a footer that shows the blog (2.105.0)
+
+*« I couldn't find the blog page on footer, pls update footer and navbar everywhere to the latest updates » · « for website navbar, only several page don't put everything, grouping better and have dropdown, or maybe put more on the burger navbar ».*
+
+**What changed.** One list, `nav-groups.ts` (`NAV_GROUPS`: Send · Carry · Resources), feeds the bar and the burger menu, so they cannot drift. The bar (from `xl`) shows three buttons;
+`LandingNavDropdown` opens a panel on click, on a mouse hover (not on touch), closes on Escape (focus returns to the button), on an outside press and on choosing a link. It is hand-written
+rather than Radix to stay out of the marketing bundle, and the panel is a `nav` landmark region only through the bar's own `nav`. The burger menu renders the same groups as headed lists
+(home-page anchors are left out: the big section list is already those). The footer gained a « Resources » column (blog and guides, routes, help, changelog) and a link to the carrier guide;
+« Contact and legal » is the fourth column. `/blog` was linked from the footer before, as the last line of « Send something » — below where anyone looked.
+
+**Tests.** Footer, menu and navbar tests assert the groups and every href resolves (a `/blog/<slug>` resolves through `articleBySlug`); the bar's opening, closing, hover and touch behaviour is asserted in jsdom.
+Anything added to `NAV_GROUPS` must name a page that exists, or the menu test fails.
+
+---
+
 ## ✅ 2026-12-02 — Ten guides, an RSS feed and a plain-text corpus for assistants (2.104.0)
 
 *« implement everything that help to maximize the SEO such as blog, article, etc. ».*

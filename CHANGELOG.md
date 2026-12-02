@@ -14,6 +14,14 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.105.0] - 2026-12-02 · ux
+
+The site's menus now lead to everything, including the blog, and the top bar is no longer a row of loose links.
+
+- **Three menus in the top bar:** « Send », « Carry » and « Resources » open a short list each, so the blog and guides, route pages, help and the changelog are one click away on every page of the site, signed in or not.
+- **The phone menu carries the same three lists**, with the same links, under the page's own sections.
+- **The footer has a « Resources » column** with the blog and guides, route pages, help and the changelog, and a short guide for people who want to become carriers; contact and the legal pages share the last column.
+
 ## [2.104.0] - 2026-12-02 · feat
 
 EXPEDITOP now has guides that answer the questions people ask before they need a carrier.
