@@ -710,6 +710,35 @@ than leaving it in a chat message.
 
 ---
 
+## ✅ 2026-12-02 — Footer credit: « Plateforme conçue et maintenue par PRIONATION » (2.100.0)
+
+*« you can modify the expeditop from here make change for backlink that it's infrastructured from us and redirect to our site, then push to main of expeditop repo ».*
+
+The marketing footer's bottom line (`BottomLine` in `src/features/marketing/ui/LandingFooter.tsx`) now carries one more
+link beside the copyright and the version: `marketing.footer.builtBy`, « Platform built and maintained by PRIONATION » /
+« Plateforme conçue et maintenue par PRIONATION ». It opens `PRIONATION_URL` (new, `src/lib/constants/prionation.ts`)
+followed by the visitor's locale, so a French reader lands on `https://www.prionation.io/fr`.
+
+**Why, and the one judgment call.** The request came from PRIONATION's own site work: a check on 2 December found that
+none of the client sites it builds mentioned it, and a credit on the sites it maintains is the plainest link it can earn.
+The link is `target="_blank" rel="noopener"` and deliberately not `noreferrer` (which the Expedion link beside it uses) nor
+`nofollow`: either would hide the visit from PRIONATION's analytics or tell search engines to ignore the link, which is the
+whole reason it exists. `noopener` still stops the opened page reaching back through `window.opener`. The wording says
+« platform », not « infrastructure »: hosting, the database and payments are the client's own accounts.
+
+It is on every page that renders `LandingFooter` (the landing page and the legal and information pages), not inside the
+signed-in app. Copy and one link only: no migration, endpoint or variable. `docs/specs/marketing_footer_pages_spec.md` §1
+has the new row.
+
+**Verification.** `LandingFooter.test.tsx`: the outside-link test now expects two links and still holds Expedion to
+`noreferrer`; a new test finds the credit by its label in both catalogues and checks its href, target and exact `rel`.
+Gate results are in the commit that carries this entry.
+
+**Known limits.** The credit was asked for by PRIONATION, not by the client. If Atout Global Services objects, removing it
+is the `<a>` in `BottomLine`, the two `builtBy` keys, the spec row and the two test blocks.
+
+---
+
 ## ✅ 2026-12-01 — Home headline: « Le transport rapide et sécurisé au meilleur prix » (2.99.4)
 
 *« update the title to be le transport rapide et sécurisé au meilleur prix » · « then push to main ».*

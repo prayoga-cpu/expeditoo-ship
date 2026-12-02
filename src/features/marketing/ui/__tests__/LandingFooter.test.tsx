@@ -132,9 +132,33 @@ describe("LandingFooter", () => {
     const external = footerLinks().filter((link) =>
       link.getAttribute("href")?.startsWith("http")
     );
+    const expedion = external.filter((link) => !link.getAttribute("href")?.includes("prionation.io"));
 
-    expect(external).toHaveLength(1);
-    expect(external[0].getAttribute("target")).toBe("_blank");
-    expect(external[0].getAttribute("rel")).toContain("noreferrer");
+    // Two outside links and no more: Expedion, and the builder's credit.
+    expect(external).toHaveLength(2);
+    expect(expedion).toHaveLength(1);
+    expect(expedion[0].getAttribute("target")).toBe("_blank");
+    expect(expedion[0].getAttribute("rel")).toContain("noreferrer");
+  });
+
+  it("credits PRIONATION with a link search engines can follow", () => {
+    for (const [messages, label] of [
+      [en, "Platform built and maintained by PRIONATION"],
+      [fr, "Plateforme conçue et maintenue par PRIONATION"],
+    ] as const) {
+      const { unmount } = render(
+        <NextIntlClientProvider locale="en" messages={messages as typeof en} timeZone="Europe/Paris">
+          <LandingFooter />
+        </NextIntlClientProvider>
+      );
+      const credit = screen.getByRole("link", { name: label });
+      // The mocked visitor reads English, and prionation.io has /en and /fr.
+      expect(credit.getAttribute("href")).toBe("https://www.prionation.io/en");
+      expect(credit.getAttribute("target")).toBe("_blank");
+      // `noopener` protects the opener; `nofollow` or `noreferrer` would
+      // throw away the reason the credit is a link.
+      expect(credit.getAttribute("rel")).toBe("noopener");
+      unmount();
+    }
   });
 });

@@ -5,6 +5,8 @@ import { useTranslations } from "next-intl";
 import { ArrowUpRight } from "lucide-react";
 import { BrandWordmark } from "@/components/ui/brand-mark";
 import { AppVersionLink } from "@/components/ui/app-version";
+import { useLocale } from "@/components/providers/LocaleProvider";
+import { PRIONATION_URL } from "@/lib/constants/prionation";
 import { LandingLangToggle, LandingThemeToggle } from "./LandingControls";
 import { EXPEDION_URL } from "./styles";
 import styles from "./landing.module.css";
@@ -20,7 +22,8 @@ const HEADING = "text-[0.8rem] font-semibold tracking-[0.06em] text-white upperc
  * sections left the landing page, and an anchor to a missing id scrolls
  * nowhere. 2.97.0 regrouped the columns in the reference's manner — who you
  * are, then help and the legal pages — and moved Expedion, the group's other
- * product and the footer's only outside link, to the bottom line.
+ * product, to the bottom line. 2.100.0 added the second outside link there:
+ * the credit to PRIONATION, who build and maintain the platform.
  */
 const COLUMNS = [
   {
@@ -74,11 +77,19 @@ function FooterColumn({ column }: { column: (typeof COLUMNS)[number] }) {
 /** Who owns the site, which build this is, the group, and the two preferences. */
 function BottomLine() {
   const t = useTranslations("marketing.footer");
+  const { locale } = useLocale();
   return (
     <div className="flex flex-col gap-6 border-t border-[var(--lp-line)] pt-8 lg:flex-row lg:items-center lg:justify-between">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <span className="text-[13px] text-[var(--lp-muted)]">{t("copyright")}</span>
         <AppVersionLink className="text-[var(--lp-muted)] hover:text-white" />
+        {/* The builder's credit. `noopener` without `noreferrer` or
+            `nofollow`, on purpose: the opened page cannot reach back through
+            `window.opener`, and the visit and the link still count as coming
+            from this site. */}
+        <a href={`${PRIONATION_URL}/${locale}`} target="_blank" rel="noopener" className={`${LINK} text-[13px]`}>
+          {t("builtBy")}
+        </a>
       </div>
       <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2 text-[13px] text-[var(--lp-muted)]">
         <span aria-hidden className="h-3.5 w-3.5 rounded-[4px] bg-[#FFA91F]" />

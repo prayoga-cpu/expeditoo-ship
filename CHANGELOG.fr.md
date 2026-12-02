@@ -18,6 +18,12 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.100.0] - 2026-12-02 · ux
+
+Le bas du site indique désormais qui construit la plateforme.
+
+- **Une ligne de crédit dans le pied de page : « Plateforme conçue et maintenue par PRIONATION ».** Elle se trouve à côté du copyright sur toutes les pages publiques et ouvre le site de PRIONATION dans un nouvel onglet, en français ou en anglais selon la langue que vous lisez.
+
 ## [2.99.4] - 2026-12-01 · fix
 
 Le titre de la page d'accueil change à nouveau, avec les nouveaux mots du client.
