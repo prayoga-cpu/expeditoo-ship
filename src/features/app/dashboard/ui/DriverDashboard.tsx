@@ -119,7 +119,7 @@ export function DriverDashboard() {
   if (isApplicationLoading) return <PageLoader />;
 
   return (
-    <div className="mx-auto w-full max-w-3xl space-y-5 p-4 sm:p-6">
+    <div className="mx-auto w-full max-w-3xl space-y-5 p-0 sm:p-6">
       <BackButton fallbackHref="/profile" className="-mb-2" />
       <header className="space-y-1">
         <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>

@@ -40,7 +40,7 @@ export default function HelpPage() {
   };
 
   return (
-    <div className="w-full mx-auto p-4 md:p-6 space-y-8 pb-16 md:pb-6">
+    <div className="w-full mx-auto p-0 md:p-6 space-y-8 pb-16 md:pb-6">
       <div className="flex flex-col items-start gap-3">
         <div className="flex items-center gap-3">
           <Link href="/profile">

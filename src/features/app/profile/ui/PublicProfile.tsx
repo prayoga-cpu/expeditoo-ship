@@ -170,7 +170,7 @@ export function PublicProfile({
   }
 
   return (
-    <div className="  mx-auto p-4 md:p-6 pb-24">
+    <div className="  mx-auto p-0 md:p-6 pb-24">
       <Button
         variant="ghost"
         size="sm"

@@ -80,7 +80,7 @@ export function RequestPostedScreen({ listingId, viewerId }: RequestPostedScreen
   const scheduled = job.status === "scheduled";
 
   return (
-    <div className="mx-auto w-full max-w-2xl p-4 sm:p-6">
+    <div className="mx-auto w-full max-w-2xl p-0 sm:p-6">
       <Card className="p-6 sm:p-8">
         <div className="flex flex-col items-center text-center">
           <CheckCircle2 className="h-12 w-12 text-primary" aria-hidden />

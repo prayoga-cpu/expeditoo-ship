@@ -13,7 +13,9 @@ import {
   LandingCTA,
   LandingFooter,
   LandingMotion,
+  LandingStructuredData,
 } from "@/features/marketing/ui";
+import { OG_BASE } from "@/lib/seo/site";
 import styles from "@/features/marketing/ui/landing.module.css";
 
 /**
@@ -42,11 +44,20 @@ export const metadata: Metadata = {
   },
   description:
     "Dites ce que vous transportez et où : des transporteurs vous envoient leurs offres. Vous choisissez, vous payez à l'acceptation. En France et à l'étranger.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    ...OG_BASE,
+    url: "/",
+    title: "EXPEDITOP — Le transport rapide et sécurisé au meilleur prix",
+    description:
+      "Publiez une demande gratuite, comparez les offres de transporteurs contrôlés et ne payez qu'en acceptant une offre. En France et à l'étranger.",
+  },
 };
 
 export default function LandingPage() {
   return (
     <main className={`${styles.home} min-h-screen bg-[var(--h-bg)] font-sans text-[var(--h-text)]`}>
+      <LandingStructuredData />
       <LandingMotion />
       <LandingNavbar overlay />
       <LandingHero />

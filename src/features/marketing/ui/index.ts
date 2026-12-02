@@ -23,3 +23,4 @@ export * from "./LegalDocument";
 export * from "./MarketingCardGrid";
 export * from "./ContactForm";
 export * from "./ChangelogView";
+export * from "./LandingStructuredData";

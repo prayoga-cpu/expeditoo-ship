@@ -5,6 +5,7 @@ import { NotificationBell } from "@/components/NotificationBell";
 import { HeaderToolbox } from "@/components/layouts/HeaderToolbox";
 import { AppVersionLink } from "@/components/ui/app-version";
 import { usePathname, useRouter } from "next/navigation";
+import { ChromeCollapse, useScrollChrome } from "@/components/layouts/use-scroll-chrome";
 import { ArrowLeft } from "lucide-react";
 import { badgeFor } from "../nav";
 import { cn } from "@/lib/utils";
@@ -59,6 +60,7 @@ const SETTLING_ROWS = 8;
 
 export function AdminLayout({ children }: AdminLayoutProps) {
   const pathname = usePathname();
+  const chrome = useScrollChrome();
   const router = useRouter();
   const t = useTranslations("admin");
   const tCommon = useTranslations("common");
@@ -151,7 +153,8 @@ export function AdminLayout({ children }: AdminLayoutProps) {
 
   return (
     <div
-      className="flex h-screen bg-background"
+      className="group/shell flex h-screen bg-background"
+      {...chrome.rootProps}
       style={
         {
           "--loader-offset-mobile": "8.5rem", // Header (3rem) + Nav (5.5rem)
@@ -165,8 +168,9 @@ export function AdminLayout({ children }: AdminLayoutProps) {
       {/* Main Content */}
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Header - Always visible like MainLayout */}
+        <ChromeCollapse hidden={chrome.hidden}>
         <header className="border-b border-border bg-card shrink-0 z-40">
-          <div className="flex items-center justify-between px-4 md:px-6 py-2 h-12">
+          <div className="flex items-center justify-between px-2 md:px-6 py-2 h-12">
             <div className="flex min-w-0 items-center gap-3">
               <SidebarToggle rail={rail} />
               <h1 className="text-lg font-bold text-foreground">
@@ -200,15 +204,17 @@ export function AdminLayout({ children }: AdminLayoutProps) {
             </div>
           </div>
         </header>
+        </ChromeCollapse>
 
         {/* Content Area - Wrapper provides consistent padding. `relative`
             keeps absolutely positioned descendants inside this scroller — see
             MainLayout, where their escape showed up as a second scrollbar. */}
         <main
+          ref={chrome.mainRef}
           className="relative flex-1 min-h-0 overflow-y-auto overflow-x-hidden pb-[calc(88px_+_env(safe-area-inset-bottom))] lg:pb-0 overscroll-contain"
           style={{ scrollbarGutter: "stable" }}
         >
-          <div className="p-4 md:p-6">{children}</div>
+          <div className="p-2 md:p-6">{children}</div>
         </main>
 
         {/* Mobile Bottom Nav - INSIDE flex-col like MainLayout */}

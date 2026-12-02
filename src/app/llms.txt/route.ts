@@ -1,0 +1,41 @@
+import { SITE_DEFINITION, SITE_NAME, SITE_TAGLINE, absoluteUrl, supportEmail } from "@/lib/seo/site";
+
+/**
+ * `/llms.txt` — a plain-text brief for language models and answer engines
+ * (https://llmstxt.org): what the site is, what it does, and where the facts
+ * live. Every statement is one the site already makes in its own pages.
+ */
+export const dynamic = "force-static";
+
+export function GET() {
+  const body = `# ${SITE_NAME}
+
+> ${SITE_DEFINITION}
+
+${SITE_TAGLINE}.
+
+## Comment ça marche
+- Le client décrit ce qu'il transporte, d'où à où, et à quelle date. Publier une demande est gratuit.
+- Des transporteurs envoient leur prix, leurs créneaux et leur véhicule. Le client compare et choisit : le prix le plus bas n'est jamais retenu automatiquement.
+- Le client ne paie qu'en acceptant une offre : le prix de l'offre et les frais de service, affichés avant le paiement. Rien n'est débité avant.
+- Le transporteur photographie l'objet au retrait et à la livraison ; chaque photo porte l'heure et le lieu.
+
+## Transporteurs
+- Chauffeurs Expeditop et transporteurs professionnels. Chaque dossier (documents, véhicule) est vérifié par l'équipe avant la première offre ; la validation n'est jamais automatique.
+
+## Pages
+- [Accueil](${absoluteUrl("/")}): le service, les questions fréquentes, devenir transporteur
+- [Comment les transporteurs sont vérifiés](${absoluteUrl("/verification")})
+- [Nous contacter](${absoluteUrl("/contact")}): ${supportEmail()}
+- [Conditions générales d'utilisation](${absoluteUrl("/terms")})
+- [Politique de confidentialité](${absoluteUrl("/privacy")})
+- [Mentions légales](${absoluteUrl("/legal-notice")})
+- [Journal des versions](${absoluteUrl("/changelog")})
+
+## In English
+${SITE_NAME} is a French marketplace for moving items, furniture and home moves, in France and abroad. A customer posts a request for free, vetted carriers send their price, and the customer pays only when accepting an offer. Support: ${supportEmail()}.
+`;
+  return new Response(body, {
+    headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" },
+  });
+}

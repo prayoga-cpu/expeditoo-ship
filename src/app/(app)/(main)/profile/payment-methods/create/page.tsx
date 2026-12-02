@@ -2,7 +2,7 @@ import { AddPaymentMethodForm } from "@/features/app/profile/ui/AddPaymentMethod
 
 export default function AddPaymentMethodPage() {
   return (
-    <div className=" mx-auto p-4 md:p-6 pb-24 md:pb-6">
+    <div className=" mx-auto p-0 md:p-6 pb-24 md:pb-6">
       <AddPaymentMethodForm />
     </div>
   );

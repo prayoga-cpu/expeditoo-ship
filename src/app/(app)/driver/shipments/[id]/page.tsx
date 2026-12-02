@@ -79,7 +79,7 @@ export default function ShipmentDetailPage() {
   }
 
   return (
-    <div className="mx-auto p-4 md:p-6 pb-32 md:pb-12">
+    <div className="mx-auto p-0 md:p-6 pb-32 md:pb-12">
       {/* Back Button & Header */}
       <div className="flex justify-between items-center mb-6">
         <div className="flex items-center gap-4">

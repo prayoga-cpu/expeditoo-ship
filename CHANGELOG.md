@@ -14,6 +14,19 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.102.0] - 2026-12-02 · feat
+
+Google can show the site's icon, the site is easier to find and to share, and on a phone the pages use the whole screen.
+
+- **The site's icon is fixed for search results.** The old icon file was 416 KB and nothing told Google which one to use; it is now a light file in the sizes Google asks for. Google refreshes icons on its own schedule, so it can take days to weeks to appear.
+- **A link to EXPEDITOP shows a proper preview** when shared on WhatsApp, LinkedIn, iMessage or X: the name, a one-line description and an image.
+- **Search engines and AI assistants can tell what EXPEDITOP is.** The home page now carries a clear definition, the questions of the FAQ in a form search engines can show as answers, a sitemap, and a plain-text presentation for AI assistants.
+- **Account screens stay out of search results**, and so does the test site.
+- **On a phone the pages sit 8 px from the screen edge instead of about 32 px**, on every screen of the app, so lists and cards get the width they need. Page titles keep a little more room.
+- **The top bar lines up with the page:** its logo and buttons start where the cards start.
+- **The top bar and the tab bar hide when you scroll down and come back when you scroll up** (phones and tablets), so a long page has the whole screen to read. They stay when a page is too short to scroll, and a keyboard user reaching for them brings them back.
+- **A counter-price shows as soon as you return to the tab**, even if the page was loaded a minute ago, and « My offers » no longer leaves a blank gap under an offer with no counter-price.
+
 ## [2.101.0] - 2026-12-02 · fix
 
 The client's feedback of 1 December: a driver can answer a counter-price where they land, a same-day job can be accepted, and « My offers » is readable on a phone.
