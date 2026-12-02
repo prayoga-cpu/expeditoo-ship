@@ -33,6 +33,8 @@ const COLUMNS = [
       { key: "howItWorks", href: "/#how" },
       { key: "recent", href: "/#recent" },
       { key: "auctionHouses", href: "/auction-houses" },
+      { key: "routes", href: "/transport" },
+      { key: "guides", href: "/blog" },
     ],
   },
   {

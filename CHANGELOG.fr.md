@@ -18,6 +18,23 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.104.0] - 2026-12-02 · feat
+
+EXPEDITOP a maintenant des guides qui répondent aux questions que l'on se pose avant d'avoir besoin d'un transporteur.
+
+- **Dix guides** sous « Guides » : faire transporter un meuble, protéger un objet fragile, mesurer et peser, comparer les offres de transporteurs, déplacer un piano, que faire quand un objet arrive abîmé, envoyer un objet à l'étranger, récupérer un lot d'enchères, un petit déménagement, et devenir transporteur occasionnel. Chacun se termine par ses propres questions et réponses et par un bouton pour publier votre demande.
+- **Un guide se partage et se suit facilement :** chaque guide a sa propre image d'aperçu quand il est partagé, et le site propose un flux RSS pour que les nouveaux guides parviennent à celles et ceux qui s'y abonnent.
+- **Les moteurs de recherche et les assistants IA peuvent lire les guides en entier**, chaque guide étant daté de sa propre dernière mise à jour ; une version en texte brut de tous les guides est disponible pour les assistants.
+- **Les pages de trajet renvoient vers les guides** qui préparent une demande, et le pied de page y mène.
+
+## [2.103.0] - 2026-12-02 · feat
+
+Le site a maintenant une page pour chaque trajet réellement demandé, et une demande peut être partagée dès qu'elle est publiée.
+
+- **Pages de trajet : « Transport Lyon → Nantes ».** Quand plusieurs clients ont demandé le même trajet, EXPEDITOP a désormais une page publique pour lui, avec le nombre de demandes des 12 derniers mois, le budget habituel dès qu'il y a assez de demandes pour le dire, le nombre de transporteurs vérifiés qui ont déclaré ce trajet, et un bouton qui lance votre propre demande déjà remplie. Ces pages sont celles où peuvent arriver les personnes qui cherchent « transport Lyon Nantes ». Aucune rue, aucun nom, aucune position exacte n'y apparaît jamais.
+- **Un index de tous les trajets** sous « Trajets », regroupés par ville de départ, relié depuis le pied de page et listé dans le plan du site que lisent les moteurs de recherche.
+- **Partagez votre demande juste après l'avoir publiée.** La page de confirmation a un bouton « Partager la demande » : la feuille de partage de votre téléphone quand il y en a une, WhatsApp sinon. Le message ne reprend que ce que vous avez saisi (le titre et les deux villes) ; le lien ouvre la demande, et la personne qui l'ouvre doit toujours se connecter.
+
 ## [2.102.0] - 2026-12-02 · feat
 
 Google peut afficher l'icône du site, le site se trouve et se partage plus facilement, et sur un téléphone les pages utilisent tout l'écran.

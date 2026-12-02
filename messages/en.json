@@ -1584,6 +1584,10 @@
       "notFound": {
         "title": "Request not found",
         "description": "It may have been deleted, or this link is wrong."
+      },
+      "share": {
+        "button": "Share the request",
+        "hint": "Know a carrier? Send them your request: they answer it from their own account."
       }
     },
     "resume": {
@@ -2053,6 +2057,8 @@
       "verification": "Verification",
       "expedionBuyers": "Expedion — auction buyers",
       "auctionHouses": "Auction houses",
+      "routes": "Popular routes",
+      "guides": "Guides",
       "contact": "Contact",
       "terms": "Terms",
       "legalNotice": "Legal notice",

@@ -14,6 +14,23 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.104.0] - 2026-12-02 · feat
+
+EXPEDITOP now has guides that answer the questions people ask before they need a carrier.
+
+- **Ten guides** at « Guides »: moving a piece of furniture, protecting a fragile object, measuring and weighing, comparing carriers' offers, moving a piano, what to do when an object arrives damaged, sending an object abroad, collecting an auction lot, a small move, and becoming an occasional carrier. Each one ends with its own questions and answers and a button to post your request.
+- **A guide is easy to share and to follow:** every guide has its own preview image when shared, and the site offers an RSS feed so new guides reach people who subscribe.
+- **Search engines and AI assistants can read the guides in full**, with each guide dated by its own last update; a plain-text version of all guides is available for assistants.
+- **Route pages point to the guides** that prepare a request, and the footer links to them.
+
+## [2.103.0] - 2026-12-02 · feat
+
+The site now has a page for every route people really ask for, and a request can be shared as soon as it is posted.
+
+- **Route pages: « Transport Lyon → Nantes ».** When several clients have asked for the same route, EXPEDITOP now has a public page for it, with the number of requests over the last 12 months, the usual budget once there are enough requests to say, how many verified carriers declared that route, and a button that starts your own request already filled in. These pages are what people searching for « transport Lyon Nantes » can land on. No street, name or exact position is ever shown.
+- **A hub of all routes** at « Trajets », grouped by departure town, linked from the footer and listed in the sitemap that search engines read.
+- **Share your request right after posting it.** The confirmation page has a « Share the request » button: your phone's share sheet where there is one, WhatsApp otherwise. The message names only what you typed (title and the two towns); the link opens the request, and whoever opens it still has to sign in.
+
 ## [2.102.0] - 2026-12-02 · feat
 
 Google can show the site's icon, the site is easier to find and to share, and on a phone the pages use the whole screen.

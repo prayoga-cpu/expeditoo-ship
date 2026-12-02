@@ -105,8 +105,15 @@ Built (2.102.0): a share preview (title, description, image) that renders on
 WhatsApp, LinkedIn, iMessage, X; one canonical per page; a FAQ that Google can
 show as answers.
 
+Built (2.104.0): **ten guides** at `/blog` with RSS, a share image per guide, `llms-full.txt` and per-guide sitemap dates (`blog_guides_spec.md`).
+
+Built (2.103.0): **route pages** (`corridor_pages_spec.md`, §7.1) and the **share
+button** on `/create/success/[id]` (§7.2: Web Share API, WhatsApp fallback; text
+carries the title and the two towns only, the link opens the request, which still
+answers by audience).
+
 Proposed, in order of value for the effort — **not built, each needs the owner's
-yes**:
+yes** (items 1 and 2 below are done and kept for the record):
 
 1. **Route pages from real demand** (« Transport Lille → Marseille »): the
    public `recent-requests` projection already exists; a page per frequent

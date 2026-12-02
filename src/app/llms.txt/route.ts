@@ -1,3 +1,4 @@
+import { ARTICLES } from "@/content/blog";
 import { SITE_DEFINITION, SITE_NAME, SITE_TAGLINE, absoluteUrl, supportEmail } from "@/lib/seo/site";
 
 /**
@@ -6,6 +7,9 @@ import { SITE_DEFINITION, SITE_NAME, SITE_TAGLINE, absoluteUrl, supportEmail } f
  * live. Every statement is one the site already makes in its own pages.
  */
 export const dynamic = "force-static";
+
+const guides = () =>
+  ARTICLES.map((a) => `- [${a.title}](${absoluteUrl(`/blog/${a.slug}`)}): ${a.description}`).join("\n");
 
 export function GET() {
   const body = `# ${SITE_NAME}
@@ -25,12 +29,17 @@ ${SITE_TAGLINE}.
 
 ## Pages
 - [Accueil](${absoluteUrl("/")}): le service, les questions fréquentes, devenir transporteur
+- [Trajets fréquents](${absoluteUrl("/transport")}): les routes sur lesquelles des clients ont publié des demandes, avec le nombre de demandes et le budget habituel
+- [Guides](${absoluteUrl("/blog")}): conseils pour préparer un transport (texte intégral : ${absoluteUrl("/llms-full.txt")})
 - [Comment les transporteurs sont vérifiés](${absoluteUrl("/verification")})
 - [Nous contacter](${absoluteUrl("/contact")}): ${supportEmail()}
 - [Conditions générales d'utilisation](${absoluteUrl("/terms")})
 - [Politique de confidentialité](${absoluteUrl("/privacy")})
 - [Mentions légales](${absoluteUrl("/legal-notice")})
 - [Journal des versions](${absoluteUrl("/changelog")})
+
+## Guides
+${guides()}
 
 ## In English
 ${SITE_NAME} is a French marketplace for moving items, furniture and home moves, in France and abroad. A customer posts a request for free, vetted carriers send their price, and the customer pays only when accepting an offer. Support: ${supportEmail()}.
