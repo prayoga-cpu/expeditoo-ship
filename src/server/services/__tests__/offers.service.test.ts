@@ -15,6 +15,9 @@ vi.mock("@/db", () => ({
 }));
 vi.mock("@/server/dal/offers.dal", () => ({ offersDal: {} }));
 vi.mock("@/server/dal/listings.dal", () => ({ listingsDal: {} }));
+vi.mock("@/server/dal/thread-offers.dal", () => ({
+  threadOffersDal: { withdrawByOfferId: vi.fn(async () => []) },
+}));
 vi.mock("@/server/dal/carriers.dal", () => ({ carriersDal: {} }));
 vi.mock("@/server/dal/users.dal", () => ({ userHasRole: vi.fn() }));
 vi.mock("@/server/services/notifications.service", () => ({
@@ -34,6 +37,7 @@ vi.mock("@/server/services/expedion-bridge.service", () => ({
 import { offersService, OfferError } from "../offers.service";
 import { offersDal } from "@/server/dal/offers.dal";
 import { listingsDal } from "@/server/dal/listings.dal";
+import { threadOffersDal } from "@/server/dal/thread-offers.dal";
 import { carriersDal } from "@/server/dal/carriers.dal";
 import { userHasRole } from "@/server/dal/users.dal";
 import { paymentsService } from "@/server/services/payments.service";
@@ -331,6 +335,14 @@ describe("offersService.withdrawOffer", () => {
       -1,
       expect.anything()
     );
+  });
+
+  it("closes the chat card that carries the bid (2.101.0, B4)", async () => {
+    // A card left « pending » for a dead bid stopped the next bid from posting
+    // a card and made a chat offer answer THREAD_OFFER_LIVE.
+    await offersService.withdrawOffer("carrier-1", "offer-1");
+
+    expect(threadOffersDal.withdrawByOfferId).toHaveBeenCalledWith("offer-1", expect.anything());
   });
 
   it("refuses to withdraw someone else's offer", async () => {
@@ -1145,7 +1157,7 @@ describe("booking a slot on award", () => {
   // for weeks, so an accept that names no slot (the chat bubble) can come
   // after the offer's earliest slot has passed.
   it("books the earliest slot still ahead when none is named", async () => {
-    const stale = { ...slotA, id: "slot-stale", startsAt: soon(-2 * HOUR) };
+    const stale = { ...slotA, id: "slot-stale", startsAt: soon(-2 * HOUR), endsAt: soon(-1 * HOUR) };
     const offer = {
       ...proposing,
       estimatedPickup: stale.startsAt,
@@ -1165,8 +1177,32 @@ describe("booking a slot on award", () => {
     );
   });
 
+  // 2.101.0 B5: a slot is bookable until it ends, as it is offerable until it
+  // ends. « Cet après-midi » offered at 13:00 used to be un-acceptable.
+  it("books a slot already under way from now, never from its past start", async () => {
+    const under = { ...slotA, id: "slot-under", startsAt: soon(-1 * HOUR), endsAt: soon(2 * HOUR) };
+    const offer = {
+      ...proposing,
+      estimatedPickup: under.startsAt,
+      estimatedDelivery: under.deliveryAt,
+      slots: [under],
+    };
+    vi.mocked(offersDal.getById).mockResolvedValue(offer as never);
+    vi.mocked(offersDal.getByIdForUpdate).mockResolvedValue(offer as never);
+    const before = Date.now();
+
+    const { shipment } = await offersService.acceptOffer("shipper-1", "offer-1", {
+      slotId: "slot-under",
+    });
+
+    const pickup = (shipment!.scheduledPickup as Date).getTime();
+    expect(pickup).toBeGreaterThanOrEqual(before);
+    expect(pickup).toBeLessThan(under.endsAt.getTime());
+    expect(shipment!.scheduledDelivery).toEqual(under.deliveryAt);
+  });
+
   it("refuses an offer with no slot left ahead before any card is charged", async () => {
-    const stale = { ...slotA, id: "slot-stale", startsAt: soon(-2 * HOUR) };
+    const stale = { ...slotA, id: "slot-stale", startsAt: soon(-2 * HOUR), endsAt: soon(-1 * HOUR) };
     vi.mocked(offersDal.getById).mockResolvedValue({
       ...proposing,
       estimatedPickup: stale.startsAt,
@@ -1192,7 +1228,7 @@ describe("booking a slot on award", () => {
     // slid forward, so a slot on the award queue can be behind us. Booking it
     // would write a past `scheduled_pickup` and report a past pickup date to
     // the client. `SLOT_IN_PAST` was a submit-time rule only.
-    const stale = { ...slotA, id: "slot-stale", startsAt: soon(-2 * HOUR) };
+    const stale = { ...slotA, id: "slot-stale", startsAt: soon(-2 * HOUR), endsAt: soon(-1 * HOUR) };
     vi.mocked(offersDal.getById).mockResolvedValue({
       ...proposing,
       slots: [stale, slotB],

@@ -453,10 +453,13 @@ describe("jobFormSchema", () => {
     ).toContain("create.validation.fragileNoteMax");
   });
 
-  it("requires a contact phone at pickup and dropoff", () => {
+  it("does not require a contact phone at pickup or dropoff (client, 1 Dec)", () => {
     expect(
       messages(form({ pickup: endpoint({ contactPhone: "" }) }))
-    ).toContain("create.validation.invalidPhone");
+    ).not.toContain("create.validation.invalidPhone");
+    expect(
+      messages(form({ dropoff: endpoint({ contactPhone: "   " }) }))
+    ).not.toContain("create.validation.invalidPhone");
   });
 
   it("rejects a contact phone that is not a real French number", () => {

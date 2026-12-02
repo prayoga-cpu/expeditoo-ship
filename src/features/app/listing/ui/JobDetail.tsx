@@ -1,6 +1,7 @@
 "use client";
 
 import { IllustrationImage } from "@/components/ui/illustration-image";
+import { JobPhotos } from "./JobPhotos";
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -446,6 +447,7 @@ function JobLoad({ job }: { job: Job }) {
             value={t("approxKg", { weight: job.weightKg })}
           />
         </dl>
+        {job.photos && job.photos.length > 0 && <JobPhotos photos={job.photos} />}
         {job.description.trim() && (
           <p className="text-sm leading-relaxed text-foreground/80">
             {job.description}
@@ -462,8 +464,14 @@ function JobLoad({ job }: { job: Job }) {
         {t("load")}
       </h2>
       <Separator />
-      {job.illustration && (
-        <IllustrationImage kind={job.illustration} className="h-28 w-28 rounded-lg border" />
+      {/* The requester's own photos come first and zoom; the illustration is
+          only what stands in for a request that has none. */}
+      {job.photos && job.photos.length > 0 ? (
+        <JobPhotos photos={job.photos} />
+      ) : (
+        job.illustration && (
+          <IllustrationImage kind={job.illustration} className="h-28 w-28 rounded-lg border" />
+        )
       )}
       <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm sm:grid-cols-3">
         <Detail label={t("weight")} value={`${job.weightKg} kg`} />

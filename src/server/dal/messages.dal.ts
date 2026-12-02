@@ -295,7 +295,10 @@ export const messagesDAL = {
             // `slots` so the card can tell a one-slot bid (accepted in the bubble)
             // from a several-slot one (a slot is chosen on the job page).
             offer: {
-              columns: { id: true, listingId: true, status: true },
+              // `priceCents` is the bid's price *now*: a counter the carrier
+              // accepted or a revised bid moves it, and the card's own price
+              // is frozen at the moment it was sent (2.101.0, B3).
+              columns: { id: true, listingId: true, status: true, priceCents: true },
               with: { slots: { columns: { id: true } } },
             },
             vehicle: {

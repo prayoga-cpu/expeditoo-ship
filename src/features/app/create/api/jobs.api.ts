@@ -56,7 +56,9 @@ function stripAddressMeta(endpoint: JobFormOutput["pickup"]) {
     locationEntry: _locationEntry,
     ...rest
   } = endpoint;
-  return rest;
+  // A contact phone is optional (client, 1 Dec): blank travels as absent, so
+  // the column holds NULL rather than an empty string a driver would be shown.
+  return { ...rest, contactPhone: rest.contactPhone?.trim() ? rest.contactPhone : undefined };
 }
 
 /**

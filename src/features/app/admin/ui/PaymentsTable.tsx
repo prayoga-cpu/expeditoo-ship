@@ -33,6 +33,7 @@ import { DataTable, DataTableColumnHeader, dateRangeFilterFn } from "./data-tabl
 import type { AdminPayment } from "../hooks/useAdminPayments";
 import { useLocale, useTranslations } from "next-intl";
 import { formatCurrency } from "@/lib/currency";
+import Link from "next/link";
 
 /**
  * Keyed by the database's own statuses (`paymentStatusEnum`). The table was
@@ -161,6 +162,30 @@ export function PaymentsTable({
                     const value = (filterValue as string).toLowerCase();
                     return name.includes(value) || email.includes(value);
                 },
+            },
+            {
+                // The request this payment is for. `listingId` is null on a row
+                // whose job was deleted, so the cell says so instead of a blank.
+                id: "listing",
+                header: ({ column }) => (
+                    <DataTableColumnHeader column={column} title={tTable("listing")} />
+                ),
+                cell: ({ row }) => {
+                    const p = row.original;
+                    if (!p.listingId) {
+                        return <span className="text-xs text-muted-foreground">{tTable("noListing")}</span>;
+                    }
+                    return (
+                        <Link href={`/listing/${p.listingId}`} className="flex flex-col hover:underline">
+                            <span className="text-sm font-medium">{p.listingTitle ?? "—"}</span>
+                            <span className="text-xs text-muted-foreground">
+                                {p.listingReference !== null && `#${p.listingReference} · `}
+                                {p.pickupCity} → {p.dropoffCity}
+                            </span>
+                        </Link>
+                    );
+                },
+                enableSorting: false,
             },
             {
                 accessorKey: "amount",

@@ -14,6 +14,24 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.101.0] - 2026-12-02 · fix
+
+The client's feedback of 1 December: a driver can answer a counter-price where they land, a same-day job can be accepted, and « My offers » is readable on a phone.
+
+- **A driver can answer a counter-price from « My offers » and from the job page.** The three answers (accept the client's price, keep yours, or send another) were only on the Trips screen, while the notification and the menu sent the driver elsewhere — so the client's 1.10 € looked unanswerable.
+- **A time slot that is already under way can be accepted.** A driver offering « this afternoon » at 13:00 could never be accepted; now a slot can be booked until it ends, from the moment of acceptance. A same-day job works after the morning.
+- **« My offers » reads properly on a phone.** The title and route no longer wrap one syllable per line: the buttons drop below the text on a narrow screen.
+- **A chat offer card shows the bid's current price.** After a counter-price was accepted or a driver revised the price, the card kept the first figure while the payment used the new one.
+- **Withdrawing a bid anywhere closes its card in the chat.** A card left « pending » for a withdrawn bid stopped the next bid from appearing in Messages.
+- **« Offer another price » sits beside « Accept » and « Decline »** on a price card in the chat, instead of on a row of its own after a refusal.
+- **Offers and job pages refresh when you come back to the tab**, so a counter-price sent from the other side shows up without reloading.
+- **The photos of a request show on its page and open full size.** They were stored and never displayed; a tap now zooms, with previous and next for several.
+- **The contact phone at pickup and at delivery is optional.** Leave it blank and nothing is stored; a number you do type is still checked.
+- **Driver application: address, city and postal code are marked required**, and a field of spaces alone is refused.
+- **The admin payments list shows the request each payment is for**, with its number, title and route, linked to the page.
+- **Home page wording:** the form now reads « Ville de destination », « Date de retrait » and « Objets à transporter », and the badge ends « France et Étranger ».
+- **Header:** « Become a carrier » joins the links in the top bar (signed in or not) and leads to the application page, and the sign-in button and menu now sit to the left of the language and theme switches.
+
 ## [2.100.0] - 2026-12-02 · ux
 
 The bottom of the website now says who builds the platform.

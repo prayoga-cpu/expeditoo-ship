@@ -1,4 +1,4 @@
-import { and, eq } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 
 import { db } from "@/db";
 import {
@@ -67,6 +67,25 @@ export const threadOffersDal = {
       .where(eq(threadOffers.id, id))
       .returning();
     return updated;
+  },
+
+  /**
+   * Close the chat card(s) that carry a bid when the bid is withdrawn from
+   * anywhere else (job page, « Mes offres », trips). A card left « pending »
+   * for a dead bid made the driver's next bid post no card and a chat offer
+   * answer THREAD_OFFER_LIVE (2.101.0, B4).
+   */
+  async withdrawByOfferId(offerId: string, tx: Executor = db) {
+    return await tx
+      .update(threadOffers)
+      .set({ status: "withdrawn", updatedAt: new Date() })
+      .where(
+        and(
+          eq(threadOffers.offerId, offerId),
+          inArray(threadOffers.status, ["pending", "declined"])
+        )
+      )
+      .returning({ id: threadOffers.id });
   },
 
   async linkOffer(id: string, offerId: string, tx: Executor = db) {

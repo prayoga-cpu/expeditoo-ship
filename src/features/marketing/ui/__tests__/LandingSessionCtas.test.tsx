@@ -51,11 +51,16 @@ describe("navbar", () => {
     expect(screen.getByText("Log in")).toBeInTheDocument();
   });
 
-  it("drops the carrier CTA once there is a session", () => {
+  it("keeps the way in to the application page once there is a session", () => {
     auth.isAuthenticated = true;
     renderWithMessages(<LandingNavbar />);
 
-    expect(screen.queryByText("Become a carrier")).not.toBeInTheDocument();
+    // A link to /carrier/application, not the animated gated button: it is no
+    // longer a CTA that asks a signed-in visitor to sign up (client, 1 Dec).
+    expect(screen.getByText("Become a carrier").closest("a")).toHaveAttribute(
+      "href",
+      "/carrier/application"
+    );
     expect(screen.getByText("Open app")).toBeInTheDocument();
   });
 });

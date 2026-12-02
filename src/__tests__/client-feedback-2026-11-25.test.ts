@@ -9,8 +9,10 @@ import fr from "../../messages/fr.json";
  */
 describe("the hero's words", () => {
   it("names the service « transport partagé » in the badge", () => {
+    // « Change étranger by Etranger » (client, 1 Dec): capitalised, and kept
+    // accented — « Étranger » is the word he asked for with its capital.
     expect(fr.marketing.hero.badge).toBe(
-      "Transport partagé d'objets, meubles et déménagements · France et étranger"
+      "Transport partagé d'objets, meubles et déménagements · France et Étranger"
     );
     expect(en.marketing.hero.badge).toBe(
       "Shared transport of items, furniture and home moves · France and abroad"

@@ -53,9 +53,11 @@ const type = (label: string | RegExp, value: string) =>
 
 const fillContact = (phone = "06 12 34 56 78", postalCode = "69000") => {
   type("Téléphone de contact", phone);
-  type("Adresse", "12 rue Exemple");
-  type("Ville", "Lyon");
-  type("Code postal", postalCode);
+  // The three address fields carry a required marker (2.101.0, client 1 Dec),
+  // which the label's text content includes.
+  type(/^Adresse\s*\*$/, "12 rue Exemple");
+  type(/^Ville\s*\*$/, "Lyon");
+  type(/^Code postal\s*\*$/, postalCode);
 };
 
 const save = () => fireEvent.click(screen.getByRole("button", { name: "Enregistrer" }));
@@ -109,7 +111,7 @@ describe("CarrierProfileForm — the kind is a radio", () => {
     expect(screen.queryByLabelText("Raison sociale")).not.toBeInTheDocument();
     expect(screen.queryByLabelText(COMPANY_NUMBER)).not.toBeInTheDocument();
     expect(screen.getByText("Vos coordonnées")).toBeInTheDocument();
-    expect(screen.getByLabelText("Adresse")).toBeInTheDocument();
+    expect(screen.getByLabelText(/^Adresse\s*\*$/)).toBeInTheDocument();
     expect(onError.mock.calls.map(([e]) => e.message)).toEqual([]);
   });
 
@@ -216,7 +218,7 @@ describe("CarrierProfileForm — a professional outside France", () => {
 
     expect(screen.queryByText(/\+33/)).not.toBeInTheDocument();
     expect(screen.getByLabelText("Téléphone de contact")).toHaveValue("");
-    expect(screen.getByLabelText("Code postal")).toHaveAttribute("maxlength", "10");
+    expect(screen.getByLabelText(/^Code postal\s*\*$/)).toHaveAttribute("maxlength", "10");
     expect(screen.getByLabelText(COMPANY_NUMBER)).not.toHaveAttribute("inputmode");
   });
 

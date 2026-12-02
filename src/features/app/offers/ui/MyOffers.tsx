@@ -12,6 +12,7 @@ import { PageLoader } from "@/components/ui/page-loader";
 import Link from "next/link";
 import { useMyOffers, useWithdrawOffer } from "../hooks/useCarrierOffers";
 import { ListingReference } from "@/features/app/listing/ui/ListingReference";
+import { CounterResponse } from "@/features/app/carrier/ui/CounterResponse";
 import type { Offer, OfferListing, OfferStatus } from "@/features/app/listing/types";
 import { DEFAULT_COUNTRY, countryName } from "@/lib/countries";
 import { formatCurrency } from "@/lib/currency";
@@ -151,7 +152,10 @@ function OfferRow({ offer }: { offer: Offer }) {
 
   return (
     <Card className="p-4" data-testid="my-offer">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      {/* Stacked below `sm`: with `flex-1` the text column's base width is 0, so
+          a wrapping row never moved the two buttons down and left ~36 px for
+          the title and route on a 360 px phone (2.101.0, B6). */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0 flex-1 space-y-2">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <Badge className={STATUS_TONE[offer.status]}>{t(`status.${offer.status}`)}</Badge>
@@ -202,6 +206,14 @@ function OfferRow({ offer }: { offer: Offer }) {
           )}
         </div>
       </div>
+      {/* The counter-offer is answered where the driver lands, not only on
+          /carrier/trips (2.101.0, B1). Nothing renders without a counter or a
+          recommendation. */}
+      {offer.status === "pending" && (
+        <div className="mt-3">
+          <CounterResponse offer={offer} />
+        </div>
+      )}
     </Card>
   );
 }

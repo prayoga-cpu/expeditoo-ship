@@ -144,6 +144,10 @@ export function ThreadOfferBubble({
   const slotCount = offer.offer?.slots?.length ?? 1;
   const severalSlots = isJobLane && slotCount > 1;
   const busy = accept.isPending || decline.isPending || withdraw.isPending;
+  // On the job lane the bid is the truth: after a counter-price was accepted or
+  // the carrier revised, the card's frozen price would disagree with what the
+  // accept dialog charges (2.101.0, B3).
+  const shownPrice = offer.offer?.priceCents ?? offer.priceCents;
 
   return (
     <div className={cn("flex gap-3 mb-4", isOwn && "flex-row-reverse")}>
@@ -176,10 +180,10 @@ export function ThreadOfferBubble({
               status === "withdrawn" && "line-through text-muted-foreground"
             )}
           >
-            {formatCurrency(offer.priceCents)}
+            {formatCurrency(shownPrice)}
           </p>
           <BudgetComparison
-            priceCents={offer.priceCents}
+            priceCents={shownPrice}
             budgetCents={budgetCents}
           />
 
@@ -232,7 +236,7 @@ export function ThreadOfferBubble({
           )}
 
           {canRespond && (
-            <div className="flex gap-2 pt-1">
+            <div className="flex flex-wrap gap-2 pt-1">
               {severalSlots && offer.offer ? (
                 <Button asChild size="sm" className="flex-1">
                   <Link href={`/listing/${offer.offer.listingId}`}>{t("card.chooseSlot")}</Link>
@@ -263,6 +267,15 @@ export function ThreadOfferBubble({
               >
                 {t("card.decline")}
               </Button>
+              {/* The third answer sits with the other two (client, 1 Dec):
+                  it used to appear only after a refusal, on a row of its own. */}
+              {isJobLane && canCounter && offer.offer && (
+                <Button asChild size="sm" variant="outline" className="flex-1">
+                  <Link href={`/listing/${offer.offer.listingId}#offer-${offer.offer.id}`}>
+                    {t("card.afterDecline.counter")}
+                  </Link>
+                </Button>
+              )}
             </div>
           )}
 

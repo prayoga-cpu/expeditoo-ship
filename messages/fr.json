@@ -1376,7 +1376,7 @@
       "linkNotePlaceholder": "Ex : portail bleu à gauche, 200 m après l'église",
       "contactName": "Nom du contact (facultatif)",
       "contactNamePlaceholder": "La personne que le transporteur doit demander",
-      "contactPhone": "Téléphone du contact",
+      "contactPhone": "Téléphone du contact (facultatif)",
       "contactPhonePlaceholder": "06 12 34 56 78",
       "addressBook": {
         "label": {
@@ -1720,7 +1720,14 @@
       "moveSize": "Taille",
       "estimatedWeight": "Poids estimé",
       "approxKg": "≈ {weight, number} kg",
-      "pickupDates": "Enlèvement {dates}"
+      "pickupDates": "Enlèvement {dates}",
+      "photos": {
+        "open": "Agrandir la photo {index} sur {count}",
+        "title": "Photo {index} sur {count}",
+        "alt": "Photo {index} de la demande",
+        "previous": "Précédente",
+        "next": "Suivante"
+      }
     },
     "carriers": {
       "tab": "Transporteurs disponibles",
@@ -2603,7 +2610,7 @@
       }
     },
     "hero": {
-      "badge": "Transport partagé d'objets, meubles et déménagements · France et étranger",
+      "badge": "Transport partagé d'objets, meubles et déménagements · France et Étranger",
       "title": "Le transport rapide et sécurisé au meilleur prix",
       "subtitle": "Dites ce que vous transportez et où. Des transporteurs vous envoient leur prix : vous choisissez l'offre qui vous convient.",
       "note": "Publier une demande est gratuit. Vous ne payez qu'en acceptant une offre.",
@@ -2617,14 +2624,14 @@
         "placeholder": "Ex. Paris"
       },
       "to": {
-        "label": "Destination",
+        "label": "Ville de destination",
         "placeholder": "Ex. Lyon"
       },
       "date": {
-        "label": "Date"
+        "label": "Date de retrait"
       },
       "title": {
-        "label": "Que transportez-vous ?",
+        "label": "Objets à transporter",
         "placeholder": "Ex. un canapé 3 places"
       },
       "submit": "Obtenir des offres",
@@ -3145,7 +3152,9 @@
         "status": "Statut",
         "date": "Date",
         "actions": "Actions",
-        "searchPlaceholder": "Rechercher par utilisateur…"
+        "searchPlaceholder": "Rechercher par utilisateur…",
+        "listing": "Demande",
+        "noListing": "Demande supprimée"
       },
       "status": {
         "pending": "En attente",

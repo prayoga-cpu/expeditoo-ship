@@ -602,7 +602,7 @@ function EndpointFields({
           <FieldError message={error?.contactName?.message} />
         </div>
         <div>
-          <Label htmlFor={`${side}-contact-phone`} required>
+          <Label htmlFor={`${side}-contact-phone`}>
             {t("contactPhone")}
           </Label>
           <PhoneInput

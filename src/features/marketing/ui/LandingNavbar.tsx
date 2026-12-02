@@ -75,15 +75,22 @@ function BarLogo() {
  * link is where « Devenir transporteur » lives for a visitor with no session
  * (2.98.0): it was a third button on the right, and the bar keeps two.
  */
-function BarLinks({ signedIn }: { signedIn: boolean }) {
+function BarLinks() {
   const t = useTranslations("marketing.navbar");
+  const link = "text-[14.5px] font-medium whitespace-nowrap text-[var(--lp-muted)]";
   return (
     <nav className="hidden min-w-0 flex-auto items-center justify-center gap-6 xl:flex">
-      {NAV_LINKS.map((link) => (
-        <Link key={link.href} href={link.href} className="text-[14.5px] font-medium whitespace-nowrap text-[var(--lp-muted)]">
-          {t(link.key === "carriers" && !signedIn ? "becomeCarrier" : link.key)}
+      {NAV_LINKS.map((item) => (
+        <Link key={item.href} href={item.href} className={link}>
+          {t(item.key)}
         </Link>
       ))}
+      {/* « Transporteurs » is the section; this is the way in — the application
+          page, signed in or not (a visitor is sent to sign in and back). The
+          client asked for it beside « Transporteurs » (1 Dec). */}
+      <Link href="/carrier/application" className={link}>
+        {t("becomeCarrier")}
+      </Link>
     </nav>
   );
 }
@@ -140,16 +147,17 @@ export function LandingNavbar({ overlay = false }: { overlay?: boolean }) {
     >
       <div data-solid={solid} className={cn(BAR, solid ? SOLID : GLASS)}>
         <BarLogo />
-        <BarLinks signedIn={isAuthenticated} />
+        <BarLinks />
         <div className="ml-auto flex items-center gap-1.5 whitespace-nowrap sm:gap-3">
-          {/* The two preferences sit in the bar from `lg`; below it they are
-              in the menu, which every width can open. */}
+          {isAuthenticated ? <SignedInAction /> : <SignedOutActions />}
+          <MenuButton open={open} menuId={menuId} triggerRef={triggerRef} onOpen={() => setOpen(true)} />
+          {/* The two preferences sit in the bar from `lg`, at the far end,
+              after the door and the menu (client, 1 Dec); below it they are in
+              the menu, which every width can open. */}
           <span className="hidden items-center gap-2 lg:flex">
             <LandingLangToggle />
             <LandingThemeToggle />
           </span>
-          {isAuthenticated ? <SignedInAction /> : <SignedOutActions />}
-          <MenuButton open={open} menuId={menuId} triggerRef={triggerRef} onOpen={() => setOpen(true)} />
         </div>
       </div>
       {open && <LandingMenu id={menuId} panelRef={panelRef} onClose={close} />}

@@ -206,10 +206,13 @@ export const endpointSchema = z
     // country and needs no fallback. A bare national number can still reach
     // here from an old saved draft, so "FR" is only a default for that case —
     // it is ignored the moment the string already starts with a `+`.
+    //
+    // Optional (client, 1 Dec): blank is allowed, a number typed must be real.
+    // The server already stored none (`listings.dto.ts`, nullable columns).
     contactPhone: z
       .string()
       .refine(
-        (v) => isValidPhoneNumber(v, "FR"),
+        (v) => v.trim() === "" || isValidPhoneNumber(v, "FR"),
         "create.validation.invalidPhone"
       ),
     // Client-only, like `fragileNote`: no counterpart in `listings.dto.ts`.
