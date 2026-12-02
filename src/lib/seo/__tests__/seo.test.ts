@@ -2,6 +2,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
 import { GET as llms } from "@/app/llms.txt/route";
+import { GET as llmsFull } from "@/app/llms-full.txt/route";
+import { GET as feed } from "@/app/(marketing)/blog/feed.xml/route";
+import { ARTICLES } from "@/content/blog";
 import { AI_CRAWLERS, PRIVATE_PATHS, PUBLIC_PAGES, absoluteUrl } from "../site";
 import {
   breadcrumbLd,
@@ -11,6 +14,9 @@ import {
   serviceLd,
   webSiteLd,
 } from "../structured-data";
+
+const corridorList = vi.hoisted(() => vi.fn());
+vi.mock("@/server/services/corridors.service", () => ({ publicCorridors: { list: corridorList } }));
 
 afterEach(() => vi.unstubAllEnvs());
 
@@ -53,15 +59,40 @@ describe("robots.txt", () => {
 });
 
 describe("sitemap.xml", () => {
-  it("lists exactly the public pages, absolute, home first", () => {
-    const entries = sitemap();
-    expect(entries.map((entry) => entry.url)).toEqual(PUBLIC_PAGES.map((page) => absoluteUrl(page.path)));
+  it("lists the public pages, absolute, home first, then every guide", async () => {
+    corridorList.mockResolvedValue([]);
+    const entries = await sitemap();
+    expect(entries.map((entry) => entry.url)).toEqual([
+      ...PUBLIC_PAGES.map((page) => absoluteUrl(page.path)),
+      ...ARTICLES.map((a) => absoluteUrl(`/blog/${a.slug}`)),
+    ]);
+    // Each guide is dated by its own last change, not by the release.
+    expect(entries.find((e) => e.url.endsWith(`/blog/${ARTICLES[0].slug}`))!.lastModified).toEqual(
+      new Date(`${ARTICLES[0].updatedAt}T00:00:00Z`)
+    );
     expect(entries[0].url).toBe(absoluteUrl("/"));
     expect(entries[0].priority).toBe(1);
   });
 
-  it("never lists a page behind a session", () => {
-    const urls = sitemap().map((entry) => entry.url).join("\n");
+  it("adds every corridor that qualifies, after the static pages", async () => {
+    corridorList.mockResolvedValue([{ slug: "lyon-vers-nantes" }, { slug: "nantes-vers-lyon" }]);
+    const urls = (await sitemap()).map((entry) => entry.url);
+    expect(urls.slice(-2)).toEqual([
+      absoluteUrl("/transport/lyon-vers-nantes"),
+      absoluteUrl("/transport/nantes-vers-lyon"),
+    ]);
+    expect(urls).toContain(absoluteUrl("/transport"));
+  });
+
+  it("still answers with the static pages when the corridor read fails", async () => {
+    corridorList.mockRejectedValue(new Error("database unreachable"));
+    const entries = await sitemap();
+    expect(entries).toHaveLength(PUBLIC_PAGES.length + ARTICLES.length);
+  });
+
+  it("never lists a page behind a session", async () => {
+    corridorList.mockResolvedValue([{ slug: "lyon-vers-nantes" }]);
+    const urls = (await sitemap()).map((entry) => entry.url).join("\n");
     for (const path of PRIVATE_PATHS) expect(urls).not.toContain(`${absoluteUrl(path)}`);
   });
 });
@@ -114,8 +145,37 @@ describe("llms.txt", () => {
     for (const page of PUBLIC_PAGES) expect(body).toContain(absoluteUrl(page.path));
   });
 
+  it("lists every guide with its description, and points to the full text", async () => {
+    const body = await llms().text();
+    for (const a of ARTICLES) expect(body).toContain(absoluteUrl(`/blog/${a.slug}`));
+    expect(body).toContain(absoluteUrl("/llms-full.txt"));
+  });
+
   it("claims nothing the home page does not (no price, no delay, no guarantee)", async () => {
     const body = await llms().text();
     expect(body).not.toMatch(/garanti|24 ?h|moins cher/i);
+  });
+});
+
+describe("llms-full.txt and the RSS feed", () => {
+  it("prints every guide in full, with its source", async () => {
+    const res = llmsFull();
+    expect(res.headers.get("content-type")).toContain("text/plain");
+    const body = await res.text();
+    for (const a of ARTICLES) {
+      expect(body).toContain(`# ${a.title}`);
+      expect(body).toContain(`Source : ${absoluteUrl(`/blog/${a.slug}`)}`);
+    }
+    expect(body).not.toMatch(/\]\(/); // no raw inline links reach a model
+  });
+
+  it("is valid-looking RSS with one item per guide, newest first", async () => {
+    const res = feed();
+    expect(res.headers.get("content-type")).toContain("application/rss+xml");
+    const xml = await res.text();
+    expect(xml.startsWith("<?xml")).toBe(true);
+    expect(xml.match(/<item>/g)).toHaveLength(ARTICLES.length);
+    expect(xml).toContain(`<link>${absoluteUrl(`/blog/${ARTICLES[0].slug}`)}</link>`);
+    expect(xml).toContain('rel="self"');
   });
 });

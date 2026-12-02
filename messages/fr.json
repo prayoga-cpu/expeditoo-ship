@@ -1584,6 +1584,10 @@
       "notFound": {
         "title": "Demande introuvable",
         "description": "Elle a peut-être été supprimée, ou ce lien n'est pas le bon."
+      },
+      "share": {
+        "button": "Partager la demande",
+        "hint": "Connaissez-vous un transporteur ? Envoyez-lui votre demande : il y répond depuis son compte."
       }
     },
     "resume": {
@@ -2107,6 +2111,8 @@
       "verification": "Vérification",
       "expedionBuyers": "Expedion — acheteurs aux enchères",
       "auctionHouses": "Maisons de vente",
+      "routes": "Trajets fréquents",
+      "guides": "Guides",
       "contact": "Contact",
       "terms": "CGU",
       "legalNotice": "Mentions légales",

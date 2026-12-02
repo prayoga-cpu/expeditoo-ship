@@ -15,6 +15,7 @@ import { ListingReference } from "@/features/app/listing/ui/ListingReference";
 import { RequestSummary } from "@/features/app/listing/ui/RequestSummary";
 import type { ListingStatus } from "@/features/app/listing/types";
 import { MOMENT_FORMAT } from "./PublicationNotice";
+import { ShareRequestButton } from "./ShareRequestButton";
 
 /** The two states a request is in the moment it has been posted. */
 const JUST_POSTED: readonly ListingStatus[] = ["open", "scheduled"];
@@ -118,6 +119,14 @@ export function RequestPostedScreen({ listingId, viewerId }: RequestPostedScreen
             <li>{t("next.pay")}</li>
           </ol>
         </section>
+
+        {/* Only a request that is live can be answered: a scheduled one is not on the board yet. */}
+        {!scheduled ? (
+          <section className="mt-6 flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm text-muted-foreground">{t("share.hint")}</p>
+            <ShareRequestButton request={job} />
+          </section>
+        ) : null}
 
         <div className="mt-8 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:justify-center">
           <Button asChild>

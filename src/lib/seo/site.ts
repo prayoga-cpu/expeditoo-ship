@@ -28,6 +28,8 @@ export const supportEmail = () => mailbox("support");
 /** Pages that exist for a visitor with no account, and may be indexed. */
 export const PUBLIC_PAGES = [
   { path: "/", changeFrequency: "weekly", priority: 1 },
+  { path: "/blog", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/transport", changeFrequency: "daily", priority: 0.8 },
   { path: "/verification", changeFrequency: "monthly", priority: 0.7 },
   { path: "/contact", changeFrequency: "yearly", priority: 0.5 },
   { path: "/changelog", changeFrequency: "weekly", priority: 0.3 },

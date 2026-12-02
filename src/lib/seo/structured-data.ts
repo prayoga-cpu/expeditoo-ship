@@ -98,3 +98,30 @@ export function breadcrumbLd(trail: readonly { name: string; path: string }[]): 
  */
 export const serializeLd = (data: JsonLd | JsonLd[]) =>
   JSON.stringify(data).replace(/</g, "\\u003c");
+
+/** A guide: BlogPosting by the organisation (no invented person), with its image and word count. */
+export function blogPostingLd(post: {
+  headline: string;
+  description: string;
+  path: string;
+  imagePath: string;
+  publishedAt: string;
+  updatedAt: string;
+  words: number;
+}): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.headline,
+    description: post.description,
+    url: absoluteUrl(post.path),
+    mainEntityOfPage: { "@type": "WebPage", "@id": absoluteUrl(post.path) },
+    image: absoluteUrl(post.imagePath),
+    datePublished: post.publishedAt,
+    dateModified: post.updatedAt,
+    inLanguage: "fr-FR",
+    wordCount: post.words,
+    author: { "@id": ORG_ID(), "@type": "Organization", name: SITE_NAME },
+    publisher: { "@id": ORG_ID(), "@type": "Organization", name: SITE_NAME },
+  };
+}

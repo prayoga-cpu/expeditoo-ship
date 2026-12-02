@@ -767,6 +767,67 @@ than leaving it in a chat message.
 
 ---
 
+## ✅ 2026-12-02 — Ten guides, an RSS feed and a plain-text corpus for assistants (2.104.0)
+
+*« implement everything that help to maximize the SEO such as blog, article, etc. ».*
+
+Spec: `docs/specs/blog_guides_spec.md` (plan `docs/plans/plan_blog_guides.md`), `docs/specs/seo_aeo_geo_spec.md` §7.
+
+**What exists.** `/blog` and ten guides at `/blog/<slug>`, written as typed data (`src/content/blog/`) — no CMS, no MDX dependency — rendered by server
+components; `BlogPosting` + `BreadcrumbList` + `FAQPage` JSON-LD (the questions are printed, and the author is the **organisation**, never an
+invented person); a share image per guide (`/blog/<slug>/og`, named explicitly because a page's own `openGraph` replaces the root's); RSS at
+`/blog/feed.xml`; `/llms-full.txt` (every guide as Markdown) and a « Guides » section in `llms.txt`; the sitemap dates each guide by **its own**
+`updatedAt`; « Guides » in the footer; route pages link three preparation guides.
+
+**Content discipline.** A test fails on a figure in euros, « garanti », « le meilleur prix », a delay (« en 24 h »), a link that resolves nowhere, a
+guide no other guide links, a duplicated title or description, or fewer than 380 words. **Claims were checked against the code** and one draft was wrong: it
+said a trajet is private by default, but `blankForm` sets `isDiscoverable: true` — corrected to describe the switch. The damage guide states the
+three-day protest rule as general information with a pointer to `service-public.fr`; it is not legal advice and should be read by the lawyer already
+reviewing the legal pages (stale in substance since `/create` returned, STATUS 2.98.0).
+
+**Honest limits.** The guides run 500–800 words: one question each. Rank comes from more guides driven by what people actually search — which needs
+Search Console verified and the sitemap submitted (still yours) — not from longer ones. French only. Authorship by the team, no reviews, no
+testimonials. Nothing here moves a ranking by itself; it removes the reasons a page could not rank.
+
+**Verification.** `npx tsc --noEmit` 0 errors · Playwright `blog` 35/35 on Galaxy S24, a 320 px phone, iPhone 15, iPad Pro 11 and desktop Chrome
+against a local production build.
+
+---
+
+## ✅ 2026-12-02 — Route pages for frequent corridors and a share button (2.103.0)
+
+*« build the route pages for frequent corridors » · « and continue to finish up all of the SEO, AEO, GEO, etc works ».*
+
+Spec: `docs/specs/corridor_pages_spec.md` (plan `docs/plans/plan_corridor_pages.md`), `docs/specs/seo_aeo_geo_spec.md` §7.
+
+**What exists.** `/transport` (hub, grouped by departure town) and `/transport/<from>-vers-<to>` (`lyon-vers-nantes`, `-<cc>` suffix for a
+foreign end). A corridor is directional. **The bar:** at least 3 published *direct* requests in 12 months from at least 2 requesters — under it the
+address is a **404**, not a noindexed page. A median budget appears from 5 requests; carriers are a **count** of approved carriers whose
+discoverable trajet covers both towns (`corridorPath`/`isOnPath`, no third copy of the geometry). Up to 3 open requests go through
+`toListingView(…, "public")` and `corridorRequestSchema` — `recentRequestSchema` minus id and reference, so the teaser links nowhere. Nothing
+identifying leaves the service (`corridors.service.test.ts` fails on a tenth field). JSON-LD: BreadcrumbList + Service; no FAQPage.
+Sitemap lists the hub and every qualifying corridor and falls back to the static pages if the read fails. Footer links the hub; `llms.txt` too.
+
+**Gotchas found by running it, not by unit tests.** (1) The first DAL put a `Date` in a raw `sql` template (gotcha 23); mocked tests passed, the
+hub's `.catch` showed it as « no corridors », and only curl on a real database returned 500. (2) **`export const revalidate` caches nothing here**:
+the build lists every route, `/` included, as dynamic. Without a cache each crawler hit read 12 months of requests, so the pages go through
+`publicCorridors` (`unstable_cache`, 1 h) and an unknown slug is answered from the cached list without a read.
+(3) `pkill -f next-server` was refused by the harness, rightly — it could kill another session's server; kill by PID after checking its cwd.
+
+**Share button.** `RequestPostedScreen` (open requests only, not scheduled): `navigator.share` where it exists, WhatsApp `wa.me` otherwise;
+dismissing the sheet says nothing; any other refusal falls back to WhatsApp. `window` is read only on press (hydration). The link is the request's
+own page, which still answers by audience (`listing_privacy_spec.md`).
+
+**Not built / yours.** Review markup (no consented reviews), re-engagement mail, cookieless analytics (needs a vendor and a legal line) and
+referral (pricing decision) remain proposals in the spec. Search Console / Bing verification and sitemap submission are still yours. The route
+pages are French only and will stay thin until real demand exists: on production the hub may list few or no corridors at first, and that is the
+bar working, not a bug.
+
+**Verification.** `npx tsc --noEmit` 0 errors · lint 0 errors on changed files · Playwright `corridors` 35/35 on five devices against a local
+production build on the scratch database (the 55 requests it shows are the suite's own seeds).
+
+---
+
 ## ✅ 2026-12-02 — Favicon and search visibility, a phone's 8 px margin, bars that hide on scroll, the retests (2.102.0)
 
 *« I see on google that this website doesn't have the favicon, pls fix it and improve the SEO, AEO, GEO… » · « reduce the container margin to the screen… 8 px / 4 px like Instagram » · « align the top navbar… auto-hide the navbar and topbar once the user scrolls down » · « install the testable Playwright that can check any devices… do all of the test from here ».*

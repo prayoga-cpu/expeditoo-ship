@@ -137,6 +137,17 @@ describe("RequestPostedScreen", () => {
     expect(screen.getByText(/Elle sera publiée le 2 oct\./)).toBeInTheDocument();
   });
 
+  it("offers to share a live request, and not a scheduled one", () => {
+    renderScreen();
+    expect(screen.getByRole("button", { name: fr.create.success.share.button })).toBeInTheDocument();
+  });
+
+  it("does not offer to share a request that is not on the board yet", () => {
+    query.data = job({ status: "scheduled", scheduledPublishAt: "2026-10-02T18:00:00.000Z" });
+    renderScreen();
+    expect(screen.queryByRole("button", { name: fr.create.success.share.button })).toBeNull();
+  });
+
   it("reads in English", () => {
     const { onError } = renderScreen("en");
 
