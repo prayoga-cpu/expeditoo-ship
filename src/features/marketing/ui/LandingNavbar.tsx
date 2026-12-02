@@ -10,19 +10,9 @@ import { BrandWordmark } from "@/components/ui/brand-mark";
 import { useMenuDialog } from "../hooks/useMenuDialog";
 import { LandingLangToggle, LandingThemeToggle } from "./LandingControls";
 import { LandingMenu } from "./LandingMenu";
+import { LandingNavDropdown } from "./LandingNavDropdown";
+import { NAV_GROUPS } from "./nav-groups";
 import { LP_BTN_PRIMARY } from "./styles";
-
-/**
- * Anchors into the landing page. Every entry must name a section that page
- * still renders: « Courses » and « Plateforme » pointed at `#courses` and
- * `#platform` after both sections were cut (2.95.0), and a link to a missing
- * id just scrolls nowhere. `landing-anchors.test.tsx` holds it.
- */
-const NAV_LINKS = [
-  { href: "/#how", key: "howItWorks" },
-  { href: "/#recent", key: "recent" },
-  { href: "/#carriers", key: "carriers" },
-] as const;
 
 /**
  * Over the home page's hero the bar is glass; once the hero has scrolled
@@ -71,26 +61,18 @@ function BarLogo() {
 }
 
 /**
- * From `xl` only: below it the doors on the right need the room. The third
- * link is where « Devenir transporteur » lives for a visitor with no session
- * (2.98.0): it was a third button on the right, and the bar keeps two.
+ * From `xl` only: below it the doors on the right need the room, and the
+ * burger menu carries everything. The bar shows three groups, each a dropdown
+ * (`NAV_GROUPS`), not a row of loose links: the site has grown past what a bar
+ * can list (2.105.0, the owner: « only several pages don't put everything,
+ * grouping better and have dropdown »).
  */
 function BarLinks() {
-  const t = useTranslations("marketing.navbar");
-  const link = "text-[14.5px] font-medium whitespace-nowrap text-[var(--lp-muted)]";
   return (
-    <nav className="hidden min-w-0 flex-auto items-center justify-center gap-6 xl:flex">
-      {NAV_LINKS.map((item) => (
-        <Link key={item.href} href={item.href} className={link}>
-          {t(item.key)}
-        </Link>
+    <nav aria-label="Principal" className="hidden min-w-0 flex-auto items-center justify-center gap-2 xl:flex">
+      {NAV_GROUPS.map((group) => (
+        <LandingNavDropdown key={group.key} group={group} />
       ))}
-      {/* « Transporteurs » is the section; this is the way in — the application
-          page, signed in or not (a visitor is sent to sign in and back). The
-          client asked for it beside « Transporteurs » (1 Dec). */}
-      <Link href="/carrier/application" className={link}>
-        {t("becomeCarrier")}
-      </Link>
     </nav>
   );
 }

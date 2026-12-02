@@ -23,7 +23,8 @@ const HEADING = "text-[0.8rem] font-semibold tracking-[0.06em] text-white upperc
  * nowhere. 2.97.0 regrouped the columns in the reference's manner — who you
  * are, then help and the legal pages — and moved Expedion, the group's other
  * product, to the bottom line. 2.100.0 added the second outside link there:
- * the credit to PRIONATION, who build and maintain the platform.
+ * the credit to PRIONATION, who build and maintain the platform. 2.105.0
+ * gave the guides and the routes a column of their own, « Ressources ».
  */
 const COLUMNS = [
   {
@@ -33,8 +34,6 @@ const COLUMNS = [
       { key: "howItWorks", href: "/#how" },
       { key: "recent", href: "/#recent" },
       { key: "auctionHouses", href: "/auction-houses" },
-      { key: "routes", href: "/transport" },
-      { key: "guides", href: "/blog" },
     ],
   },
   {
@@ -42,14 +41,24 @@ const COLUMNS = [
     links: [
       { key: "becomeCarrier", href: "/#carriers" },
       { key: "verification", href: "/verification" },
+      { key: "carrierGuide", href: "/blog/devenir-transporteur-occasionnel" },
+    ],
+  },
+  {
+    // 2.105.0: the blog had no place of its own and sat as the last line of
+    // « Expédier », where a visitor looking for it did not find it.
+    title: "resources",
+    links: [
+      { key: "guides", href: "/blog" },
+      { key: "routes", href: "/transport" },
+      { key: "help", href: "/help" },
+      { key: "changelog", href: "/changelog" },
     ],
   },
   {
     title: "helpLegal",
     links: [
-      { key: "help", href: "/help" },
       { key: "contact", href: "/contact" },
-      { key: "changelog", href: "/changelog" },
       { key: "terms", href: "/terms" },
       { key: "legalNotice", href: "/legal-notice" },
       { key: "privacy", href: "/privacy" },
@@ -128,7 +137,7 @@ export function LandingFooter({ flush = false }: { flush?: boolean } = {}) {
   return (
     <footer className={`lp ${styles.footer} ${gap}`}>
       <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-14 px-5 pt-16 pb-10 font-sans sm:px-8 lg:pt-24">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1fr]">
           <div className="flex flex-col gap-5 sm:col-span-2 lg:col-span-1">
             <BrandWordmark size={32} tagline />
             <p className="m-0 max-w-[320px] text-[0.92rem] leading-[1.7] text-[var(--lp-muted)]">{t("tagline")}</p>

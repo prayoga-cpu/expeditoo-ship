@@ -18,6 +18,14 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.105.0] - 2026-12-02 · ux
+
+Les menus du site mènent maintenant à tout, blog compris, et la barre du haut n'est plus une rangée de liens en vrac.
+
+- **Trois menus dans la barre du haut :** « Expédier », « Transporter » et « Ressources » ouvrent chacun une courte liste, de sorte que le blog et les guides, les pages de trajet, l'aide et le journal des versions sont à un clic sur toutes les pages du site, connecté ou non.
+- **Le menu du téléphone porte les mêmes trois listes**, avec les mêmes liens, sous les rubriques de la page d'accueil.
+- **Le pied de page a une colonne « Ressources »** avec le blog et les guides, les pages de trajet, l'aide et le journal des versions, ainsi qu'un petit guide pour celles et ceux qui veulent devenir transporteurs ; le contact et les pages légales se partagent la dernière colonne.
+
 ## [2.104.0] - 2026-12-02 · feat
 
 EXPEDITOP a maintenant des guides qui répondent aux questions que l'on se pose avant d'avoir besoin d'un transporteur.
