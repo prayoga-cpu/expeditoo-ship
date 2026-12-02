@@ -2,6 +2,7 @@ import { auth } from "@/lib/auth";
 import { db } from "@/db";
 import { payments } from "@/db/schema/payments";
 import { user } from "@/db/schema/users";
+import { listings } from "@/db/schema/listings";
 import { desc, eq } from "drizzle-orm";
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
@@ -45,9 +46,16 @@ export async function GET() {
                 userId: payments.userId,
                 userName: user.name,
                 userEmail: user.email,
+                // The job the money is for (client, 1 Dec): a payment row said who
+                // and how much, never what.
+                listingReference: listings.reference,
+                listingTitle: listings.title,
+                pickupCity: listings.pickupCity,
+                dropoffCity: listings.dropoffCity,
             })
             .from(payments)
             .leftJoin(user, eq(payments.userId, user.id))
+            .leftJoin(listings, eq(payments.listingId, listings.id))
             .orderBy(desc(payments.createdAt))
             .limit(100);
 

@@ -85,10 +85,12 @@ describe("LandingNavbar, signed out", () => {
     renderNavbar();
 
     expect(screen.queryByRole("button", { name: "Become a carrier" })).not.toBeInTheDocument();
+    // The way in is the application page; the section keeps its own link.
     expect(screen.getByRole("link", { name: "Become a carrier" })).toHaveAttribute(
       "href",
-      "/#carriers"
+      "/carrier/application"
     );
+    expect(screen.getByRole("link", { name: "Carriers" })).toHaveAttribute("href", "/#carriers");
   });
 
   it("says it in French", () => {
@@ -137,6 +139,11 @@ describe("LandingNavbar, signed in", () => {
     expect(screen.queryByText("Log in / Sign up")).not.toBeInTheDocument();
     expect(screen.queryByText("Log in")).not.toBeInTheDocument();
     expect(screen.queryByText("Sign up")).not.toBeInTheDocument();
-    expect(screen.queryByText("Become a carrier")).not.toBeInTheDocument();
+    // The client asked for the way in to the application page beside
+    // « Carriers » (1 Dec) — signed in too: the page shows an applicant's status.
+    expect(screen.getByRole("link", { name: "Become a carrier" })).toHaveAttribute(
+      "href",
+      "/carrier/application"
+    );
   });
 });

@@ -43,8 +43,8 @@ export {
  */
 const contactFields = {
   contactPhone: z.string().refine(isValidContactPhone, "INVALID_PHONE"),
-  addressLine: z.string().min(1).max(300),
-  city: z.string().min(1).max(120),
+  addressLine: z.string().trim().min(1).max(300),
+  city: z.string().trim().min(1).max(120),
   postalCode: z.string().trim().regex(CONTACT_POSTAL_CODE_PATTERN, "INVALID_POSTAL_CODE"),
   bio: z.string().max(2000).optional(),
 };

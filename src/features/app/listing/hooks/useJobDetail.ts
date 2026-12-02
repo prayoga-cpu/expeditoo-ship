@@ -18,6 +18,9 @@ export function useJobDetail(listingId: string) {
     queryKey: jobKeys.detail(listingId),
     queryFn: () => listingsApi.getById(listingId),
     enabled: Boolean(listingId),
+    // The other party's counter-price or revised bid is not pushed (2.101.0,
+    // B2): returning to the tab refreshes the page instead of showing a stale one.
+    refetchOnWindowFocus: true,
   });
 }
 
@@ -26,6 +29,7 @@ export function useJobOffers(listingId: string, sort = "price_asc") {
     queryKey: jobKeys.offers(listingId, sort),
     queryFn: () => listingsApi.getOffers(listingId, sort),
     enabled: Boolean(listingId),
+    refetchOnWindowFocus: true,
   });
 }
 

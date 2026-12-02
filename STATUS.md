@@ -1,5 +1,59 @@
 # STATUS.md
 
+## Client feedback monitor — WhatsApp batch of late November – 1 December 2026 (33 rows)
+
+_Owner: this section is for you. One row per point Nicolas and Evan sent between the last days of November and 1 December while testing 2.99.4
+(WhatsApp + the in-app feedback console, tickets `#-W82_9L8` and `#DLGSIYBD`). Spec: `docs/specs/client_feedback_2026_12_01_spec.md`;
+plan: `docs/plans/plan_client_feedback_2026_12_01.md`. Built in **2.101.0**. Root causes were read from the code, not reproduced on a
+device: « Not reproduced » means exactly that. The 19 November monitor below stays until its own open points close._
+
+**Legend:** 🔵 built in 2.101.0 · 🟠 built or analysed, with a check or a decision left · ⚪ already shipped / answer only ·
+❓ waits on the client · 🔍 waits on a device check · ⚖️ waits on a decision
+
+**Counts:** 🔵 12 (B1, B5, B6, C2, C3, C5, C6, C10, C11, C12, C15, C17) · 🟠 9 (B2, B3, B4, C7, C8, C13, C14, C16, C18) ·
+⚪ 5 · ❓ 5 (B8, C4, C9, Q5, Q6) · 🔍 1 (B7) · ⚖️ 1 (B9)
+
+| # | The client's point | Root cause / reading | State | Waits on / what was done |
+|---|---|---|---|---|
+| B1 | Driver cannot accept the requester's 1,10 € counter-offer (Evan; feedback #-W82_9L8) | The accept / keep / revise buttons (`CounterResponse`) lived only in `PendingOfferCard`, i.e. `/carrier/trips?tab=pending`. The counter notification links to `/listing/:id`, « Mes offres » to `/carrier/offers`; neither had them, nor the chat bubble | 🔵 2.101.0 | `CounterResponse` now in `MyOffers` (`OfferRow`) and `MyOfferCard` (`JobBidSection`). Chat bubble still has none — the CTA there goes to the job page |
+| B2 | Requester's second counter-offer « nothing can be applied » (Evan) | Server state is correct (answers clear the counter, cap 5 rounds). Probable: B1, plus stale screens — nothing pushes offers, `staleTime` 60 s, no refetch on focus | 🟠 2.101.0 | `refetchOnWindowFocus` on the job, job-offers and carrier-offers queries. **Retest on two devices**; a push event (Ably) is not built |
+| B3 | Chat card shows 1,20 € « En attente » / « Refusée » after a counter (Evan's screenshots) | The bubble printed the thread offer's frozen price; `respondToCounter` writes only the `offers` row. On a refused card the driver was offered « Retirer et proposer un autre prix », which withdraws the bid and the pending counter with it | 🟠 2.101.0 | Bubble reads the bid's live price (`messages.dal.ts` join). The withdraw-and-repropose button on a refused-but-live card is **unchanged** — decide whether it should warn |
+| B4 | A driver's price does not appear in Messages (Nicolas) | (a) A bid withdrawn outside the chat left its card `pending`, so `announceBid` stopped at `getPendingBySender` and a chat offer failed `THREAD_OFFER_LIVE`. (b) A driver's revised price never makes a card. (c) escalated jobs skipped by design. (d) failures swallowed. Realtime: `publishNewMessage` is fire-and-forget on Vercel | 🟠 2.101.0 | (a) fixed: `withdrawOffer` closes linked cards. (b) now visible through B3 on an existing card; no new card is created. Realtime drop **not confirmed** |
+| B5 | Same-day delivery does not work (Evan; feedback #DLGSIYBD) | Submit refuses a slot only once it has ended; accept (`bookedSlot`) refused one whose start had passed — contradictory. After 12:00 only « evening » was bookable; after 18:00 nothing | 🔵 2.101.0 | `bookedSlot` tests `endsAt` and books `max(startsAt, now)`; `OfferCard` mirrors it. 3 fixtures + 1 test |
+| B6 | « Mes offres » unreadable on a Galaxy S26 (Nicolas) | `MyOffers.tsx`: text column `flex-1` (base width 0) beside non-shrinking buttons in a wrapping row — ~36 px left for the text | 🔵 2.101.0 | Row stacks below `sm`. Needs eyes on a phone |
+| B7 | Clicking a driver's message does nothing (Nicolas) | `MessageRow` always pushes the conversation. Only cancels: a text selection on the page, or `SwipeableItem` swallowing a click after > 5 px of sideways movement. No viewport or impersonation branch | 🔍 | **Not reproduced.** Needs his device. Smallest fix if it recurs: make the row a `<Link>` |
+| B8 | « Should appear a field to fill for answer » in a thread (Nicolas) | The composer always renders (only absent when the thread fails to load). Possible: the fixed bottom bar covers it on a phone; or he meant the counter-offer answer (= B1) | ❓ | Ask which. If the bar: hide it on `/messages/[id]` |
+| B9 | Same-day job with a precise hour: 30 minutes of bidding | Deliberate: bidding closes pickup − 6 h; a job posted < 6 h before pickup gets `now + 30 min` (`listing-window.ts`; `publication_timing_spec.md` §1) | ⚖️ | Does the client want a shorter lead for same-day jobs? Not touched |
+| C1 | Home headline | Done in 2.99.4 — « Le transport rapide et sécurisé au meilleur prix » | ⚪ 2.99.4 | — |
+| C2 | Home form: « ville de » destination, date « de retrait », « objets à transporter » | `marketing.search.*` labels | 🔵 2.101.0 | FR « Ville de destination » / « Date de retrait » / « Objets à transporter »; EN « Destination town » / « Pickup date » / « Items to transport » |
+| C3 | « étranger » → « Etranger » | `marketing.hero.badge` | 🔵 2.101.0 | Written **« Étranger »** (with the accent). Revert to the unaccented form if he meant it literally |
+| C4 | Header button « Ouvrir l'app » → « Connexion-inscription » | He was signed in, so he saw the signed-in door. Signed-out visitors already get « Connexion » / « Inscription » | ❓ | What should a signed-in visitor read? Not touched |
+| C5 | Put the button and the three-line menu to the left of FR / EN | Order was FR/EN, theme, door, menu | 🔵 2.101.0 | Door and menu first, switches last (from `lg`) |
+| C6 | Top bar « Transporteurs »: add « devenir transporteur » → registration page | Signed out the third link said « Devenir transporteur » but only scrolled to a section; signed in it said « Transporteurs » | 🔵 2.101.0 | « Transporteurs » keeps the section; a fourth link « Devenir transporteur » → `/carrier/application`, signed in or not. Two tests that said a signed-in visitor never sees it were rewritten |
+| C7 | Home form: add photos of the items | The card is a GET form to `/create`; files cannot travel in a URL | 🟠 | Where a photo lives before an account exists — ties to C16 |
+| C8 | Home form: size and weight as dropdowns | Not on the home card | 🟠 | Do with C7 so the card is redesigned once |
+| C9 | « These fields concern the adds, not the messages » (status filters) | The four chips were added to Messages in 2.92.0 from his earlier request; « Mes demandes » has two tabs | ❓ | Move to « Mes demandes », or keep on both? |
+| C10 | Contact phone at pickup and delivery must not be obligatory | Required only in the browser (`create/schemas.ts`, `JobForm.tsx` label). DTO and columns already nullable | 🔵 2.101.0 | Schema accepts blank, payload sends absent (not `""`), label « (facultatif) », asterisk gone. A typed number is still validated. Drafts were blocked by the same rule |
+| C11 | Cannot click the photo to zoom (the add) | `JobDetail` drew only the illustration; the API already returned `photos` | 🔵 2.101.0 | `JobPhotos` — thumbnails open a dialog, previous / next, arrow keys. 4 tests. Board-card thumbnail unchanged (sits inside its link) |
+| C12 | « Propose a new offer » in the same section as accept / refuse (Evan) | Only shown after a refusal, on its own row | 🔵 2.101.0 | Third button in the pending row when the requester can counter. Links to the job page's negotiation |
+| C13 | Phone required at sign-up | Sign-up asks no phone; Google sign-up has no form step | 🟠 | What Google sign-ups do (phone step on `/welcome`?) and whether existing accounts are forced to add one |
+| C14 | Person to contact: a second phone | One name + one phone for the relative | 🟠 | Migration; batch with C13 |
+| C15 | Driver sign-up address required | Already `min(1)` / `NOT NULL`, but unmarked and untrimmed; admin `grantRole` stores `""` | 🔵 2.101.0 | Asterisks on address, city, postal code; `.trim()` client and server. **`grantRole` still writes an empty address** — your call |
+| C16 | Registration at the end of the transport request | `/create` redirects a signed-out visitor to sign-in first | 🟠 | Largest item: guest form, where the draft lives, e-mail verification mid-flow. Needs a spec |
+| C17 | Admin payments: a field for the concerned add | Columns were ID, user, amount, status, date | 🔵 2.101.0 | « Demande » column: title, `#reference`, route, linked; « Demande supprimée » when the job is gone |
+| C18 | Admin users: asked / accepted counts, ad title and dates, and what changed between inscription and agreement | `/admin/users/[id]/activity` lists requests, offers, conversations. No counts in the table; no change history stored anywhere | 🟠 | Counts are a query. The history needs a new table and a decision on which fields to record |
+| Q1 | How does Stripe Connect work; is the amount shared? | Client pays Expeditop's account in full; driver share = price − 10 % (`COMMISSION_RATE`), recorded at delivery; payouts by hand, Connect transfers built but off pending the lawyer | ⚪ | Reply to Nicolas |
+| Q2 | Evan: « 2 transports tomorrow, I'll tell you if I receive the earnings » | He will see the payout recorded; no money moves until an operator pays it | ⚪ | Tell Evan before he concludes it is broken |
+| Q3 | PayPal (Evan to Nicolas) | Supported since 2.77.0; the Stripe Dashboard is the switch | ⚪ | Switch it on in the Dashboard |
+| Q4 | Google shows « Transport Marketplace » in English (Nicolas) | Stale index: the French title shipped 25 Nov (2.98.0). No sitemap, robots file or social preview image | ⚪ | Optional: add them to speed re-indexing |
+| Q5 | « L'image est à revoir » | Unclear which image | ❓ | Ask: Google result, home hero, or another? |
+| Q6 | « Transporteurs professionnels seulement contrôlés » | Probably the home claim « Chauffeurs Expeditop et transporteurs professionnels, contrôlés… » | ❓ | Should it say only professionals are checked? |
+
+**Order of work left:** retest B2/B3/B4/B6 on two real devices → ask Nicolas C4, C9, Q5, Q6 and B8 → spec C16 (with C7, C8) → C13 + C14
+(one migration) → C18.
+
+---
+
 ## Client feedback monitor — WhatsApp batch of 19 November 2026 (38 points)
 
 _Owner: this section is for you. One row per point the client sent on 19 November while testing 2.90.0. Spec:
@@ -707,6 +761,49 @@ than leaving it in a chat message.
       after approval (the 2.61.0 entry, "What was wrong" item 4). To restore them, open
       `/admin/users`, then the roles dialog for that account, and add both.
       Until then its application page says driver access is off.
+
+---
+
+## ✅ 2026-12-02 — The client's feedback of 1 December: counter-offers answerable, same-day booking, the phone layout, the home form (2.101.0)
+
+*« analyze all of the feedbacks, question, and these all messages, then compile into one table… start working on all the green ones, then update all of the table into the status.md ».*
+
+The 33-row table at the top of this file is the record; this entry is why the twelve 🔵 rows are what they are.
+
+**Counter-offer (B1–B4).** The negotiation was built in 2.67.0 with its answer buttons on one screen. `CounterResponse` is now also in
+`MyOffers.tsx` (`OfferRow`, pending only) and `MyOfferCard` (`JobBidSection.tsx`), the two places the notification and the menu send a driver.
+The chat card's `offer` join carries `priceCents` (`messages.dal.ts`) and `ThreadOfferBubble` prints that, so a counter accepted or a price
+revised no longer leaves the card on the first figure the payment will not charge. `offersService.withdrawOffer` calls the new
+`threadOffersDal.withdrawByOfferId` inside its transaction, closing `pending` / `declined` cards that carry the bid; before, a withdrawal from
+the job page, « Mes offres » or Trips left the card live, which stopped `announceBid` and made a chat offer answer `THREAD_OFFER_LIVE`.
+`refetchOnWindowFocus` is on `useJobDetail`, `useJobOffers` and `useMyOffers`, the cheap half of the stale-screen problem (the global default
+is off, deliberately). **Not done:** an Ably event for offers, a card for a driver's *revised* price when none exists, and the
+« Retirer et proposer un autre prix » button on a refused-but-live card, which still withdraws the bid and any pending counter with it.
+
+**Same-day (B5).** `bookedSlot` (`offers.service.ts`) now refuses a slot only when it has *ended* and books `max(startsAt, now)`, matching
+the submit rule (`offers.dto.ts`: refused when `endsAt <= now`). The old rule made « cet après-midi » offered at 13:00 un-acceptable, and no
+slot bookable after 18:00. `OfferCard.isAhead` mirrors it. **Untouched on purpose (B9):** bidding still closes six hours before pickup, so
+a job with a precise hour today has thirty minutes of bidding — a client decision.
+
+**Layout, photos, forms.** `MyOffers` stacks below `sm`. `JobPhotos` is new (thumbnails → dialog; previous/next; arrow keys) and is drawn in
+both load cards; the illustration shows only when a request has no photo. The contact phone is optional end to end in `create/schemas.ts`,
+`jobs.api.ts` (blank → absent) and the label; nothing server-side changed because the DTO and columns already allowed it. The driver
+application marks address, city and postal code required (`FormLabel` now types `required` through `Label`) and trims both sides. The admin
+payments route joins `listings` for number, title and route. Home copy and the header order/links are in `messages/*.json` and
+`LandingNavbar.tsx`.
+
+**Two readings you may want to reverse.** (1) The hero badge reads « France et **Étranger** » — he wrote « Etranger »; I kept the accent.
+(2) « Devenir transporteur » is now in the bar for signed-in visitors too, because his screenshot was signed in and it showed only
+« Transporteurs »; two existing tests asserted the opposite and were rewritten (`LandingNavbar.test.tsx`, `LandingSessionCtas.test.tsx`).
+
+**Verification.** `npx tsc --noEmit` 0 errors · `pnpm lint` 0 errors (73 warnings, none new) · 4,899 unit tests pass, 7 new. New or rewritten:
+`offers.service.test.ts` (in-progress slot books from now; withdrawal closes the card; three stale-slot fixtures given a past end),
+`JobPhotos.test.tsx` (4), `schemas.test.ts` (phone optional), `CarrierProfileForm.test.tsx` (labels carry the marker),
+`client-feedback-2026-11-25.test.ts` (badge). **No browser check was run**: the phone layout (B6), the three-button row (C12), the zoom
+dialog (C11) and the header order (C5) were verified in jsdom only — they need eyes on a phone and at 1280 px.
+
+**Known limits.** `grantRole` still creates a carrier with `address_line = ''` (an admin-granted driver, such as the owner's own account,
+reads « required » on a field that is empty). B7 and B8 are not reproduced. C7, C8, C13, C14, C16 and C18 are design work, not started.
 
 ---
 

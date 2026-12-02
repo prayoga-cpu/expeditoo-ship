@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { formatCurrency } from "@/lib/currency";
 import { SubmitOfferForm, TakeJobPanel } from "@/features/app/offers/ui";
+import { CounterResponse } from "@/features/app/carrier/ui/CounterResponse";
 import {
   useMyOffers,
   useWithdrawOffer,
@@ -212,31 +213,36 @@ function MyOfferCard({ offer }: { offer: Offer }) {
   const withdraw = useWithdrawOffer();
 
   return (
-    <Card className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
-      <div className="flex items-start gap-3">
-        <div className="rounded-full bg-primary/10 p-2.5">
-          <HandCoins className="h-5 w-5 text-primary" />
+    <Card className="flex flex-col gap-4 p-4 sm:p-5">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-start gap-3">
+          <div className="rounded-full bg-primary/10 p-2.5">
+            <HandCoins className="h-5 w-5 text-primary" />
+          </div>
+          <div>
+            <p className="font-semibold">
+              {t("title", { price: formatCurrency(offer.priceCents) })}
+            </p>
+            <p className="mt-0.5 text-sm text-muted-foreground">{t("description")}</p>
+          </div>
         </div>
-        <div>
-          <p className="font-semibold">
-            {t("title", { price: formatCurrency(offer.priceCents) })}
-          </p>
-          <p className="mt-0.5 text-sm text-muted-foreground">{t("description")}</p>
+        <div className="flex shrink-0 flex-wrap gap-2">
+          <Button asChild variant="outline">
+            <Link href="/carrier/offers">{t("all")}</Link>
+          </Button>
+          <Button
+            variant="ghost"
+            className="text-destructive"
+            disabled={withdraw.isPending}
+            onClick={() => withdraw.mutate(offer.id)}
+          >
+            {t("withdraw")}
+          </Button>
         </div>
       </div>
-      <div className="flex shrink-0 flex-wrap gap-2">
-        <Button asChild variant="outline">
-          <Link href="/carrier/offers">{t("all")}</Link>
-        </Button>
-        <Button
-          variant="ghost"
-          className="text-destructive"
-          disabled={withdraw.isPending}
-          onClick={() => withdraw.mutate(offer.id)}
-        >
-          {t("withdraw")}
-        </Button>
-      </div>
+      {/* The counter notification lands here (offers.service.ts), so the
+          answer must be here too (2.101.0, B1). */}
+      <CounterResponse offer={offer} />
     </Card>
   );
 }

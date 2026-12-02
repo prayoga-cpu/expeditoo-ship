@@ -4,6 +4,7 @@ import { getTableColumns } from "drizzle-orm";
 import { db } from "@/db";
 import { offersDal } from "@/server/dal/offers.dal";
 import { listingsDal } from "@/server/dal/listings.dal";
+import { threadOffersDal } from "@/server/dal/thread-offers.dal";
 import { carriersDal } from "@/server/dal/carriers.dal";
 import { userHasRole } from "@/server/dal/users.dal";
 import { notificationsService } from "@/server/services/notifications.service";
@@ -271,26 +272,35 @@ type OfferWithSlots = NonNullable<Awaited<ReturnType<typeof offersDal.getById>>>
  */
 function bookedSlot(offer: OfferWithSlots, slotId?: string) {
   const now = new Date();
+  // A slot is bookable until it ENDS, as it is offerable until it ends
+  // (offers.dto.ts). Refusing one the moment it had started contradicted the
+  // submit rule: a driver offering « cet après-midi » at 13:00 could never be
+  // accepted, and a same-day job was impossible after the morning (2.101.0,
+  // B5). A slot already under way books from now, never from a past start —
+  // that would write a past `scheduled_pickup`.
+  const fromNow = <T extends { startsAt: Date }>(slot: T): T =>
+    slot.startsAt <= now ? { ...slot, startsAt: now } : slot;
 
   if (slotId) {
     const booked = offer.slots.find((slot) => slot.id === slotId);
     if (!booked) throw err("SLOT_NOT_ON_OFFER", 400);
     // `SLOT_IN_PAST` is a submit-time rule (offers.dto.ts) too, but a restored
     // bid or a long flexible window can put a proposed slot behind us by the
-    // time anyone answers it; booking it would write a past
-    // `scheduled_pickup` and report a past pickup date to the client.
-    if (booked.startsAt <= now) throw err("SLOT_IN_PAST", 409);
-    return booked;
+    // time anyone answers it; booking it would report a past pickup date to the
+    // client.
+    if (booked.endsAt <= now) throw err("SLOT_IN_PAST", 409);
+    return fromNow(booked);
   }
 
   if (!offer.slots?.length) return undefined;
   const ahead = [...offer.slots]
     .sort((a, b) => a.startsAt.getTime() - b.startsAt.getTime())
-    .find((slot) => slot.startsAt > now);
+    .find((slot) => slot.endsAt > now);
   if (!ahead) throw err("SLOT_IN_PAST", 409);
-  // The earliest still ahead is usually the earliest, which the offer already
+  const booked = fromNow(ahead);
+  // The earliest still open is usually the earliest, which the offer already
   // stores as its pair: nothing to rewrite then.
-  return ahead.startsAt.getTime() === offer.estimatedPickup.getTime() ? undefined : ahead;
+  return booked.startsAt.getTime() === offer.estimatedPickup.getTime() ? undefined : booked;
 }
 
 /**
@@ -581,6 +591,7 @@ export const offersService = {
     return await db.transaction(async (tx) => {
       const updated = await offersDal.updateStatus(offerId, "withdrawn", tx);
       await offersDal.incrementListingOffersCount(offer.listingId, -1, tx);
+      await threadOffersDal.withdrawByOfferId(offerId, tx);
       return updated;
     });
   },

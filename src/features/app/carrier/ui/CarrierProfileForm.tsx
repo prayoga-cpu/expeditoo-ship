@@ -60,8 +60,8 @@ function buildSchema(t: Translate) {
       vatNumber: z.string().optional(),
       legalForm: z.string().max(100).optional(),
       contactPhone: z.string().refine(isValidContactPhone, t("errors.phone")),
-      addressLine: z.string().min(1, t("errors.addressLine")).max(300),
-      city: z.string().min(1, t("errors.city")).max(120),
+      addressLine: z.string().trim().min(1, t("errors.addressLine")).max(300),
+      city: z.string().trim().min(1, t("errors.city")).max(120),
       postalCode: z.string().refine(isValidContactPostalCode, t("errors.postalCode")),
       bio: z.string().max(2000).optional(),
     })
@@ -338,10 +338,10 @@ function AddressFields({
   return (
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
       <div className="md:col-span-2">
-        <TextField control={control} name="addressLine" label={t("addressLine")} placeholder="12 rue de la Logistique" />
+        <TextField control={control} name="addressLine" label={t("addressLine")} placeholder="12 rue de la Logistique" required />
       </div>
-      <TextField control={control} name="city" label={t("city")} placeholder="Lyon" />
-      <TextField control={control} name="postalCode" label={t("postalCode")} placeholder="69000" maxLength={10} />
+      <TextField control={control} name="city" label={t("city")} placeholder="Lyon" required />
+      <TextField control={control} name="postalCode" label={t("postalCode")} placeholder="69000" maxLength={10} required />
       <div className="md:col-span-2">
         <FormField
           control={control}
@@ -371,16 +371,17 @@ interface TextFieldProps {
   label: string;
   placeholder?: string;
   maxLength?: number;
+  required?: boolean;
 }
 
-function TextField({ control, name, label, placeholder, maxLength }: TextFieldProps) {
+function TextField({ control, name, label, placeholder, maxLength, required }: TextFieldProps) {
   return (
     <FormField
       control={control}
       name={name}
       render={({ field }) => (
         <FormItem>
-          <FormLabel>{label}</FormLabel>
+          <FormLabel required={required}>{label}</FormLabel>
           <FormControl>
             <Input placeholder={placeholder} maxLength={maxLength} {...field} />
           </FormControl>

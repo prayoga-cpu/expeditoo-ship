@@ -19,6 +19,10 @@ interface AdminPayment {
     userId: string;
     userName: string | null;
     userEmail: string | null;
+    listingReference: number | null;
+    listingTitle: string | null;
+    pickupCity: string | null;
+    dropoffCity: string | null;
 }
 
 interface PaymentsApiResponse {

@@ -18,6 +18,24 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.101.0] - 2026-12-02 · fix
+
+Les retours du client du 1er décembre : un chauffeur peut répondre à une contre-proposition là où il arrive, une course le jour même peut être acceptée, et « Mes offres » se lit sur un téléphone.
+
+- **Un chauffeur peut répondre à une contre-proposition depuis « Mes offres » et depuis la page de la demande.** Les trois réponses (accepter le prix du client, garder le sien, ou en envoyer un autre) n'existaient que sur l'écran Trajets, alors que la notification et le menu menaient ailleurs — les 1,10 € du client semblaient donc sans réponse possible.
+- **Un créneau déjà commencé peut être accepté.** Un chauffeur proposant « cet après-midi » à 13 h ne pouvait jamais être accepté ; un créneau peut désormais être réservé jusqu'à sa fin, à partir de l'instant de l'acceptation. Une course le jour même fonctionne après la matinée.
+- **« Mes offres » se lit correctement sur un téléphone.** Le titre et le trajet ne se coupent plus à chaque syllabe : les boutons passent sous le texte sur un écran étroit.
+- **La carte d'offre du chat affiche le prix actuel de l'offre.** Après l'acceptation d'une contre-proposition ou une révision du prix, la carte gardait le premier montant alors que le paiement utilisait le nouveau.
+- **Retirer une offre, où que ce soit, ferme sa carte dans le chat.** Une carte restée « en attente » pour une offre retirée empêchait la suivante d'apparaître dans Messages.
+- **« Proposer un autre prix » se trouve à côté d'« Accepter » et de « Refuser »** sur une carte de prix du chat, au lieu d'une ligne à part après un refus.
+- **Les pages d'offres et de demande se rafraîchissent quand on revient sur l'onglet**, si bien qu'une contre-proposition envoyée de l'autre côté apparaît sans recharger.
+- **Les photos d'une demande s'affichent sur sa page et s'ouvrent en grand.** Elles étaient enregistrées sans jamais être montrées ; un appui les agrandit, avec précédent et suivant s'il y en a plusieurs.
+- **Le téléphone de contact au retrait et à la livraison est facultatif.** Laissé vide, rien n'est enregistré ; un numéro saisi reste vérifié.
+- **Candidature chauffeur : adresse, ville et code postal sont marqués obligatoires**, et un champ composé d'espaces est refusé.
+- **La liste des paiements de l'administration indique la demande concernée**, avec son numéro, son titre et son trajet, reliés à la page.
+- **Textes de l'accueil :** le formulaire indique désormais « Ville de destination », « Date de retrait » et « Objets à transporter », et le bandeau se termine par « France et Étranger ».
+- **En-tête :** « Devenir transporteur » rejoint les liens de la barre du haut (connecté ou non) et mène à la page de candidature, et le bouton de connexion et le menu se placent désormais à gauche des commutateurs de langue et de thème.
+
 ## [2.100.0] - 2026-12-02 · ux
 
 Le bas du site indique désormais qui construit la plateforme.

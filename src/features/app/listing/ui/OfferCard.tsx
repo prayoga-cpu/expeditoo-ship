@@ -53,11 +53,12 @@ export function OfferCard({
   const formatRating = useFormatRating();
   const vehicleLabel = useVehicleLabel();
 
-  // A slot that has started cannot be booked (`SLOT_IN_PAST`). Since a flexible
+  // A slot that has ENDED cannot be booked (`SLOT_IN_PAST`); one under way can,
+  // from now (2.101.0, B5). Since a flexible
   // request takes offers until its window ends (client_feedback_2026_10_spec.md
   // §4), an offer can outlive its earliest slots, so the first one still ahead
   // is pre-selected and the passed ones are shown but not choosable.
-  const isAhead = (slot: OfferSlot) => new Date(slot.startsAt) > new Date();
+  const isAhead = (slot: OfferSlot) => new Date(slot.endsAt) > new Date();
   const [slotId, setSlotId] = useState(
     (offer.slots.find(isAhead) ?? offer.slots[0])?.id ?? ""
   );

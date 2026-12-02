@@ -1376,7 +1376,7 @@
       "linkNotePlaceholder": "e.g. Blue gate on the left, 200 m after the church",
       "contactName": "Contact name (optional)",
       "contactNamePlaceholder": "Who the carrier should ask for",
-      "contactPhone": "Contact phone",
+      "contactPhone": "Contact phone (optional)",
       "contactPhonePlaceholder": "06 12 34 56 78",
       "addressBook": {
         "label": {
@@ -1720,7 +1720,14 @@
       "moveSize": "Size",
       "estimatedWeight": "Estimated weight",
       "approxKg": "≈ {weight, number} kg",
-      "pickupDates": "Pickup {dates}"
+      "pickupDates": "Pickup {dates}",
+      "photos": {
+        "open": "Enlarge photo {index} of {count}",
+        "title": "Photo {index} of {count}",
+        "alt": "Photo {index} of the request",
+        "previous": "Previous",
+        "next": "Next"
+      }
     },
     "carriers": {
       "tab": "Available carriers",
@@ -2563,14 +2570,14 @@
         "placeholder": "e.g. Paris"
       },
       "to": {
-        "label": "Destination",
+        "label": "Destination town",
         "placeholder": "e.g. Lyon"
       },
       "date": {
-        "label": "Date"
+        "label": "Pickup date"
       },
       "title": {
-        "label": "What are you sending?",
+        "label": "Items to transport",
         "placeholder": "e.g. a 3-seater sofa"
       },
       "submit": "Get offers",
@@ -3145,7 +3152,9 @@
         "status": "Status",
         "date": "Date",
         "actions": "Actions",
-        "searchPlaceholder": "Search by user…"
+        "searchPlaceholder": "Search by user…",
+        "listing": "Request",
+        "noListing": "Request deleted"
       },
       "status": {
         "pending": "Pending",

@@ -77,6 +77,8 @@ export interface ThreadOfferView {
     id: string;
     listingId: string;
     status: "pending" | "accepted" | "rejected" | "withdrawn" | "expired";
+    /** The bid's current price; the card's own `priceCents` is what was first sent. */
+    priceCents?: number;
     /** Which slots the bid proposes; absent where a projection does not load them. */
     slots?: { id: string }[];
   } | null;
