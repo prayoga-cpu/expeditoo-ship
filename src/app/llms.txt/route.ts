@@ -32,6 +32,8 @@ ${SITE_TAGLINE}.
 - [Trajets fréquents](${absoluteUrl("/transport")}): les routes sur lesquelles des clients ont publié des demandes, avec le nombre de demandes et le budget habituel
 - [Guides](${absoluteUrl("/blog")}): conseils pour préparer un transport (texte intégral : ${absoluteUrl("/llms-full.txt")})
 - [Comment les transporteurs sont vérifiés](${absoluteUrl("/verification")})
+- [Pour les maisons de vente et leurs acheteurs](${absoluteUrl("/auction-houses")}): le réseau de transporteurs derrière Expedion
+- [Aide et questions fréquentes](${absoluteUrl("/help")})
 - [Nous contacter](${absoluteUrl("/contact")}): ${supportEmail()}
 - [Conditions générales d'utilisation](${absoluteUrl("/terms")})
 - [Politique de confidentialité](${absoluteUrl("/privacy")})

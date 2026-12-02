@@ -49,6 +49,19 @@ describe.each([
   });
 });
 
+describe("/help, for answer engines", () => {
+  it("marks up exactly the questions the accordion prints, in order", () => {
+    const { container } = render(<HelpPage />);
+
+    const ld = JSON.parse(container.querySelector('script[type="application/ld+json"]')!.textContent!);
+    expect(ld["@type"]).toBe("FAQPage");
+    const marked = ld.mainEntity.map((q: { name: string }) => q.name);
+    const printed = Array.from(container.querySelectorAll("h3 button"), (b) => b.textContent);
+    expect(marked).toEqual(["q1", "q2", "q3", "q4", "q5"].map((k) => `help.faq.${k}.question`));
+    expect(printed).toEqual(marked);
+  });
+});
+
 describe("placeholder contact data", () => {
   const SRC = join(process.cwd(), "src");
   const files = (dir: string): string[] =>

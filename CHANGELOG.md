@@ -14,6 +14,21 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.107.0] - 2026-12-02 · ux
+
+« Become a carrier » now stands on its own in the top bar.
+
+- **A highlighted « Become a carrier » button** sits beside the three menus on every page of the site, instead of inside the « Carry » menu, so it is visible without opening anything.
+- **On a phone, it is the first line of the « Carry » list** in the menu, as before.
+
+## [2.106.0] - 2026-12-02 · fix
+
+Search engines now see the help page, the changelog and the auction-house page as pages of their own.
+
+- **The help page has its own name in search results.** It carried the home page's title, so a search engine could take it for a copy of the home page; it is now « Aide et questions fréquentes », with its own description.
+- **The help page's five questions can be quoted by search engines and AI assistants**, word for word as the page prints them.
+- **The auction-house page and the help page are now listed for search engines**, alongside the other public pages; the changelog names its own address too.
+
 ## [2.105.0] - 2026-12-02 · ux
 
 The site's menus now lead to everything, including the blog, and the top bar is no longer a row of loose links.

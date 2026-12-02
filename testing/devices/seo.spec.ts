@@ -107,6 +107,21 @@ test.describe("what must not be indexed", () => {
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   });
 
+  test("every page the sitemap lists has its own canonical and its own title", async ({ page, request }) => {
+    // /help and /changelog once served the home page's title and no canonical:
+    // indexable, and indistinguishable from `/` to a crawler (2.106.0).
+    const xml = await (await request.get("/sitemap.xml")).text();
+    const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+    expect(paths.length).toBeGreaterThan(10);
+    await page.goto("/");
+    const homeTitle = await page.title();
+    for (const path of paths.filter((p) => p !== "/")) {
+      await page.goto(path);
+      await expect(page.locator('link[rel="canonical"]'), path).toHaveAttribute("href", new RegExp(`${path}$`));
+      expect(await page.title(), path).not.toBe(homeTitle);
+    }
+  });
+
   test("a legal page has its own canonical, not the home page's", async ({ page }) => {
     await page.goto("/terms");
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/terms$/);

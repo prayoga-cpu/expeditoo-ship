@@ -81,18 +81,18 @@ describe("LandingNavbar, signed out", () => {
     expect(visibleFrom(signUp)).toEqual({ phone: false, desktop: true });
   });
 
-  it("offers two doors and no third button: « Become a carrier » is a link in the Carry group", () => {
+  it("shows « Become a carrier » on its own in the bar, outlined, outside every group", () => {
     renderNavbar();
 
+    // A link, not the carrier flow's animated button, and visible with every group closed (2.107.0).
     expect(screen.queryByRole("button", { name: "Become a carrier" })).not.toBeInTheDocument();
-    // Closed, the group's links are not in the page at all.
-    expect(screen.queryByRole("link", { name: "Become a carrier" })).not.toBeInTheDocument();
+    const cta = within(screen.getByRole("navigation", { name: "Principal" })).getByRole("link", { name: "Become a carrier" });
+    expect(cta).toHaveAttribute("href", "/carrier/application");
+    // Outlined: « Sign up » stays the bar's one filled button.
+    expect(cta.className).toMatch(/\bborder\b/);
+    expect(cta.className).not.toMatch(/(^|\s)bg-/);
     fireEvent.click(screen.getByRole("button", { name: "Carry" }));
-    // The way in is the application page; the section keeps its own link.
-    expect(screen.getByRole("link", { name: "Become a carrier" })).toHaveAttribute(
-      "href",
-      "/carrier/application"
-    );
+    expect(screen.getAllByRole("link", { name: "Become a carrier" })).toHaveLength(1);
     expect(screen.getByRole("link", { name: "Carriers" })).toHaveAttribute("href", "/#carriers");
   });
 
@@ -125,7 +125,8 @@ describe("LandingNavbar, grouped (2.105.0)", () => {
     renderNavbar();
     const bar = screen.getByRole("navigation", { name: "Principal" });
     expect(within(bar).getAllByRole("button").map((b) => b.textContent)).toEqual(["Send", "Carry", "Resources"]);
-    expect(within(bar).queryAllByRole("link")).toEqual([]);
+    // The one loose link is the carrier's way in.
+    expect(within(bar).getAllByRole("link").map((l) => l.textContent)).toEqual(["Become a carrier"]);
     for (const name of ["Send", "Carry", "Resources"]) expect(group(name)).toHaveAttribute("aria-expanded", "false");
   });
 
@@ -136,11 +137,12 @@ describe("LandingNavbar, grouped (2.105.0)", () => {
       fireEvent.click(group(name));
       hrefs[name] = within(screen.getByRole("navigation", { name: "Principal" }))
         .getAllByRole("link")
-        .map((l) => l.getAttribute("href")!);
+        .map((l) => l.getAttribute("href")!)
+        .filter((href) => href !== "/carrier/application");
       fireEvent.click(group(name));
     }
     expect(hrefs.Send).toEqual(["/create", "/#how", "/#recent", "/transport", "/auction-houses"]);
-    expect(hrefs.Carry).toEqual(["/carrier/application", "/#carriers", "/verification", "/blog/devenir-transporteur-occasionnel"]);
+    expect(hrefs.Carry).toEqual(["/#carriers", "/verification", "/blog/devenir-transporteur-occasionnel"]);
     expect(hrefs.Resources).toEqual(["/blog", "/help", "/changelog", "/contact"]);
   });
 
@@ -222,8 +224,7 @@ describe("LandingNavbar, signed in", () => {
     expect(screen.queryByText("Sign up")).not.toBeInTheDocument();
     // The client asked for the way in to the application page beside
     // « Carriers » (1 Dec) — signed in too: the page shows an applicant's status.
-    // It is the first line of the Carry group since 2.105.0.
-    fireEvent.click(screen.getByRole("button", { name: "Carry" }));
+    // It stands on its own in the bar since 2.107.0.
     expect(screen.getByRole("link", { name: "Become a carrier" })).toHaveAttribute(
       "href",
       "/carrier/application"

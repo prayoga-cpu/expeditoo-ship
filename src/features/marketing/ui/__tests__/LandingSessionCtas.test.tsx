@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -47,8 +47,6 @@ describe("navbar", () => {
   it("offers the carrier CTA to a signed-out visitor", () => {
     renderWithMessages(<LandingNavbar />);
 
-    // The carrier's way in is the first line of the bar's Carry group (2.105.0).
-    fireEvent.click(screen.getByRole("button", { name: "Carry" }));
     expect(screen.getByText("Become a carrier")).toBeInTheDocument();
     expect(screen.getByText("Log in")).toBeInTheDocument();
   });
@@ -56,7 +54,6 @@ describe("navbar", () => {
   it("keeps the way in to the application page once there is a session", () => {
     auth.isAuthenticated = true;
     renderWithMessages(<LandingNavbar />);
-    fireEvent.click(screen.getByRole("button", { name: "Carry" }));
 
     // A link to /carrier/application, not the animated gated button: it is no
     // longer a CTA that asks a signed-in visitor to sign up (client, 1 Dec).
