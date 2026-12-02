@@ -14,6 +14,12 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.100.0] - 2026-12-02 · ux
+
+The bottom of the website now says who builds the platform.
+
+- **A credit line in the footer: « Platform built and maintained by PRIONATION ».** It sits beside the copyright on every public page and opens PRIONATION's website in a new tab, in French or English to match the language you are reading.
+
 ## [2.99.4] - 2026-12-01 · fix
 
 The home page headline changes again, to the client's new words.

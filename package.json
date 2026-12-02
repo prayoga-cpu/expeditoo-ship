@@ -1,6 +1,6 @@
 {
   "name": "expeditoo-ship",
-  "version": "2.99.4",
+  "version": "2.100.0",
   "packageManager": "pnpm@10.10.0",
   "private": true,
   "scripts": {

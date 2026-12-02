@@ -14,6 +14,7 @@ Every footer link resolves to one of:
 | How it works | `/#how` | anchor, `LandingHowItWorks` |
 | Verification | `/verification` | page |
 | Expedion — auction buyers | `EXPEDION_URL` | external, `target="_blank" rel="noreferrer"` |
+| Platform built and maintained by PRIONATION | `PRIONATION_URL` + `/fr` or `/en` (the visitor's language) | external, bottom line beside the copyright, `target="_blank" rel="noopener"` — never `nofollow` or `noreferrer` (2.100.0) |
 | Auction houses | `/auction-houses` | page |
 | Contact | `/contact` | page |
 | Terms | `/terms` | page |
