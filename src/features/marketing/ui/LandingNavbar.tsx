@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useId, useState, type Ref } from "react";
 import { useTranslations } from "next-intl";
-import { Menu } from "lucide-react";
+import { Menu, Truck } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import { cn } from "@/lib/utils";
 import { BrandWordmark } from "@/components/ui/brand-mark";
@@ -11,7 +11,7 @@ import { useMenuDialog } from "../hooks/useMenuDialog";
 import { LandingLangToggle, LandingThemeToggle } from "./LandingControls";
 import { LandingMenu } from "./LandingMenu";
 import { LandingNavDropdown } from "./LandingNavDropdown";
-import { NAV_GROUPS } from "./nav-groups";
+import { NAV_CARRIER_CTA, NAV_GROUPS } from "./nav-groups";
 import { LP_BTN_PRIMARY } from "./styles";
 
 /**
@@ -65,14 +65,24 @@ function BarLogo() {
  * burger menu carries everything. The bar shows three groups, each a dropdown
  * (`NAV_GROUPS`), not a row of loose links: the site has grown past what a bar
  * can list (2.105.0, the owner: « only several pages don't put everything,
- * grouping better and have dropdown »).
+ * grouping better and have dropdown »). « Devenir transporteur » is not in a
+ * group: it is its own outlined link after them, so the bar still has one
+ * filled button (« Inscription ») and this reads as the second thing to do.
  */
 function BarLinks() {
+  const t = useTranslations("marketing.navbar");
   return (
     <nav aria-label="Principal" className="hidden min-w-0 flex-auto items-center justify-center gap-2 xl:flex">
       {NAV_GROUPS.map((group) => (
         <LandingNavDropdown key={group.key} group={group} />
       ))}
+      <Link
+        href={NAV_CARRIER_CTA.href}
+        className="ml-2 inline-flex flex-none items-center gap-1.5 rounded-xl border border-[var(--lp-bluelink)] px-3 py-[7px] text-[14px] font-semibold whitespace-nowrap text-[var(--lp-bluelink)] transition-colors hover:bg-[var(--lp-bluelink)] hover:text-white"
+      >
+        <Truck className="h-4 w-4" aria-hidden />
+        {t(NAV_CARRIER_CTA.key)}
+      </Link>
     </nav>
   );
 }

@@ -43,6 +43,17 @@ Pixels were not redrawn; only re-exported.
   public page's content changes.
 - Account screens (`/signin`, `(auth)`) carry `robots: { index: false }`.
 
+### 2.1 Every sitemap page is its own page (2.106.0)
+
+A page in `PUBLIC_PAGES` must have its **own title** and its **own canonical**.
+A client-component page cannot export `metadata`, so it gets a `layout.tsx`
+beside it that does (`/help`, `/auction-houses`, `/verification`). `/help` had
+none and served the home page's title with no canonical while being linked from
+every page. A public page that is linked from the site and may be indexed
+belongs in `PUBLIC_PAGES` — that is what puts it in the sitemap and, by test, in
+`llms.txt`. `/help` also prints `FAQPage` markup from the catalogue keys its
+accordion renders.
+
 ## 3. Metadata
 
 - `metadataBase` is `appUrl()` — one owner of the origin
@@ -146,6 +157,10 @@ yes** (items 1 and 2 below are done and kept for the record):
   `og:image` fetches as a PNG; JSON-LD types; one `h1`; no sideways scroll;
   robots agrees with `X-Robots-Tag`; sitemap, `llms.txt`; `/signin` noindex;
   `/terms` canonical is its own.
+- Browser, same file: **every URL the sitemap lists** has a canonical ending in
+  its own path and a title different from the home page's (§2.1).
+- Unit, `src/app/(app)/__tests__/help-contacts.test.tsx`: the help page's
+  `FAQPage` markup names exactly the questions it prints, in order.
 - Not testable here: the production branch of `robots.ts` in a real build (a
   local build is non-production). Check once after launch:
   `curl https://www.expeditop.fr/robots.txt` must show `Allow: /` and a sitemap.

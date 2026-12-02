@@ -9,7 +9,7 @@ import { BrandWordmark } from "@/components/ui/brand-mark";
 import { LandingGatedButton } from "./LandingGatedButton";
 import { LandingLangToggle, LandingThemeSwitch } from "./LandingControls";
 import { LP_BTN_GHOST, LP_BTN_PRIMARY } from "./styles";
-import { NAV_GROUPS } from "./nav-groups";
+import { NAV_CARRIER_CTA, NAV_GROUPS } from "./nav-groups";
 
 /**
  * Sections of the home page, largest first in the menu. Every `href` must
@@ -95,7 +95,7 @@ function SideColumn({ onNavigate }: { onNavigate: () => void }) {
           <nav key={group.key} aria-label={t(group.key)} className="flex flex-col gap-2.5">
             <span className="text-[12px] font-semibold tracking-[0.08em] text-[var(--lp-dim)] uppercase">{t(group.key)}</span>
             <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
-              {group.links
+              {[...(group.key === "groupCarry" ? [NAV_CARRIER_CTA] : []), ...group.links]
                 .filter((link) => !link.href.startsWith("/#"))
                 .map((link) => (
                   <li key={link.href}>

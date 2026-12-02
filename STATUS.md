@@ -767,6 +767,41 @@ than leaving it in a chat message.
 
 ---
 
+## ✅ 2026-12-02 — « Devenir transporteur » out of the dropdown, on its own in the bar (2.107.0)
+
+*« seperate or highlight different the become driver as a button on navbar no need to dropdown ».*
+
+`NAV_CARRIER_CTA` (`nav-groups.ts`) is no longer a line of `groupCarry`: the bar renders it after the three dropdowns as an **outlined** link with a truck icon, so « Inscription » stays the
+bar's one filled button; the burger menu prepends it to its « Carry » list, so a phone loses nothing. It is a plain link to `/carrier/application`, signed in or not — not the carrier flow's
+animated button. Checked in Chromium at 1280 and 1440 px, French (the longest label), light and dark: no overflow. Tests in `LandingNavbar.test.tsx` assert it is in the bar with every group
+closed, outlined, and appears once.
+
+---
+
+## ✅ 2026-12-02 — Three public pages a crawler could not tell apart or find (2.106.0)
+
+*« continue with the remaining SEO items ».*
+
+Spec: `docs/specs/seo_aeo_geo_spec.md` §2.1, §8.
+
+**Found by auditing production, not by reading code.** `/help` is public and server-rendered, and since 2.105.0 every page links it — but it is a client component, had no layout, and so served the
+home page's title and **no canonical**: indexable and indistinguishable from `/`. `/changelog` had a title and no canonical. `/auction-houses` had both and was in neither the sitemap nor `llms.txt`.
+
+**What changed.** `(main)/help/layout.tsx` carries title, description and canonical; the page prints `FAQPage` markup from the same five catalogue keys as its accordion (a test compares the two).
+`/changelog` names its canonical and a description. `PUBLIC_PAGES` gained `/auction-houses` and `/help`, which feeds the sitemap, and `llms.txt` lists both (the unit test already required every
+public page there). A device test now walks **every sitemap URL** and fails on a missing own-canonical or a title equal to the home page's — the rule, instead of the three instances.
+
+**Checked and found right:** apex, `http` and trailing-slash URLs 308 to `https://www.`; unknown paths 404 with `noindex`; `robots.txt` allows the public pages and names the sitemap.
+
+**Not built, and why.** The rest of `seo_aeo_geo_spec.md` §6–7 is not code: Search Console and Bing verification (paste the tokens as `GOOGLE_SITE_VERIFICATION` / `BING_SITE_VERIFICATION`, then
+submit the sitemap), backlinks, a Business Profile. Of the proposals, `AggregateRating` needs real reviews shown with consent (there are none to mark up), the re-engagement mail writes to real
+clients, measurement needs a provider and a line in the privacy page, and referral waits on pricing (`ROADMAP.md` §10) — each is the owner's call.
+
+**Verification.** Unit suites for SEO and the help page pass; the sitemap-walk device test passes on 6 of 7 projects against a local production build — the seventh, Firefox, fails to *launch*
+on this laptop (macOS sandbox), before any test code runs.
+
+---
+
 ## ✅ 2026-12-02 — Grouped site navigation and a footer that shows the blog (2.105.0)
 
 *« I couldn't find the blog page on footer, pls update footer and navbar everywhere to the latest updates » · « for website navbar, only several page don't put everything, grouping better and have dropdown, or maybe put more on the burger navbar ».*

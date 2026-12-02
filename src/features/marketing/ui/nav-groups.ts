@@ -22,9 +22,6 @@ export const NAV_GROUPS = [
   {
     key: "groupCarry",
     links: [
-      // The way in is the application page, signed in or not (a visitor is
-      // sent to sign in and back); « Transporteurs » is the home section.
-      { key: "becomeCarrier", href: "/carrier/application" },
       { key: "carriers", href: "/#carriers" },
       { key: "verification", href: "/verification" },
       { key: "carrierGuide", href: "/blog/devenir-transporteur-occasionnel" },
@@ -40,5 +37,14 @@ export const NAV_GROUPS = [
     ],
   },
 ] as const;
+
+/**
+ * « Devenir transporteur » stands apart from the groups (2.107.0, the owner:
+ * « separate or highlight different the become driver as a button on navbar
+ * no need to dropdown »): a highlighted link in the bar, the first line of the
+ * burger's « Carry » list. The way in is the application page, signed in or
+ * not (a visitor is sent to sign in and back).
+ */
+export const NAV_CARRIER_CTA = { key: "becomeCarrier", href: "/carrier/application" } as const;
 
 export type NavGroup = (typeof NAV_GROUPS)[number];

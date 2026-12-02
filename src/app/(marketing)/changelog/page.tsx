@@ -17,7 +17,12 @@ import { ChangelogShell } from "./ChangelogShell";
  */
 export const dynamic = "force-static";
 
-export const metadata: Metadata = { title: "Ce qui a changé" };
+export const metadata: Metadata = {
+  title: "Ce qui a changé",
+  description: "Les nouveautés d'EXPEDITOP, version après version : ce que les clients, les transporteurs et l'équipe ont reçu.",
+  // Its own canonical: the root layout sets none, so a page that did not would have none.
+  alternates: { canonical: "/changelog" },
+};
 
 export default function ChangelogPage() {
   return <ChangelogShell releases={changelogService.getReleases()} />;

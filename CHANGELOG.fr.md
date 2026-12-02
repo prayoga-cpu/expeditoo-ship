@@ -18,6 +18,21 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.107.0] - 2026-12-02 · ux
+
+« Devenir transporteur » a maintenant sa propre place dans la barre du haut.
+
+- **Un bouton « Devenir transporteur » mis en évidence** se trouve à côté des trois menus sur toutes les pages du site, au lieu d'être rangé dans le menu « Transporter » : il est visible sans rien ouvrir.
+- **Sur téléphone, c'est la première ligne de la liste « Transporter »** du menu, comme avant.
+
+## [2.106.0] - 2026-12-02 · fix
+
+Les moteurs de recherche voient maintenant la page d'aide, le journal des versions et la page des maisons de vente comme des pages à part entière.
+
+- **La page d'aide a son propre nom dans les résultats de recherche.** Elle portait le titre de la page d'accueil, si bien qu'un moteur de recherche pouvait la prendre pour une copie de l'accueil ; elle s'appelle maintenant « Aide et questions fréquentes », avec sa propre description.
+- **Les cinq questions de la page d'aide peuvent être citées par les moteurs de recherche et les assistants IA**, mot pour mot telles que la page les affiche.
+- **La page des maisons de vente et la page d'aide sont maintenant signalées aux moteurs de recherche**, aux côtés des autres pages publiques ; le journal des versions indique lui aussi sa propre adresse.
+
 ## [2.105.0] - 2026-12-02 · ux
 
 Les menus du site mènent maintenant à tout, blog compris, et la barre du haut n'est plus une rangée de liens en vrac.
