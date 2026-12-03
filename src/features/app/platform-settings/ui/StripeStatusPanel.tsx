@@ -155,7 +155,7 @@ export function StripeStatusPanel() {
 
   if (isError || !data) {
     return (
-      <Card className="p-5">
+      <Card className="p-3 sm:p-5">
         <CenteredEmptyState icon={CreditCard} title={t("loadFailed")} description={t("loadFailedHint")}>
           {refresh}
         </CenteredEmptyState>
@@ -164,7 +164,7 @@ export function StripeStatusPanel() {
   }
 
   return (
-    <Card className="gap-0 space-y-5 p-5">
+    <Card className="gap-0 space-y-5 p-3 sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-start gap-3">
           <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/15">

@@ -767,6 +767,21 @@ than leaving it in a chat message.
 
 ---
 
+## ✅ 2026-12-03 — Phone density follows Instagram: 16 px root, 12 px cards, slimmer bar, « Mes offres » in rows (2.108.0)
+
+*The owner, from three screenshots (Instagram, WhatsApp, « Mes offres »): « the font size sometimes too big, and the spacing, padding/margin too much … refer mainly to Instagram ».*
+
+Measured, not guessed: the type was already on WhatsApp's scale; what made the app feel big was **space per item** (≈ 310 px for one offer, against ≈ 69 px for a WhatsApp row) and a 26 px text inset. Standard written in `docs/specs/mobile_density_spec.md`, plan in `docs/plans/plan_mobile_density.md`.
+
+- **The 17 px root below `lg` is gone** (`globals.css`). It was the client's request of 19 November (#28 / #4, row 28 above); the owner now asks for the opposite, so it is reversed on purpose and `root-font-size.test.ts` was rewritten to pin « no root override ». The rem reserve override for the bottom bar went with it: the shells' `pb-[calc(88px…)]` is a real 88 px again. **Inputs stay `text-base` (16 px)**, the floor under which iOS zooms on focus — pinned.
+- **`Card` is `py-3 gap-3` / `px-3` on a phone and the old 24 px from `sm`**; 53 files swept so `<Card className="… p-4 sm:p-5">` reads `p-3 sm:p-5` and a bare `p-5`/`p-4` reads `p-3 sm:p-…`. Headings that were `text-2xl` are `text-xl sm:text-2xl` (auth pages untouched).
+- **`FloatingNav`**: items `min-h-12` (48 px, still above the 44 px floor), labels `text-[11px]`. The 88 px reserve was **kept** (the capsule plus its 12 px of air now leave ~16 px spare at the end of a scroll) so the pinned class names and every `bottom-[calc(88px…)]` user stay valid; shrinking it is a later, mechanical change.
+- **`MyOffers`** rebuilt: status · reference · price on one line, title (2 lines max), route, dates, slot, small buttons. Deliberately **not** a whole-card link: the card carries `CounterResponse` buttons, and a button in a link is not a button.
+
+**Not done / open.** (1) **No browser check yet** — gates are `tsc` clean, 5,131 unit tests, 0 lint errors, but jsdom cannot see a layout; look at 360 / 390 / 430 px, light and dark, on `dev` before launching. (2) `JobCard`, `MyRequestsPanel` and the job page got the Card padding only, not a row rebuild. (3) Row 28 above is superseded: the font is no longer larger on phones. (4) Edge-to-edge dividers instead of cards were not attempted (spec §6).
+
+---
+
 ## ✅ 2026-12-02 — « Devenir transporteur » out of the dropdown, on its own in the bar (2.107.0)
 
 *« seperate or highlight different the become driver as a button on navbar no need to dropdown ».*

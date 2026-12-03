@@ -27,7 +27,7 @@ export default function DriverHelpPage() {
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       <div className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight">{t("title")}</h1>
+        <h1 className="text-xl sm:text-3xl font-bold tracking-tight">{t("title")}</h1>
         <p className="text-muted-foreground">{t("subtitle")}</p>
       </div>
 
@@ -55,7 +55,7 @@ export default function DriverHelpPage() {
       </div>
 
       <div className="space-y-4">
-        <h2 className="text-2xl font-semibold tracking-tight">
+        <h2 className="text-xl sm:text-2xl font-semibold tracking-tight">
           {t("faq.title")}
         </h2>
         <Accordion type="single" collapsible className="w-full">

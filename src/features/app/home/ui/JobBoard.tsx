@@ -166,7 +166,7 @@ export function JobBoard({ origin }: { origin?: "direct" | "expedion" } = {}) {
       */}
       <div className="w-full space-y-4 p-0 sm:p-6 lg:max-w-2xl lg:shrink-0 lg:overflow-y-auto lg:pb-6">
       <header className="space-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
+        <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">{t("title")}</h1>
         <p className="text-sm text-muted-foreground">
           {isLoading
             ? t("loading")

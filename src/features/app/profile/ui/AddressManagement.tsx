@@ -100,7 +100,7 @@ export function AddressManagement() {
               <ArrowLeft className="w-5 h-5" />
             </Link>
           </Button>
-          <h1 className="text-3xl font-bold tracking-tight">{t("list.title")}</h1>
+          <h1 className="text-xl sm:text-3xl font-bold tracking-tight">{t("list.title")}</h1>
         </div>
         <Button className="rounded-full" asChild>
           <Link href="/profile/addresses/create">

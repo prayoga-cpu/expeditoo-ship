@@ -37,7 +37,7 @@ function NavSlot() {
     <span
       aria-hidden
       data-nav-slot=""
-      className="flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center gap-1.5 px-0.5 py-1"
+      className="flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-1 px-0.5 py-1"
     >
       <span className="h-5 w-5 rounded-md bg-muted motion-safe:animate-pulse" />
       <span className="h-2.5 w-10 max-w-[80%] rounded-full bg-muted motion-safe:animate-pulse" />
@@ -49,7 +49,7 @@ function NavSlot() {
  * The shared look of every phone navigation bar: a floating, rounded, frosted
  * capsule that hovers above the content, after the new iOS tab bar.
  *
- * Height budget: the capsule is ~70px (74px when a label takes two lines) plus
+ * Height budget: the capsule is ~60px (64px when a label takes two lines) plus
  * 12px of air plus the safe area, which stays inside the
  * `88px + env(safe-area-inset-bottom)` the shells already reserve under
  * `<main>`, so nothing needed to move. The outer `nav` ignores pointer events
@@ -57,7 +57,7 @@ function NavSlot() {
  *
  * Width budget (2.91.0 #4/#28): labels were 10px and still ended on « … » —
  * five items share the capsule, and on a 390px phone each had ~55px of text.
- * Labels are 12px now, so the capsule takes the room back from its own
+ * Labels are 11px now (2.108.0, Instagram-sized; 12px before), so the capsule takes the room back from its own
  * margins: 8px of gutter on a phone instead of 16px, 2px of item padding
  * instead of 4px — ~66px of text per item at 390px, ~60px at 360px. That fits
  * one word of about eight letters, which is why the bars carry their own
@@ -74,7 +74,7 @@ export const FLOATING_NAV_OUTER =
  * single word too long for the item breaks rather than disappearing. Below
  * 360px (the first iPhone SE) 12px no longer fits one word. */
 export const FLOATING_NAV_LABEL =
-  "line-clamp-2 w-full text-center text-xs leading-[1.15] tracking-tight break-words max-[359px]:text-[11px]";
+  "line-clamp-2 w-full text-center text-[11px] leading-[1.15] tracking-tight break-words";
 export const FLOATING_NAV_CAPSULE =
   "pointer-events-auto mx-auto max-w-lg rounded-[30px] border border-white/40 bg-background/60 p-1.5 shadow-[0_8px_32px_rgba(0,0,0,0.16)] backdrop-blur-2xl backdrop-saturate-150 dark:border-white/10 dark:bg-background/50";
 
@@ -106,7 +106,7 @@ export function FloatingNav({
             data-pending={pendingHref === item.href ? "" : undefined}
             onClick={(event) => onNavigate(event, item.href, item.active)}
             className={cn(
-              "relative flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-[24px] px-0.5 py-1 transition-[color,background-color,transform] duration-200",
+              "relative flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-[24px] px-0.5 py-1 transition-[color,background-color,transform] duration-200",
               NAV_PRESS,
               // `bg-nav-active` is a plain colour with its own alpha
               // (globals.css). `bg-foreground/[0.08]` compiled to a solid

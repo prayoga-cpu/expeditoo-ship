@@ -34,7 +34,7 @@ export function Deliveries({
 
   return (
     <div className="mx-auto flex h-full w-full max-w-3xl flex-col p-0 sm:p-6">
-      <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
+      <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">{t("title")}</h1>
 
       <Tabs
         value={activeTab}

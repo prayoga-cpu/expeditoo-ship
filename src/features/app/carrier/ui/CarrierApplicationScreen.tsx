@@ -44,7 +44,7 @@ export function CarrierApplicationScreen() {
   return (
     <div className="mx-auto w-full max-w-3xl space-y-6 p-0 sm:p-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
+        <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">{t("title")}</h1>
         <p className="mt-1 text-sm text-muted-foreground">{t("subtitle")}</p>
       </div>
 
@@ -114,7 +114,7 @@ function ApplicationSummary({ application }: { application: CarrierApplication }
   ];
 
   return (
-    <Card className="p-4 sm:p-6">
+    <Card className="p-3 sm:p-6">
       <dl className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
         {rows.map(([label, value]) => (
           <div key={label}>
@@ -156,7 +156,7 @@ function SubmitSection({ application }: { application: CarrierApplication }) {
   ];
 
   return (
-    <Card className="gap-0 space-y-4 p-4 sm:p-6">
+    <Card className="gap-0 space-y-4 p-3 sm:p-6">
       <div>
         {/* An in-house driver never bids, and is told what happens after the
             button: a person at Expeditop validates the file, then an email. */}

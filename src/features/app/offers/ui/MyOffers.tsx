@@ -79,9 +79,9 @@ export function MyOffers() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-3xl space-y-3 p-0 sm:p-6">
+    <div className="mx-auto w-full max-w-3xl space-y-2 p-0 sm:space-y-3 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
+        <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">{t("title")}</h1>
         <Button asChild variant="outline" size="sm">
           <Link href="/expedion">{t("browse")}</Link>
         </Button>
@@ -117,19 +117,18 @@ function OfferJob({ listing }: { listing: OfferListing }) {
 
   return (
     <div className="space-y-1">
-      <p className="font-medium break-words">{listing.title}</p>
-      <p className="flex items-start gap-1.5 text-sm">
-        <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden />
+      <p className="line-clamp-2 text-sm font-semibold break-words">{listing.title}</p>
+      <p className="flex items-start gap-1.5 text-xs text-muted-foreground">
+        <MapPin className="mt-0.5 size-3.5 shrink-0" aria-hidden />
         <span className="min-w-0 break-words">
           {town(listing.pickupCity, listing.pickupCountry, locale)} →{" "}
           {town(listing.dropoffCity, listing.dropoffCountry, locale)}
         </span>
       </p>
-      <p className="flex items-start gap-1.5 text-sm text-muted-foreground">
-        <CalendarClock className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
+      <p className="flex items-start gap-1.5 text-xs text-muted-foreground">
+        <CalendarClock className="mt-0.5 size-3.5 shrink-0" aria-hidden />
         <span className="min-w-0">
-          <span className="font-medium text-foreground">{t("jobDates")}</span>{" "}
-          {t("jobPickup", { dates: range(listing.pickupFrom, listing.pickupUntil) })}
+          {t("jobDates")} {t("jobPickup", { dates: range(listing.pickupFrom, listing.pickupUntil) })}
           {" · "}
           {t("jobDelivery", { dates: range(listing.dropoffFrom, listing.dropoffUntil) })}
         </span>
@@ -151,65 +150,66 @@ function OfferRow({ offer }: { offer: Offer }) {
   });
 
   return (
-    <Card className="p-4" data-testid="my-offer">
-      {/* Stacked below `sm`: with `flex-1` the text column's base width is 0, so
-          a wrapping row never moved the two buttons down and left ~36 px for
-          the title and route on a 360 px phone (2.101.0, B6). */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div className="min-w-0 flex-1 space-y-2">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <Badge className={STATUS_TONE[offer.status]}>{t(`status.${offer.status}`)}</Badge>
-            {offer.listing && <ListingReference reference={offer.listing.reference} />}
-          </div>
-          {offer.listing ? (
-            <OfferJob listing={offer.listing} />
-          ) : (
-            // The row outlived its job. The bid is still the driver's record,
-            // so it stays — and says why it names nothing.
-            <p className="text-sm text-muted-foreground">{t("jobUnavailable")}</p>
-          )}
-          <p className="font-mono text-lg font-semibold">{euros(offer.priceCents)}</p>
-          <p className="flex items-start gap-1.5 text-sm text-muted-foreground">
-            <Truck className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
-            <span className="min-w-0">
-              <span className="font-medium text-foreground">{t("yourSlot")}</span>{" "}
-              {t("slotPickup", { date: pickup })}
-              {/* Only the earliest is shown above, so a driver who proposed
-                  several needs telling the others were kept — otherwise the
-                  list reads as if the form dropped them. */}
-              {offer.slots.length > 1 &&
-                ` · ${tCard("otherSlots", { count: offer.slots.length - 1 })}`}
-            </span>
-          </p>
+    <Card className="gap-2 p-3 sm:gap-3 sm:p-4" data-testid="my-offer">
+      {/* One emphasis per row (mobile_density_spec.md §3): status, reference
+          and the price share the first line; the title is the only other bold
+          text. Buttons sit under the slot, small, in a row — never stacked
+          full-width, which is what made one bid fill a phone screen. */}
+      <div className="min-w-0 space-y-1.5">
+        <div className="flex items-center gap-x-2">
+          <Badge className={STATUS_TONE[offer.status]}>{t(`status.${offer.status}`)}</Badge>
+          {offer.listing && <ListingReference reference={offer.listing.reference} />}
+          <span className="ml-auto font-mono text-base font-semibold tabular-nums">
+            {euros(offer.priceCents)}
+          </span>
         </div>
+        {offer.listing ? (
+          <OfferJob listing={offer.listing} />
+        ) : (
+          // The row outlived its job. The bid is still the driver's record,
+          // so it stays — and says why it names nothing.
+          <p className="text-xs text-muted-foreground">{t("jobUnavailable")}</p>
+        )}
+        <p className="flex items-start gap-1.5 text-xs text-muted-foreground">
+          <Truck className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+          <span className="min-w-0">
+            {t("yourSlot")} {t("slotPickup", { date: pickup })}
+            {/* Only the earliest is shown above, so a driver who proposed
+                several needs telling the others were kept — otherwise the
+                list reads as if the form dropped them. */}
+            {offer.slots.length > 1 &&
+              ` · ${tCard("otherSlots", { count: offer.slots.length - 1 })}`}
+          </span>
+        </p>
+      </div>
 
-        <div className="flex flex-wrap gap-2">
-          {offer.status === "pending" || offer.status === "accepted" ? (
-            <Button variant="outline" asChild>
-              <Link href={`/listing/${offer.listingId}`}>{t("viewJob")}</Link>
-            </Button>
-          ) : (
-            // An expired, rejected or withdrawn bid's job may be gone, back in
-            // draft or awarded to someone else: the board is where to go on.
-            <Button variant="outline" asChild>
-              <Link href="/expedion">{t("findAnother")}</Link>
-            </Button>
-          )}
-          {offer.status === "pending" && (
-            <Button
-              variant="ghost"
-              disabled={withdraw.isPending}
-              onClick={() => withdraw.mutate(offer.id)}
-            >
-              {t("withdraw")}
-            </Button>
-          )}
-        </div>
+      <div className="flex flex-wrap gap-2">
+        {offer.status === "pending" || offer.status === "accepted" ? (
+          <Button variant="outline" size="sm" asChild>
+            <Link href={`/listing/${offer.listingId}`}>{t("viewJob")}</Link>
+          </Button>
+        ) : (
+          // An expired, rejected or withdrawn bid's job may be gone, back in
+          // draft or awarded to someone else: the board is where to go on.
+          <Button variant="outline" size="sm" asChild>
+            <Link href="/expedion">{t("findAnother")}</Link>
+          </Button>
+        )}
+        {offer.status === "pending" && (
+          <Button
+            variant="ghost"
+            size="sm"
+            disabled={withdraw.isPending}
+            onClick={() => withdraw.mutate(offer.id)}
+          >
+            {t("withdraw")}
+          </Button>
+        )}
       </div>
       {/* The counter-offer is answered where the driver lands, not only on
           /carrier/trips (2.101.0, B1). Nothing renders without a counter or a
           recommendation. */}
-      {offer.status === "pending" && <CounterResponse offer={offer} className="mt-3" />}
+      {offer.status === "pending" && <CounterResponse offer={offer} />}
     </Card>
   );
 }

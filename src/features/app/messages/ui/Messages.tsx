@@ -77,7 +77,7 @@ export function Messages({
       {/* Header */}
       <div className="pb-4 border-b border-border sticky top-0 bg-background/95 backdrop-blur">
         <div className="hidden md:flex items-center justify-between mb-4">
-          <h1 className="text-2xl md:text-3xl font-bold text-foreground">
+          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground">
             {t("title")}
           </h1>
         </div>

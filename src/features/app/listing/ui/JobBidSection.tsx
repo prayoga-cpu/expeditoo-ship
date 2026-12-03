@@ -167,7 +167,7 @@ function OfferAnchor({
 function OwnJobCard() {
   const t = useTranslations("listing.bid");
   return (
-    <Card className="flex items-start gap-3 p-4 sm:p-5">
+    <Card className="flex items-start gap-3 p-3 sm:p-5">
       <div className="rounded-full bg-muted p-2.5">
         <Info className="h-5 w-5 text-muted-foreground" />
       </div>
@@ -182,7 +182,7 @@ function OwnJobCard() {
 function InHouseCard() {
   const t = useTranslations("listing.bid");
   return (
-    <Card className="flex items-start gap-3 p-4 sm:p-5">
+    <Card className="flex items-start gap-3 p-3 sm:p-5">
       <div className="rounded-full bg-muted p-2.5">
         <Info className="h-5 w-5 text-muted-foreground" />
       </div>
@@ -213,7 +213,7 @@ function MyOfferCard({ offer }: { offer: Offer }) {
   const withdraw = useWithdrawOffer();
 
   return (
-    <Card className="flex flex-col gap-4 p-4 sm:p-5">
+    <Card className="flex flex-col gap-4 p-3 sm:p-5">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
           <div className="rounded-full bg-primary/10 p-2.5">

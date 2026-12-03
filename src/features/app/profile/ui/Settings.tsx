@@ -124,7 +124,7 @@ export function Settings() {
             <ArrowLeft className="w-5 h-5" />
           </Button>
         </Link>
-        <h1 className="text-2xl md:text-3xl font-bold text-foreground">
+        <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground">
           {t("title")}
         </h1>
       </div>

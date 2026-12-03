@@ -330,7 +330,7 @@ export function AddressForm({ addressId }: AddressFormProps) {
         <Button variant="ghost" size="icon" onClick={() => router.back()}>
           <ArrowLeft className="w-5 h-5" />
         </Button>
-        <h1 className="text-2xl font-bold">
+        <h1 className="text-xl sm:text-2xl font-bold">
           {isEditMode ? t("editAddress") : t("addAddress")}
         </h1>
       </div>

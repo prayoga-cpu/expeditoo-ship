@@ -82,13 +82,13 @@ export function RequestPostedScreen({ listingId, viewerId }: RequestPostedScreen
 
   return (
     <div className="mx-auto w-full max-w-2xl p-0 sm:p-6">
-      <Card className="p-6 sm:p-8">
+      <Card className="p-3 sm:p-8">
         <div className="flex flex-col items-center text-center">
           <CheckCircle2 className="h-12 w-12 text-primary" aria-hidden />
           <h1
             ref={heading}
             tabIndex={-1}
-            className="mt-4 text-2xl font-semibold tracking-tight outline-none"
+            className="mt-4 text-xl sm:text-2xl font-semibold tracking-tight outline-none"
           >
             {t(scheduled ? "scheduled.title" : "open.title")}
           </h1>

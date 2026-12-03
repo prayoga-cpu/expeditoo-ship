@@ -75,7 +75,7 @@ export function AdminSupportChats() {
             {/* Header */}
             <div className="flex items-center justify-between">
                 <div>
-                    <h2 className="text-2xl md:text-3xl font-bold tracking-tight flex items-center gap-2">
+                    <h2 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight flex items-center gap-2">
                         <Headset className="w-8 h-8 text-primary" />
                         {t("title")}
                     </h2>

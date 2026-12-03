@@ -75,7 +75,7 @@ export function CarrierMatchCard({
     });
 
   return (
-    <Card className="p-4 sm:p-5">
+    <Card className="p-3 sm:p-5">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex min-w-0 gap-3">
           <Avatar className="h-10 w-10 shrink-0">

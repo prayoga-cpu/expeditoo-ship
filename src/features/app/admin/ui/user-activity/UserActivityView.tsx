@@ -46,7 +46,7 @@ function Header({ summary, onBack }: { summary: ActivitySummaryView; onBack: () 
         {t("back")}
       </Button>
       <div>
-        <h1 className="text-2xl font-bold text-foreground md:text-3xl">{t("title")}</h1>
+        <h1 className="text-xl sm:text-2xl font-bold text-foreground md:text-3xl">{t("title")}</h1>
         <p className="break-words text-muted-foreground">
           {summary.user.name} · {summary.user.email}
         </p>

@@ -151,7 +151,7 @@ export function ExpedionDashboard() {
       />
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
         <div>
-          <h1 className="text-foreground flex items-center gap-2 text-2xl font-bold md:text-3xl">
+          <h1 className="text-foreground flex items-center gap-2 text-xl sm:text-2xl font-bold md:text-3xl">
             <Gavel className="text-primary h-8 w-8" />
             {t("title")}
           </h1>

@@ -32,7 +32,7 @@ export function MyRequestsScreen() {
 
   return (
     <div className="mx-auto w-full max-w-3xl space-y-4 p-0 sm:p-6">
-      <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
+      <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">{t("title")}</h1>
 
       <Tabs value={tab} onValueChange={select}>
         <TabsList className="w-full md:w-auto">

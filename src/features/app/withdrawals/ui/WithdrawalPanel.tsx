@@ -116,7 +116,7 @@ export function WithdrawalPanel() {
 
   return (
     <div className="space-y-6">
-      <Card className="p-5 sm:p-6">
+      <Card className="p-3 sm:p-6">
         <div className="flex flex-col gap-5">
           <div className="flex items-start gap-3">
             <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/15">

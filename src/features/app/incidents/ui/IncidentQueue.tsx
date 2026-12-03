@@ -41,7 +41,7 @@ export function IncidentQueue() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">
+        <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">
           {t("queue.title")}
         </h1>
         <p className="text-sm text-muted-foreground">{t("queue.subtitle")}</p>
@@ -89,7 +89,7 @@ function QueueRow({ incident }: { incident: QueuedIncident }) {
   const update = useUpdateIncident();
 
   return (
-    <Card className="gap-0 space-y-3 p-4">
+    <Card className="gap-0 space-y-3 p-3 sm:p-4">
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-medium">
           {t(`categories.${incident.category}`)}

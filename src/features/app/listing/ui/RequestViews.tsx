@@ -184,7 +184,7 @@ export function RequestTile({ job }: { job: Job }) {
 
   return (
     <Link href={`/listing/${job.id}`} className="group block h-full">
-      <Card className="flex h-full flex-col gap-2 p-4 transition-colors group-hover:border-primary/40">
+      <Card className="flex h-full flex-col gap-2 p-3 sm:p-4 transition-colors group-hover:border-primary/40">
         <div className="flex flex-wrap items-center gap-1.5">
           <StatusBadge job={job} />
           <UrgencyBadge job={job} />
@@ -228,7 +228,7 @@ export function RequestsDigest({
   const shown = jobs.slice(0, limit);
 
   return (
-    <Card className="gap-3 p-4 sm:p-5">
+    <Card className="gap-3 p-3 sm:p-5">
       <div className="flex items-center justify-between gap-2">
         <h2 className="font-semibold">
           {t("title", { count: jobs.length })}

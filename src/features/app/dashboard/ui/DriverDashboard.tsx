@@ -40,7 +40,7 @@ function StatTile({
 }) {
   return (
     <Link href={href} className="block">
-      <Card className="h-full p-4 transition-colors hover:bg-muted/50">
+      <Card className="h-full p-3 sm:p-4 transition-colors hover:bg-muted/50">
         <div className="flex items-start justify-between gap-2">
           <Icon className="h-5 w-5 text-primary" aria-hidden />
           <ArrowRight className="h-4 w-4 text-muted-foreground" aria-hidden />
@@ -60,7 +60,7 @@ function CurrentRunCard({ run }: { run: Shipment }) {
   const { from, to } = routeStops(run);
 
   return (
-    <Card className="p-5">
+    <Card className="p-3 sm:p-5">
       <div className="flex items-center gap-2">
         <Truck className="h-5 w-5 text-primary" aria-hidden />
         <h2 className="text-lg font-semibold">{t("currentRun.title")}</h2>
@@ -122,14 +122,14 @@ export function DriverDashboard() {
     <div className="mx-auto w-full max-w-3xl space-y-5 p-0 sm:p-6">
       <BackButton fallbackHref="/profile" className="-mb-2" />
       <header className="space-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
+        <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">{t("title")}</h1>
         <p className="text-base text-muted-foreground">{t("subtitle")}</p>
       </header>
 
       {loadFailed && <LoadErrorState variant="inline" onRetry={retry} />}
 
       {canSwitchToDriver && (
-        <Card className="flex flex-wrap items-center justify-between gap-3 border-success/30 bg-success/10 p-4">
+        <Card className="flex flex-wrap items-center justify-between gap-3 border-success/30 bg-success/10 p-3 sm:p-4">
           <p className="flex items-center gap-2 text-base font-medium">
             <Repeat className="h-4 w-4 shrink-0 text-success" aria-hidden />
             {t("switchToDriver.text")}
@@ -141,7 +141,7 @@ export function DriverDashboard() {
       )}
 
       {newJobCount > 0 && (
-        <Card className="flex flex-wrap items-center justify-between gap-3 p-4">
+        <Card className="flex flex-wrap items-center justify-between gap-3 p-3 sm:p-4">
           <p className="flex items-center gap-2 text-base font-medium">
             <Megaphone className="h-4 w-4 shrink-0 text-primary" aria-hidden />
             {t("newJobs.text", { count: newJobCount, capped: newJobsCapped ? "yes" : "no" })}
@@ -161,7 +161,7 @@ export function DriverDashboard() {
           to ship, and meets this invitation on a job page instead, when they
           want to deal (request_summary_spec.md §1). */}
       {showDriverInvite && (
-        <Card className="p-5">
+        <Card className="p-3 sm:p-5">
           <div className="flex items-center gap-2">
             <FileText className="h-5 w-5 text-primary" aria-hidden />
             <h2 className="text-lg font-semibold">{t("getStarted.title")}</h2>

@@ -51,7 +51,7 @@ export function CarrierTripsScreen() {
     <div className="flex h-full flex-col gap-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="mb-2 text-3xl font-bold text-foreground">{t("title")}</h1>
+          <h1 className="mb-2 text-xl font-bold text-foreground sm:text-3xl">{t("title")}</h1>
           <p className="text-muted-foreground">{t("pageSubtitle")}</p>
         </div>
         {/* « Mes paiements » from the deliveries screen (§N5 of the 29

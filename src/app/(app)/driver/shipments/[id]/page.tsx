@@ -92,7 +92,7 @@ export default function ShipmentDetailPage() {
             <ArrowLeft className="w-6 h-6" />
           </Button>
           <div>
-            <h1 className="text-2xl md:text-3xl font-bold text-foreground">
+            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground">
               {shipment.listing?.title || t("shipmentDetails")}
             </h1>
             {/* The job's « Réf. » is the number worth quoting — to support, or

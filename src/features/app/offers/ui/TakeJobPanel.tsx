@@ -49,7 +49,7 @@ export function TakeJobPanel({ job }: TakeJobPanelProps) {
   if (usable.length === 0) return null;
 
   return (
-    <Card className="border-primary/30 bg-primary/5 p-4 sm:p-5">
+    <Card className="border-primary/30 bg-primary/5 p-3 sm:p-5">
       <div className="flex flex-col gap-4">
         <div className="flex items-start gap-3">
           <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/15">
