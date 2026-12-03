@@ -81,7 +81,7 @@ export function PendingOfferCard({
 
   return (
     <Card>
-      <CardContent className="space-y-3 p-4">
+      <CardContent className="space-y-3 px-3 py-0 sm:p-4">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             <p className="font-semibold">{listing?.title ?? t("untitledJob")}</p>
@@ -94,7 +94,7 @@ export function PendingOfferCard({
 
           <div className="shrink-0 text-right">
             <p className="text-xs text-muted-foreground">{t("pending.yourPrice")}</p>
-            <p className="font-mono text-lg font-semibold">
+            <p className="font-mono text-base sm:text-lg font-semibold">
               {formatCurrency(offer.priceCents)}
             </p>
           </div>

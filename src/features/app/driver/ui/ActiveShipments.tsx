@@ -33,7 +33,7 @@ export function ActiveShipments() {
   return (
     <Card className="col-span-1 md:col-span-2">
       <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="text-lg font-medium flex items-center gap-2">
+        <CardTitle className="text-base sm:text-lg font-medium flex items-center gap-2">
           <Truck className="w-5 h-5 text-primary" />
           {t("title")}
         </CardTitle>

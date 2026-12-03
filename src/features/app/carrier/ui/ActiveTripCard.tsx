@@ -42,7 +42,7 @@ export function ActiveTripCard({ trip }: { trip: ActiveTrip }) {
   return (
     <Link href={`/deliveries/${trip.id}`} className="block">
       <Card className="transition-colors hover:border-primary/40">
-        <CardContent className="space-y-3 p-4">
+        <CardContent className="space-y-3 px-3 py-0 sm:p-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <ShipmentStatusBadge status={trip.status} />
             {pickupLabel && (
@@ -63,7 +63,7 @@ export function ActiveTripCard({ trip }: { trip: ActiveTrip }) {
             {priceCents !== undefined && (
               <div className="shrink-0 text-right">
                 <p className="text-xs text-muted-foreground">{t("active.agreedPrice")}</p>
-                <p className="font-mono text-lg font-semibold">
+                <p className="font-mono text-base sm:text-lg font-semibold">
                   {formatCurrency(priceCents)}
                 </p>
               </div>

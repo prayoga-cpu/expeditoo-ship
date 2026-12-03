@@ -18,6 +18,24 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.110.0] - 2026-12-03 · ux
+
+Vos trajets, la page d'une mission et le formulaire de demande sont plus courts sur un téléphone.
+
+- **Vos trajets prennent moins de place.** L'itinéraire d'un trajet tient sur une ligne, le véhicule et le poids sont sur une ligne plus petite, et « Modifier » et « Supprimer » sont des icônes. La carte est environ un tiers plus courte.
+- **La page d'une mission est plus serrée.** Les sections se suivent avec moins d'espace, et le trait sous chaque titre de section disparaît sur un téléphone.
+- **Le formulaire de demande est plus serré.** Les quatre étapes en haut sont plus petites et les champs sont plus proches les uns des autres. Rien ne change sur une tablette ou un ordinateur.
+- **Les cartes de vos courses, de vos offres et des demandes livrées perdent l'espace en trop au-dessus et en dessous du texte.**
+
+## [2.109.0] - 2026-12-03 · ux
+
+Les missions ouvertes, vos demandes, vos livraisons et vos trajets prennent désormais sur un téléphone la même place compacte que « Mes offres ».
+
+- **Les missions ouvertes tiennent plus nombreuses à l'écran.** La photo est plus petite, le titre et les chiffres descendent d'une taille, et le bouton « Faire une offre » se rapproche de la carte. La grande ville la plus proche sous chaque commune n'apparaît que sur tablette ou ordinateur.
+- **« Mes demandes » est plus court.** Les dates de retrait et de livraison sont côte à côte, les boutons se rapprochent du texte, et les cartes sont environ un quart moins hautes.
+- **La carte de recherche des missions ouvertes est plus serrée.** Ses libellés sont plus petits et « Rechercher » et « Effacer » partagent une même ligne.
+- **Les livraisons, les trajets, le tableau de bord, la page d'une mission et le profil suivent les mêmes tailles.** Titres, prix et sous-titres descendent d'un cran sur un téléphone ; rien ne change sur tablette ou ordinateur.
+
 ## [2.108.0] - 2026-12-03 · ux
 
 L'application se lit désormais à la taille d'Instagram sur un téléphone : texte plus petit, espacements resserrés, plus de contenu à chaque écran.

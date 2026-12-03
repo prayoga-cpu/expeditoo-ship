@@ -75,3 +75,22 @@ against ≈ 310.
 
 Edge-to-edge dividers instead of cards (a restyle of every list; decide after seeing this),
 desktop density, button heights, the landing page.
+
+## 7. Applied in 2.109.0
+
+Board `JobCard` and `RouteSearchBar`, « Mes demandes » (`JobRow`, `RequestSummary`,
+`RequestCompactRow`, `RequestTile`), `DeliveryCard`, `TripRouteCard` and the other list
+and detail screens follow §2: item titles `text-sm` (or `text-base sm:text-lg` where the
+title is a section heading or a price), unsized subtitles `text-sm sm:text-base`,
+`CardContent` `p-3`. The board keeps « Faire une offre » full-width on a phone, and hides
+the « near city » bearing below `sm`.
+
+## 8. Applied in 2.110.0
+
+`TripRouteCard` is one route line on a phone, with icon-only Edit / Delete (labels stay for
+screen readers); the card is ~230 px against ~368. A `CardContent` inside the `Card`
+primitive must not add vertical padding of its own on a phone: `Card` is already `py-3`, so
+it is `px-3 py-0 sm:p-…` (six carrier / request cards fixed; `Profile`, `PublicProfile`,
+`ConfirmMilestone`, `AdminSupportChats` still double it). `JobDetail` and `JobForm` use
+`space-y-3/4 sm:space-y-6`, the `Separator` under a job-page section title is hidden below
+`sm`, and the `Stepper` circles are 32 px below `sm`.

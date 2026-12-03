@@ -48,11 +48,11 @@ export function CarrierTripsScreen() {
   };
 
   return (
-    <div className="flex h-full flex-col gap-6">
+    <div className="flex h-full flex-col gap-4 sm:gap-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="mb-2 text-xl font-bold text-foreground sm:text-3xl">{t("title")}</h1>
-          <p className="text-muted-foreground">{t("pageSubtitle")}</p>
+          <p className="text-sm text-muted-foreground sm:text-base">{t("pageSubtitle")}</p>
         </div>
         {/* « Mes paiements » from the deliveries screen (§N5 of the 29
             October spec) — carriers only: a driver-only account is never

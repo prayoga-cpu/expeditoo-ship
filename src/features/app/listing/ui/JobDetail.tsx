@@ -232,7 +232,7 @@ function JobDetailsTab({
   const canEdit = isOwner && job.origin === "direct" && job.status === "open";
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-3 sm:space-y-6">
       <JobHeader job={job} />
       {unpublished && <DraftBanner job={job} />}
       {isOwner && !unpublished && (
@@ -413,7 +413,7 @@ function JobIdentityBar({ job }: { job: Job }) {
             ) : null}
           </div>
         </div>
-        <p className="shrink-0 pt-0.5 text-right font-mono text-lg font-semibold tabular-nums">
+        <p className="shrink-0 pt-0.5 text-right font-mono text-base sm:text-lg font-semibold tabular-nums">
           {euros(job.budgetCents)}
           <span className="block text-[11px] font-normal text-muted-foreground">
             {t("budgetLabel")}
@@ -430,12 +430,12 @@ function JobLoad({ job }: { job: Job }) {
 
   if (job.jobKind === "moving") {
     return (
-      <Card className="gap-0 space-y-4 p-3 sm:p-5">
+      <Card className="gap-0 space-y-3 p-3 sm:space-y-4 sm:p-5">
         <h2 className="flex items-center gap-2 font-semibold">
           <Truck className="h-4 w-4 text-muted-foreground" />
           {t("moving")}
         </h2>
-        <Separator />
+        <Separator className="hidden sm:block" />
         <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm sm:grid-cols-3">
           <Detail
             label={t("moveSize")}
@@ -458,12 +458,12 @@ function JobLoad({ job }: { job: Job }) {
   }
 
   return (
-    <Card className="gap-0 space-y-4 p-3 sm:p-5">
+    <Card className="gap-0 space-y-3 p-3 sm:space-y-4 sm:p-5">
       <h2 className="flex items-center gap-2 font-semibold">
         <Package className="h-4 w-4 text-muted-foreground" />
         {t("load")}
       </h2>
-      <Separator />
+      <Separator className="hidden sm:block" />
       {/* The requester's own photos come first and zoom; the illustration is
           only what stands in for a request that has none. */}
       {job.photos && job.photos.length > 0 ? (
@@ -536,7 +536,7 @@ function JobOffers({
   return (
     <section className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-semibold">
+        <h2 className="text-base sm:text-lg font-semibold">
           {t("offers")}{" "}
           <span className="font-mono text-muted-foreground">
             ({job.offersCount})
@@ -629,12 +629,12 @@ function JobRoute({ job, canEdit }: { job: Job; canEdit: boolean }) {
   const text = useEndpointText();
 
   return (
-    <Card className="gap-0 space-y-4 p-3 sm:p-5">
+    <Card className="gap-0 space-y-3 p-3 sm:space-y-4 sm:p-5">
       <h2 className="flex items-center gap-2 font-semibold">
         <MapPin className="h-4 w-4 text-muted-foreground" />
         {t("route")}
       </h2>
-      <Separator />
+      <Separator className="hidden sm:block" />
 
       {/* On a phone the two ends are cards side by side that scroll
           sideways, each almost a screen wide, rather than one long column
@@ -841,7 +841,7 @@ function AggregateOffers({
     <Card className="p-3 sm:p-5">
       <p className="text-sm text-muted-foreground">{t("bidCount", { count })}</p>
       {lowestPriceCents !== null && (
-        <p className="mt-1 font-mono text-lg">
+        <p className="mt-1 font-mono text-base sm:text-lg">
           {t("lowestFrom", { amount: euros(lowestPriceCents) })}
         </p>
       )}

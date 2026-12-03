@@ -79,7 +79,7 @@ export function AdminSupportChats() {
                         <Headset className="w-8 h-8 text-primary" />
                         {t("title")}
                     </h2>
-                    <p className="text-muted-foreground">
+                    <p className="text-sm text-muted-foreground sm:text-base">
                         {t("subtitle")}
                     </p>
                 </div>
@@ -115,7 +115,7 @@ export function AdminSupportChats() {
                         <Card className="min-h-[40vh]">
                             <CardContent className="flex flex-col items-center justify-center py-12 min-h-[40vh]">
                                 <MessageCircle className="w-12 h-12 text-muted-foreground mb-4" />
-                                <h3 className="text-lg font-semibold mb-2">
+                                <h3 className="text-base sm:text-lg font-semibold mb-2">
                                     {activeTab === "unread" ? t("empty.unreadTitle") : t("empty.allTitle")}
                                 </h3>
                                 <p className="text-sm text-muted-foreground">

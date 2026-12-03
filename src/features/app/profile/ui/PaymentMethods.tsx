@@ -68,7 +68,7 @@ export function PaymentMethods() {
         </Link>
         <div>
           <h1 className="text-xl sm:text-3xl font-bold tracking-tight">{t("title")}</h1>
-          <p className="text-muted-foreground mt-1">
+          <p className="text-sm text-muted-foreground mt-1 sm:text-base">
             {t("description")}
           </p>
         </div>

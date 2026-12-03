@@ -63,7 +63,7 @@ function CurrentRunCard({ run }: { run: Shipment }) {
     <Card className="p-3 sm:p-5">
       <div className="flex items-center gap-2">
         <Truck className="h-5 w-5 text-primary" aria-hidden />
-        <h2 className="text-lg font-semibold">{t("currentRun.title")}</h2>
+        <h2 className="text-base sm:text-lg font-semibold">{t("currentRun.title")}</h2>
       </div>
 
       <p className="mt-3 font-medium">
@@ -164,7 +164,7 @@ export function DriverDashboard() {
         <Card className="p-3 sm:p-5">
           <div className="flex items-center gap-2">
             <FileText className="h-5 w-5 text-primary" aria-hidden />
-            <h2 className="text-lg font-semibold">{t("getStarted.title")}</h2>
+            <h2 className="text-base sm:text-lg font-semibold">{t("getStarted.title")}</h2>
           </div>
           <p className="mt-2 text-base text-muted-foreground">
             {t("getStarted.description")}

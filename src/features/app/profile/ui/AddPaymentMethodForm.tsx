@@ -146,7 +146,7 @@ export function AddPaymentMethodForm() {
         </Link>
         <div>
           <h1 className="text-xl sm:text-3xl font-bold tracking-tight">{t("title")}</h1>
-          <p className="text-muted-foreground mt-1">{t("subtitle")}</p>
+          <p className="text-sm text-muted-foreground mt-1 sm:text-base">{t("subtitle")}</p>
         </div>
       </div>
 

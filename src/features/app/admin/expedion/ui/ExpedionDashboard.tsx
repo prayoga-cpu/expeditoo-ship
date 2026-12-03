@@ -155,7 +155,7 @@ export function ExpedionDashboard() {
             <Gavel className="text-primary h-8 w-8" />
             {t("title")}
           </h1>
-          <p className="text-muted-foreground">{t("subtitle")}</p>
+          <p className="text-sm text-muted-foreground sm:text-base">{t("subtitle")}</p>
         </div>
       </div>
 

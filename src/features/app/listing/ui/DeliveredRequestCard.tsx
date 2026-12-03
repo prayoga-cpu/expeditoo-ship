@@ -26,7 +26,7 @@ export function DeliveredRequestCard({ job, delivery }: DeliveredRequest) {
 
   return (
     <Card className="transition-colors hover:border-primary/40">
-      <CardContent className="space-y-3 p-4">
+      <CardContent className="space-y-3 px-3 py-0 sm:p-4">
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
             <Avatar className="h-9 w-9 shrink-0">
@@ -75,7 +75,7 @@ export function DeliveredRequestCard({ job, delivery }: DeliveredRequest) {
             )}
           </div>
 
-          <span className="shrink-0 font-mono text-lg font-semibold">
+          <span className="shrink-0 font-mono text-base sm:text-lg font-semibold">
             {formatCurrency(delivery.priceCents)}
           </span>
         </div>

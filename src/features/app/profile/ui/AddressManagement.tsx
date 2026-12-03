@@ -139,7 +139,7 @@ export function AddressManagement() {
             return (
               <section key={key} aria-labelledby={`drawer-${key}`} className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 id={`drawer-${key}`} className="text-lg font-semibold">
+                  <h2 id={`drawer-${key}`} className="text-base sm:text-lg font-semibold">
                     {t(`list.drawers.${key}`)}
                   </h2>
                   <Button variant="outline" size="sm" className="rounded-full" asChild>

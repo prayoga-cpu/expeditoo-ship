@@ -130,7 +130,7 @@ export function Profile() {
         {t("sections.identity")}
       </h2>
       <Card className="mb-8">
-        <CardContent className="p-6 md:p-8">
+        <CardContent className="p-4 md:p-8">
           <div className="flex flex-col md:flex-row gap-6 items-center md:items-center">
             <div className="relative">
               <Avatar className="w-24 h-24 md:w-32 md:h-32 border border-border">
@@ -193,7 +193,7 @@ export function Profile() {
                 {user.name || tCommon("unnamedUser")}
                 {user.isVerified && <VerifiedBadge size={24} />}
               </h1>
-              <p className="text-muted-foreground mb-2">{user.email}</p>
+              <p className="text-sm text-muted-foreground mb-2 sm:text-base">{user.email}</p>
               {userRoles?.includes("admin") && (
                 <Badge
                   variant="outline"

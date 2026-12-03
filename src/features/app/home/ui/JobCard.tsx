@@ -91,7 +91,7 @@ function JobThumbnail({
   const [failed, setFailed] = useState(false);
 
   return (
-    <div className="h-16 w-16 shrink-0 overflow-hidden rounded-md border border-border bg-muted sm:h-20 sm:w-20">
+    <div className="h-14 w-14 shrink-0 overflow-hidden rounded-md border border-border bg-muted sm:h-20 sm:w-20">
       {url && !failed ? (
         <img
           src={url}
@@ -159,7 +159,7 @@ export function JobCard({
   return (
     <Card
       className={cn(
-        "group p-4 transition-colors duration-200",
+        "group p-3 transition-colors duration-200 sm:p-4",
         "hover:border-primary/40 focus-within:border-primary",
         isHighlighted && "border-primary"
       )}
@@ -173,7 +173,7 @@ export function JobCard({
         2026-11-16).
       */}
       <Link href={`/listing/${job.id}`} className="block">
-        <div className="flex items-start gap-3 sm:gap-4">
+        <div className="flex items-start gap-2.5 sm:gap-4">
           <JobThumbnail
             url={leadPhotoUrl(job.photos)}
             title={job.title}
@@ -181,7 +181,7 @@ export function JobCard({
           />
 
           <div className="min-w-0 flex-1">
-            <h3 className="truncate text-base font-semibold">{job.title}</h3>
+            <h3 className="truncate text-sm font-semibold sm:text-base">{job.title}</h3>
 
             {/*
               Both ends, each on its own line and placed against a city the
@@ -189,7 +189,7 @@ export function JobCard({
               ~35,000 of them and "Riom" only means something as "12 km from
               Clermont-Ferrand".
             */}
-            <div className="mt-2 space-y-1.5">
+            <div className="mt-1 space-y-0.5 sm:mt-2 sm:space-y-1.5">
               <Endpoint
                 city={job.pickupCity}
                 country={text.country(job.pickupCountry)}
@@ -208,7 +208,7 @@ export function JobCard({
               />
             </div>
 
-            <dl className="text-muted-foreground mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm">
+            <dl className="text-muted-foreground mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:mt-2.5 sm:gap-x-4 sm:gap-y-1.5 sm:text-sm">
               <div className="flex items-center gap-1.5">
                 <CalendarClock className="h-3.5 w-3.5 shrink-0" />
                 <dd>{pickupWindow}</dd>
@@ -234,7 +234,7 @@ export function JobCard({
           </div>
 
           <div className="shrink-0 text-right">
-            <p className="font-mono text-lg font-semibold tabular-nums">
+            <p className="font-mono text-base font-semibold tabular-nums sm:text-lg">
               {euros(job.budgetCents)}
             </p>
             <p className="text-muted-foreground text-xs">{t("budget")}</p>
@@ -255,7 +255,7 @@ export function JobCard({
         the row.
       */}
       {(hasBadges || offerAction) && (
-        <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-2.5">
+        <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-2 sm:mt-3 sm:gap-y-2.5">
           <Link
             href={`/listing/${job.id}`}
             tabIndex={-1}
@@ -381,7 +381,7 @@ function Endpoint({
           )}
         </p>
         {bearing && (
-          <p className="text-muted-foreground truncate text-xs">
+          <p className="text-muted-foreground hidden truncate text-xs sm:block">
             {t("nearCity", { km: bearing.km, city: bearing.city })}
           </p>
         )}

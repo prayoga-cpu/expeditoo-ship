@@ -42,7 +42,7 @@ export function RequestActivityCard({
 
   return (
     <Card data-testid="request-activity">
-      <CardContent className="grid grid-cols-2 gap-4 p-4 sm:p-5">
+      <CardContent className="grid grid-cols-2 gap-4 p-3 sm:p-5">
         <div className="flex items-center gap-3">
           <Send className="h-5 w-5 shrink-0 text-primary" aria-hidden />
           <div>

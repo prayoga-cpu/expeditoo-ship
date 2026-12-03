@@ -113,15 +113,15 @@ export function RequestSummary({
   };
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-2 sm:space-y-3">
       {/* Title and route on one line, as the client asked; wraps only when the
           width runs out. */}
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <Title className={cn("min-w-0 font-medium wrap-break-word", titleClassName)}>
           {job.title}
         </Title>
-        <p className="flex min-w-0 items-center gap-1.5 text-sm text-muted-foreground">
-          <MapPin className="h-4 w-4 shrink-0" aria-hidden />
+        <p className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground sm:text-sm">
+          <MapPin className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden />
           <span className="wrap-break-word">
             {place(job.pickupCity, job.pickupCountry)} →{" "}
             {place(job.dropoffCity, job.dropoffCountry)}
@@ -129,7 +129,7 @@ export function RequestSummary({
         </p>
       </div>
 
-      <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
+      <dl className="grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs sm:gap-x-6 sm:gap-y-2 sm:text-sm">
         <SummaryItem icon={CalendarClock} label={t("pickup")}>
           {range(job.pickupFrom, job.pickupUntil)}
           <AvailabilityLine
@@ -173,11 +173,11 @@ function SummaryItem({
   return (
     <div className="flex min-w-0 items-start gap-2">
       <Icon
-        className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground"
+        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground sm:h-4 sm:w-4"
         aria-hidden
       />
       <div className="min-w-0">
-        <dt className="text-xs text-muted-foreground">{label}</dt>
+        <dt className="text-[11px] text-muted-foreground sm:text-xs">{label}</dt>
         <dd className="wrap-break-word">{children}</dd>
       </div>
     </div>

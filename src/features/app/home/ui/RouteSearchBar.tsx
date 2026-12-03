@@ -101,9 +101,9 @@ export function RouteSearchBar({
     <section
       aria-label={t("cardLabel")}
       data-testid="board-search-card"
-      className="bg-card text-card-foreground space-y-4 rounded-xl border p-4 shadow-sm sm:p-5"
+      className="bg-card text-card-foreground space-y-3 rounded-xl border p-3 shadow-sm sm:space-y-4 sm:p-5"
     >
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-2.5 sm:grid-cols-2 sm:gap-3">
         <DepartureField draft={draft} patch={patch} />
         <DestinationField draft={draft} patch={patch} />
         <SearchField label={t("dateLabel")} htmlFor="board-dates">
@@ -152,8 +152,10 @@ function SearchField({
   children: ReactNode;
 }) {
   return (
-    <div className="min-w-0 space-y-1.5">
-      <Label htmlFor={htmlFor}>{label}</Label>
+    <div className="min-w-0 space-y-1 sm:space-y-1.5">
+      <Label htmlFor={htmlFor} className="text-xs text-muted-foreground sm:text-sm sm:text-foreground">
+        {label}
+      </Label>
       {children}
     </div>
   );
@@ -202,13 +204,13 @@ function SearchActions({
   const t = useTranslations("jobBoard.route");
 
   return (
-    <div className="flex flex-col gap-2 sm:flex-row">
+    <div className="flex gap-2">
       <Button
         type="button"
         size="lg"
         onClick={onSubmit}
         data-testid="board-search-submit"
-        className="w-full sm:flex-1"
+        className="flex-1"
       >
         <Search className="h-4 w-4" />
         {t("submit")}

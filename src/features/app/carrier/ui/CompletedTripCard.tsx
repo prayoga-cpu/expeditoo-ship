@@ -32,7 +32,7 @@ export function CompletedTripCard({ trip }: { trip: CompletedTrip }) {
 
   return (
     <Card className="transition-colors hover:border-primary/40">
-      <CardContent className="space-y-3 p-4">
+      <CardContent className="space-y-3 px-3 py-0 sm:p-4">
         <div className="flex items-start justify-between gap-3">
           <Badge
             variant="outline"
@@ -63,7 +63,7 @@ export function CompletedTripCard({ trip }: { trip: CompletedTrip }) {
           </div>
 
           {amountCents !== undefined && (
-            <span className="shrink-0 font-mono text-lg font-semibold">
+            <span className="shrink-0 font-mono text-base sm:text-lg font-semibold">
               {formatCurrency(amountCents)}
             </span>
           )}

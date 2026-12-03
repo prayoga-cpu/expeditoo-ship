@@ -12,7 +12,7 @@ interface StepperProps {
 export function Stepper({ steps, currentStep, onStepClick }: StepperProps) {
   return (
     <div className="w-full">
-      <div className="flex items-center justify-between mb-4">
+      <div className="mb-3 flex items-center justify-between sm:mb-4">
         {steps.map((step, index) => (
           <div key={index} className="flex flex-col items-center flex-1">
             {/* Circle */}
@@ -20,7 +20,7 @@ export function Stepper({ steps, currentStep, onStepClick }: StepperProps) {
               onClick={() => onStepClick?.(index)}
               disabled={index > currentStep}
               className={cn(
-                "w-10 h-10 rounded-full flex items-center justify-center font-bold transition-all duration-200 ease-out mb-2",
+                "mb-1 flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold transition-all duration-200 ease-out sm:mb-2 sm:h-10 sm:w-10 sm:text-base",
                 index < currentStep
                   ? "bg-primary text-primary-foreground"
                   : index === currentStep
@@ -28,7 +28,7 @@ export function Stepper({ steps, currentStep, onStepClick }: StepperProps) {
                     : "bg-muted text-muted-foreground"
               )}
             >
-              {index < currentStep ? <Check className="w-6 h-6" /> : index + 1}
+              {index < currentStep ? <Check className="h-5 w-5 sm:h-6 sm:w-6" /> : index + 1}
             </button>
             {/* Label */}
             <span className="text-xs font-medium text-center text-muted-foreground max-w-[100px]">
@@ -39,7 +39,7 @@ export function Stepper({ steps, currentStep, onStepClick }: StepperProps) {
       </div>
 
       {/* Progress bar */}
-      <div className="h-1 bg-muted rounded-full overflow-hidden mb-6">
+      <div className="mb-4 h-1 overflow-hidden rounded-full bg-muted sm:mb-6">
         <div
           className="h-full bg-primary transition-all duration-300"
           style={{

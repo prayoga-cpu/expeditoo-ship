@@ -171,14 +171,14 @@ function EarningsSummaryCard({
 
   return (
     <Card>
-      <CardContent className="space-y-3 p-4">
+      <CardContent className="space-y-3 px-3 py-0 sm:p-4">
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {figures.map((figure) => (
             <div key={figure.key}>
               <p className="text-xs uppercase tracking-wide text-muted-foreground">
                 {t(`summary.${figure.key}`)}
               </p>
-              <p className="font-mono text-lg font-semibold">{figure.value}</p>
+              <p className="font-mono text-base sm:text-lg font-semibold">{figure.value}</p>
             </div>
           ))}
         </div>
