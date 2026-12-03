@@ -125,6 +125,25 @@ describe("weight", () => {
     expect(screen.queryByLabelText(/Poids exact/)).not.toBeInTheDocument();
   });
 
+  it("keeps the phone-only hint out of the fieldset's own children, so a tablet's spacing never moves", () => {
+    // `ChosenHint` is `sm:hidden`. As the fieldset's last child (the « Je ne
+    // sais pas » state has nothing after it) it would still make the card
+    // grid "not last" for `space-y`, putting 12 px under the cards from `sm`.
+    renderFields();
+
+    fireEvent.click(screen.getByRole("radio", { name: /ne sais pas/i }));
+
+    const grid = screen.getAllByRole("radiogroup")[0];
+    const fieldset = grid.closest("fieldset");
+    const hint = grid.parentElement?.querySelector("p.sm\\:hidden");
+    expect(hint).not.toBeNull();
+    expect(hint?.parentElement).not.toBe(fieldset);
+    expect(grid.parentElement?.contains(hint ?? null)).toBe(true);
+    // From `sm` the fieldset's last child is the wrapper holding the grid, as
+    // it was in 2.110.0 where the grid itself was last.
+    expect(fieldset?.lastElementChild).toBe(grid.parentElement);
+  });
+
   it("asks for the figure once the load is freight", () => {
     renderFields();
 

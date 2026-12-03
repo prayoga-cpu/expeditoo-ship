@@ -99,6 +99,20 @@ describe("RequestsMap", () => {
     expect(container("Demande b").style.zIndex).toBe("0");
   });
 
+  // 2.111.0 review R1-5: the chosen request keeps its colour as a bar on a
+  // phone's row (RowList reads `data-accent`).
+  it("marks the chosen request's row, and no other", () => {
+    renderMap([job("a"), job("b")]);
+    const rowOf = (title: string) =>
+      screen.getByRole("button", { name: new RegExp(`^${title}`) }).closest("li");
+    expect(rowOf("Demande a")).not.toHaveAttribute("data-accent");
+
+    fireEvent.click(screen.getByRole("button", { name: /^Demande a/ }));
+
+    expect(rowOf("Demande a")).toHaveAttribute("data-accent", "true");
+    expect(rowOf("Demande b")).not.toHaveAttribute("data-accent");
+  });
+
   it("counts the requests with no point to plot", () => {
     renderMap([job("a"), job("c", { pickupLat: null })]);
     expect(screen.getByText(/1 demande sans point sur la carte/)).toBeInTheDocument();

@@ -135,7 +135,11 @@ as edge-to-edge rows) appends its own part below. Measured in Chromium on the de
 ### 9.2 The request form (`/create`), shorter on a phone
 
 Nothing removed: every field, option, validation and stored value stays, and from `sm` the
-form is unchanged except the assistant card's gaps (§9.1). Below `sm`:
+form is unchanged except the assistant card's gaps, which are the `Card` fix of §9.1 (its own
+`gap-4` is honoured again: step 1 is 24 px shorter from `sm`). Review round 1 found one more
+difference and removed it: the weight's phone-only `ChosenHint` was the fieldset's last child
+in the « Je ne sais pas » state, and `space-y` counts a `display:none` last child, so from
+`sm` the card grid gained 12 px; the grid and its hint now share one wrapper (§9.7). Below `sm`:
 
 - **Request assistant**: one line — its title, truncated, and a chevron — until tapped. The
   header is a button named by the title (`aria-expanded`, `aria-controls`); the collapse is
@@ -172,25 +176,32 @@ form is unchanged except the assistant card's gaps (§9.1). Below `sm`:
   A draft saved from step 4 of each kind stores the same values as before (bracket ceiling,
   preset centimetres, budget).
 
-### 9.3 The bottom-bar reserve: the bar's real footprint plus 8 px
+### 9.3 The bottom-bar reserve: the bar's real footprint plus 8 px, at every width where the bar shows
 
-- The capsule is 62 px with one-line labels and **70 px when a label takes two lines** —
-  « Mes demandes » does at every phone width, so the requester's bar is 69.3 px and the
-  admin bar (two-line labels by design) 70; the carrier's and the driver's are 62. The fixed
-  88 px reserve was 6 px more than the carrier needed and 1.3 / 2 px short of the requester's
-  and the admin's bar plus an 8 px gap.
+- The bar is `lg:hidden`: it shows from 0 to 1,023 px, so the reserve follows it **on tablets
+  and landscape phones too** (owner's decision, 2026-12-04: a reserve that follows its bar at
+  every width where the bar shows is a fix, not a regression; the records name it).
+- The capsule is 48 px items + padding + 2 px border: **58 px on a phone** (padding 4 px,
+  `max-sm:p-1`), **62 px from `sm`** (padding 6 px as before) while every label fits on one
+  line, and 8 px more once one takes two (the admin bar's labels do by design: 66 / 70). The
+  requester's « Mes demandes » wrapped at every phone width (69 px); it is « Demandes » /
+  « Requests » on the bar since review round 1 and the full wording is the link's
+  `aria-label` (`FloatingNavItem.fullLabel`), so MOBILE-UI's « ≤ 60 px, one line » holds.
 - `FloatingNav` and `AdminBottomNav` measure their capsule (`useBottomBarHeight`,
   ResizeObserver) and write `--bottom-bar-height` on `<html>`; `globals.css` defines
   `--bottom-bar-reserve: calc(var(--bottom-bar-height) + 20px + env(safe-area-inset-bottom))`
-  — the capsule, its 12 px of air, an 8 px gap and the inset — with 62 px as the value before
+  — the capsule, its 12 px of air, an 8 px gap and the inset — with 58 px as the value before
   the bar has measured itself. The three shells pad `<main>` by it
   (`pb-[var(--bottom-bar-reserve)]`) and the impersonation banner stands on it. No `88px`
   is left in the app (the landing page's two are unrelated).
+- **Reserve measured against the fixed 88 px of 2.110.0**: phone 78 (carrier, driver,
+  requester: 10 less) and admin 86 (2 less); tablet 82 (6 less) and admin 90 (2 more). The
+  impersonation banner moves with them.
 - **Measured** at 360 / 390 / 430, light and dark, list scrolled to its end with the bar
-  shown: the last item clears the bar by 16 px on all four shells (14.5 / 22 / 22 / 14
-  before); the message composer by 32; the impersonation banner sits 8.7 px above the bar
-  (6.7 before); toasts come from the top on a phone. With a 20 px safe-area inset at 390 and
-  820 px the reserve grows by the inset and every case still clears.
+  shown (pass 1, with the 62 / 70 px bars): the last item clears the bar by 16 px on all four
+  shells; the message composer by 32; the impersonation banner sits 8 px above the bar;
+  toasts come from the top on a phone. With a 20 px safe-area inset the reserve grows by the
+  inset.
 
 ### 9.4 Test coverage required
 
@@ -348,3 +359,33 @@ form is unchanged except the assistant card's gaps (§9.1). Below `sm`:
   touched lists (`MyOffers`, `Notifications`, `MessageRow`, `Reviews`, `WithdrawalPanel`…)
   pass unchanged.
 - A Chromium pass at 360 / 390 / 430 (light and dark) and at 640 / 820 / 1280 against the base.
+
+### 9.7 Review round 1 (2026-12-04)
+
+- **What differs from `sm` up against 2.110.0 (production), complete list.** (1) The `Card`
+  fix of §9.1: 62 cards, including `/create` step 1's assistant card (24 px shorter), and the
+  identity cards and driver shipment headers at 640–767 px. (2) The bar reserve of §9.3 on
+  640–1,023 px and the impersonation banner standing on it. (3) The bar's visible label
+  « Demandes » / « Requests », one component shown up to 1,023 px. (4) The notification
+  dismiss button on a coarse pointer (`pointer-coarse:`): visible and 32 px on a touch screen
+  of any width, hover-revealed with a mouse as before. Nothing else may differ; anything else
+  found is a regression.
+- **« Je ne sais pas » no longer makes `/create` taller** (§9.2): `WeightBracketField` wraps the
+  card grid and `ChosenHint` in one `div`. Measured in Chromium at 640 / 820 / 1280: the
+  fieldset has the same height empty and unsure, the grid's `margin-block-end` is 0.
+- **`Card` primitive**: `gap-x-*` / `gap-y-*` are counted per axis (a caller that sized only
+  one leaves the other to the primitive: `sm:gap-y-6` / `sm:gap-x-6`), and the logical
+  `ps-*` / `pe-*` sides count as sized sides. No call site used either.
+- **The request assistant, folded while dictating, stops the recording** (`toggle` calls
+  `voice.stop()` when it folds a recording box); what was said still lands in the box.
+- **Bar label** (§9.3). **Notification dismiss**: `NotificationItem`'s button is
+  `opacity-0` with hover/focus reveal on a mouse; below `sm` and on `pointer-coarse` it is
+  `opacity-100`, `text-muted-foreground`, `size-8` with `-my-1.5 -mr-2` so the row keeps its
+  22 px header height (measured 32 × 32 px, row 22 px, light and dark at 390).
+- **Test coverage added**: `WhatStep` (hint outside the fieldset's own children, wrapper last),
+  `WhereStep` (kind-of-place / floor / lift cells of one grid), `card.test.tsx` (axes, logical
+  sides), `RequestAssistant` (fold stops a recording; fold with none running is a no-op),
+  `BottomNav` (short visible label, full `aria-label`, both languages),
+  `bottom-bar-safe-area` (58 px phone capsule, `p-1.5` from `sm`), `NotificationItem`,
+  `MessageRow` (one divider), and `data-accent` in `OfferCard`, `JobCard`,
+  `AddressManagement`, `RequestsMap`.

@@ -46,6 +46,16 @@ describe("Card", () => {
     expect(cardClasses("pb-2")).toEqual(expect.arrayContaining(["pb-2", "sm:pt-6"]));
   });
 
+  // 2.111.0 review R1-1/R1-3: each axis and each logical side is counted on
+  // its own, so a caller that sized one does not lose the other.
+  it("restores only the gap axis the caller did not size", () => {
+    expect(cardClasses("gap-x-4")).toEqual(expect.arrayContaining(["gap-x-4", "sm:gap-y-6"]));
+    expect(cardClasses("gap-x-4")).not.toContain("sm:gap-6");
+    expect(cardClasses("gap-y-1")).toEqual(expect.arrayContaining(["gap-y-1", "sm:gap-x-6"]));
+    expect(cardClasses("gap-x-4 gap-y-1").some((c) => c.startsWith("sm:gap"))).toBe(false);
+    expect(cardClasses("gap-2").some((c) => c.startsWith("sm:gap"))).toBe(false);
+  });
+
   it("does not count a utility that only applies at a breakpoint", () => {
     expect(cardClasses("md:p-8")).toEqual(expect.arrayContaining(["py-3", "sm:py-6", "md:p-8"]));
   });
@@ -73,6 +83,14 @@ describe.each([
   it("restores the other side when the caller sized only one", () => {
     expect(classes("pl-0")).toEqual(expect.arrayContaining(["pl-0", "sm:pr-6"]));
     expect(classes("pr-2")).toEqual(expect.arrayContaining(["pr-2", "sm:pl-6"]));
+  });
+
+  it("counts the logical sides: ps-4 is a start padding, not an unsized card", () => {
+    expect(classes("ps-4")).toEqual(expect.arrayContaining(["ps-4", "sm:pr-6"]));
+    expect(classes("ps-4")).not.toContain("sm:px-6");
+    expect(classes("pe-4")).toEqual(expect.arrayContaining(["pe-4", "sm:pl-6"]));
+    expect(classes("ps-4 pe-4")).not.toContain("sm:px-6");
+    expect(classes("ps-4 pe-4").some((c) => /^sm:p[lrxse]-/.test(c))).toBe(false);
   });
 });
 

@@ -10,11 +10,15 @@ function sizes(className: string | undefined, pattern: RegExp): boolean {
   return !!className && className.split(/\s+/).some((token) => pattern.test(token));
 }
 
-const GAP = /^gap(?:-[xy])?-/;
+// `gap-4` sets both axes, `gap-x-4` and `gap-y-4` one each; `ps-*` / `pe-*` are
+// the logical sides, which `px-*` does not replace in tailwind-merge.
+const GAP = /^gap-(?![xy]-)/;
+const GAP_X = /^gap-x-/;
+const GAP_Y = /^gap-y-/;
 const TOP = /^p[ty]?-/;
 const BOTTOM = /^p[by]?-/;
-const LEFT = /^p[lx]?-/;
-const RIGHT = /^p[rx]?-/;
+const LEFT = /^p[lxs]?-/;
+const RIGHT = /^p[rxe]?-/;
 
 /**
  * The phone gets 12px, `sm` and up the 24px the primitives always had
@@ -40,6 +44,16 @@ function fromSm(
   return undefined;
 }
 
+/**
+ * `sm:gap-6`, or the axis the caller did not size, or nothing. A card is a
+ * column, so the row gap is the one that shows: `gap-x-4` alone leaves it to
+ * the primitive.
+ */
+function gapFromSm(className: string | undefined): string | undefined {
+  if (sizes(className, GAP)) return undefined;
+  return fromSm(className, GAP_X, GAP_Y, "sm:gap-6", "sm:gap-x-6", "sm:gap-y-6");
+}
+
 /** `sm:px-6`, or the side the caller did not size, or nothing. */
 const sidePadding = (className: string | undefined) =>
   fromSm(className, LEFT, RIGHT, "sm:px-6", "sm:pl-6", "sm:pr-6");
@@ -50,7 +64,7 @@ function Card({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="card"
       className={cn(
         "bg-card text-card-foreground flex flex-col gap-3 rounded-xl border py-3 shadow-sm",
-        !sizes(className, GAP) && "sm:gap-6",
+        gapFromSm(className),
         fromSm(className, TOP, BOTTOM, "sm:py-6", "sm:pt-6", "sm:pb-6"),
         className,
       )}

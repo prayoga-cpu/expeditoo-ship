@@ -9,7 +9,7 @@ import { describe, expect, it } from "vitest";
  * measured height (`--bottom-bar-height`, written by `useBottomBarHeight`),
  * the 12px of air, an 8px gap and the inset — `--bottom-bar-reserve`. It was a
  * fixed 88px: 6px more than the carrier's bar needed, and short of the
- * requester's once « Mes demandes » takes two lines. jsdom has no
+ * requester's while « Mes demandes » took two lines (it is « Demandes » now). jsdom has no
  * `env(safe-area-inset-bottom)`, so this pins the classes rather than a layout.
  */
 
@@ -48,10 +48,19 @@ describe("bottom bars and the iOS safe area", () => {
 
   it("reserves the capsule, its 12px of air, an 8px gap and the inset", () => {
     const css = read("src/app/globals.css");
-    expect(css).toMatch(/--bottom-bar-height:\s*62px;/);
+    expect(css).toMatch(/--bottom-bar-height:\s*58px;/);
     expect(css).toContain(
       "--bottom-bar-reserve: calc(var(--bottom-bar-height) + 20px + env(safe-area-inset-bottom));"
     );
+  });
+
+  // MOBILE-UI.md: the bar is at most 60px tall on a phone (OWNER-2). The
+  // capsule is 48px items + 2 x 4px padding + 2px border = 58px; from `sm` its
+  // padding is the 6px it always had, so a tablet's bar does not change.
+  it("keeps the capsule at 58px on a phone and its 6px padding from sm", () => {
+    const source = read("src/components/layouts/FloatingNav.tsx");
+    expect(source).toMatch(/FLOATING_NAV_CAPSULE =\s*"[^"]*\bp-1\.5 max-sm:p-1\b/);
+    expect(source).toContain("min-h-12");
   });
 
   it.each(SHELLS)("%s pads its scroller by the reserve", (path) => {

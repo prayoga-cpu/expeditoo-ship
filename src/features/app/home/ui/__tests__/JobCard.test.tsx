@@ -332,3 +332,23 @@ describe("JobCard footer row", () => {
     expect(container.querySelectorAll("a")).toHaveLength(1);
   });
 });
+
+/**
+ * 2.111.0 review R1-5. The job under the pointer on the board's map keeps its
+ * colour on a phone as a bar on its row (RowList reads `data-accent`).
+ */
+describe("JobCard — data-accent", () => {
+  const cardOf = (container: HTMLElement) => container.querySelector("[data-slot=card]");
+
+  it("marks the highlighted job, and only that one", () => {
+    const { container, rerender } = render(<JobCard job={{ ...JOB, photos: [] }} isHighlighted />);
+    expect(cardOf(container)).toHaveAttribute("data-accent", "true");
+
+    rerender(
+      <NextIntlClientProvider locale="fr" messages={fr}>
+        <JobCard job={{ ...JOB, photos: [] }} />
+      </NextIntlClientProvider>
+    );
+    expect(cardOf(container)).not.toHaveAttribute("data-accent");
+  });
+});

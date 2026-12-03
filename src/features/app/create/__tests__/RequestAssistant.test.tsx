@@ -349,6 +349,58 @@ describe("RequestAssistant", () => {
     expect(screen.getAllByText(t.privacy)).toHaveLength(1);
   });
 
+  // OWNER-1, mobile_density_spec.md §9.7: folding hides « Arrêter », so it
+  // must end the recording rather than leave the microphone open unseen.
+  it("stops the recording when the box is folded, so no microphone runs behind a hidden button", async () => {
+    const stopRecorder = vi.fn();
+    class FakeRecorder {
+      state = "inactive";
+      mimeType = "audio/webm";
+      stream = { getTracks: () => [{ stop: vi.fn() }] };
+      ondataavailable: ((event: { data: Blob }) => void) | null = null;
+      onstop: (() => void) | null = null;
+      start() {
+        this.state = "recording";
+      }
+      stop() {
+        stopRecorder();
+        this.state = "inactive";
+        this.onstop?.();
+      }
+    }
+    vi.stubGlobal("MediaRecorder", FakeRecorder);
+    Object.defineProperty(navigator, "mediaDevices", {
+      configurable: true,
+      value: { getUserMedia: vi.fn().mockResolvedValue({}) },
+    });
+    try {
+      renderBox();
+      const toggle = await screen.findByRole("button", { name: t.title });
+      fireEvent.click(toggle);
+      fireEvent.click(await screen.findByRole("button", { name: t.record }));
+      expect(await screen.findByRole("button", { name: t.stopRecording })).toBeInTheDocument();
+
+      fireEvent.click(toggle);
+
+      expect(toggle).toHaveAttribute("aria-expanded", "false");
+      expect(stopRecorder).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.unstubAllGlobals();
+      Reflect.deleteProperty(navigator, "mediaDevices");
+    }
+  });
+
+  it("does not touch a recording when the box is opened, or folded with none running", async () => {
+    renderBox();
+    const toggle = await screen.findByRole("button", { name: t.title });
+
+    fireEvent.click(toggle);
+    fireEvent.click(toggle);
+
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(onError).not.toHaveBeenCalled();
+  });
+
   it("asks a question for every field that can be missing, in both languages", () => {
     for (const messages of [fr, en]) {
       expect(Object.keys(messages.create.assistant.ask).sort()).toEqual(

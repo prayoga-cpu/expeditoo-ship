@@ -11,13 +11,13 @@ export const BOTTOM_BAR_HEIGHT = "--bottom-bar-height";
  * gap and the safe area. The shells pad `<main>` by that reserve and the
  * impersonation banner stands on it (mobile_density_spec.md §9).
  *
- * Measured rather than written down, because the capsule is not one height: it
- * is 62px while every label fits on one line and 70px once one takes two —
- * « Mes demandes » does at every phone width, the carrier's bar never does,
- * and a translation can change which. The fixed 88px it replaces was 1.3px
- * short of the requester's bar plus its 8px gap, 2px short of the admin's, and
- * 6px more than the carrier's needed; a reserve sized to the tallest bar would
- * waste the difference on every other one.
+ * Measured rather than written down, because the capsule is not one height:
+ * it is 58px on a phone and 62px from `sm` (its padding is 4px, then 6px)
+ * while every label fits on one line, and 8px more once one takes two — the
+ * admin's do, and a translation can change which. A fixed 88px was 1.3px short
+ * of a bar that wrapped, and 6-10px more than the others needed. The reserve
+ * follows the bar at every width where the bar shows, up to `lg`: on a tablet
+ * it is the bar's own 62px plus 20, not the phone's.
  *
  * Hidden from `lg` (`display: none`), the capsule measures 0: the last height
  * is kept, and the shells reserve nothing there anyway (`lg:pb-0`).

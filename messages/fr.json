@@ -33,7 +33,7 @@
       "bar": {
         "home": "Accueil",
         "requestTransport": "Demander",
-        "myRequests": "Mes demandes",
+        "myRequests": "Demandes",
         "shipments": "Suivi",
         "messages": "Messages",
         "jobs": "Missions",

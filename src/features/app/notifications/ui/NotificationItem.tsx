@@ -50,6 +50,19 @@ const typeColors: Record<NotificationType, string> = {
   payment: "tone-success",
 };
 
+/**
+ * The dismiss button. On a mouse it appears with the row's hover or the
+ * keyboard's focus, as before. A phone or a tablet has no hover, so there it
+ * is always shown, muted, with a 32px target around its 16px cross (negative
+ * margins keep the row's height) — hidden until hover it was never reachable
+ * by touch (mobile_density_spec.md §9.7).
+ */
+export const DISMISS_CLASS = cn(
+  "p-1 -mr-1 opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 hover:text-destructive",
+  "max-sm:flex max-sm:size-8 max-sm:-my-1.5 max-sm:-mr-2 max-sm:items-center max-sm:justify-center max-sm:text-muted-foreground max-sm:opacity-100",
+  "pointer-coarse:flex pointer-coarse:size-8 pointer-coarse:-my-1.5 pointer-coarse:-mr-2 pointer-coarse:items-center pointer-coarse:justify-center pointer-coarse:text-muted-foreground pointer-coarse:opacity-100",
+);
+
 export function NotificationItem({
   id: _id,
   type,
@@ -133,7 +146,7 @@ export function NotificationItem({
                   onDismiss();
                 }}
                 aria-label={tItem("dismiss")}
-                className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity hover:text-destructive p-1 -mr-1"
+                className={DISMISS_CLASS}
               >
                 <X className="w-4 h-4" />
               </button>

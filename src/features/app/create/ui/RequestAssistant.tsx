@@ -80,6 +80,14 @@ export function RequestAssistant({ onApply }: RequestAssistantProps) {
   // or runs out of time leaves it there, ready to be sent again.
   const read = () => assistant.say(text, () => setText(""));
 
+  // Folding the box hides its Stop button, and a microphone left open behind
+  // a hidden control is the worst thing this box can do: folding ends the
+  // recording, and what was said still lands in the box (OWNER-1, §9.7).
+  const toggle = () => {
+    if (open && voice.state === "recording") voice.stop();
+    setOpen(!open);
+  };
+
   const fill = () => {
     if (!draft) return;
     onApply(draft);
@@ -135,7 +143,7 @@ export function RequestAssistant({ onApply }: RequestAssistantProps) {
           aria-labelledby={titleId}
           aria-expanded={open}
           aria-controls={bodyId}
-          onClick={() => setOpen((current) => !current)}
+          onClick={toggle}
           className="absolute inset-0 rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:hidden"
         />
         <p className={`text-sm text-muted-foreground ${folded}`}>{t("hint")}</p>

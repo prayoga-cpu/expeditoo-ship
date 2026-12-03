@@ -60,31 +60,41 @@ export function WeightBracketField({
         {t("weight")} <span aria-hidden="true" className="text-destructive">*</span>
       </legend>
 
-      <RadioGroup
-        value={bracket ?? ""}
-        onValueChange={(value) => {
-          onChosen?.();
-          setValue("weightBracket", value as WeightBracketId, {
-            shouldValidate: true,
-          });
-          // A figure typed for the bracket just left behind must not survive
-          // onto the new one — see the comment on `resolveWeightKg`.
-          setValue("exactWeightKg", undefined);
-        }}
-        className="grid grid-cols-3 gap-2 sm:gap-3"
-      >
-        {WEIGHT_BRACKET_IDS.map((id) => (
-          <OptionCard
-            key={id}
-            id={`weight-${id}`}
-            value={id}
-            selected={bracket === id}
-            label={t(`weightBrackets.${id}.label`)}
-            hint={t(`weightBrackets.${id}.example`)}
-          />
-        ))}
-      </RadioGroup>
-      {bracket && <ChosenHint>{t(`weightBrackets.${bracket}.example`)}</ChosenHint>}
+      {/* The grid and its phone-only hint share one wrapper: from `sm` the
+          hint is `display: none`, and as the fieldset's last child it would
+          still make the grid "not last" for `space-y`, adding 12 px under the
+          cards in the « Je ne sais pas » state (mobile_density_spec.md §9.2). */}
+      <div>
+        <RadioGroup
+          value={bracket ?? ""}
+          onValueChange={(value) => {
+            onChosen?.();
+            setValue("weightBracket", value as WeightBracketId, {
+              shouldValidate: true,
+            });
+            // A figure typed for the bracket just left behind must not survive
+            // onto the new one — see the comment on `resolveWeightKg`.
+            setValue("exactWeightKg", undefined);
+          }}
+          className="grid grid-cols-3 gap-2 sm:gap-3"
+        >
+          {WEIGHT_BRACKET_IDS.map((id) => (
+            <OptionCard
+              key={id}
+              id={`weight-${id}`}
+              value={id}
+              selected={bracket === id}
+              label={t(`weightBrackets.${id}.label`)}
+              hint={t(`weightBrackets.${id}.example`)}
+            />
+          ))}
+        </RadioGroup>
+        {bracket && (
+          <ChosenHint className="mt-2">
+            {t(`weightBrackets.${bracket}.example`)}
+          </ChosenHint>
+        )}
+      </div>
       <FieldError message={formState.errors.weightBracket?.message} />
 
       {bracket === HEAVY_BRACKET_ID && (
@@ -226,8 +236,14 @@ function WeightUnitSelect({
  * example, which is said once here instead of in every chip
  * (mobile_density_spec.md §9). From `sm` each card says its own.
  */
-export function ChosenHint({ children }: { children: ReactNode }) {
-  return <p className="text-xs text-muted-foreground sm:hidden">{children}</p>;
+export function ChosenHint({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return <p className={cn("text-xs text-muted-foreground sm:hidden", className)}>{children}</p>;
 }
 
 /**

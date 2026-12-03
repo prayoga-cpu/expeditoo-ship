@@ -136,6 +136,46 @@ describe("the floor box", () => {
   });
 });
 
+/**
+ * mobile_density_spec.md §9.2 (2.111.0 review, R1-5). On a phone the kind of
+ * place and the floor sit on one row, the lift on the next; from `sm` the kind
+ * of place takes a row and the floor and the lift share the next. That is one
+ * grid, `FloorFields` returning two cells of the caller's: the classes are what
+ * a unit test can pin (jsdom applies no CSS).
+ */
+describe("the kind of place, the floor and the lift share one grid", () => {
+  it("lays the cells out as a phone row, and as before from sm", () => {
+    render(<WherePage />, { wrapper });
+    act(() => api.form.setValue("pickup.locationType", "apartment"));
+    act(() => api.form.setValue("pickup.floor", 2));
+
+    const typeCell = document.getElementById("pickup-location-type")?.parentElement;
+    const floorCell = document.getElementById("pickup-floor")?.closest("div.min-w-0");
+    const liftCell = document.getElementById("pickup-lift-label")?.parentElement;
+    const grid = typeCell?.parentElement;
+
+    expect(grid).toHaveClass("grid", "grid-cols-2");
+    // The three are siblings: no grid of FloorFields' own to undo the row.
+    expect(floorCell?.parentElement).toBe(grid);
+    expect(liftCell?.parentElement).toBe(grid);
+    // Beside the floor on a phone; a row of its own from `sm`.
+    expect(typeCell).toHaveClass("min-w-0", "sm:col-span-2");
+    expect(typeCell).not.toHaveClass("col-span-2");
+    // The lift takes the next row on a phone, and half of the next from `sm`.
+    expect(liftCell).toHaveClass("col-span-2", "sm:col-span-1");
+  });
+
+  it("gives a place without floors the whole row", () => {
+    render(<WherePage />, { wrapper });
+    act(() => api.form.setValue("pickup.locationType", "warehouse"));
+
+    const typeCell = document.getElementById("pickup-location-type")?.parentElement;
+
+    expect(typeCell).toHaveClass("col-span-2");
+    expect(document.getElementById("pickup-floor")).toBeNull();
+  });
+});
+
 // The box keeps its own text, filled when it mounts — and every real way a
 // floor reaches it is a mount: a resumed draft, « Retour » to « Où » (the
 // step unmounts on every change).
