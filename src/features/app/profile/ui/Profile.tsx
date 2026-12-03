@@ -189,7 +189,7 @@ export function Profile() {
               </Dialog>
             </div>
             <div className="flex-1 text-center md:text-left">
-              <h1 className="text-2xl md:text-3xl font-bold text-foreground flex items-center justify-center md:justify-start gap-2">
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground flex items-center justify-center md:justify-start gap-2">
                 {user.name || tCommon("unnamedUser")}
                 {user.isVerified && <VerifiedBadge size={24} />}
               </h1>

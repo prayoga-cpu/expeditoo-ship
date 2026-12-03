@@ -28,7 +28,7 @@ export default function DriverDashboardPage() {
       <BackButton fallbackHref="/profile" />
       {/* Header */}
       <div>
-        <h1 className="text-2xl md:text-3xl font-bold text-foreground flex items-center gap-2">
+        <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground flex items-center gap-2">
           <Truck className="w-8 h-8 text-primary" />
           {t("title")}
         </h1>

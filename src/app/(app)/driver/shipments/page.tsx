@@ -9,7 +9,7 @@ export default function DriverShipmentsPage() {
   return (
     <div className="flex flex-col h-full gap-6">
       <div>
-        <h1 className="text-3xl font-bold text-foreground mb-2">
+        <h1 className="text-xl sm:text-3xl font-bold text-foreground mb-2">
           {t("title")}
         </h1>
         <p className="text-muted-foreground">{t("subtitle")}</p>

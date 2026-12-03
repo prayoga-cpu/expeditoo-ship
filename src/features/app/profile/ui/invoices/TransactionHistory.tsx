@@ -43,7 +43,7 @@ export function TransactionHistory() {
     return (
         <div className="space-y-4">
             <BackButton fallbackHref="/profile" />
-            <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
+            <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">{t("title")}</h1>
 
             {askedForCarrier && rolesLoading ? (
                 // A carrier's link waits for the roles rather than flashing

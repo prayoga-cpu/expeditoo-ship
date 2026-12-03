@@ -43,11 +43,11 @@ export function PlatformSettingsPanel() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
+        <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">{t("title")}</h1>
         <p className="mt-1 text-sm text-muted-foreground">{t("subtitle")}</p>
       </div>
 
-      <Card className="p-5">
+      <Card className="p-3 sm:p-5">
         <Label htmlFor="feePercent">{t("feeLabel")}</Label>
         <div className="relative mt-1 max-w-[160px]">
           <Input

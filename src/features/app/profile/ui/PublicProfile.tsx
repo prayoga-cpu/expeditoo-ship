@@ -157,7 +157,7 @@ export function PublicProfile({
   if (!user) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4">
-        <h1 className="text-2xl font-bold">{t("notFound")}</h1>
+        <h1 className="text-xl sm:text-2xl font-bold">{t("notFound")}</h1>
         <p className="text-muted-foreground">{t("notFoundDesc")}</p>
         <Button
           variant="outline"
@@ -194,7 +194,7 @@ export function PublicProfile({
               </Avatar>
             </div>
             <div className="flex-1 text-center md:text-left">
-              <h1 className="text-2xl md:text-3xl font-bold text-foreground flex items-center justify-center md:justify-start gap-2">
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground flex items-center justify-center md:justify-start gap-2">
                 {user.name}
                 {user.isVerified && <VerifiedBadge size={24} />}
               </h1>

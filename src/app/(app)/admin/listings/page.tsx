@@ -78,7 +78,7 @@ function ListingsPageContent() {
     <div className="w-full space-y-6">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl md:text-3xl font-bold text-foreground flex items-center gap-2">
+          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground flex items-center gap-2">
             <Package className="w-8 h-8 text-primary" />
             {t("title")}
           </h1>

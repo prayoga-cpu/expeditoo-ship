@@ -14,6 +14,16 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.108.0] - 2026-12-03 · ux
+
+The app now reads at the size of Instagram on a phone: smaller text, tighter spacing, more on each screen.
+
+- **Text is smaller and closer to what you see in Instagram.** Titles, descriptions and dates are one size down on a phone; the text you type in a form stays the same size, so the page does not zoom when you tap a field.
+- **Cards take less room on a phone.** The padding and the gaps between lines are about half what they were, so you see two or three jobs, offers or requests where you used to see one.
+- **« My offers » is rewritten as short blocks.** The status, the reference and the price share the first line; the job, its route and its dates follow, then your slot and a small button. One offer is about half as tall.
+- **Page titles are smaller on a phone**, on every driver, requester and admin screen. Nothing changes on a tablet or a computer.
+- **The bottom bar is slimmer**, with 11-pixel labels, so it covers less of the page.
+
 ## [2.107.0] - 2026-12-02 · ux
 
 « Become a carrier » now stands on its own in the top bar.

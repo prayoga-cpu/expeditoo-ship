@@ -74,7 +74,7 @@ export function DeliveryDetail({
           <div className="flex flex-wrap items-center gap-2">
             <ShipmentStatusBadge status={delivery.status} />
           </div>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-balance">
+          <h1 className="mt-2 text-xl sm:text-2xl font-semibold tracking-tight text-balance">
             {delivery.title}
           </h1>
           {delivery.reference !== null && (
@@ -115,7 +115,7 @@ export function DeliveryDetail({
         isContacting={isContacting}
       />
 
-      <Card className="gap-0 space-y-4 p-4 sm:p-5">
+      <Card className="gap-0 space-y-4 p-3 sm:p-5">
         <h2 className="font-semibold">{t("details.tracking")}</h2>
         <Separator />
         <Timeline steps={delivery.timeline} />
@@ -155,7 +155,7 @@ function ClientAttestationCard({ delivery }: { delivery: DeliveryDetailView }) {
   if (delivery.role !== "shipper" || milestones.length === 0) return null;
 
   return (
-    <Card className="gap-0 space-y-4 p-4 sm:p-5">
+    <Card className="gap-0 space-y-4 p-3 sm:p-5">
       <div className="space-y-1">
         <h2 className="flex items-center gap-2 font-semibold">
           <BadgeCheck className="h-4 w-4 text-muted-foreground" />
@@ -241,7 +241,7 @@ function ShipmentPhotosCard({ shipmentId }: { shipmentId: string }) {
   const { pickup, delivery, isError, refetch } = useShipmentPhotos(shipmentId);
 
   return (
-    <Card className="gap-0 space-y-4 p-4 sm:p-5">
+    <Card className="gap-0 space-y-4 p-3 sm:p-5">
       <h2 className="flex items-center gap-2 font-semibold">
         <Camera className="h-4 w-4 text-muted-foreground" />
         {t("sectionTitle")}
@@ -275,7 +275,7 @@ function RouteCard({ delivery }: { delivery: DeliveryDetailView }) {
   const t = useTranslations("deliveries.details");
 
   return (
-    <Card className="gap-0 space-y-4 p-4 sm:p-5">
+    <Card className="gap-0 space-y-4 p-3 sm:p-5">
       <h2 className="flex items-center gap-2 font-semibold">
         <MapPin className="h-4 w-4 text-muted-foreground" />
         {t("route")}
@@ -338,7 +338,7 @@ function CounterpartCard({
   const isShipperView = delivery.role === "shipper";
 
   return (
-    <Card className="gap-0 space-y-4 p-4 sm:p-5">
+    <Card className="gap-0 space-y-4 p-3 sm:p-5">
       <h2 className="font-semibold">
         {isShipperView ? t("details.carrier") : t("details.shipper")}
       </h2>

@@ -67,7 +67,7 @@ export function Notifications({
             <Bell className="w-5 h-5 text-primary" />
           </div>
           <div>
-            <h1 className="text-2xl md:text-3xl font-bold text-foreground">
+            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground">
               {t("title")}
             </h1>
             {unreadCount > 0 && (

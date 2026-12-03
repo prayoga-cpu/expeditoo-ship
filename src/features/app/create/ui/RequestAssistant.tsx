@@ -76,7 +76,7 @@ export function RequestAssistant({ onApply }: RequestAssistantProps) {
 
   if (applied) {
     return (
-      <Card className="flex flex-wrap items-center justify-between gap-3 border-primary/30 bg-primary/5 p-4">
+      <Card className="flex flex-wrap items-center justify-between gap-3 border-primary/30 bg-primary/5 p-3 sm:p-4">
         <p className="flex items-start gap-2 text-sm">
           <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
           <span>
@@ -92,7 +92,7 @@ export function RequestAssistant({ onApply }: RequestAssistantProps) {
   }
 
   return (
-    <Card className="gap-4 border-primary/30 bg-primary/5 p-4 sm:p-5">
+    <Card className="gap-4 border-primary/30 bg-primary/5 p-3 sm:p-5">
       <div className="space-y-1">
         <h2 className="flex items-start gap-2 font-semibold">
           <MessageSquareText className="mt-1 size-4 shrink-0 text-primary" aria-hidden="true" />

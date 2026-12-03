@@ -42,21 +42,22 @@ describe("FloatingNav", () => {
   });
 
   // 2.91.0 #4/#28: 10px labels that still ended on « … ».
-  it("writes its labels at 12px and wraps them instead of cutting them", () => {
+  it("writes its labels at 11px and wraps them instead of cutting them", () => {
     render(<FloatingNav items={items} />);
 
     const label = screen.getByText("Messages");
     const classes = label.className.split(" ");
-    expect(classes).toContain("text-xs");
+    expect(classes).toContain("text-[11px]");
     expect(classes).toContain("line-clamp-2");
     expect(classes).not.toContain("truncate");
     expect(label.className).not.toContain("text-[10px]");
+    expect(label.className).not.toContain("text-xs");
   });
 
   it("keeps a 44px touch target", () => {
     render(<FloatingNav items={items} />);
-    // min-h-14 is 56px; each item also takes a fifth of the capsule's width.
-    expect(screen.getByRole("link", { name: /Home/ }).className).toContain("min-h-14");
+    // min-h-12 is 48px; each item also takes a fifth of the capsule's width.
+    expect(screen.getByRole("link", { name: /Home/ }).className).toContain("min-h-12");
   });
 
   // 2.91.0 #29: on iOS Safari 15.4–16.1 the active item was a near-black pill
@@ -83,7 +84,7 @@ describe("FloatingNav while the session settles", () => {
     expect(screen.getAllByRole("link")).toHaveLength(2);
     const slot = container.querySelector("[data-nav-slot]");
     expect(slot).toHaveAttribute("aria-hidden", "true");
-    expect(slot?.className).toContain("min-h-14");
+    expect(slot?.className).toContain("min-h-12");
     expect(slot?.className).toContain("flex-1");
   });
 

@@ -149,7 +149,7 @@ function JobRow({ job }: { job: Job }) {
   // The card is a link to the request; its actions sit below it, outside the
   // link (draft_requests_spec.md §1, no_dead_ends_spec.md §2–3).
   return (
-    <Card className="group p-4 transition-colors hover:border-primary/40 sm:p-5">
+    <Card className="group p-3 sm:p-4 transition-colors hover:border-primary/40 sm:p-5">
       <Link href={`/listing/${job.id}`} className="block cursor-pointer">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 flex-1">

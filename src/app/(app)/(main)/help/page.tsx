@@ -60,7 +60,7 @@ export default function HelpPage() {
             </Button>
           </Link>
 
-          <h1 className="text-3xl font-bold tracking-tight">{t("title")}</h1>
+          <h1 className="text-xl sm:text-3xl font-bold tracking-tight">{t("title")}</h1>
         </div>
         <p className="text-muted-foreground">
           {t("subtitle")}
@@ -96,7 +96,7 @@ export default function HelpPage() {
       </div>
 
       <div className="space-y-4">
-        <h2 className="text-2xl font-semibold tracking-tight">
+        <h2 className="text-xl sm:text-2xl font-semibold tracking-tight">
           {t("faq.title")}
         </h2>
         <Accordion type="single" collapsible className="w-full">

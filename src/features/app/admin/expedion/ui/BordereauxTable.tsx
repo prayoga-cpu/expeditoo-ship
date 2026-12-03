@@ -47,14 +47,14 @@ export function BordereauxTable() {
   return (
     <div className="w-full space-y-6">
       <div>
-        <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-foreground md:text-3xl">
+        <h1 className="flex items-center gap-2 text-xl sm:text-2xl font-bold tracking-tight text-foreground md:text-3xl">
           <FileSpreadsheet className="h-8 w-8 text-primary" />
           {t("title")}
         </h1>
         <p className="text-muted-foreground">{t("subtitle")}</p>
       </div>
 
-      <Card className="p-4">
+      <Card className="p-3 sm:p-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />

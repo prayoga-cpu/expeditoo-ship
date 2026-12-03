@@ -23,7 +23,7 @@ export default function AdminPaymentsPage() {
     return (
         <div className="flex-1 w-full flex flex-col space-y-6">
             <div>
-                <h1 className="text-2xl md:text-3xl font-bold text-foreground flex items-center gap-2">
+                <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground flex items-center gap-2">
                     <DollarSign className="w-8 h-8 text-primary" />
                     {t("title")}
                 </h1>

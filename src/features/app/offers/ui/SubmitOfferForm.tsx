@@ -124,7 +124,7 @@ export function SubmitOfferForm({ job }: SubmitOfferFormProps) {
   const canSubmit = missing === null && !submitOffer.isPending;
 
   return (
-    <Card className="gap-0 space-y-5 p-4 sm:p-6">
+    <Card className="gap-0 space-y-5 p-3 sm:p-6">
       <div>
         <h2 className="font-semibold">{t("title")}</h2>
         <p className="text-sm text-muted-foreground">

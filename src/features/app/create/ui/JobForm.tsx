@@ -101,7 +101,7 @@ export function JobForm(props: JobFormApi) {
   return (
     <div className="mx-auto w-full max-w-2xl space-y-6 p-0 sm:p-6 xl:max-w-3xl 2xl:max-w-4xl">
       <header className="space-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight">
+        <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">
           {t(isResuming ? "resume.title" : isMoving ? "moving.pageTitle" : "title")}
         </h1>
         <p className="text-sm text-muted-foreground">
@@ -120,7 +120,7 @@ export function JobForm(props: JobFormApi) {
         <RequestAssistant onApply={applyAssistant} />
       )}
 
-      <Card className="p-4 sm:p-6">
+      <Card className="p-3 sm:p-6">
         {currentStep === 0 && (
           <WhatStep
             // Remounted when the assistant fills the form (`applyAssistant`).

@@ -13,7 +13,7 @@ import type { DeliverySummaryView } from "../types";
 export function DeliveryCard({ delivery }: { delivery: DeliverySummaryView }) {
   return (
     <Link href={`/deliveries/${delivery.id}`} className="block">
-      <Card className="group cursor-pointer p-4 transition-colors hover:border-primary/40 sm:p-5">
+      <Card className="group cursor-pointer p-3 sm:p-4 transition-colors hover:border-primary/40 sm:p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
             <h3 className="truncate text-lg font-semibold text-foreground group-hover:text-primary">

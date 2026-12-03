@@ -143,7 +143,7 @@ export function RoutePlanner() {
 
   return (
     <div className="space-y-4">
-      <Card className="gap-0 space-y-4 p-4 sm:p-5">
+      <Card className="gap-0 space-y-4 p-3 sm:p-5">
         <div className="flex items-center gap-2">
           <CityField
             id="plan-from"
@@ -306,7 +306,7 @@ export function RoutePlanner() {
       {plan.data && (
         <div className="space-y-3">
           <div className="grid gap-3 sm:grid-cols-2">
-            <Card className="gap-1 p-4">
+            <Card className="gap-1 p-3 sm:p-4">
               <p className="text-sm text-muted-foreground">{t("withMotorway")}</p>
               <p className="font-mono text-xl font-semibold tabular-nums">
                 {durationLabel(plan.data.withMotorway.durationMinutes)}
@@ -315,7 +315,7 @@ export function RoutePlanner() {
                 {t("km", { km: plan.data.withMotorway.distanceKm })}
               </p>
             </Card>
-            <Card className="gap-1 p-4">
+            <Card className="gap-1 p-3 sm:p-4">
               <p className="text-sm text-muted-foreground">{t("withoutMotorway")}</p>
               <p className="font-mono text-xl font-semibold tabular-nums">
                 {durationLabel(plan.data.withoutMotorway.durationMinutes)}

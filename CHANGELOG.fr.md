@@ -18,6 +18,16 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.108.0] - 2026-12-03 · ux
+
+L'application se lit désormais à la taille d'Instagram sur un téléphone : texte plus petit, espacements resserrés, plus de contenu à chaque écran.
+
+- **Le texte est plus petit et plus proche de ce que vous voyez dans Instagram.** Les titres, les descriptions et les dates descendent d'une taille sur un téléphone ; le texte que vous saisissez dans un formulaire garde sa taille, pour que la page ne zoome pas quand vous touchez un champ.
+- **Les cartes prennent moins de place sur un téléphone.** Les marges intérieures et les espaces entre les lignes sont environ moitié moins grands : vous voyez deux ou trois transports, offres ou demandes là où vous n'en voyiez qu'un.
+- **« Mes offres » est réécrit en blocs courts.** Le statut, la référence et le prix partagent la première ligne ; le transport, son trajet et ses dates suivent, puis votre créneau et un petit bouton. Une offre est environ deux fois moins haute.
+- **Les titres de page sont plus petits sur un téléphone**, sur tous les écrans chauffeur, demandeur et administrateur. Rien ne change sur une tablette ou un ordinateur.
+- **La barre du bas est plus fine**, avec des libellés de 11 pixels, pour recouvrir moins la page.
+
 ## [2.107.0] - 2026-12-02 · ux
 
 « Devenir transporteur » a maintenant sa propre place dans la barre du haut.

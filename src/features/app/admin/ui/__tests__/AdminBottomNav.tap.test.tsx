@@ -22,10 +22,10 @@ const renderBar = () =>
   );
 
 describe("AdminBottomNav, 2.92.0", () => {
-  it("writes its labels at 12px on two lines, like FloatingNav, not 10px", () => {
+  it("writes its labels at 11px on two lines, like FloatingNav, not 10px", () => {
     renderBar();
     const label = screen.getByText("Users");
-    expect(label.className).toContain("text-xs");
+    expect(label.className).toContain("text-[11px]");
     expect(label.className).toContain("line-clamp-2");
     expect(label.className).not.toContain("text-[10px]");
     expect(label.className).not.toContain("whitespace-nowrap");

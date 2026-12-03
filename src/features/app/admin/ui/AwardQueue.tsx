@@ -91,7 +91,7 @@ export function AwardQueue() {
   return (
     <div className="space-y-6">
       <header className="space-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
+        <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">{t("title")}</h1>
         <p className="text-sm text-muted-foreground">{t("intro")}</p>
       </header>
 
@@ -142,7 +142,7 @@ function QueueCard({ job }: { job: Job }) {
 
   return (
     <Link href={`/listing/${job.id}`} className="block">
-      <Card className="gap-1.5 p-4 transition-colors hover:bg-muted/50">
+      <Card className="gap-1.5 p-3 sm:p-4 transition-colors hover:bg-muted/50">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="min-w-0">
             <p className="flex flex-wrap items-center gap-2 font-medium">
