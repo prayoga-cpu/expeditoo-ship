@@ -81,7 +81,7 @@ export function PendingOfferCard({
 
   return (
     <Card>
-      <CardContent className="space-y-3 p-4">
+      <CardContent className="space-y-3 px-3 py-0 sm:p-4">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             <p className="font-semibold">{listing?.title ?? t("untitledJob")}</p>

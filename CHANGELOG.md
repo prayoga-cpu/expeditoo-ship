@@ -14,6 +14,15 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.110.0] - 2026-12-03 · ux
+
+Your trips, the job page and the request form are shorter on a phone.
+
+- **Your trips take less room.** A trip is one line for its route, the vehicle and the weight sit on a smaller line, and « Edit » and « Delete » are icons. The card is about a third shorter.
+- **The job page is tighter.** The sections follow each other with less space, and the line under each section title is gone on a phone.
+- **The request form is tighter.** The four steps at the top are smaller and the fields are closer together. Nothing changes on a tablet or a computer.
+- **Cards for your runs, offers and delivered requests lose the extra space above and below the text.**
+
 ## [2.109.0] - 2026-12-03 · ux
 
 The open jobs, your requests, your deliveries and your trips now take the same compact room on a phone as « My offers ».

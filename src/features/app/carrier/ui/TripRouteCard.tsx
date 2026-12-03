@@ -48,7 +48,7 @@ export function TripRouteCard({
 
   return (
     <Card className={route.isActive ? undefined : "opacity-60"}>
-      <CardContent className="space-y-3 p-3 md:space-y-4 md:p-5">
+      <CardContent className="space-y-3 px-3 py-0 sm:p-3 md:space-y-4 md:p-5">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1 space-y-1">
             <div className="flex flex-wrap items-center gap-2">
@@ -74,7 +74,7 @@ export function TripRouteCard({
                 </Badge>
               )}
             </div>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-xs text-muted-foreground sm:text-sm">
               {t("radiusLabel", { km: route.radiusKm })}
             </p>
           </div>
@@ -86,14 +86,18 @@ export function TripRouteCard({
           />
         </div>
 
-        <div className="space-y-1.5 text-sm">
+        <div className="space-y-1.5 text-sm sm:space-y-1.5">
           <div className="flex items-start gap-2">
             <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
-            <span className="truncate">
+            <span className="min-w-0 truncate sm:hidden">
+              {route.originCity} ({route.originPostalCode}) → {route.destinationCity} (
+              {route.destinationPostalCode})
+            </span>
+            <span className="hidden truncate sm:inline">
               {route.originCity} ({route.originPostalCode})
             </span>
           </div>
-          <div className="flex items-start gap-2">
+          <div className="hidden items-start gap-2 sm:flex">
             <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
             <span className="truncate">
               {route.destinationCity} ({route.destinationPostalCode})
@@ -108,7 +112,7 @@ export function TripRouteCard({
         )}
 
         {(route.vehicle || route.capacityKg !== null) && (
-          <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground sm:text-sm">
             {route.vehicle && (
               <span className="flex items-center gap-1.5">
                 <Truck className="h-4 w-4" />
@@ -121,7 +125,7 @@ export function TripRouteCard({
           </div>
         )}
 
-        <div className="flex flex-wrap gap-2 pt-1">
+        <div className="flex flex-wrap gap-2 sm:pt-1">
           <Button asChild size="sm" className="flex-1 md:flex-none">
             <Link href={routeMatchHref(route)}>
               <Search className="h-4 w-4" />
@@ -130,7 +134,7 @@ export function TripRouteCard({
           </Button>
           <Button size="sm" variant="outline" onClick={() => onEdit(route)}>
             <Pencil className="h-4 w-4" />
-            {t("edit")}
+            <span className="sr-only sm:not-sr-only">{t("edit")}</span>
           </Button>
           <Button
             size="sm"
@@ -139,7 +143,7 @@ export function TripRouteCard({
             onClick={() => onDelete(route)}
           >
             <Trash2 className="h-4 w-4" />
-            {t("delete")}
+            <span className="sr-only sm:not-sr-only">{t("delete")}</span>
           </Button>
         </div>
       </CardContent>

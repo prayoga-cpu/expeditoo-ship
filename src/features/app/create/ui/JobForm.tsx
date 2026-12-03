@@ -99,7 +99,7 @@ export function JobForm(props: JobFormApi) {
   const isMoving = form.watch("jobKind") === "moving";
 
   return (
-    <div className="mx-auto w-full max-w-2xl space-y-6 p-0 sm:p-6 xl:max-w-3xl 2xl:max-w-4xl">
+    <div className="mx-auto w-full max-w-2xl space-y-4 p-0 sm:space-y-6 sm:p-6 xl:max-w-3xl 2xl:max-w-4xl">
       <header className="space-y-1">
         <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">
           {t(isResuming ? "resume.title" : isMoving ? "moving.pageTitle" : "title")}
@@ -224,7 +224,7 @@ function WhatStep({
 
   if (kind === "moving") {
     return (
-      <div className="space-y-5">
+      <div className="space-y-4 sm:space-y-5">
         <JobKindLink kind={kind} onChange={onKindChange} />
         <MovingFields form={form} photos={photos} onPhotosChange={onPhotosChange} />
       </div>
@@ -232,7 +232,7 @@ function WhatStep({
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4 sm:space-y-5">
       <JobKindLink kind={kind} onChange={onKindChange} />
       <ItemField form={form} choices={cargoChoices} />
 
@@ -329,7 +329,7 @@ function WhereStep({
   }, [savedAddresses, onAddressesLoaded]);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 sm:space-y-8">
       <EndpointFields
         form={form}
         side="pickup"
@@ -638,7 +638,7 @@ function WhenStep({
   const errors = form.formState.errors;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4 sm:space-y-5">
       <SnappedTimesNotice times={snappedTimes} />
       <TimingField
         timing={timing}
@@ -708,7 +708,7 @@ function BudgetStep({
   const { register, formState } = form;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4 sm:space-y-5">
       {/* « Estimation du prix » first, as the client's reference has it: the
           figure the budget below is most often typed from (spec §4). */}
       <EstimateCard form={form} />

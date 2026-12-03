@@ -767,6 +767,21 @@ than leaving it in a chat message.
 
 ---
 
+## ✅ 2026-12-03 — Trip card, job page and request form on the phone standard (2.110.0)
+
+*The owner: « finish up the not done on this project ».* Closes the « Not done » of 2.109.0 below, except the edge-to-edge dividers (spec §6, still declined). `docs/specs/mobile_density_spec.md` §8.
+
+- **`TripRouteCard`**: origin → destination is one line on a phone (two rows from `sm`), vehicle and capacity `text-xs`, Edit / Delete are icon buttons with an `sr-only` label (visible from `sm`). The card was ~368 px; it is now ~230 px.
+- **Double vertical padding removed.** `Card` already pads `py-3`, so a `CardContent className="p-4"` inside it put 28 px above the first line. `TripRouteCard`, `ActiveTripCard`, `CompletedTripCard`, `CompletedTripsPanel`, `PendingOfferCard` and `DeliveredRequestCard` are `px-3 py-0 sm:p-4` (`TripRouteCard` keeps `md:p-5`). **`Profile`, `PublicProfile`, `ConfirmMilestone` and `AdminSupportChats` still have the pattern** — forms and chat rows, left for a later pass.
+- **`JobDetail`**: page gap `space-y-3 sm:space-y-6`, section cards `space-y-3 sm:space-y-4`, the `Separator` under a section title is `hidden sm:block`.
+- **Request form**: `Stepper` circles 32 px (40 from `sm`) with smaller gaps, `JobForm` page gap `space-y-4 sm:space-y-6`, step bodies `space-y-4 sm:space-y-5` / `space-y-6 sm:space-y-8`.
+- Measured in Chromium at 390 px, light and dark, on the demo seed: no horizontal scroll on trips, job page (as driver and as requester) or `/create`; job page 1,423 → 1,321 px (driver view), 1,175 → 1,073 px (requester view); `/create` step 1 3,398 → 3,318 px; trips 1,445 → 1,349 px with four cards. The six off-screen elements on the job page are the intentional swipe panel for the two ends.
+- The auto-hide of the bars was already built (`use-scroll-chrome.tsx`) and was re-checked at 390 px: hides after 64 px down, returns on a 30 px scroll up, shown at the top.
+
+**Not done.** The create form is still ~3,300 px on its first step (the assistant box plus every field); shortening it means removing or deferring fields, a product call. Edge-to-edge dividers were not attempted.
+
+---
+
 ## ✅ 2026-12-03 — Compact rows on the board, requests, deliveries and trips; the rest of the phone sizes (2.109.0)
 
 *The owner: « rebuild the job board and requests lists as compact rows, and the rest hasn't done yet ».* Follows 2.108.0 and `docs/specs/mobile_density_spec.md` (§7 added).

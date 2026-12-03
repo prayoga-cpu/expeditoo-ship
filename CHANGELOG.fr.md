@@ -18,6 +18,15 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.110.0] - 2026-12-03 · ux
+
+Vos trajets, la page d'une mission et le formulaire de demande sont plus courts sur un téléphone.
+
+- **Vos trajets prennent moins de place.** L'itinéraire d'un trajet tient sur une ligne, le véhicule et le poids sont sur une ligne plus petite, et « Modifier » et « Supprimer » sont des icônes. La carte est environ un tiers plus courte.
+- **La page d'une mission est plus serrée.** Les sections se suivent avec moins d'espace, et le trait sous chaque titre de section disparaît sur un téléphone.
+- **Le formulaire de demande est plus serré.** Les quatre étapes en haut sont plus petites et les champs sont plus proches les uns des autres. Rien ne change sur une tablette ou un ordinateur.
+- **Les cartes de vos courses, de vos offres et des demandes livrées perdent l'espace en trop au-dessus et en dessous du texte.**
+
 ## [2.109.0] - 2026-12-03 · ux
 
 Les missions ouvertes, vos demandes, vos livraisons et vos trajets prennent désormais sur un téléphone la même place compacte que « Mes offres ».
