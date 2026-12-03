@@ -178,7 +178,7 @@ function EarningsSummaryCard({
               <p className="text-xs uppercase tracking-wide text-muted-foreground">
                 {t(`summary.${figure.key}`)}
               </p>
-              <p className="font-mono text-lg font-semibold">{figure.value}</p>
+              <p className="font-mono text-base sm:text-lg font-semibold">{figure.value}</p>
             </div>
           ))}
         </div>

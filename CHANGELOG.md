@@ -14,6 +14,15 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.109.0] - 2026-12-03 · ux
+
+The open jobs, your requests, your deliveries and your trips now take the same compact room on a phone as « My offers ».
+
+- **Open jobs fit more on the screen.** The photo is smaller, the title and the figures are one size down, and the « Make an offer » button sits closer to the card. The nearest big city under each town is shown on a tablet or a computer only.
+- **« My requests » is shorter.** Pickup and delivery dates now sit side by side, the buttons are closer to the text, and the cards are about a quarter shorter.
+- **The search card on the open jobs page is tighter.** Its labels are smaller and « Search » and « Clear » share one line.
+- **Deliveries, trips, the dashboard, the job page and the profile follow the same sizes.** Titles, prices and subtitles are a step smaller on a phone, and nothing changes on a tablet or a computer.
+
 ## [2.108.0] - 2026-12-03 · ux
 
 The app now reads at the size of Instagram on a phone: smaller text, tighter spacing, more on each screen.

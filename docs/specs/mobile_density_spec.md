@@ -75,3 +75,12 @@ against ≈ 310.
 
 Edge-to-edge dividers instead of cards (a restyle of every list; decide after seeing this),
 desktop density, button heights, the landing page.
+
+## 7. Applied in 2.109.0
+
+Board `JobCard` and `RouteSearchBar`, « Mes demandes » (`JobRow`, `RequestSummary`,
+`RequestCompactRow`, `RequestTile`), `DeliveryCard`, `TripRouteCard` and the other list
+and detail screens follow §2: item titles `text-sm` (or `text-base sm:text-lg` where the
+title is a section heading or a price), unsized subtitles `text-sm sm:text-base`,
+`CardContent` `p-3`. The board keeps « Faire une offre » full-width on a phone, and hides
+the « near city » bearing below `sm`.

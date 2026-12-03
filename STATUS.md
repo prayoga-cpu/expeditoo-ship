@@ -767,6 +767,20 @@ than leaving it in a chat message.
 
 ---
 
+## ✅ 2026-12-03 — Compact rows on the board, requests, deliveries and trips; the rest of the phone sizes (2.109.0)
+
+*The owner: « rebuild the job board and requests lists as compact rows, and the rest hasn't done yet ».* Follows 2.108.0 and `docs/specs/mobile_density_spec.md` (§7 added).
+
+- **`JobCard`** (board): thumbnail 56 px (80 from `sm`), title `text-sm`, figures `text-xs`, price `text-base`, padding `p-3`. The « near » bearing line is `hidden sm:block` — an information trade for phones. « Faire une offre » stays full-width on a phone: the client asked in November (2026-11-16) for the bid to be visible, and a test pins it.
+- **`RouteSearchBar`**: card `p-3`, labels `text-xs`, « Rechercher » and « Effacer » on one row.
+- **Requests**: `JobRow` (detailed view) is `gap-2 p-3`, the four summary facts are a two-column grid at `text-xs` (`RequestSummary`), the compact row and tile read `text-sm`. The default view stays `detailed`; a stored choice wins. Measured at 390 px: 298–354 px per request against ~410 before.
+- **Deliveries, trips, dashboard, job page, profile**: item titles and prices `text-base sm:text-lg` (17 sites), unsized subtitles `text-sm sm:text-base`, `CardContent` paddings `p-3`, trip card toggle stays beside its title, six headings that were still `text-3xl`.
+- Checked in Chromium at 390 px, light and dark, on the demo seed: no horizontal overflow on any of the eight screens. Board card 194–236 px, offer 194 px, delivery 152 px.
+
+**Not done.** A trip card is still ~368 px (its day chips, plate and two buttons are separate rows); the job page and the create form got sizes, not a re-layout; no edge-to-edge dividers.
+
+---
+
 ## ✅ 2026-12-03 — Phone density follows Instagram: 16 px root, 12 px cards, slimmer bar, « Mes offres » in rows (2.108.0)
 
 *The owner, from three screenshots (Instagram, WhatsApp, « Mes offres »): « the font size sometimes too big, and the spacing, padding/margin too much … refer mainly to Instagram ».*

@@ -138,7 +138,7 @@ export function Reviews({ userId }: { userId?: string }) {
           reviews.map((review) => <ReviewCard key={review.id} {...review} />)
         ) : (
           <div className="text-center py-12">
-            <p className="text-muted-foreground">
+            <p className="text-sm text-muted-foreground sm:text-base">
               {t("empty")}
             </p>
           </div>

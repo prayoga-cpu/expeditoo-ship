@@ -183,7 +183,7 @@ export function PublicProfile({
 
       {/* Profile Header */}
       <Card className="mb-8">
-        <CardContent className="p-6 md:p-8">
+        <CardContent className="p-4 md:p-8">
           <div className="flex flex-col md:flex-row gap-6 items-center md:items-center">
             <div className="relative">
               <Avatar className="w-24 h-24 md:w-32 md:h-32 border border-border">
@@ -279,7 +279,7 @@ export function PublicProfile({
           <div className="flex flex-col items-center justify-center py-16 bg-muted/30 rounded-xl border border-dashed gap-4">
             <Package className="w-12 h-12 text-muted-foreground/50" />
             <div className="text-center">
-              <h3 className="font-semibold text-lg">{t("noListings")}</h3>
+              <h3 className="font-semibold text-base sm:text-lg">{t("noListings")}</h3>
               <p className="text-muted-foreground">{t("noListingsDesc")}</p>
             </div>
           </div>

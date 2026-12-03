@@ -155,7 +155,7 @@ export function Notifications({
             <div className="w-16 h-16 mx-auto mb-4 rounded-lg bg-muted flex items-center justify-center">
               <Bell className="w-8 h-8 text-muted-foreground/50" />
             </div>
-            <h3 className="text-lg font-semibold text-foreground mb-2">
+            <h3 className="text-base sm:text-lg font-semibold text-foreground mb-2">
               {t("empty.title")}
             </h3>
             <p className="text-sm text-muted-foreground max-w-sm mx-auto">

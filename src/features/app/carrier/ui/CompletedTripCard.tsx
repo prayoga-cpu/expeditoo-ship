@@ -63,7 +63,7 @@ export function CompletedTripCard({ trip }: { trip: CompletedTrip }) {
           </div>
 
           {amountCents !== undefined && (
-            <span className="shrink-0 font-mono text-lg font-semibold">
+            <span className="shrink-0 font-mono text-base sm:text-lg font-semibold">
               {formatCurrency(amountCents)}
             </span>
           )}

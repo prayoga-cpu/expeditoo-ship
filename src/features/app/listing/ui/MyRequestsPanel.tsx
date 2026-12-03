@@ -65,7 +65,7 @@ export function MyRequestsPanel() {
   const { view, setView } = useRequestView();
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3 sm:space-y-4">
       <div className="flex flex-wrap items-center justify-end gap-2">
         <RequestViewSwitcher view={view} onChange={setView} />
         <Select
@@ -130,7 +130,7 @@ export function MyRequestsPanel() {
           ))}
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="space-y-2 sm:space-y-3">
           {jobs.map((job) => (
             <JobRow key={job.id} job={job} />
           ))}
@@ -149,7 +149,7 @@ function JobRow({ job }: { job: Job }) {
   // The card is a link to the request; its actions sit below it, outside the
   // link (draft_requests_spec.md §1, no_dead_ends_spec.md §2–3).
   return (
-    <Card className="group p-3 sm:p-4 transition-colors hover:border-primary/40 sm:p-5">
+    <Card className="group gap-2 p-3 transition-colors hover:border-primary/40 sm:gap-6 sm:p-5">
       <Link href={`/listing/${job.id}`} className="block cursor-pointer">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
@@ -160,16 +160,16 @@ function JobRow({ job }: { job: Job }) {
               <ListingReference reference={job.reference} />
               <UrgencyBadge job={job} />
             </div>
-            <div className="mt-2">
+            <div className="mt-1.5 sm:mt-2">
               <RequestSummary
                 job={job}
-                titleClassName="text-lg font-semibold text-foreground group-hover:text-primary"
+                titleClassName="text-sm font-semibold text-foreground group-hover:text-primary sm:text-lg"
               />
             </div>
           </div>
 
           <div className="shrink-0 text-right">
-            <p className="font-mono text-lg font-semibold">
+            <p className="font-mono text-base font-semibold sm:text-lg">
               {formatCurrency(job.budgetCents)}
             </p>
             <p className="mt-1 flex items-center justify-end gap-1 text-xs text-muted-foreground">
@@ -183,9 +183,9 @@ function JobRow({ job }: { job: Job }) {
       </Link>
 
       {isUnpublished(job) ? (
-        <DraftActions job={job} className="mt-3" />
+        <DraftActions job={job} className="mt-1 sm:mt-3" />
       ) : (
-        <RequestActions job={job} className="mt-3" />
+        <RequestActions job={job} className="mt-1 sm:mt-3" />
       )}
     </Card>
   );
@@ -219,7 +219,7 @@ function RowDate({ job }: { job: Job }) {
           : t("created", { date: day(job.createdAt) });
 
   return (
-    <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border pt-3 text-xs text-muted-foreground">
+    <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border pt-2 text-xs sm:mt-3 sm:pt-3 text-muted-foreground">
       <span>{label}</span>
       {datesPassed && (
         // Amber on the icon only: amber text on the card is under 4.5:1.

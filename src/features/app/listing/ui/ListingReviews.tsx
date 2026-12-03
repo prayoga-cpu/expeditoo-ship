@@ -34,7 +34,7 @@ export function ListingReviews({ listingId }: ListingReviewsProps) {
         </div>
       ) : (
         <div className="text-center py-8 bg-muted rounded-xl">
-          <p className="text-muted-foreground">
+          <p className="text-sm text-muted-foreground sm:text-base">
             {t("noReviews")}
           </p>
         </div>

@@ -164,7 +164,7 @@ export function JobBoard({ origin }: { origin?: "direct" | "expedion" } = {}) {
         (shown until `xl`) sat over the last card and its « Faire une offre »
         on a tablet. The pane clears the nav itself.
       */}
-      <div className="w-full space-y-4 p-0 sm:p-6 lg:max-w-2xl lg:shrink-0 lg:overflow-y-auto lg:pb-6">
+      <div className="w-full space-y-3 p-0 sm:space-y-4 sm:p-6 lg:max-w-2xl lg:shrink-0 lg:overflow-y-auto lg:pb-6">
       <header className="space-y-1">
         <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">{t("title")}</h1>
         <p className="text-sm text-muted-foreground">
@@ -312,7 +312,7 @@ export function JobBoard({ origin }: { origin?: "direct" | "expedion" } = {}) {
         </ToggleGroupItem>
       </ToggleGroup>
 
-      <div className={cn("space-y-4", pane === "map" && "hidden lg:block")}>
+      <div className={cn("space-y-3 sm:space-y-4", pane === "map" && "hidden lg:block")}>
       {isError ? (
         <CenteredEmptyState
           icon={AlertCircle}
@@ -356,7 +356,7 @@ export function JobBoard({ origin }: { origin?: "direct" | "expedion" } = {}) {
         </CenteredEmptyState>
       ) : (
         <>
-          <div className="space-y-3">
+          <div className="space-y-2 sm:space-y-3">
             {jobs.map((job) => (
               <div
                 key={job.id}

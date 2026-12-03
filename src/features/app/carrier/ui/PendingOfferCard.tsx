@@ -94,7 +94,7 @@ export function PendingOfferCard({
 
           <div className="shrink-0 text-right">
             <p className="text-xs text-muted-foreground">{t("pending.yourPrice")}</p>
-            <p className="font-mono text-lg font-semibold">
+            <p className="font-mono text-base sm:text-lg font-semibold">
               {formatCurrency(offer.priceCents)}
             </p>
           </div>

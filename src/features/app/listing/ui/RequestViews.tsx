@@ -148,7 +148,7 @@ export function RequestCompactRow({ job }: { job: Job }) {
     <Link
       href={`/listing/${job.id}`}
       data-testid="request-compact-row"
-      className="group flex items-center gap-3 rounded-lg border bg-card px-3 py-2.5 transition-colors hover:border-primary/40"
+      className="group flex items-center gap-3 rounded-lg border bg-card px-3 py-2 transition-colors hover:border-primary/40"
     >
       {/* Status and urgency stacked in their own column, so a narrow screen
           never squeezes the title down to a letter to make room for them. */}
@@ -157,7 +157,7 @@ export function RequestCompactRow({ job }: { job: Job }) {
         <UrgencyBadge job={job} />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="truncate font-medium group-hover:text-primary">
+        <p className="truncate text-sm font-semibold group-hover:text-primary">
           {job.title}
         </p>
         <p className="truncate text-xs text-muted-foreground">
@@ -189,14 +189,13 @@ export function RequestTile({ job }: { job: Job }) {
           <StatusBadge job={job} />
           <UrgencyBadge job={job} />
         </div>
-        <p className="line-clamp-2 font-semibold group-hover:text-primary">
+        <p className="line-clamp-2 text-sm font-semibold group-hover:text-primary">
           {job.title}
         </p>
         <ListingReference reference={job.reference} />
-        <p className="text-sm text-muted-foreground">
-          {job.pickupCity} → {job.dropoffCity}
+        <p className="text-xs text-muted-foreground">
+          {job.pickupCity} → {job.dropoffCity} · {pickupDay}
         </p>
-        <p className="text-xs text-muted-foreground">{pickupDay}</p>
         <div className="mt-auto flex items-end justify-between gap-2 border-t pt-2">
           <span className="flex items-center gap-1 text-xs text-muted-foreground">
             <HandCoins className="h-3 w-3" aria-hidden />
@@ -228,9 +227,9 @@ export function RequestsDigest({
   const shown = jobs.slice(0, limit);
 
   return (
-    <Card className="gap-3 p-3 sm:p-5">
+    <Card className="gap-2 p-3 sm:gap-3 sm:p-5">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="font-semibold">
+        <h2 className="text-sm font-semibold sm:text-base">
           {t("title", { count: jobs.length })}
         </h2>
         <Link

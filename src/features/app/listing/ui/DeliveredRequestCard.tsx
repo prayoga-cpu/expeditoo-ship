@@ -75,7 +75,7 @@ export function DeliveredRequestCard({ job, delivery }: DeliveredRequest) {
             )}
           </div>
 
-          <span className="shrink-0 font-mono text-lg font-semibold">
+          <span className="shrink-0 font-mono text-base sm:text-lg font-semibold">
             {formatCurrency(delivery.priceCents)}
           </span>
         </div>

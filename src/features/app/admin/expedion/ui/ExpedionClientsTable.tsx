@@ -92,7 +92,7 @@ export function ExpedionClientsTable() {
           <Users className="h-8 w-8 text-primary" />
           {t("title")}
         </h1>
-        <p className="text-muted-foreground">{t("subtitle")}</p>
+        <p className="text-sm text-muted-foreground sm:text-base">{t("subtitle")}</p>
       </div>
 
       <Card className="p-3 sm:p-4">

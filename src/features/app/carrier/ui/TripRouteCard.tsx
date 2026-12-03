@@ -48,11 +48,11 @@ export function TripRouteCard({
 
   return (
     <Card className={route.isActive ? undefined : "opacity-60"}>
-      <CardContent className="space-y-4 p-4 md:p-5">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="min-w-0 space-y-1">
+      <CardContent className="space-y-3 p-3 md:space-y-4 md:p-5">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0 flex-1 space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="truncate font-semibold">{title}</h3>
+              <h3 className="truncate text-sm font-semibold sm:text-base">{title}</h3>
               <Badge variant="outline">{t(`kinds.${route.kind}`)}</Badge>
               {!route.isActive && (
                 <Badge variant="secondary">{t("paused")}</Badge>

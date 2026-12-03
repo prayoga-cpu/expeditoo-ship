@@ -63,7 +63,7 @@ export function ActiveTripCard({ trip }: { trip: ActiveTrip }) {
             {priceCents !== undefined && (
               <div className="shrink-0 text-right">
                 <p className="text-xs text-muted-foreground">{t("active.agreedPrice")}</p>
-                <p className="font-mono text-lg font-semibold">
+                <p className="font-mono text-base sm:text-lg font-semibold">
                   {formatCurrency(priceCents)}
                 </p>
               </div>

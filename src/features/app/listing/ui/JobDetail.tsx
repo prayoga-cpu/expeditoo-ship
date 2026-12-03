@@ -413,7 +413,7 @@ function JobIdentityBar({ job }: { job: Job }) {
             ) : null}
           </div>
         </div>
-        <p className="shrink-0 pt-0.5 text-right font-mono text-lg font-semibold tabular-nums">
+        <p className="shrink-0 pt-0.5 text-right font-mono text-base sm:text-lg font-semibold tabular-nums">
           {euros(job.budgetCents)}
           <span className="block text-[11px] font-normal text-muted-foreground">
             {t("budgetLabel")}
@@ -536,7 +536,7 @@ function JobOffers({
   return (
     <section className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-semibold">
+        <h2 className="text-base sm:text-lg font-semibold">
           {t("offers")}{" "}
           <span className="font-mono text-muted-foreground">
             ({job.offersCount})
@@ -841,7 +841,7 @@ function AggregateOffers({
     <Card className="p-3 sm:p-5">
       <p className="text-sm text-muted-foreground">{t("bidCount", { count })}</p>
       {lowestPriceCents !== null && (
-        <p className="mt-1 font-mono text-lg">
+        <p className="mt-1 font-mono text-base sm:text-lg">
           {t("lowestFrom", { amount: euros(lowestPriceCents) })}
         </p>
       )}

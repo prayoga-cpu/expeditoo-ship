@@ -73,7 +73,7 @@ export function PlannedTripsPanel() {
   const routes = data?.items ?? [];
 
   return (
-    <div className="flex flex-1 flex-col gap-6">
+    <div className="flex flex-1 flex-col gap-3 sm:gap-6">
       <div className="flex items-center justify-between gap-3">
         <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
         <Button onClick={openCreate} className="shrink-0">
@@ -105,7 +105,7 @@ export function PlannedTripsPanel() {
           description={t("empty.description")}
         />
       ) : (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-2 sm:gap-4 md:grid-cols-2">
           {routes.map((route) => (
             <TripRouteCard
               key={route.id}

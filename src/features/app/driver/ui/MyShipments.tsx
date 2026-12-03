@@ -182,7 +182,7 @@ export function MyShipments() {
                       {/* Title & Status */}
                       <div className="col-span-4 space-y-1">
                         <div className="flex items-center gap-2">
-                          <h3 className="font-semibold text-lg line-clamp-1">
+                          <h3 className="font-semibold text-base sm:text-lg line-clamp-1">
                             {shipment.listing?.title || t("defaultTitle")}
                           </h3>
                           <ShipmentStatusBadge status={shipment.status} />
