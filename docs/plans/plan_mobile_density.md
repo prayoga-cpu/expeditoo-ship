@@ -38,3 +38,24 @@ Spec: `docs/specs/mobile_density_spec.md`.
 6. **Gates**, one at a time: `tsc`, the full Vitest run (background, JSON), eslint on the
    changed files, `pnpm build`, `tsc` again. Commit on `finish/mobile-density`, not pushed.
 7. Pass 2 (edge-to-edge phone lists) follows on the same branch and extends §9 and 2.111.0.
+
+## 2.111.0 — pass 2 (spec §9.5–§9.6)
+
+1. **Spec first**: the rule (full-bleed rows, 1 px dividers, 12 px padding, what stays a card)
+   in §9.5; §6's out-of-scope line points to it.
+2. **One primitive**: `RowList` marks the list (`data-slot="row-list"`, no class of its own);
+   one unlayered `max-width: 639.98px` block in `globals.css` bleeds the list through the 8 px
+   gutter and flattens each item, or the one card it wraps. `data-accent` turns a highlighted
+   row's ring into a 3 px bar; a focusable row draws its ring inside.
+3. **Apply** to every list of repeated items in the page's flow (sweep: every `.map` that
+   renders a card or a bordered, rounded box); leave tiles, widgets, lists inside cards,
+   dialogs and tables. Each list keeps its parent's spacing classes, so `sm`+ is unchanged.
+4. **Measure** on builds of 6b25331, of pass 1 (`89a0c40`) and of this branch, one server at a
+   time: at 640 / 820 / 1280 every card and list item (box, radius, borders, margins, padding,
+   gaps, shadow, opacity) against both; at 360 / 390 / 430, light and dark, every row (edge to
+   edge, no gap, no radius or side border, no shadow, text 12 px in) and horizontal overflow
+   of the document **and of `<main>`**, which clips; the states (hover, focus, highlight,
+   dimmed, unread) and the board's full-width « Faire une offre ».
+5. **Tests**: `row-list.test.tsx`; `root-font-size.test.ts` (no text box under 16 px).
+6. **Release**: extend 2.111.0 in `CHANGELOG.md`, `CHANGELOG.fr.md`, `STATUS.md`;
+   `pnpm changelog:check`. **Gates** one at a time, `tsc` after the last edit; commit.

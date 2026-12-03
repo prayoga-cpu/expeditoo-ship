@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Bell } from "lucide-react";
 import { PageLoader } from "@/components/ui/page-loader";
+import { RowList } from "@/components/ui/row-list";
 import type { Notification, NotificationTab } from "../types";
 import { useTranslations } from "next-intl";
 
@@ -61,8 +62,13 @@ export function Notifications({
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
-        <div className="flex items-center gap-3">
+      {/* At 360px « Tout marquer comme lu » no longer fits beside the title,
+          even with the subtitle wrapped: it takes its own line rather than run
+          past the screen's edge. `flex-1` sizes the title by its narrowest
+          (basis 0), so the line breaks only then; from 390px the header is
+          laid out exactly as before. */}
+      <div className="flex items-center justify-between mb-6 max-sm:flex-wrap max-sm:gap-y-2">
+        <div className="flex items-center gap-3 max-sm:flex-1">
           <div className="flex size-10 items-center justify-center rounded-md bg-muted">
             <Bell className="w-5 h-5 text-primary" />
           </div>
@@ -97,7 +103,7 @@ export function Notifications({
           <TabsList className="w-full justify-start bg-muted/50 p-1 h-auto gap-1 rounded-lg">
             <TabsTrigger
               value="all"
-              className="px-4 py-2 rounded-lg font-medium text-sm data-[state=active]:bg-background data-[state=active]:shadow-sm transition-all"
+              className="px-4 py-2 rounded-lg font-medium text-sm data-[state=active]:bg-background data-[state=active]:shadow-sm transition-all max-sm:px-3"
             >
               {t("tabs.all")}
               {unreadByType.all > 0 && (
@@ -111,7 +117,7 @@ export function Notifications({
             </TabsTrigger>
             <TabsTrigger
               value="unread"
-              className="px-4 py-2 rounded-lg font-medium text-sm data-[state=active]:bg-background data-[state=active]:shadow-sm transition-all"
+              className="px-4 py-2 rounded-lg font-medium text-sm data-[state=active]:bg-background data-[state=active]:shadow-sm transition-all max-sm:px-3"
             >
               {t("tabs.unread")}
               {unreadCount > 0 && (
@@ -125,7 +131,7 @@ export function Notifications({
             </TabsTrigger>
             <TabsTrigger
               value="message"
-              className="px-4 py-2 rounded-lg font-medium text-sm data-[state=active]:bg-background data-[state=active]:shadow-sm transition-all"
+              className="px-4 py-2 rounded-lg font-medium text-sm data-[state=active]:bg-background data-[state=active]:shadow-sm transition-all max-sm:px-3"
             >
               {t("tabs.messages")}
               {unreadByType.message > 0 && (
@@ -141,29 +147,30 @@ export function Notifications({
         </Tabs>
       </div>
 
-      <div className="space-y-2">
-        {notifications.length > 0 ? (
-          notifications.map((notification) => (
+      {notifications.length > 0 ? (
+        // Rows edge to edge on a phone, cards from `sm` (RowList).
+        <RowList className="space-y-2">
+          {notifications.map((notification) => (
             <NotificationItem
               key={notification.id}
               {...notification}
               onDismiss={() => onDismiss(notification.id)}
             />
-          ))
-        ) : (
-          <div className="text-center py-20 px-4">
-            <div className="w-16 h-16 mx-auto mb-4 rounded-lg bg-muted flex items-center justify-center">
-              <Bell className="w-8 h-8 text-muted-foreground/50" />
-            </div>
-            <h3 className="text-base sm:text-lg font-semibold text-foreground mb-2">
-              {t("empty.title")}
-            </h3>
-            <p className="text-sm text-muted-foreground max-w-sm mx-auto">
-              {t("empty.description")}
-            </p>
+          ))}
+        </RowList>
+      ) : (
+        <div className="text-center py-20 px-4">
+          <div className="w-16 h-16 mx-auto mb-4 rounded-lg bg-muted flex items-center justify-center">
+            <Bell className="w-8 h-8 text-muted-foreground/50" />
           </div>
-        )}
-      </div>
+          <h3 className="text-base sm:text-lg font-semibold text-foreground mb-2">
+            {t("empty.title")}
+          </h3>
+          <p className="text-sm text-muted-foreground max-w-sm mx-auto">
+            {t("empty.description")}
+          </p>
+        </div>
+      )}
     </div>
   );
 }

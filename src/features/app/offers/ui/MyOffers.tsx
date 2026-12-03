@@ -9,6 +9,7 @@ import { CenteredEmptyState } from "@/components/ui/centered-empty-state";
 import { LoadErrorState } from "@/components/ui/load-error-state";
 import { isRefusal } from "@/lib/fetcher";
 import { PageLoader } from "@/components/ui/page-loader";
+import { RowList } from "@/components/ui/row-list";
 import Link from "next/link";
 import { useMyOffers, useWithdrawOffer } from "../hooks/useCarrierOffers";
 import { ListingReference } from "@/features/app/listing/ui/ListingReference";
@@ -87,9 +88,12 @@ export function MyOffers() {
         </Button>
       </div>
 
-      {offers.map((offer) => (
-        <OfferRow key={offer.id} offer={offer} />
-      ))}
+      {/* Rows edge to edge on a phone, cards from `sm` (RowList). */}
+      <RowList className="space-y-2 sm:space-y-3">
+        {offers.map((offer) => (
+          <OfferRow key={offer.id} offer={offer} />
+        ))}
+      </RowList>
     </div>
   );
 }

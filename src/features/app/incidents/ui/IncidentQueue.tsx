@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { CenteredEmptyState } from "@/components/ui/centered-empty-state";
 import { LottieLoader } from "@/components/ui/lottie-loader";
+import { RowList } from "@/components/ui/row-list";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -74,11 +75,12 @@ export function IncidentQueue() {
         />
       )}
 
-      <div className="space-y-3">
+      {/* Rows edge to edge on a phone, cards from `sm` (RowList). */}
+      <RowList className="space-y-3">
         {page?.items.map((incident) => (
           <QueueRow key={incident.id} incident={incident} />
         ))}
-      </div>
+      </RowList>
     </div>
   );
 }

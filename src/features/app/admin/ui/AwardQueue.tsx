@@ -8,6 +8,7 @@ import { CalendarClock, Gavel, MapPin, UserRound } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { PageLoader } from "@/components/ui/page-loader";
+import { RowList } from "@/components/ui/row-list";
 import { CenteredEmptyState } from "@/components/ui/centered-empty-state";
 import { listingsApi } from "@/features/app/listing/api/listings.api";
 import { ListingReference } from "@/features/app/listing/ui/ListingReference";
@@ -109,7 +110,10 @@ export function AwardQueue() {
             {t("toAward.empty")}
           </p>
         ) : (
-          toAward.map((job) => <QueueCard key={job.id} job={job} />)
+          // Rows edge to edge on a phone, cards from `sm` (RowList).
+          <RowList className="space-y-3">
+            {toAward.map((job) => <QueueCard key={job.id} job={job} />)}
+          </RowList>
         )}
       </section>
 
@@ -127,7 +131,10 @@ export function AwardQueue() {
             {t("waiting.empty")}
           </p>
         ) : (
-          waiting.map((job) => <QueueCard key={job.id} job={job} />)
+          // Rows edge to edge on a phone, cards from `sm` (RowList).
+          <RowList className="space-y-3">
+            {waiting.map((job) => <QueueCard key={job.id} job={job} />)}
+          </RowList>
         )}
       </section>
     </div>

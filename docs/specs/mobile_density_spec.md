@@ -74,7 +74,8 @@ against ≈ 310.
 ## 6. Out of scope
 
 Edge-to-edge dividers instead of cards (a restyle of every list; decide after seeing this),
-desktop density, button heights, the landing page.
+desktop density, button heights, the landing page. *The dividers were decided by the owner on
+2026-12-03 and are in scope since 2.111.0: §9.5.*
 
 ## 7. Applied in 2.109.0
 
@@ -207,3 +208,143 @@ form is unchanged except the assistant card's gaps (§9.1). Below `sm`:
 - The existing `WhatStep`, `WhereStep`, `TimingField`, `BudgetStep`, `MovingFields`,
   `PackagingField` and `DraftForm` suites pass unchanged.
 - A Chromium pass (not a unit test) at 360 / 390 / 430, light and dark, for §9.1–§9.3.
+
+### 9.5 Lists on a phone: edge-to-edge rows (pass 2)
+
+*The owner, 2026-12-03: « finish it » — the dividers §6 left for later.*
+
+- **Rule.** Below `sm` (640 px) a list of repeated items renders as **full-bleed rows
+  separated by 1 px dividers**: the list reaches through the shells' 8 px gutter to both
+  edges of the screen; each item has **no radius, no side or top border, no drop shadow and
+  no gap or margin** to the next, and a 1 px line in its border colour under it. Each row
+  keeps its own **12 px inner padding**, so its text sits 12 px from the screen's edge
+  (Instagram ≈ 12). **From `sm` nothing changes.**
+- **Stays a card:** page sections, detail cards, forms, dialogs, dashboard widgets (the
+  « Mes demandes » digest on the dashboard included), stat tiles, the « cartes » (tiles) view
+  of « Mes demandes », any list *inside* a card (the bleed would cut through the card's
+  padding: `DocumentChecklist`, `PaymentMethods`, `IncidentList`, the Supervision
+  « Demandes récentes », the planner's stops) and real tables (transactions, carrier
+  statement, every admin data table).
+- **The primitive, once** (MOBILE-UI rule 5). `RowList` (`src/components/ui/row-list.tsx`)
+  marks the list container with `data-slot="row-list"` and adds no class: the caller's own
+  classes are the list from `sm`, so the stack keeps exactly the spacing it had (a list whose
+  items were direct children of a spaced parent carries the parent's `space-y-*` / `gap-*`).
+  `asChild` marks a `ul` of the caller's own. The phone layout is one unlayered block in
+  `globals.css`, `@media (max-width: 639.98px)`:
+  - the list: `width: calc(100% + 1rem); max-width: none; margin-inline: -0.5rem; gap: 0`;
+  - every item: `margin-block: 0` (cancels `space-y-*`);
+  - the row's surface — the item itself, or the one `[data-slot=card]` the item wraps (a
+    `Link` or a `div` around a `Card`): `border-radius: 0; border-width: 0 0 1px;
+    --tw-shadow: 0 0 #0000` (the drop shadow only; a ring is another layer);
+  - a **highlighted** row (`data-accent` on its surface): `border-left-width: 3px` in the
+    row's own border colour, the bottom line back to `var(--border)`, and
+    `--tw-ring-shadow: 0 0 #0000` — the bar replaces the ring;
+  - a row that is focusable, or the focusable child that fills it: `outline-offset: -2px;
+    --tw-ring-inset: inset`, so the focus ring is drawn inside the row, where the screen's
+    edge cannot clip it.
+  - It sets no colour, background, opacity or padding: a hover tint, the hover border colour
+    (on the line), a dimmed row (a paused trip, `opacity-60`), an unread dot and a badge stay
+    as the item draws them. Unlayered, like the tones, so it beats the items' layered
+    `rounded-*`, `border`, `shadow-*`, `space-y-*` and `gap-*` without `!important`. The
+    item-is-the-surface rule uses `:has()`; a browser without it (iOS < 15.4) drops that
+    rule only and shows those items as touching cards.
+- **Highlighted rows** (`data-accent`): the board's job under the pointer (`JobCard
+  isHighlighted`, which also lights its map pin), the accepted offer and Expeditop's pick on
+  the job page (`OfferCard`), the default address (`AddressManagement`), the chosen request in
+  the map view (`RequestsMap`).
+- **Applied to** — 28 lists in 26 files, each item a row:
+
+  | Screen | List | Row |
+  |---|---|---|
+  | Board (`/expedion`) | `JobBoard` | `div` › `JobCard` |
+  | « Mes offres » | `MyOffers` | `OfferRow` |
+  | « Mes demandes », detailed / compact / map | `MyRequestsPanel`, `RequestsMap` | `JobRow`, `RequestCompactRow`, `li` |
+  | « Mes demandes », history | `DeliveryHistoryPanel` | `DeliveredRequestCard` |
+  | Job page, offers | `JobDetail` (`OfferSection`) | `OfferCard` |
+  | Job page, carriers on the route | `AvailableCarriersPanel` | `CarrierMatchCard` |
+  | Deliveries | `Deliveries` | `Link` › `DeliveryCard` |
+  | Trips: planned / offers / in progress / done | `PlannedTripsPanel`, `PendingOffersPanel`, `ActiveTripsPanel`, `CompletedTripsPanel` | `TripRouteCard`, `PendingOfferCard`, `Link` › `ActiveTripCard`, `CompletedTripCard` |
+  | Fleet | `CarrierFleetScreen` | `VehicleCard` |
+  | Notifications | `Notifications` | `NotificationItem` |
+  | Conversations (requester, carrier, driver) | `Messages` | `MessageRow` |
+  | Reviews | `Reviews` | `ReviewCard` |
+  | Addresses | `AddressManagement` | `AddressCard` |
+  | Public profile, active jobs | `PublicProfile` | `JobCard` |
+  | Withdrawal history | `WithdrawalPanel` | `Card` |
+  | Driver's shipments | `MyShipments` | `Card` |
+  | Staff: awards (two lists), support, activity, feedback, incidents, withdrawals | `AwardQueue`, `AdminSupportChats`, `PagedList`, `FeedbackConsole`, `IncidentQueue`, `WithdrawalQueue` | `Link` › `QueueCard`, `Card`, `ActivityRow`, `FeedbackRow`, `QueueRow`, `Card` |
+
+  `ListingReviews` would qualify but renders nowhere.
+- **Rows that padded more than 12 px on a phone** now pad 12: `NotificationItem` `p-3 gap-3`
+  (`sm:p-4 sm:gap-4`, its unread dot `top-3 right-3`), `ReviewCard` `p-3` (`sm:p-4 md:p-6`),
+  the staff activity rows `p-3` (`sm:p-4`). `MessageRow`'s line moved from the inner swipe box
+  to the row (the same pixels from `sm`); its avatar and text sit 12 px from the screen on a
+  phone. `WithdrawalPanel`'s history row is a row below `sm` (`max-sm:flex-row`); from `sm`
+  it keeps the centred column noted under §9 « open ».
+- **The conversation list.** Its sticky header spans the screen on a phone
+  (`max-sm:-mx-2 max-sm:px-2`) so its line meets the rows', with `z-10` over the rows'
+  avatars and swipe layers; the list box stops clipping on a phone (`max-sm:overflow-visible`;
+  `<main>` scrolls it).
+- **Text boxes under 16 px (found on the way).** The conversation search (`Messages`), the
+  phone field's country search (`phone-input.tsx`, focused as its popover opens) and the
+  address form's « Complément d'adresse » (`AddressForm`, a raw `textarea`) were 14 px: a
+  caller's bare `text-sm` replaces the primitive's `text-base` at every width, and iOS zooms
+  the page on focus under 16. Each is `max-sm:text-base`; unchanged from `sm`.
+- **Overflow that `<main>` clipped (found on the way).** `<main>` is `overflow-x: hidden`, so
+  `document.documentElement.scrollWidth` cannot see what runs past the screen inside it; the
+  walk compares `main.scrollWidth` with `main.clientWidth` too. On 6b25331 four screens ran
+  past it, none in a list: the reviews tabs (`Reviews`, also on a public profile) are ~600 px
+  on one line, so « En tant que transporteur » sat at x ≈ 360–596 at every phone width,
+  clipped and out of reach — they wrap below `sm` (`max-sm:flex-wrap`); the notifications
+  header at 360 px (« Tout marquer comme lu » 13.5 px past the edge, the « Messages » tab
+  6.5 px) — the header may wrap (`max-sm:flex-wrap max-sm:gap-y-2`) and its title block is
+  `max-sm:flex-1`, so the line breaks only when the button cannot fit beside the title even
+  with the subtitle wrapped (360 px; from 390 the header is laid out as before), and the tabs
+  pad 12 (`max-sm:px-3`); and « Historique des transactions » at 360 px, whose download button's
+  unbroken label widened the card header's grid track by 29 px — the label may wrap
+  (`max-sm:h-auto max-sm:whitespace-normal`, also on the « Transporteur » tab's relevé
+  button).
+- **Measured** in Chromium on the demo seed (56 screens of the requester, the carrier /
+  driver and staff):
+  - From `sm`: at 640, 820 and 1280 px, 1,752 list items and cards have the same box,
+    radius, border widths, margins, padding, gaps, shadow and opacity as pass 1 (`89a0c40`):
+    0 differences. Against `6b25331` (2.110.0) 260 differ, and that list is byte-identical
+    to pass 1's own against `6b25331` (144 card gaps and 21 paddings, §9.1); no radius,
+    border width, margin or shadow differs anywhere.
+    On the planned trips, positions follow the trips' last change, which the paused-trip check
+    below moves: walked on the same data, pass 1 and this branch agree there too (118 items).
+  - Below `sm`: 56 screens × 360 / 390 / 430 × light / dark, 210 list instances, 2,346 rows.
+    Every list runs from x = 0 to the screen's right edge; the rows touch (0 gap); radius 0; a
+    1 px bottom line and no other border (plus the 3 px bar on highlighted rows); no drop
+    shadow. The content of the first three rows of each list starts 12 px from the edge (510
+    samples; 15 on the 12 highlighted ones, bar plus padding) and ends at least 11 px from the
+    other. Horizontal overflow 0 px, of the document and of `<main>`, on all 56 screens.
+  - Density at 390 px: the 35 lists are 8.9 % shorter than on pass 1 (66,284 → 60,358 px;
+    9.8 % against 6b25331) — the gaps gone, and 16 → 12 px padding where rows had it: the
+    withdrawal history −41 % (a row instead of a centred column), planned trips −16 %,
+    reviews −15 %, notifications −13 / −15 %, the staff activity lists −13 to −16 %, « Mes
+    offres » −7.6 %, the board −4.8 %; the conversation lists, rows already, are unchanged.
+  - States, 27 checks each in light and in dark: hover (the board row's bar; a link row's line
+    and title colour); keyboard focus drawn inside a link row and a link around a card
+    (`outline-offset: -2px`, 0 px from both edges) and on screen for a job's own link; the
+    3 px bar without a ring on the four highlighted kinds; a paused trip at opacity 0.6 (put
+    back on after); unread dots 12 px from the edge and the top; « Faire une offre » the
+    row's width less 24 px at 360 / 390 / 430; the three text boxes 16 px at 390 and 14 px at
+    640; the reviews' third tab inside the screen and tappable at 360 / 390 / 430; the
+    notifications button on its own line at 360 and beside the title at 390 / 430, where the
+    header is 70 / 50 px as on 6b25331.
+
+### 9.6 Test coverage required (pass 2)
+
+- `src/components/ui/__tests__/row-list.test.tsx`: the marker and `asChild` add no class;
+  the phone block applies below `sm` only, is unlayered and has no `!important`; the bleed;
+  the flattening of the item or of the card it wraps; the accent bar; the inset focus ring;
+  no colour, background, opacity or padding; every list above wears `RowList`; the tiles and
+  the dashboard digest do not.
+- `src/__tests__/root-font-size.test.ts`: no `Input`, `Textarea` or raw text box (`input`
+  other than a checkbox, radio, file… picker, `textarea`) shrinks its text under 16 px on a
+  phone without `max-sm:text-base`.
+- The `JobCard` suite still pins « Faire une offre » full-width on a phone; the suites of the
+  touched lists (`MyOffers`, `Notifications`, `MessageRow`, `Reviews`, `WithdrawalPanel`…)
+  pass unchanged.
+- A Chromium pass at 360 / 390 / 430 (light and dark) and at 640 / 820 / 1280 against the base.

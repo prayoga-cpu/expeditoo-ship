@@ -54,6 +54,36 @@ describe("what must hold with it", () => {
     expect(input).toContain("md:text-sm");
   });
 
+  it("lets no text box shrink its text under 16px on a phone", () => {
+    // A caller's bare `text-sm` / `text-xs` replaces the primitive's
+    // `text-base` at every width (cn() merges them), so it must give 16px back
+    // below `sm` itself. Until 2.111.0 three did not: the conversation search,
+    // the phone field's country search and the address form's « Complément
+    // d'adresse ».
+    const files = (at: string): string[] =>
+      readdirSync(at).flatMap((name) => {
+        const path = join(at, name);
+        if (statSync(path).isDirectory()) return name === "__tests__" ? [] : files(path);
+        return name.endsWith(".tsx") ? [path] : [];
+      });
+    const offenders = ["src/features", "src/components", "src/app"]
+      .flatMap((dir) => files(join(ROOT, dir)))
+      .flatMap((file) => {
+        const source = readFileSync(file, "utf8");
+        // Always self-closing here; a prop may hold an arrow's `>`. A box that
+        // takes no typing (a checkbox, a file picker…) cannot zoom the page.
+        const classes = [...source.matchAll(/<(?:Input|Textarea|input|textarea)\b([\s\S]*?)\/>/g)]
+          .map(([, props]) => props)
+          .filter((props) => !/\btype="(?:checkbox|radio|hidden|file|range|color|submit|button)"/.test(props))
+          .map((props) => /\bclassName="([^"]*)"/.exec(props)?.[1] ?? "");
+        return classes
+          .filter((cls) => /(?:^|\s)text-(?:xs|sm)(?:\s|$)/.test(cls))
+          .filter((cls) => !/(?:^|\s)max-sm:text-base(?:\s|$)/.test(cls))
+          .map((cls) => `${relative(ROOT, file)}: ${cls}`);
+      });
+    expect(offenders).toEqual([]);
+  });
+
   it("gives a Card a phone padding of 12px and the old 24px from sm", () => {
     // The classes themselves, and when the primitive yields them to a caller,
     // are pinned by src/components/ui/__tests__/card.test.tsx.

@@ -109,7 +109,8 @@ export function ActivityRow({
   action?: React.ReactNode;
 }) {
   return (
-    <li className="flex flex-col gap-3 rounded-lg border bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
+    // 12px on a phone, where the list is edge-to-edge rows (RowList).
+    <li className="flex flex-col gap-3 rounded-lg border bg-card p-3 sm:flex-row sm:items-center sm:justify-between sm:p-4">
       <div className="min-w-0 flex-1 space-y-2">{children}</div>
       {action && <div className="shrink-0">{action}</div>}
     </li>

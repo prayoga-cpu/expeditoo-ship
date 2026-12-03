@@ -16,6 +16,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { PageLoader } from "@/components/ui/page-loader";
+import { RowList } from "@/components/ui/row-list";
 import { CenteredEmptyState } from "@/components/ui/centered-empty-state";
 import { formatCurrency } from "@/lib/currency";
 import { periodBounds, type PeriodKey } from "@/lib/statement-period";
@@ -138,11 +139,11 @@ export function CompletedTripsPanel() {
           </Button>
         </CenteredEmptyState>
       ) : (
-        <div className="grid gap-3">
+        <RowList className="grid gap-3">
           {visible.map((trip) => (
             <CompletedTripCard key={trip.shipment.id} trip={trip} />
           ))}
-        </div>
+        </RowList>
       )}
     </div>
   );

@@ -75,8 +75,10 @@ export function NotificationItem({
   return (
     <div
       onClick={handleClick}
+      // 12px on a phone, where the list is edge-to-edge rows (RowList) and
+      // the text sits 12px from the screen; 16px from `sm`, as before.
       className={cn(
-        "group relative flex gap-4 rounded-lg border border-border bg-card p-4 transition-colors",
+        "group relative flex gap-3 rounded-lg border border-border bg-card p-3 transition-colors sm:gap-4 sm:p-4",
                 link && "cursor-pointer hover:bg-muted/40",
       )}
     >
@@ -167,7 +169,7 @@ export function NotificationItem({
       </div>
 
       {!read && (
-        <div className="absolute top-4 right-4 size-2 rounded-full bg-primary" />
+        <div className="absolute top-3 right-3 size-2 rounded-full bg-primary sm:top-4 sm:right-4" />
       )}
     </div>
   );

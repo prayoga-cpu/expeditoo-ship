@@ -30,6 +30,7 @@ import {
 import { routeTowns } from "@/lib/route-label";
 import { useDriverShipments } from "../hooks/useDriverShipments";
 import { PageLoader } from "@/components/ui/page-loader";
+import { RowList } from "@/components/ui/row-list";
 import { CenteredEmptyState } from "@/components/ui/centered-empty-state";
 import { LoadErrorState } from "@/components/ui/load-error-state";
 import {
@@ -173,7 +174,8 @@ export function MyShipments() {
             ) : null}
           </CenteredEmptyState>
         ) : (
-          <div className="grid gap-4">
+          // Rows edge to edge on a phone, cards from `sm` (RowList).
+          <RowList className="grid gap-4">
             {filteredShipments.map((shipment) => (
               // The row pads itself, so on a phone the card adds no vertical
               // padding: 12px from the border, not 12 + 16
@@ -243,7 +245,7 @@ export function MyShipments() {
                 </CardContent>
               </Card>
             ))}
-          </div>
+          </RowList>
         )}
       </div>
     </div>

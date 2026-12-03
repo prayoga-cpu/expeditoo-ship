@@ -26,6 +26,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { RowList } from "@/components/ui/row-list";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { formatCurrency } from "@/lib/currency";
@@ -905,7 +906,8 @@ function OfferSection({
   const lowest = Math.min(...offers.offers.map((o) => o.priceCents));
 
   return (
-    <div className="space-y-3">
+    // Rows edge to edge on a phone, cards from `sm` (RowList).
+    <RowList className="space-y-3">
       {offers.offers.map((offer) => (
         <OfferCard
           key={offer.id}
@@ -919,6 +921,6 @@ function OfferSection({
           onAccept={onAccept}
         />
       ))}
-    </div>
+    </RowList>
   );
 }

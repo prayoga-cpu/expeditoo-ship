@@ -183,14 +183,21 @@ describe("the search card", () => {
   it("opens /create with the four values", () => {
     withClient(<LandingSearchCard />);
 
+    // A day the input accepts whenever the suite runs: its `min` is today in
+    // the local calendar, so a fixed date failed validation (and nothing was
+    // pushed) from the day after it was written.
+    const ahead = new Date(Date.now() + 7 * 86_400_000);
+    const pad = (n: number) => String(n).padStart(2, "0");
+    const date = `${ahead.getFullYear()}-${pad(ahead.getMonth() + 1)}-${pad(ahead.getDate())}`;
+
     fireEvent.change(screen.getByLabelText("from.label"), { target: { value: " Paris " } });
     fireEvent.change(screen.getByLabelText("to.label"), { target: { value: "Lyon" } });
-    fireEvent.change(screen.getByLabelText("date.label"), { target: { value: "2026-12-03" } });
+    fireEvent.change(screen.getByLabelText("date.label"), { target: { value: date } });
     fireEvent.change(screen.getByLabelText("title.label"), { target: { value: "Piano droit" } });
     fireEvent.click(screen.getByRole("button", { name: "submit" }));
 
     expect(push).toHaveBeenCalledWith(
-      "/create?title=Piano+droit&from=Paris&to=Lyon&date=2026-12-03"
+      `/create?title=Piano+droit&from=Paris&to=Lyon&date=${date}`
     );
   });
 

@@ -45,12 +45,14 @@ export function MessageRow({
   return (
     <div
       onClick={handleClick}
-      className="block select-none" // prevent text selection
+      // The line under the row is drawn here, on the item, so that on a phone
+      // it is the row's own divider (RowList) rather than a second one.
+      className="block select-none border-b border-border" // prevent text selection
       draggable="false" // prevent native drag
     >
-      <div className="group flex items-stretch border-b border-border transition-all duration-200 ease-out cursor-pointer overflow-hidden">
-        {/* Left Static Part (Avatar) */}
-        <div className="py-3 pr-3 shrink-0 flex items-start bg-background group-hover:bg-muted transition-colors duration-200">
+      <div className="group flex items-stretch transition-all duration-200 ease-out cursor-pointer overflow-hidden">
+        {/* Left Static Part (Avatar), 12px from the screen on a phone. */}
+        <div className="py-3 pr-3 pl-3 sm:pl-0 shrink-0 flex items-start bg-background group-hover:bg-muted transition-colors duration-200">
           <Avatar className="w-12 h-12 shrink-0 pointer-events-none">
             {" "}
             {/* Disable pointer events on avatar image to prevent drag */}
@@ -70,7 +72,7 @@ export function MessageRow({
           className="flex-1 min-w-0"
           // We need to set background here to cover the delete button,
           // and handle hover state manually since this element sits on top of the parent hover
-          contentClassName="h-full flex gap-3 py-3 pl-0 bg-background group-hover:bg-muted transition-colors duration-200"
+          contentClassName="h-full flex gap-3 py-3 pl-0 pr-3 sm:pr-0 bg-background group-hover:bg-muted transition-colors duration-200"
         >
           <div className="flex-1 min-w-0 pointer-events-none">
             {" "}

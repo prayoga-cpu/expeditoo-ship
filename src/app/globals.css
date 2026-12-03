@@ -736,3 +736,67 @@
     padding-inline: 0.25rem;
   }
 }
+
+/*
+ * A phone's lists are rows, edge to edge (mobile_density_spec.md §9.5; the
+ * owner, 2026-12-03). Below `sm` a list of repeated items — the board, « Mes
+ * offres », « Mes demandes », deliveries, trips, offers, notifications,
+ * conversations — wears `RowList` (src/components/ui/row-list.tsx) and stops
+ * being a stack of cards: it reaches through the shells' 8 px gutter (`p-2`)
+ * to both edges of the screen, each item loses the radius, side borders,
+ * shadow and gap that made it a card, and a 1 px line under each item
+ * separates it from the next, as in a feed. The item keeps its own 12 px
+ * padding, so its text sits 12 px from the edge of the screen (Instagram's
+ * inset). From `sm` none of this applies: the list is the stack of cards it was.
+ *
+ * A row's surface is the item, or the one card the item wraps (a link around a
+ * card, a div carrying the job's id). It keeps its own border colour on its
+ * line, so a hover or focus colour still reaches the row; a highlighted row
+ * (`data-accent`) shows that colour as a 3 px bar on its left instead of a
+ * ring. Nothing here sets a colour, a background or an opacity: a tint, a
+ * hover background, a dimmed row and an unread dot stay as the item draws
+ * them. A row that is a link, or the link or button that fills a row, draws
+ * its focus ring inside its edges, where the screen's edge cannot clip it.
+ *
+ * Unlayered on purpose, like the tones: it has to beat the items' own
+ * `rounded-*`, `border`, `shadow-*`, `space-y-*` and `gap-*`, which are layered
+ * utilities, without `!important`. Each `:has()` rule stands alone, so a
+ * browser without it drops that rule only.
+ */
+@media (max-width: 639.98px) {
+  [data-slot="row-list"] {
+    width: calc(100% + 1rem);
+    max-width: none;
+    margin-inline: -0.5rem;
+    gap: 0;
+  }
+
+  [data-slot="row-list"] > * {
+    margin-block: 0;
+  }
+
+  [data-slot="row-list"] > :not(:has(> [data-slot="card"])) {
+    border-radius: 0;
+    border-width: 0 0 1px;
+    --tw-shadow: 0 0 #0000;
+  }
+
+  [data-slot="row-list"] > * > [data-slot="card"] {
+    border-radius: 0;
+    border-width: 0 0 1px;
+    --tw-shadow: 0 0 #0000;
+  }
+
+  [data-slot="row-list"] > [data-accent],
+  [data-slot="row-list"] > * > [data-accent] {
+    border-left-width: 3px;
+    border-bottom-color: var(--border);
+    --tw-ring-shadow: 0 0 #0000;
+  }
+
+  [data-slot="row-list"] > :focus-visible,
+  [data-slot="row-list"] > * > :focus-visible {
+    outline-offset: -2px;
+    --tw-ring-inset: inset;
+  }
+}

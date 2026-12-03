@@ -10,6 +10,7 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { CenteredEmptyState } from "@/components/ui/centered-empty-state";
 import { PageLoader } from "@/components/ui/page-loader";
+import { RowList } from "@/components/ui/row-list";
 import { formatCurrency } from "@/lib/currency";
 import {
   useDecideWithdrawal,
@@ -83,7 +84,8 @@ export function WithdrawalQueue() {
       ) : !rows || rows.length === 0 ? (
         <CenteredEmptyState title={t("queueEmpty")} description={t("queueEmptyHint")} />
       ) : (
-        <div className="space-y-3">
+        // Rows edge to edge on a phone, cards from `sm` (RowList).
+        <RowList className="space-y-3">
           {rows.map((row) => (
             <Card key={row.id} className="p-3 sm:p-4">
               <div className="flex flex-wrap items-start justify-between gap-4">
@@ -193,7 +195,7 @@ export function WithdrawalQueue() {
               </div>
             </Card>
           ))}
-        </div>
+        </RowList>
       )}
     </div>
   );

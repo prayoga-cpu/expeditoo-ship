@@ -18,6 +18,7 @@ import {
 import { CenteredEmptyState } from "@/components/ui/centered-empty-state";
 import { PageLoader } from "@/components/ui/page-loader";
 import { LoadErrorState } from "@/components/ui/load-error-state";
+import { RowList } from "@/components/ui/row-list";
 import { formatCurrency } from "@/lib/currency";
 import { useMyRequests } from "../hooks/useMyRequests";
 import { RequestSummary } from "./RequestSummary";
@@ -116,11 +117,12 @@ export function MyRequestsPanel() {
           )}
         </CenteredEmptyState>
       ) : view === "list" ? (
-        <div className="space-y-2">
+        // Rows edge to edge on a phone (RowList); the tiles below stay tiles.
+        <RowList className="space-y-2">
           {jobs.map((job) => (
             <RequestCompactRow key={job.id} job={job} />
           ))}
-        </div>
+        </RowList>
       ) : view === "map" ? (
         <RequestsMap jobs={jobs} />
       ) : view === "cards" ? (
@@ -130,11 +132,11 @@ export function MyRequestsPanel() {
           ))}
         </div>
       ) : (
-        <div className="space-y-2 sm:space-y-3">
+        <RowList className="space-y-2 sm:space-y-3">
           {jobs.map((job) => (
             <JobRow key={job.id} job={job} />
           ))}
-        </div>
+        </RowList>
       )}
     </div>
   );

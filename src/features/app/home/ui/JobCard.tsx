@@ -158,6 +158,8 @@ export function JobCard({
 
   return (
     <Card
+      // On a phone's row the pin's job keeps its colour as a bar (RowList).
+      data-accent={isHighlighted || undefined}
       className={cn(
         "group p-3 transition-colors duration-200 sm:p-4",
         "hover:border-primary/40 focus-within:border-primary",

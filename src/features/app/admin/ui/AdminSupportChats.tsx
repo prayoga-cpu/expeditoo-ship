@@ -10,6 +10,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Headset, Search, MessageCircle } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PageLoader } from "@/components/ui/page-loader";
+import { RowList } from "@/components/ui/row-list";
 import { useSupportChats } from "../hooks/useSupportChats";
 import { useLocale, useTranslations } from "next-intl";
 
@@ -126,7 +127,8 @@ export function AdminSupportChats() {
                             </CardContent>
                         </Card>
                     ) : (
-                        <div className="space-y-3 min-h-[40vh]">
+                        // Rows edge to edge on a phone, cards from `sm` (RowList).
+                        <RowList className="space-y-3 min-h-[40vh]">
                             {filteredChats.map((chat: SupportChat) => (
                                 <Card
                                     key={chat.conversationId}
@@ -173,7 +175,7 @@ export function AdminSupportChats() {
                                     </CardContent>
                                 </Card>
                             ))}
-                        </div>
+                        </RowList>
                     )}
                 </TabsContent>
             </Tabs>

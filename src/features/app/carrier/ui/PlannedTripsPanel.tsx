@@ -7,6 +7,7 @@ import { Plus, Route } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { PageLoader } from "@/components/ui/page-loader";
+import { RowList } from "@/components/ui/row-list";
 import { CenteredEmptyState } from "@/components/ui/centered-empty-state";
 import {
   AlertDialog,
@@ -105,7 +106,7 @@ export function PlannedTripsPanel() {
           description={t("empty.description")}
         />
       ) : (
-        <div className="grid gap-2 sm:gap-4 md:grid-cols-2">
+        <RowList className="grid gap-2 sm:gap-4 md:grid-cols-2">
           {routes.map((route) => (
             <TripRouteCard
               key={route.id}
@@ -117,7 +118,7 @@ export function PlannedTripsPanel() {
               }
             />
           ))}
-        </div>
+        </RowList>
       )}
 
       <TripRouteFormDialog

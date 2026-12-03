@@ -67,7 +67,8 @@ export function CarrierStatementPanel() {
                 <div className="flex flex-col gap-3 pt-2 sm:flex-row">
                     <PeriodSelect value={period} onChange={setPeriod} />
 
-                    <Button asChild variant="outline">
+                    {/* The label may wrap on a phone (InvoiceList). */}
+                    <Button asChild variant="outline" className="max-sm:h-auto max-sm:whitespace-normal">
                         <a href={earningsStatementUrl(bounds)}>
                             <FileText className="h-4 w-4" />
                             {t("downloadStatement")}

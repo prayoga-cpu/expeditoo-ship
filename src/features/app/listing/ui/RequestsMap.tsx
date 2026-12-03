@@ -14,6 +14,7 @@ import { useTheme } from "next-themes";
 import { useTranslations } from "next-intl";
 import { ArrowRight } from "lucide-react";
 
+import { RowList } from "@/components/ui/row-list";
 import { cn } from "@/lib/utils";
 import { formatCurrency } from "@/lib/currency";
 import { getMapStyle } from "@/lib/map-styles";
@@ -125,57 +126,62 @@ export function RequestsMap({ jobs }: { jobs: Job[] }) {
 
   return (
     <div className="grid gap-3 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-      <ul className="max-h-[70vh] space-y-2 overflow-y-auto lg:pr-1" aria-label={t("listLabel")}>
-        {jobs.map((job) => {
-          const active = job.id === selectedId;
-          return (
-            <li
-              key={job.id}
-              ref={(el) => {
-                rowRefs.current[job.id] = el;
-              }}
-              className={cn(
-                "rounded-lg border bg-card transition-colors",
-                active ? "border-primary ring-1 ring-primary/30" : "hover:border-primary/40"
-              )}
-            >
-              <button
-                type="button"
-                aria-pressed={active}
-                onClick={() => select(job, "list")}
-                className="flex w-full items-start gap-3 px-3 py-2.5 text-left"
+      {/* Rows edge to edge on a phone, cards from `sm` (RowList). */}
+      <RowList asChild>
+        <ul className="max-h-[70vh] space-y-2 overflow-y-auto lg:pr-1" aria-label={t("listLabel")}>
+          {jobs.map((job) => {
+            const active = job.id === selectedId;
+            return (
+              <li
+                key={job.id}
+                ref={(el) => {
+                  rowRefs.current[job.id] = el;
+                }}
+                // The chosen request keeps its colour as a bar on a phone's row.
+                data-accent={active || undefined}
+                className={cn(
+                  "rounded-lg border bg-card transition-colors",
+                  active ? "border-primary ring-1 ring-primary/30" : "hover:border-primary/40"
+                )}
               >
-                <div className="min-w-0 flex-1">
-                  <p className="flex flex-wrap items-center gap-1.5 font-medium">
-                    <span className="truncate">{job.title}</span>
-                    <UrgencyBadge job={job} />
-                  </p>
-                  <p className="truncate text-xs text-muted-foreground">
-                    {job.pickupCity} → {job.dropoffCity}
-                  </p>
-                  {!isPinned(job) && (
-                    <p className="text-xs text-muted-foreground">{t("noPin")}</p>
-                  )}
-                </div>
-                <span className="shrink-0 font-mono text-sm font-semibold tabular-nums">
-                  {formatCurrency(job.budgetCents, { fractionDigits: 0 })}
-                </span>
-              </button>
-              {active && (
-                <div className="flex justify-end border-t px-3 py-2">
-                  <Link
-                    href={`/listing/${job.id}`}
-                    className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
-                  >
-                    {t("open")}
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden />
-                  </Link>
-                </div>
-              )}
-            </li>
-          );
-        })}
-      </ul>
+                <button
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => select(job, "list")}
+                  className="flex w-full items-start gap-3 px-3 py-2.5 text-left"
+                >
+                  <div className="min-w-0 flex-1">
+                    <p className="flex flex-wrap items-center gap-1.5 font-medium">
+                      <span className="truncate">{job.title}</span>
+                      <UrgencyBadge job={job} />
+                    </p>
+                    <p className="truncate text-xs text-muted-foreground">
+                      {job.pickupCity} → {job.dropoffCity}
+                    </p>
+                    {!isPinned(job) && (
+                      <p className="text-xs text-muted-foreground">{t("noPin")}</p>
+                    )}
+                  </div>
+                  <span className="shrink-0 font-mono text-sm font-semibold tabular-nums">
+                    {formatCurrency(job.budgetCents, { fractionDigits: 0 })}
+                  </span>
+                </button>
+                {active && (
+                  <div className="flex justify-end border-t px-3 py-2">
+                    <Link
+                      href={`/listing/${job.id}`}
+                      className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+                    >
+                      {t("open")}
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                    </Link>
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </RowList>
 
       <div className="relative h-[60vh] overflow-hidden rounded-lg border lg:h-[70vh]">
         <Map

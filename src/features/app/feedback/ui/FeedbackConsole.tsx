@@ -30,6 +30,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { CenteredEmptyState } from "@/components/ui/centered-empty-state";
+import { RowList } from "@/components/ui/row-list";
 import { cn } from "@/lib/utils";
 
 import {
@@ -277,11 +278,12 @@ export function FeedbackConsole() {
         />
       ) : (
         <>
-          <div className="space-y-3">
+          {/* Rows edge to edge on a phone, cards from `sm` (RowList). */}
+          <RowList className="space-y-3">
             {items.map((item) => (
               <FeedbackRow key={item.id} item={item} />
             ))}
-          </div>
+          </RowList>
 
           <div className="flex items-center justify-between border-t pt-4 text-sm text-muted-foreground">
             <span>

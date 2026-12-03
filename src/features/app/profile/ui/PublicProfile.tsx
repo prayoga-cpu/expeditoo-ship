@@ -15,6 +15,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useAuth } from "@/lib/auth-context";
 import { toast } from "sonner";
 import { PageLoader } from "@/components/ui/page-loader";
+import { RowList } from "@/components/ui/row-list";
 import { LottieLoader } from "@/components/ui/lottie-loader";
 import { useTranslations } from "next-intl";
 import { useDateLocale } from "@/lib/hooks/useDateLocale";
@@ -269,14 +270,15 @@ export function PublicProfile({
           {t("activeListings")}
         </h2>
         {listings.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          // Rows edge to edge on a phone, cards from `sm` (RowList).
+          <RowList className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {listings.map((listing) => (
               <JobCard
                 key={listing.id}
                 job={listing}
               />
             ))}
-          </div>
+          </RowList>
         ) : (
           <div className="flex flex-col items-center justify-center py-16 bg-muted/30 rounded-xl border border-dashed gap-4">
             <Package className="w-12 h-12 text-muted-foreground/50" />
