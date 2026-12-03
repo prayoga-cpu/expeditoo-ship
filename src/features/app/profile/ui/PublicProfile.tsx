@@ -183,7 +183,9 @@ export function PublicProfile({
 
       {/* Profile Header */}
       <Card className="mb-8">
-        <CardContent className="p-4 md:p-8">
+        {/* No padding of its own on a phone, where the card is `py-3`; 24px /
+            32px from `sm` / `md` (mobile_density_spec.md §9). */}
+        <CardContent className="px-3 py-0 sm:p-6 md:p-8">
           <div className="flex flex-col md:flex-row gap-6 items-center md:items-center">
             <div className="relative">
               <Avatar className="w-24 h-24 md:w-32 md:h-32 border border-border">

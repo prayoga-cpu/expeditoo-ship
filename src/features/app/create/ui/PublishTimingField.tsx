@@ -48,7 +48,7 @@ export function PublishTimingField({
             });
 
   return (
-    <div className="space-y-3 border-t border-border pt-5">
+    <div className="space-y-2 border-t border-border pt-4 sm:space-y-3 sm:pt-5">
       <Label>{t("label")}</Label>
       <ToggleGroup
         type="single"

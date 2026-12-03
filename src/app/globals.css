@@ -78,6 +78,18 @@
   --tone-danger-line: oklch(0.62 0.22 18 / 0.3);
 
   --radius: 0.5rem;
+
+  /* The phone's bottom bar (FloatingNav.tsx, AdminBottomNav.tsx): its
+     capsule's height, which the bar measures and writes here once it has
+     rendered — 62px with one-line labels, 70px when a label takes two lines,
+     as « Mes demandes » does at every phone width. The shells reserve the
+     capsule, its 12px of air, an 8px gap and the safe area under <main>, and
+     the impersonation banner stands on the same reserve
+     (mobile_density_spec.md §9). This value is what a page has before the
+     bar has measured itself. */
+  --bottom-bar-height: 62px;
+  --bottom-bar-reserve: calc(var(--bottom-bar-height) + 20px + env(safe-area-inset-bottom));
+
   --sidebar: oklch(1 0 0);
   --sidebar-foreground: oklch(0.15 0.02 250);
   --sidebar-primary: var(--primary);

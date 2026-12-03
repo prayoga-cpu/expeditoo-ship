@@ -16,6 +16,11 @@ import { FieldError } from "./FieldError";
  * place in a move. The lift is a « Oui / Non » asked from the first floor up —
  * a switch could not say « non » until it had been switched on and off again,
  * and a ground floor has nothing to climb.
+ *
+ * Two cells of the caller's grid rather than a grid of its own: on a phone the
+ * floor sits beside the kind of place and the lift takes the next row; from
+ * `sm` the kind of place takes a row and the floor and the lift share the next,
+ * as before (mobile_density_spec.md §9).
  */
 export function FloorFields({ form, side }: { form: JobFormApi["form"]; side: Side }) {
   const t = useTranslations("create.where");
@@ -30,8 +35,8 @@ export function FloorFields({ form, side }: { form: JobFormApi["form"]; side: Si
   const lift = endpoint?.hasLift;
 
   return (
-    <div className="grid gap-3 sm:grid-cols-2">
-      <div>
+    <>
+      <div className="min-w-0">
         <Label htmlFor={`${side}-floor`} required={floorRequired(type, isMoving)}>
           {t("floor")}
         </Label>
@@ -49,7 +54,7 @@ export function FloorFields({ form, side }: { form: JobFormApi["form"]; side: Si
       </div>
 
       {floor !== undefined && floor >= 1 && (
-        <div>
+        <div className="col-span-2 sm:col-span-1">
           <Label id={`${side}-lift-label`} required={liftRequired(type, isMoving, floor)}>
             {t("lift")}
           </Label>
@@ -74,7 +79,7 @@ export function FloorFields({ form, side }: { form: JobFormApi["form"]; side: Si
           <FieldError message={error?.hasLift?.message} />
         </div>
       )}
-    </div>
+    </>
   );
 }
 

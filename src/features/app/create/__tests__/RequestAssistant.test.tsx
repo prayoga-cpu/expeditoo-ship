@@ -323,6 +323,32 @@ describe("RequestAssistant", () => {
     expect(onError).not.toHaveBeenCalled();
   });
 
+  // mobile_density_spec.md §9: one line on a phone until tapped, by CSS on a
+  // single tree — jsdom applies no CSS, so the classes are what is pinned.
+  it("folds to its title on a phone and opens on a tap, as one box", async () => {
+    renderBox();
+
+    const toggle = await screen.findByRole("button", { name: t.title });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(toggle.className).toContain("sm:hidden");
+    const card = toggle.closest("[data-open]");
+    expect(card).toHaveAttribute("data-open", "false");
+
+    const body = document.getElementById(toggle.getAttribute("aria-controls") ?? "");
+    expect(body?.className).toContain("max-sm:group-data-[open=false]/assistant:hidden");
+    // The box and the OpenAI notice live in the folded part, so the notice is
+    // on screen whenever anything can be typed or sent.
+    expect(body).toContainElement(await box());
+    expect(body).toHaveTextContent(t.privacy);
+
+    fireEvent.click(toggle);
+
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    expect(card).toHaveAttribute("data-open", "true");
+    expect(screen.getAllByRole("textbox")).toHaveLength(1);
+    expect(screen.getAllByText(t.privacy)).toHaveLength(1);
+  });
+
   it("asks a question for every field that can be missing, in both languages", () => {
     for (const messages of [fr, en]) {
       expect(Object.keys(messages.create.assistant.ask).sort()).toEqual(

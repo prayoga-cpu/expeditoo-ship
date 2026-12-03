@@ -62,11 +62,13 @@ export function ImpersonationBanner() {
 
   if (!impersonatedBy) return null;
 
-  // Above the bottom nav on small screens, at the very bottom from xl up.
+  // Above the bottom nav on small screens — on the reserve the shells keep
+  // for it, 8px over the bar's measured top (`--bottom-bar-reserve`,
+  // mobile_density_spec.md §9) — and at the very bottom from lg up.
   // Anchoring it to the top would have hidden the app's sticky header, which
   // is the one piece of chrome an admin needs to get back out.
   return (
-    <div className="fixed inset-x-0 bottom-[calc(88px_+_env(safe-area-inset-bottom))] lg:bottom-0 z-[60] flex flex-wrap items-center justify-center gap-x-3 gap-y-1 border-t border-warning bg-warning text-warning-foreground px-4 py-2 text-sm shadow-lg lg:pb-[calc(0.5rem+env(safe-area-inset-bottom))]">
+    <div className="fixed inset-x-0 bottom-[var(--bottom-bar-reserve)] lg:bottom-0 z-[60] flex flex-wrap items-center justify-center gap-x-3 gap-y-1 border-t border-warning bg-warning text-warning-foreground px-4 py-2 text-sm shadow-lg lg:pb-[calc(0.5rem+env(safe-area-inset-bottom))]">
       <Eye className="h-4 w-4 shrink-0" />
       <span className="font-semibold">{t("viewingAs")}</span>
       <span className="truncate max-w-[40vw]">{user?.name || user?.email}</span>

@@ -1,8 +1,15 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useId, useState } from "react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
-import { CheckCircle2, Loader2, MessageSquareText, Mic, Square } from "lucide-react";
+import {
+  CheckCircle2,
+  ChevronDown,
+  Loader2,
+  MessageSquareText,
+  Mic,
+  Square,
+} from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -36,12 +43,23 @@ interface RequestAssistantProps {
  * for the person to check, « Remplir le formulaire » writes it onto the same
  * fields they would have typed in, and the four steps and « Publier » are
  * still theirs. Renders nothing where the assistant cannot answer.
+ *
+ * Below `sm` it is one line — its title — until tapped (mobile_density_spec.md
+ * §9): open, it was 356px of a phone's first screen, above a form most people
+ * fill in by hand. The collapse is CSS on one tree, never a second copy: the
+ * box, its buttons and the OpenAI notice are always rendered, and the notice
+ * shows whenever the box does, so nothing can be sent before it has been on
+ * screen. From `sm` the box is always open, as before.
  */
 export function RequestAssistant({ onApply }: RequestAssistantProps) {
   const t = useTranslations("create.assistant");
   const assistant = useRequestAssistant();
   const [text, setText] = useState("");
   const [applied, setApplied] = useState(false);
+  // Read below `sm` only; from `sm` the CSS keeps the box open.
+  const [open, setOpen] = useState(false);
+  const titleId = useId();
+  const bodyId = useId();
 
   const addSpoken = useCallback(
     (spoken: string) =>
@@ -91,71 +109,95 @@ export function RequestAssistant({ onApply }: RequestAssistantProps) {
     );
   }
 
+  // Below `sm`, everything after the title waits for a tap.
+  const folded = "max-sm:group-data-[open=false]/assistant:hidden";
+
   return (
-    <Card className="gap-4 border-primary/30 bg-primary/5 p-3 sm:p-5">
-      <div className="space-y-1">
-        <h2 className="flex items-start gap-2 font-semibold">
+    <Card
+      data-open={open}
+      className="group/assistant gap-4 border-primary/30 bg-primary/5 p-3 sm:p-5"
+    >
+      <div className="relative space-y-1">
+        <h2 id={titleId} className="flex items-start gap-2 font-semibold">
           <MessageSquareText className="mt-1 size-4 shrink-0 text-primary" aria-hidden="true" />
-          {t("title")}
+          <span className="min-w-0 flex-1 max-sm:group-data-[open=false]/assistant:truncate">
+            {t("title")}
+          </span>
+          <ChevronDown
+            className="mt-1 size-4 shrink-0 text-muted-foreground transition-transform group-data-[open=true]/assistant:rotate-180 sm:hidden"
+            aria-hidden="true"
+          />
         </h2>
-        <p className="text-sm text-muted-foreground">{t("hint")}</p>
-      </div>
-
-      {draft && <Reading draft={draft} />}
-
-      <div className="space-y-2">
-        <Label htmlFor="assistant-text">
-          {draft
-            ? nextQuestion
-              ? t(`ask.${nextQuestion}`)
-              : t("askMore")
-            : t("label")}
-        </Label>
-        <Textarea
-          id="assistant-text"
-          rows={draft ? 2 : 3}
-          maxLength={ASSISTANT_TEXT_MAX}
-          placeholder={draft ? undefined : t("placeholder")}
-          value={text}
-          onChange={(event) => setText(event.target.value)}
-          disabled={busy}
-        />
-      </div>
-
-      <Problem error={assistant.error} voice={voice.problem} />
-
-      <div className="flex flex-wrap items-center gap-2">
-        {draft && (
-          <Button type="button" onClick={fill} disabled={busy || !hasFindings(draft)}>
-            {t("fill")}
-          </Button>
-        )}
-        <Button
+        {/* The whole header is the target on a phone, named by the title;
+            from `sm` there is nothing to open. */}
+        <button
           type="button"
-          variant={draft ? "outline" : "default"}
-          onClick={read}
-          disabled={busy || text.trim().length < 3}
-        >
-          {assistant.isReading && (
-            <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-          )}
-          {assistant.isReading
-            ? t("reading")
-            : assistant.error
-              ? t("retry")
-              : draft
-                ? t("add")
-                : t("read")}
-        </Button>
-        {voice.supported && <MicButton voice={voice} disabled={assistant.isReading} />}
-        {draft && (
-          <Button type="button" variant="ghost" onClick={startOver} disabled={busy}>
-            {t("restart")}
-          </Button>
-        )}
+          aria-labelledby={titleId}
+          aria-expanded={open}
+          aria-controls={bodyId}
+          onClick={() => setOpen((current) => !current)}
+          className="absolute inset-0 rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:hidden"
+        />
+        <p className={`text-sm text-muted-foreground ${folded}`}>{t("hint")}</p>
       </div>
 
-      <p className="text-xs text-muted-foreground">{t("privacy")}</p>
+      <div id={bodyId} className={`flex flex-col gap-4 ${folded}`}>
+        {draft && <Reading draft={draft} />}
+
+        <div className="space-y-2">
+          <Label htmlFor="assistant-text">
+            {draft
+              ? nextQuestion
+                ? t(`ask.${nextQuestion}`)
+                : t("askMore")
+              : t("label")}
+          </Label>
+          <Textarea
+            id="assistant-text"
+            rows={draft ? 2 : 3}
+            maxLength={ASSISTANT_TEXT_MAX}
+            placeholder={draft ? undefined : t("placeholder")}
+            value={text}
+            onChange={(event) => setText(event.target.value)}
+            disabled={busy}
+          />
+        </div>
+
+        <Problem error={assistant.error} voice={voice.problem} />
+
+        <div className="flex flex-wrap items-center gap-2">
+          {draft && (
+            <Button type="button" onClick={fill} disabled={busy || !hasFindings(draft)}>
+              {t("fill")}
+            </Button>
+          )}
+          <Button
+            type="button"
+            variant={draft ? "outline" : "default"}
+            onClick={read}
+            disabled={busy || text.trim().length < 3}
+          >
+            {assistant.isReading && (
+              <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+            )}
+            {assistant.isReading
+              ? t("reading")
+              : assistant.error
+                ? t("retry")
+                : draft
+                  ? t("add")
+                  : t("read")}
+          </Button>
+          {voice.supported && <MicButton voice={voice} disabled={assistant.isReading} />}
+          {draft && (
+            <Button type="button" variant="ghost" onClick={startOver} disabled={busy}>
+              {t("restart")}
+            </Button>
+          )}
+        </div>
+
+        <p className="text-xs text-muted-foreground">{t("privacy")}</p>
+      </div>
     </Card>
   );
 }

@@ -133,7 +133,7 @@ export function AdminSupportChats() {
                                     className="cursor-pointer hover:bg-muted/50 transition-colors"
                                     onClick={() => router.push(`/admin/support/${chat.conversationId}`)}
                                 >
-                                    <CardContent className="p-4">
+                                    <CardContent className="px-3 py-0 sm:p-4">
                                         <div className="flex items-start gap-4">
                                             {/* Avatar */}
                                             <Avatar className="w-12 h-12">

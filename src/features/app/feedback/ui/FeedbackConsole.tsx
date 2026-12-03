@@ -327,7 +327,7 @@ function FeedbackRow({ item }: { item: AdminFeedbackView }) {
   const isLong = item.description.length > DESCRIPTION_CLAMP;
 
   return (
-    <Card className={cn("gap-0 space-y-3 p-4", STATUS_STYLE[item.status].card)}>
+    <Card className={cn("gap-0 space-y-3 p-3 sm:p-4", STATUS_STYLE[item.status].card)}>
       <div className="flex flex-wrap items-center gap-2">
         <Badge variant={TYPE_TONE[item.type]}>{t(`types.${item.type}`)}</Badge>
         <span className={cn("text-xs font-medium", PRIORITY_TONE[item.priority])}>

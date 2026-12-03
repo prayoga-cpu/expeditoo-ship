@@ -1,9 +1,10 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { NAV_PRESS, usePendingNav } from "./use-pending-nav";
+import { useBottomBarHeight } from "./use-bottom-bar-height";
 
 export interface FloatingNavItem {
   href: string;
@@ -49,11 +50,14 @@ function NavSlot() {
  * The shared look of every phone navigation bar: a floating, rounded, frosted
  * capsule that hovers above the content, after the new iOS tab bar.
  *
- * Height budget: the capsule is ~60px (64px when a label takes two lines) plus
- * 12px of air plus the safe area, which stays inside the
- * `88px + env(safe-area-inset-bottom)` the shells already reserve under
- * `<main>`, so nothing needed to move. The outer `nav` ignores pointer events
- * so the strip beside the capsule does not swallow taps.
+ * Height budget: the capsule is 62px (48px items, 6px of padding, a 1px
+ * border), 70px when a label takes two lines, plus 12px of air plus the safe
+ * area. It measures itself and publishes the height (`useBottomBarHeight`), so
+ * the shells reserve exactly the capsule, the air, an 8px gap and the safe
+ * area under `<main>` (`--bottom-bar-reserve`, mobile_density_spec.md §9) —
+ * not a fixed 88px that was too much for one bar and too little for another.
+ * The outer `nav` ignores pointer events so the strip beside the capsule does
+ * not swallow taps.
  *
  * Width budget (2.91.0 #4/#28): labels were 10px and still ended on « … » —
  * five items share the capsule, and on a 390px phone each had ~55px of text.
@@ -86,10 +90,12 @@ export function FloatingNav({
   ariaLabel?: string;
 }) {
   const { pendingHref, onNavigate } = usePendingNav();
+  const capsule = useRef<HTMLDivElement>(null);
+  useBottomBarHeight(capsule);
 
   return (
     <nav aria-label={ariaLabel} className={FLOATING_NAV_OUTER}>
-      <div className={cn(FLOATING_NAV_CAPSULE, "flex items-stretch gap-0.5")}>
+      <div ref={capsule} className={cn(FLOATING_NAV_CAPSULE, "flex items-stretch gap-0.5")}>
         {items.map((item) => {
           if (isSlot(item)) return <NavSlot key={item.key} />;
           // The tapped item reads as current while its page is on the way

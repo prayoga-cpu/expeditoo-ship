@@ -112,7 +112,7 @@ export function AddressManagement() {
 
       {isError ? (
         <Card>
-          <CardContent className="flex flex-wrap items-center justify-between gap-3 py-6">
+          <CardContent className="flex flex-wrap items-center justify-between gap-3 py-0 sm:py-6">
             <p className="text-sm text-destructive">{t("loadError")}</p>
             <Button variant="outline" onClick={() => refetch()}>
               {t("retry")}

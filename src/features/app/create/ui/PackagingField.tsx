@@ -66,13 +66,13 @@ export function PackagingField({ form }: { form: JobFormApi["form"] }) {
     <div role="group" aria-labelledby="packaging-label" className="space-y-2">
       <div>
         <Label id="packaging-label">{t("packaging")}</Label>
-        <p className="text-sm text-muted-foreground">{t("packagingHint")}</p>
+        <p className="text-xs text-muted-foreground sm:text-sm">{t("packagingHint")}</p>
       </div>
 
       {/* « Ni protection ni emballage » across the top, then state on one
           row and services on the next, from `sm` up; one column below it, in
           the same order. */}
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-2 sm:grid-cols-2 sm:gap-3">
         <div className="sm:col-span-2">
           <ToggleRow
             id="packagingNone"

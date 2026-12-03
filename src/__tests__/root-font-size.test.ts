@@ -30,18 +30,22 @@ describe("the root font size", () => {
 });
 
 describe("what must hold with it", () => {
-  it("keeps the shells' 88px bottom-bar reserve, as a real 88px", () => {
+  it("keeps the shells' bottom-bar reserve in pixels, measured from the bar", () => {
     for (const path of [
       "src/components/layouts/MainLayout.tsx",
       "src/features/app/driver/ui/DriverLayout.tsx",
       "src/features/app/admin/ui/AdminLayout.tsx",
     ]) {
       expect(readFileSync(join(ROOT, path), "utf8")).toContain(
-        "pb-[calc(88px_+_env(safe-area-inset-bottom))]"
+        "pb-[var(--bottom-bar-reserve)]"
       );
     }
-    // No rem override re-reading that class at another size.
-    expect(css).not.toContain("pb-\\[calc\\(88px");
+    // The reserve is pixels plus the inset (mobile_density_spec.md §9), and no
+    // rem override re-reads the shells' class at another size.
+    expect(css).toContain(
+      "--bottom-bar-reserve: calc(var(--bottom-bar-height) + 20px + env(safe-area-inset-bottom));"
+    );
+    expect(css).not.toContain("pb-\\[var\\(--bottom-bar-reserve");
   });
 
   it("keeps form inputs at 16px on a phone, where iOS zooms under it", () => {
@@ -51,10 +55,13 @@ describe("what must hold with it", () => {
   });
 
   it("gives a Card a phone padding of 12px and the old 24px from sm", () => {
+    // The classes themselves, and when the primitive yields them to a caller,
+    // are pinned by src/components/ui/__tests__/card.test.tsx.
     const card = readFileSync(join(ROOT, "src/components/ui/card.tsx"), "utf8");
     expect(card).toContain("py-3");
     expect(card).toContain("sm:py-6");
-    expect(card).toContain('"px-3 sm:px-6"');
+    expect(card).toContain('"px-3"');
+    expect(card).toContain('"sm:px-6"');
   });
 
   it.each(["src/features/app/messages", "src/features/app/home", "src/app/(auth)/signup"])(

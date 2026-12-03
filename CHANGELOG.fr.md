@@ -18,6 +18,16 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.111.0] - 2026-12-03 · ux
+
+Le formulaire de demande est bien plus court sur un téléphone, les cartes ne doublent plus leurs marges, et l'espace réservé à la barre du bas correspond maintenant à la barre.
+
+- **Le formulaire de demande est plus court sur un téléphone.** L'assistant qui remplit le formulaire à partir d'une phrase tient sur une seule ligne tant que vous ne le touchez pas. Le poids et la taille sont de petits boutons, trois par ligne, avec l'exemple de celui que vous avez choisi en dessous. Les dates, les jours de la semaine et les moments de la journée prennent moins de lignes, et le type de lieu et l'étage partagent la même. La première étape d'une demande d'objets est environ 40 % plus courte, chacune des autres d'environ un cinquième. Rien n'a été retiré, et rien ne change sur une tablette ou un ordinateur.
+- **La recherche sur la carte ne fait plus zoomer la page sur un iPhone.** Son texte était trop petit pour iOS, qui agrandit la page quand on touche une case de ce genre.
+- **Les cartes gardent la même marge de 12 pixels sur un téléphone.** Votre profil, la liste des livraisons du chauffeur, les offres d'une demande, les conversations du support et quelques autres cartes comptaient leur marge deux fois.
+- **Sur une tablette ou un ordinateur, les cartes retrouvent l'apparence d'avant la 2.108.0.** Un effet de bord de cette version ajoutait de l'espace dans certaines cartes à partir de la largeur d'une tablette — la page de livraison, la page d'une mission, les réglages, les listes de retours et du support, les tableaux des clients Expedion. Il a disparu.
+- **Le dernier élément d'une liste s'arrête toujours juste au-dessus de la barre du bas.** L'espace réservé à la barre suit maintenant sa vraie hauteur : un peu plus quand une étiquette tient sur deux lignes (« Mes demandes »), un peu moins sur la barre du transporteur et du chauffeur.
+
 ## [2.110.0] - 2026-12-03 · ux
 
 Vos trajets, la page d'une mission et le formulaire de demande sont plus courts sur un téléphone.

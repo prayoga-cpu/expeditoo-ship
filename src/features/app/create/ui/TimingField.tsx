@@ -77,7 +77,7 @@ export function TimingField({
   const today = toDayString(new Date());
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-3 sm:space-y-5">
       <div>
         <Label>{t("modeLabel")}</Label>
         <ToggleGroup
@@ -95,7 +95,7 @@ export function TimingField({
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
           {t(`mode.${timing.mode}Hint`)}
         </p>
       </div>
@@ -140,16 +140,17 @@ export function TimingField({
 }
 
 /**
- * Four labels, one of them « N'importe quand »: at phone width a quarter of
- * the row is narrower than « N'importe », so below `sm` the four sit two by two
- * as separate pills, and join into one segmented bar from `sm` up.
+ * Four labels, one of them « N'importe quand »: below `sm` they are four
+ * separate pills on one row, at 12px with « N'importe quand » on two lines —
+ * two rows of two took 80px of every end (mobile_density_spec.md §9) — and they
+ * join into one segmented bar from `sm` up.
  */
 const PERIOD_GROUP =
-  "flex-wrap gap-2 data-[variant=outline]:shadow-none sm:flex-nowrap sm:gap-0 sm:data-[variant=outline]:shadow-xs";
+  "flex-nowrap gap-1 data-[variant=outline]:shadow-none sm:gap-0 sm:data-[variant=outline]:shadow-xs";
 const PERIOD_ITEM = [
-  "h-auto min-h-9 basis-[calc(50%-0.25rem)] py-1.5 whitespace-normal text-center leading-tight",
+  "h-auto min-h-9 basis-0 px-1 py-1.5 text-xs whitespace-normal text-center leading-tight",
   "rounded-md data-[variant=outline]:border-l",
-  "sm:basis-0 sm:rounded-none sm:first:rounded-l-md sm:last:rounded-r-md",
+  "sm:px-2 sm:text-sm sm:rounded-none sm:first:rounded-l-md sm:last:rounded-r-md",
   "sm:data-[variant=outline]:border-l-0 sm:data-[variant=outline]:first:border-l",
 ].join(" ");
 
@@ -253,8 +254,10 @@ function EndpointTimingFields({
         </>
       ) : (
         <>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div>
+          {/* « Du » and « Au » side by side at every width: two dates fit a
+              phone's half row (mobile_density_spec.md §9). */}
+          <div className="grid grid-cols-2 gap-2 sm:gap-3">
+            <div className="min-w-0">
               <Label htmlFor={`${side}-from`}>{t("fromDateLabel")}</Label>
               <Input
                 id={`${side}-from`}
@@ -266,7 +269,7 @@ function EndpointTimingFields({
                 }
               />
             </div>
-            <div>
+            <div className="min-w-0">
               <Label htmlFor={`${side}-until`}>{t("untilDateLabel")}</Label>
               <Input
                 id={`${side}-until`}
@@ -297,7 +300,7 @@ function EndpointTimingFields({
       {hours && onHoursChange && (
         <div>
           <Label>{t("hoursLabel")}</Label>
-          <div className="mt-1 grid grid-cols-2 gap-3">
+          <div className="mt-1 grid grid-cols-2 gap-2 sm:gap-3">
             <div>
               <Label htmlFor={`${side}-time-from`} className="text-xs font-normal text-muted-foreground">
                 {t("hoursFrom")}
@@ -365,14 +368,19 @@ function WeekdayField({
   return (
     <div role="group" aria-labelledby={labelId}>
       <Label id={labelId}>{t("daysLabel")}</Label>
-      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2">
+      {/* Seven columns on a phone, each day's box over its name; from `sm`
+          the row of boxes and names it always was. */}
+      <div className="mt-2 grid grid-cols-7 gap-1 sm:flex sm:flex-wrap sm:gap-x-4 sm:gap-y-2">
         {ISO_WEEKDAYS.map((day) => {
           const id = `${side}-day-${day}`;
           const disabled = !choosable(day);
           return (
             <div
               key={day}
-              className={cn("flex items-center gap-1.5", disabled && "opacity-50")}
+              className={cn(
+                "flex flex-col items-center gap-1 sm:flex-row sm:gap-1.5",
+                disabled && "opacity-50"
+              )}
             >
               <Checkbox
                 id={id}

@@ -11,6 +11,7 @@ import {
   FLOATING_NAV_OUTER,
 } from "@/components/layouts/FloatingNav";
 import { NAV_PRESS, usePendingNav } from "@/components/layouts/use-pending-nav";
+import { useBottomBarHeight } from "@/components/layouts/use-bottom-bar-height";
 import { useTranslations } from "next-intl";
 import { useAdminNav } from "../hooks/useAdminNav";
 import { useAuth } from "@/lib/auth-context";
@@ -39,6 +40,9 @@ export function AdminBottomNav() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const activeRef = useRef<HTMLAnchorElement>(null);
   const { pendingHref, onNavigate } = usePendingNav();
+  // The capsule is the scroller: its height is what the shell reserves
+  // (`--bottom-bar-reserve`, mobile_density_spec.md §9).
+  useBottomBarHeight(scrollRef);
 
   // The same groups as the sidebar, flattened: one list, so a page cannot be
   // reachable on a desktop and not on a phone — and filtered by the same
@@ -95,8 +99,9 @@ export function AdminBottomNav() {
                 // line inside it instead of stretching the item, the same
                 // 12px / two-line rule as FloatingNav (2.91.0 #4/#28) — this
                 // bar was left at 10px on one line. The icon lost its padded
-                // tile so the two lines stay inside the 88px the shell
-                // reserves: 20 + 2 + 28 + 8, in a capsule with 6px of padding.
+                // tile so two lines fit the 56px item: 20 + 2 + 26 + 8, in a
+                // 70px capsule the shell reserves exactly, by measuring it
+                // (`useBottomBarHeight`).
                 "relative flex min-h-14 w-[76px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-[24px] px-1 py-1 transition-[color,background-color,transform] duration-200",
                 NAV_PRESS,
                 lit

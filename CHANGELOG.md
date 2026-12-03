@@ -14,6 +14,16 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.111.0] - 2026-12-03 · ux
+
+The request form is much shorter on a phone, cards stop doubling their margins, and the space kept for the bottom bar now matches the bar.
+
+- **The request form is shorter on a phone.** The assistant that fills in the form from one sentence is a single line until you tap it. Weight and size are small buttons, three to a row, with the example of the one you chose underneath. Dates, days of the week and times of day take fewer rows, and the kind of place and the floor share one. The first step of a request for items is about 40 % shorter, every other step about a fifth. Nothing was removed, and nothing changes on a tablet or a computer.
+- **The map's search box no longer zooms the page on an iPhone.** Its text was too small for iOS, which zooms in when you tap a box like that.
+- **Cards keep the same 12-pixel margin on a phone.** Your profile, the driver's list of deliveries, the offers on a request, support conversations and a few other cards counted their margin twice.
+- **On a tablet or a computer, cards look as they did before 2.108.0.** A side effect of that release added space inside some cards from tablet width up — the delivery page, the job page, the settings, the feedback and support lists, the Expedion client tables. It is gone.
+- **The last item of a list always stops just above the bottom bar.** The space kept for the bar now follows its real height: a little more where a label takes two lines (« My requests »), a little less on the carrier's and the driver's bar.
+
 ## [2.110.0] - 2026-12-03 · ux
 
 Your trips, the job page and the request form are shorter on a phone.

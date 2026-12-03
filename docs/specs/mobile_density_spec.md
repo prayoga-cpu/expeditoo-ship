@@ -94,3 +94,116 @@ it is `px-3 py-0 sm:p-…` (six carrier / request cards fixed; `Profile`, `Publi
 `ConfirmMilestone`, `AdminSupportChats` still double it). `JobDetail` and `JobForm` use
 `space-y-3/4 sm:space-y-6`, the `Separator` under a job-page section title is hidden below
 `sm`, and the `Stepper` circles are 32 px below `sm`.
+
+## 9. Applied in 2.111.0
+
+*The owner, 2026-12-03: « fix everything and finish up that still open ».* Pass 1 of 2: card
+padding (§9.1), the request form (§9.2) and the bottom-bar reserve (§9.3). Pass 2 (phone lists
+as edge-to-edge rows) appends its own part below. Measured in Chromium on the demo seed.
+
+### 9.1 Cards: 12 px from the border on a phone, the old value from `sm`
+
+- **Rule.** On a phone the distance from a card's border to its first content is the `Card`
+  primitive's 12 px (`py-3` / `px-3`), never 12 + the content's own padding. A child that
+  pads itself says `py-0` (or `p-3`) below `sm` and restores its own value from `sm`.
+- **Fixed sites.** `Profile` and `PublicProfile` identity cards (`px-3 py-0 sm:p-6 md:p-8`),
+  `Profile` quick-link cards (`px-3 py-0 sm:p-4`), `RequestActivityCard` (`px-3 py-0 sm:p-5`),
+  `ConfirmMilestone` (`px-3 py-0 sm:p-8`), `AdminSupportChats` rows (`px-3 py-0 sm:p-4`),
+  `AddressManagement` load-error card (`py-0 sm:py-6`), the driver's shipment list
+  (`MyShipments`: card `py-0 sm:py-6`, row `p-3 sm:p-4 md:p-6`), the driver's shipment page
+  headers and contents (`px-3 sm:px-4 md:px-6`), `OfferCard` (`p-3 sm:p-5`), the job page's
+  `BidPromptCard` (`p-3 sm:p-5`), `FeedbackConsole` tickets (`p-3 sm:p-4`). Left as they
+  are: the two centred empty states (`AdminSupportChats`, `AddressManagement`), whose space
+  is the design.
+- **The primitive no longer leaks its `sm:` values (found on the way).** 2.108.0 made `Card`
+  `gap-3 py-3 sm:gap-6 sm:py-6` and the slots `px-3 sm:px-6`. `cn()` merges a caller's
+  `gap-0`, `p-4` or `p-0` over the base value only, so the primitive's `sm:` value came back
+  from 640 px: a `gap-0 space-y-4` card had 40 px between its blocks on a computer instead of
+  16, a `p-0` table card a 24 px band above and below, a `CardContent p-0` map 24 px of side
+  padding. The primitives now emit their `sm:` value only for what the caller left unsized
+  (`fromSm` in `card.tsx`): a caller's own base value applies at every width, as it did
+  before 2.108.0. At 1280 px, 62 cards on the walked screens change against 2.110.0 and all
+  62 equal a build of the pre-2.108.0 commit (`1723b46`); 177 of 177 cards matched against
+  that build have identical padding and gaps.
+- **Measured** (`[data-slot=card]` on 52 signed-in screens of the requester, the carrier /
+  driver and staff): 196 cards; first content more than 13 px below the border on 39 before
+  (up to 29 px), on none after at 360, 390 and 430 px, light and dark, with no horizontal
+  overflow on any of the 52. The cards whose first content sits more than 13 px from the
+  left are centred layouts (the identity header, the withdrawal history rows), not padding.
+
+### 9.2 The request form (`/create`), shorter on a phone
+
+Nothing removed: every field, option, validation and stored value stays, and from `sm` the
+form is unchanged except the assistant card's gaps (§9.1). Below `sm`:
+
+- **Request assistant**: one line — its title, truncated, and a chevron — until tapped. The
+  header is a button named by the title (`aria-expanded`, `aria-controls`); the collapse is
+  CSS on the one tree (`max-sm:group-data-[open=false]/assistant:hidden`), never a second
+  copy, so the box, its buttons and the OpenAI notice are always rendered and the notice is
+  on screen whenever anything can be typed or sent. From `sm` it is always open.
+- **Lede** `text-xs`; page and step gaps `space-y-3`; stepper margins 8 / 12 px.
+- **Weight**: seven chips, three to a row (`min-h-9`, label only); the chosen bracket's
+  example is said once under the grid (`ChosenHint`). **Size**: six chips, three to a row,
+  each with its centimetres — never hidden from the person choosing (cargo_input_spec.md §4) —
+  and the chosen preset's example under the grid. From `sm`, the 92 px cards as before.
+- **Toggle rows** (fragile, help, packaging, exact volume): description `text-xs`; packaging
+  rows 8 px apart.
+- **Photos**: the dropzone is one row (40 px icon beside the text), the camera button 40 px;
+  illustration thumbnails 48 px.
+- **When**: « Du » / « Au » side by side; the seven days in seven columns (box over name);
+  the four times of day on one row of pills at 12 px; hints `text-xs`.
+- **Where**: the kind of place and the floor share a row (the lift takes the next); the map is
+  176 px (224 from `sm`); the address-book buttons `text-xs`; the map search and link boxes
+  16 px (they were 12: iOS zoomed the page on focus).
+- **Budget**: estimate and hint `text-xs`; « Comment ça marche ? » `text-xs` with 20 px
+  numbers.
+- **Measured at 390 px** (page height, light and dark identical; overflow 0 at 360 / 390 /
+  430):
+
+  | Step | Items before | after | Move before | after |
+  |---|---|---|---|---|
+  | 1 Quoi | 3,364 | 1,996 | 1,626 | 1,306 |
+  | 2 Quand | 1,542 | 1,242 | 1,482 | 1,210 |
+  | 3 Où (saved addresses) | 1,702 | 1,406 | 1,642 | 1,374 |
+  | 3 Où (two new addresses, maps) | 2,510 | 2,102 | — | — |
+  | 4 Budget | 933 | 753 | 873 | 721 |
+
+  A draft saved from step 4 of each kind stores the same values as before (bracket ceiling,
+  preset centimetres, budget).
+
+### 9.3 The bottom-bar reserve: the bar's real footprint plus 8 px
+
+- The capsule is 62 px with one-line labels and **70 px when a label takes two lines** —
+  « Mes demandes » does at every phone width, so the requester's bar is 69.3 px and the
+  admin bar (two-line labels by design) 70; the carrier's and the driver's are 62. The fixed
+  88 px reserve was 6 px more than the carrier needed and 1.3 / 2 px short of the requester's
+  and the admin's bar plus an 8 px gap.
+- `FloatingNav` and `AdminBottomNav` measure their capsule (`useBottomBarHeight`,
+  ResizeObserver) and write `--bottom-bar-height` on `<html>`; `globals.css` defines
+  `--bottom-bar-reserve: calc(var(--bottom-bar-height) + 20px + env(safe-area-inset-bottom))`
+  — the capsule, its 12 px of air, an 8 px gap and the inset — with 62 px as the value before
+  the bar has measured itself. The three shells pad `<main>` by it
+  (`pb-[var(--bottom-bar-reserve)]`) and the impersonation banner stands on it. No `88px`
+  is left in the app (the landing page's two are unrelated).
+- **Measured** at 360 / 390 / 430, light and dark, list scrolled to its end with the bar
+  shown: the last item clears the bar by 16 px on all four shells (14.5 / 22 / 22 / 14
+  before); the message composer by 32; the impersonation banner sits 8.7 px above the bar
+  (6.7 before); toasts come from the top on a phone. With a 20 px safe-area inset at 390 and
+  820 px the reserve grows by the inset and every case still clears.
+
+### 9.4 Test coverage required
+
+- `src/components/ui/__tests__/card.test.tsx`: the default classes; a caller's base gap or
+  padding suppresses the primitive's `sm:` value, side by side; a `sm:`-only class does not.
+- `src/components/layouts/__tests__/use-bottom-bar-height.test.tsx`: the height is
+  published, follows a wrap (rounded up), survives a hidden bar, is removed on unmount, and
+  nothing happens without ResizeObserver.
+- `src/components/__tests__/bottom-bar-safe-area.test.ts` and
+  `src/__tests__/root-font-size.test.ts`: shells, banner and `globals.css` use the reserve;
+  both bars measure themselves; no `88px` left.
+- `src/features/app/create/__tests__/RequestAssistant.test.tsx`: the phone disclosure is a
+  button named by the title, toggles `aria-expanded` and `data-open`, folds by class only,
+  and the box and the OpenAI notice exist once and inside the folded part.
+- The existing `WhatStep`, `WhereStep`, `TimingField`, `BudgetStep`, `MovingFields`,
+  `PackagingField` and `DraftForm` suites pass unchanged.
+- A Chromium pass (not a unit test) at 360 / 390 / 430, light and dark, for §9.1–§9.3.

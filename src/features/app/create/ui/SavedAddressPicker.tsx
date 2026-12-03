@@ -80,7 +80,7 @@ export function SavedAddressPicker({
           aria-pressed={!selected}
           onClick={() => onSelect(null)}
           className={cn(
-            "flex items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-sm font-medium transition-colors",
+            "flex items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-medium transition-colors sm:text-sm",
             !selected ? "bg-background shadow-sm" : "text-muted-foreground"
           )}
         >
@@ -96,7 +96,7 @@ export function SavedAddressPicker({
             if (first) onSelect(first);
           }}
           className={cn(
-            "flex items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-sm font-medium transition-colors disabled:opacity-50",
+            "flex items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-medium transition-colors sm:text-sm disabled:opacity-50",
             selected ? "bg-background shadow-sm" : "text-muted-foreground"
           )}
         >

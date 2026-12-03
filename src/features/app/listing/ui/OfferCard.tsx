@@ -89,7 +89,7 @@ export function OfferCard({
     <Card
       id={`offer-${offer.id}`}
       className={cn(
-        "scroll-mt-28 p-4 sm:p-5 transition-colors duration-200",
+        "scroll-mt-28 p-3 sm:p-5 transition-colors duration-200",
         offer.status === "accepted" && "border-success ring-1 ring-success/30",
         offer.status === "pending" &&
           offer.proposedAt &&

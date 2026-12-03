@@ -344,7 +344,7 @@ export function MainLayout({ children }: MainLayoutProps) {
           ref={chrome.mainRef}
           className={cn(
             "relative flex-1 min-h-0 overflow-y-auto overflow-x-hidden lg:pb-0",
-            !hideBottomNav && "pb-[calc(88px_+_env(safe-area-inset-bottom))]"
+            !hideBottomNav && "pb-[var(--bottom-bar-reserve)]"
           )}
           style={{ scrollbarGutter: "stable" }}
         >
