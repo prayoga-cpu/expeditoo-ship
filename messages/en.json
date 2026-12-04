@@ -2902,7 +2902,13 @@
       "feedback": "Feedback",
       "settings": "Settings",
       "bottomLabel": "Admin navigation",
-      "bottomMenu": "Admin menu — scroll sideways for more"
+      "bottomMenu": "Admin menu — scroll sideways for more",
+      "bar": {
+        "expedion": "Bridge",
+        "awards": "Award queue",
+        "expedionClients": "Clients",
+        "supportChats": "Support"
+      }
     },
     "table": {
       "total": "total",

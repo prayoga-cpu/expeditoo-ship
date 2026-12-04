@@ -63,6 +63,19 @@ export const DISMISS_CLASS = cn(
   "pointer-coarse:flex pointer-coarse:size-8 pointer-coarse:-my-1.5 pointer-coarse:-mr-2 pointer-coarse:items-center pointer-coarse:justify-center pointer-coarse:text-muted-foreground pointer-coarse:opacity-100",
 );
 
+/**
+ * The unread dot. With a mouse it sits in the row's top-right corner as it
+ * always did. Wherever the dismiss cross is always shown (a phone, or a touch
+ * screen of any width, as above) that corner is the cross's, so the dot moves
+ * to the row's left edge, level with the icon, clear of it; it never takes a
+ * tap (mobile_density_spec.md §9.8).
+ */
+export const UNREAD_DOT_CLASS = cn(
+  "pointer-events-none absolute top-3 right-3 size-2 rounded-full bg-primary sm:top-4 sm:right-4",
+  "max-sm:top-7 max-sm:right-auto max-sm:left-0.5",
+  "sm:pointer-coarse:top-8 sm:pointer-coarse:right-auto sm:pointer-coarse:left-1.5",
+);
+
 export function NotificationItem({
   id: _id,
   type,
@@ -182,7 +195,7 @@ export function NotificationItem({
       </div>
 
       {!read && (
-        <div className="absolute top-3 right-3 size-2 rounded-full bg-primary sm:top-4 sm:right-4" />
+        <div className={UNREAD_DOT_CLASS} aria-hidden />
       )}
     </div>
   );

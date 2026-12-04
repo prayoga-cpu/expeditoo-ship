@@ -183,7 +183,7 @@ in the « Je ne sais pas » state, and `space-y` counts a `display:none` last ch
   every width where the bar shows is a fix, not a regression; the records name it).
 - The capsule is 48 px items + padding + 2 px border: **58 px on a phone** (padding 4 px,
   `max-sm:p-1`), **62 px from `sm`** (padding 6 px as before) while every label fits on one
-  line, and 8 px more once one takes two (the admin bar's labels do by design: 66 / 70). The
+  line, and 8 px more once one takes two (the admin bar's did until review round 2, §9.8: 66 / 70; it is 58 / 62 now). The
   requester's « Mes demandes » wrapped at every phone width (69 px); it is « Demandes » /
   « Requests » on the bar since review round 1 and the full wording is the link's
   `aria-label` (`FloatingNavItem.fullLabel`), so MOBILE-UI's « ≤ 60 px, one line » holds.
@@ -195,7 +195,7 @@ in the « Je ne sais pas » state, and `space-y` counts a `display:none` last ch
   (`pb-[var(--bottom-bar-reserve)]`) and the impersonation banner stands on it. No `88px`
   is left in the app (the landing page's two are unrelated).
 - **Reserve measured against the fixed 88 px of 2.110.0**: phone 78 (carrier, driver,
-  requester: 10 less) and admin 86 (2 less); tablet 82 (6 less) and admin 90 (2 more). The
+  requester and, since §9.8, admin: 10 less); tablet 82 (6 less) on all four. The
   impersonation banner moves with them.
 - **Measured** at 360 / 390 / 430, light and dark, list scrolled to its end with the bar
   shown (pass 1, with the 62 / 70 px bars): the last item clears the bar by 16 px on all four
@@ -389,3 +389,28 @@ in the « Je ne sais pas » state, and `space-y` counts a `display:none` last ch
   `bottom-bar-safe-area` (58 px phone capsule, `p-1.5` from `sm`), `NotificationItem`,
   `MessageRow` (one divider), and `data-accent` in `OfferCard`, `JobCard`,
   `AddressManagement`, `RequestsMap`.
+
+### 9.8 Review round 2 (2026-12-04)
+
+- **The admin bar is one line, 58 px** (MOBILE-UI.md: labels on one line, bar ≤ 60 px, a label
+  that wraps gets a shorter word). `AdminNavEntry.barLabelKey` (`nav.ts`) points at a bar-only
+  label under `admin.navigation.bar.*`: FR « Passerelle », « Attribution », « Clients »,
+  « Support »; EN « Bridge », « Award queue » (unchanged, it fits), « Clients », « Support ».
+  The sidebar and the page headings keep `labelKey`. The link's `aria-label` carries the full
+  wording (plus the badge count, which an `aria-label` would otherwise hide), and the visible
+  word is inside it (label in name). The items are `min-h-12` like `FloatingNav`, so the capsule is
+  **58 px on a phone and 62 px from `sm`** at every width the bar shows, and the reserve
+  78 / 82: the same on all four shells. 1,024 px and up: the bar is hidden as before.
+- **The unread dot never takes a tap and is not under the cross.** `UNREAD_DOT_CLASS`
+  (`NotificationItem.tsx`): `pointer-events-none` at every width; with a mouse the top-right
+  corner it always had (`sm:top-4 sm:right-4`); where the dismiss cross is always shown (below
+  `sm`, and `sm:pointer-coarse:` on a touch tablet) it sits on the row's left edge, level with
+  the icon (`max-sm:top-7 max-sm:left-0.5`, `sm:pointer-coarse:top-8 left-1.5`). It is out of
+  flow: the row's height is unchanged.
+- **Tests**: `AdminBottomNav.test.tsx` (the short word and the full accessible name in both
+  languages, the visible word inside the name, `min-h-12` items, full wording kept in the
+  catalogue), `NotificationItem.test.tsx` (the dot's classes).
+- **Chromium**: admin at 360 / 390 / 430 (light, dark at 390), FR and EN: every label one line
+  at 11 px, none clipped, capsule 58 px, reserve 78; 640 / 820: 62 / 82; 1,024: hidden.
+  Notifications as camille and julien at 360 / 390 / 430 / 820 touch / 1280 mouse: dot clear of
+  the 32 × 32 px cross, `elementFromPoint` at the cross returns the button, mouse layout as before.

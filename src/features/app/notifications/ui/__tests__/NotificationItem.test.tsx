@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { Bell } from "lucide-react";
 import { describe, expect, it, vi } from "vitest";
 
-import { NotificationItem } from "../NotificationItem";
+import { NotificationItem, UNREAD_DOT_CLASS } from "../NotificationItem";
 
 /**
  * mobile_density_spec.md §9.7. The dismiss button was `opacity-0` until the
@@ -57,5 +57,18 @@ describe("NotificationItem dismiss button", () => {
     fireEvent.click(button);
 
     expect(onDismiss).toHaveBeenCalledTimes(1);
+  });
+
+  // The cross is 32px at the row's top-right on a phone and on a touch screen;
+  // the 8px unread dot used to sit under it and took the taps (review round 2).
+  it("moves the unread dot off the cross and never lets it take a tap", () => {
+    renderItem();
+
+    expect(UNREAD_DOT_CLASS).toContain("pointer-events-none");
+    // A mouse keeps the corner it always had.
+    expect(UNREAD_DOT_CLASS).toContain("sm:right-4");
+    for (const variant of ["max-sm:", "sm:pointer-coarse:"]) {
+      expect(UNREAD_DOT_CLASS).toMatch(new RegExp(`${variant}right-auto`));
+    }
   });
 });

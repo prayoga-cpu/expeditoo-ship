@@ -47,12 +47,22 @@ export function AdminBottomNav() {
   // The same groups as the sidebar, flattened: one list, so a page cannot be
   // reachable on a desktop and not on a phone — and filtered by the same
   // roles, so a phone offers no entry the proxy would bounce.
-  const navItems = groups.flatMap((group) => group.items).map((entry) => ({
-    href: entry.href,
-    label: t(entry.labelKey),
-    icon: <entry.icon className="w-5 h-5" />,
-    badge: badgeFor(counts, entry),
-  }));
+  const navItems = groups.flatMap((group) => group.items).map((entry) => {
+    const label = entry.barLabelKey ? t(entry.barLabelKey) : t(entry.labelKey);
+    const full = t(entry.labelKey);
+    const badge = badgeFor(counts, entry);
+    return {
+      href: entry.href,
+      label,
+      // The full wording is the name read out when the visible label is a
+      // shorter one (label in name, MOBILE-UI.md); an `aria-label` replaces
+      // the sr-only badge text, so the count is said with it.
+      fullLabel:
+        label === full ? undefined : badge ? `${full} ${badge}` : full,
+      icon: <entry.icon className="w-5 h-5" />,
+      badge,
+    };
+  });
 
   // Auto-scroll to active item on mount
   useEffect(() => {
@@ -91,18 +101,17 @@ export function AdminBottomNav() {
               prefetch
               ref={isActive ? activeRef : undefined}
               role="menuitem"
+              aria-label={item.fullLabel}
               aria-current={isActive ? "page" : undefined}
               data-pending={pendingHref === item.href ? "" : undefined}
               onClick={(event) => onNavigate(event, item.href, isActive)}
               className={cn(
-                // A fixed width, not a minimum: the label wraps to a second
-                // line inside it instead of stretching the item, the same
-                // 12px / two-line rule as FloatingNav (2.91.0 #4/#28) — this
-                // bar was left at 10px on one line. The icon lost its padded
-                // tile so two lines fit the 56px item: 20 + 2 + 26 + 8, in a
-                // 70px capsule the shell reserves exactly, by measuring it
+                // A fixed width, not a minimum, so the bar scrolls sideways.
+                // The label is one short word on one line (`barLabelKey`), so
+                // the item is the 48px of FloatingNav and the capsule 58px
+                // (62px from `sm`); the shell reserves what it measures
                 // (`useBottomBarHeight`).
-                "relative flex min-h-14 w-[76px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-[24px] px-1 py-1 transition-[color,background-color,transform] duration-200",
+                "relative flex min-h-12 w-[76px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-[24px] px-1 py-1 transition-[color,background-color,transform] duration-200",
                 NAV_PRESS,
                 lit
                   ? "bg-nav-active text-primary"
@@ -144,7 +153,7 @@ export function AdminBottomNav() {
               key={slot}
               aria-hidden
               data-nav-slot=""
-              className="flex min-h-14 w-[76px] shrink-0 flex-col items-center justify-center gap-1.5 px-1 py-1"
+              className="flex min-h-12 w-[76px] shrink-0 flex-col items-center justify-center gap-1 px-1 py-1"
             >
               <span className="h-5 w-5 rounded-md bg-muted motion-safe:animate-pulse" />
               <span className="h-2.5 w-10 rounded-full bg-muted motion-safe:animate-pulse" />
