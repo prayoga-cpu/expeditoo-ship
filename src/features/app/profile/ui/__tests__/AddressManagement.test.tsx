@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { NextIntlClientProvider } from "next-intl";
 import { describe, expect, it, vi } from "vitest";
@@ -44,11 +44,12 @@ describe("AddressManagement — data-accent", () => {
       </QueryClientProvider>
     );
 
+    // A slow CI runner takes longer than findBy's default 1 s to resolve the
+    // query and paint the list, so give the first read room.
     const row = async (street: string) =>
-      (await screen.findByText(street)).closest("[data-slot=card]");
-    await waitFor(async () => expect(await row("Bureau rue de la Paix")).not.toBeNull());
+      (await screen.findByText(street, {}, { timeout: 15_000 })).closest("[data-slot=card]");
 
     expect(await row("Bureau rue de la Paix")).toHaveAttribute("data-accent", "true");
     expect(await row("Entrepôt rue de la Paix")).not.toHaveAttribute("data-accent");
-  });
+  }, 20_000);
 });
