@@ -35,6 +35,13 @@ export interface AdminNavEntry {
   href: string;
   /** A key under `admin.navigation`. */
   labelKey: string;
+  /**
+   * A key under `admin.navigation` for the phone bar's shorter label, where the
+   * full one would wrap: the bar's labels are 11px on one line and its capsule
+   * 58px (MOBILE-UI.md). The sidebar and the page headings keep `labelKey`; the
+   * bar's link keeps the full wording as its accessible name.
+   */
+  barLabelKey?: string;
   icon: LucideIcon;
   /** Counts summed into this entry's badge (see `BADGE_TONE` in AdminLayout). */
   badges?: (keyof AdminNavCounts)[];
@@ -52,9 +59,9 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
     id: "operations",
     labelKey: "operations",
     items: [
-      { href: "/admin/expedion", labelKey: "expedion", icon: LayoutDashboard, badges: ["expedion"] },
+      { href: "/admin/expedion", labelKey: "expedion", barLabelKey: "bar.expedion", icon: LayoutDashboard, badges: ["expedion"] },
       { href: "/admin/bordereaux", labelKey: "bordereaux", icon: FileSpreadsheet },
-      { href: "/admin/awards", labelKey: "awards", icon: Gavel, badges: ["awards"] },
+      { href: "/admin/awards", labelKey: "awards", barLabelKey: "bar.awards", icon: Gavel, badges: ["awards"] },
       { href: "/admin/listings", labelKey: "listing", icon: FileText, badges: ["listings"] },
       { href: "/admin/shipments", labelKey: "shipment", icon: Truck, badges: ["shipments"] },
     ],
@@ -64,7 +71,7 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
     labelKey: "people",
     items: [
       { href: "/admin/users", labelKey: "users", icon: Users, badges: ["users"] },
-      { href: "/admin/expedion-clients", labelKey: "expedionClients", icon: UsersRound },
+      { href: "/admin/expedion-clients", labelKey: "expedionClients", barLabelKey: "bar.expedionClients", icon: UsersRound },
       { href: "/admin/drivers", labelKey: "driver", icon: Car, badges: ["applications", "drivers"] },
     ],
   },
@@ -82,7 +89,7 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
     items: [
       { href: "/admin/incidents", labelKey: "incidents", icon: AlertTriangle },
       { href: "/admin/feedback", labelKey: "feedback", icon: MessageSquarePlus, badges: ["feedback"] },
-      { href: "/admin/support", labelKey: "supportChats", icon: Headset, badges: ["support"] },
+      { href: "/admin/support", labelKey: "supportChats", barLabelKey: "bar.supportChats", icon: Headset, badges: ["support"] },
     ],
   },
   {

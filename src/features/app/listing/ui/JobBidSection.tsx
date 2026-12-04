@@ -307,7 +307,7 @@ function BidPromptCard({
   const warning = tone === "warning";
   return (
     <Card
-      className={`flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5 ${
+      className={`flex flex-col gap-3 p-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:p-5 ${
         warning ? "border-warning/30" : ""
       }`}
     >

@@ -99,12 +99,12 @@ export function JobForm(props: JobFormApi) {
   const isMoving = form.watch("jobKind") === "moving";
 
   return (
-    <div className="mx-auto w-full max-w-2xl space-y-4 p-0 sm:space-y-6 sm:p-6 xl:max-w-3xl 2xl:max-w-4xl">
+    <div className="mx-auto w-full max-w-2xl space-y-3 p-0 sm:space-y-6 sm:p-6 xl:max-w-3xl 2xl:max-w-4xl">
       <header className="space-y-1">
         <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">
           {t(isResuming ? "resume.title" : isMoving ? "moving.pageTitle" : "title")}
         </h1>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-xs text-muted-foreground sm:text-sm">
           {t(isMoving ? "moving.subtitle" : "subtitle")}
         </p>
       </header>
@@ -224,7 +224,7 @@ function WhatStep({
 
   if (kind === "moving") {
     return (
-      <div className="space-y-4 sm:space-y-5">
+      <div className="space-y-3 sm:space-y-5">
         <JobKindLink kind={kind} onChange={onKindChange} />
         <MovingFields form={form} photos={photos} onPhotosChange={onPhotosChange} />
       </div>
@@ -232,7 +232,7 @@ function WhatStep({
   }
 
   return (
-    <div className="space-y-4 sm:space-y-5">
+    <div className="space-y-3 sm:space-y-5">
       <JobKindLink kind={kind} onChange={onKindChange} />
       <ItemField form={form} choices={cargoChoices} />
 
@@ -265,7 +265,7 @@ function WhatStep({
         <FieldError message={errors.accessHeightCm?.message} />
       </div>
 
-      <div className="space-y-3">
+      <div className="space-y-2 sm:space-y-3">
         <ToggleRow
           id="isFragile"
           label={t("fragile")}
@@ -329,7 +329,7 @@ function WhereStep({
   }, [savedAddresses, onAddressesLoaded]);
 
   return (
-    <div className="space-y-6 sm:space-y-8">
+    <div className="space-y-5 sm:space-y-8">
       <EndpointFields
         form={form}
         side="pickup"
@@ -418,7 +418,7 @@ function EndpointFields({
   const awaitingLink = linkEntry && endpoint?.lat === undefined;
 
   return (
-    <section className="space-y-4">
+    <section className="space-y-3 sm:space-y-4">
       <h2 className="text-base sm:text-lg font-semibold">{title}</h2>
 
       {addresses && (
@@ -545,30 +545,34 @@ function EndpointFields({
       )}
 
       {/* Directly under the address, so the floor it asks for follows it
-          (client_feedback_2026_10_31_spec.md §3). */}
-      <div>
-        <Label htmlFor={`${side}-location-type`} required>
-          {t("locationType")}
-        </Label>
-        <Select
-          value={locationType}
-          onValueChange={(v) => changeLocationType(v as LocationType)}
-        >
-          <SelectTrigger id={`${side}-location-type`}>
-            <SelectValue placeholder={t("select")} />
-          </SelectTrigger>
-          <SelectContent>
-            {LOCATION_TYPES.map((type) => (
-              <SelectItem key={type} value={type}>
-                {tTypes(type)}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        <FieldError message={error?.locationType?.message} />
-      </div>
+          (client_feedback_2026_10_31_spec.md §3). One grid with the floor:
+          side by side on a phone, the kind of place on its own row from `sm`
+          (mobile_density_spec.md §9). */}
+      <div className="grid grid-cols-2 gap-x-2 gap-y-3 sm:gap-x-3 sm:gap-y-4">
+        <div className={hasFloors(locationType) ? "min-w-0 sm:col-span-2" : "col-span-2"}>
+          <Label htmlFor={`${side}-location-type`} required>
+            {t("locationType")}
+          </Label>
+          <Select
+            value={locationType}
+            onValueChange={(v) => changeLocationType(v as LocationType)}
+          >
+            <SelectTrigger id={`${side}-location-type`} className="max-sm:w-full">
+              <SelectValue placeholder={t("select")} />
+            </SelectTrigger>
+            <SelectContent>
+              {LOCATION_TYPES.map((type) => (
+                <SelectItem key={type} value={type}>
+                  {tTypes(type)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <FieldError message={error?.locationType?.message} />
+        </div>
 
-      <FloorFields form={form} side={side} />
+        <FloorFields form={form} side={side} />
+      </div>
 
       <div>
         {/* Beside a link the note is the only description the carrier gets
@@ -638,7 +642,7 @@ function WhenStep({
   const errors = form.formState.errors;
 
   return (
-    <div className="space-y-4 sm:space-y-5">
+    <div className="space-y-3 sm:space-y-5">
       <SnappedTimesNotice times={snappedTimes} />
       <TimingField
         timing={timing}
@@ -708,7 +712,7 @@ function BudgetStep({
   const { register, formState } = form;
 
   return (
-    <div className="space-y-4 sm:space-y-5">
+    <div className="space-y-3 sm:space-y-5">
       {/* « Estimation du prix » first, as the client's reference has it: the
           figure the budget below is most often typed from (spec §4). */}
       <EstimateCard form={form} />
@@ -732,7 +736,7 @@ function BudgetStep({
           />
         </div>
         <FieldError message={formState.errors.budgetEuros?.message} />
-        <p className="mt-2 text-sm text-muted-foreground">{t("hint")}</p>
+        <p className="mt-1.5 text-xs text-muted-foreground sm:mt-2 sm:text-sm">{t("hint")}</p>
       </div>
 
       <PublishTimingField form={form} scheduleIssue={publication.schedule} />

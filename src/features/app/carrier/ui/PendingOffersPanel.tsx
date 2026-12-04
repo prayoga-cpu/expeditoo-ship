@@ -7,6 +7,7 @@ import { HandCoins } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { PageLoader } from "@/components/ui/page-loader";
+import { RowList } from "@/components/ui/row-list";
 import { CenteredEmptyState } from "@/components/ui/centered-empty-state";
 import {
   AlertDialog,
@@ -65,7 +66,7 @@ export function PendingOffersPanel() {
       ) : offers.length === 0 ? (
         <PendingOffersEmpty />
       ) : (
-        <div className="grid gap-3">
+        <RowList className="grid gap-3">
           {offers.map((offer) => (
             <PendingOfferCard
               key={offer.id}
@@ -74,7 +75,7 @@ export function PendingOffersPanel() {
               onWithdraw={setConfirming}
             />
           ))}
-        </div>
+        </RowList>
       )}
 
       <WithdrawConfirmDialog

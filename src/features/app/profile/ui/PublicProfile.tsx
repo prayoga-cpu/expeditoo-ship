@@ -15,6 +15,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useAuth } from "@/lib/auth-context";
 import { toast } from "sonner";
 import { PageLoader } from "@/components/ui/page-loader";
+import { RowList } from "@/components/ui/row-list";
 import { LottieLoader } from "@/components/ui/lottie-loader";
 import { useTranslations } from "next-intl";
 import { useDateLocale } from "@/lib/hooks/useDateLocale";
@@ -183,7 +184,9 @@ export function PublicProfile({
 
       {/* Profile Header */}
       <Card className="mb-8">
-        <CardContent className="p-4 md:p-8">
+        {/* No padding of its own on a phone, where the card is `py-3`; 24px /
+            32px from `sm` / `md` (mobile_density_spec.md §9). */}
+        <CardContent className="px-3 py-0 sm:p-6 md:p-8">
           <div className="flex flex-col md:flex-row gap-6 items-center md:items-center">
             <div className="relative">
               <Avatar className="w-24 h-24 md:w-32 md:h-32 border border-border">
@@ -267,14 +270,15 @@ export function PublicProfile({
           {t("activeListings")}
         </h2>
         {listings.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          // Rows edge to edge on a phone, cards from `sm` (RowList).
+          <RowList className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {listings.map((listing) => (
               <JobCard
                 key={listing.id}
                 job={listing}
               />
             ))}
-          </div>
+          </RowList>
         ) : (
           <div className="flex flex-col items-center justify-center py-16 bg-muted/30 rounded-xl border border-dashed gap-4">
             <Package className="w-12 h-12 text-muted-foreground/50" />

@@ -27,7 +27,7 @@ export function ToggleRow({
         <Label htmlFor={id} className="cursor-pointer">
           {label}
         </Label>
-        <p className="text-sm text-muted-foreground">{description}</p>
+        <p className="text-xs text-muted-foreground sm:text-sm">{description}</p>
       </div>
       <Switch id={id} checked={checked} onCheckedChange={onChange} />
     </div>

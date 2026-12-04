@@ -363,7 +363,8 @@ export function LocationPickerField({
           </ToggleGroup>
         </>
       ) : (
-      <div className="relative h-56 w-full overflow-hidden rounded-lg border">
+      // 176px on a phone, 224px from `sm` (mobile_density_spec.md §9).
+      <div className="relative h-44 w-full overflow-hidden rounded-lg border sm:h-56">
         <div className="absolute top-2 left-2 right-2 z-10">
           <div className="relative">
             <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-2.5 z-50 h-3.5 w-3.5 -translate-y-1/2" />
@@ -377,7 +378,8 @@ export function LocationPickerField({
             <Input
               value={searchQuery}
               placeholder={searchPlaceholder ?? t("searchPlaceholder")}
-              className="bg-background/90 h-8 pl-8 pr-8 text-xs shadow-sm backdrop-blur"
+              // 16px on a phone, where iOS zooms the page on focus under it.
+              className="bg-background/90 h-8 pl-8 pr-8 text-xs shadow-sm backdrop-blur max-sm:text-base"
               onChange={(e) => handleSearchChange(e.target.value)}
               onFocus={() => searchResults.length > 0 && setShowSuggestions(true)}
               onBlur={() => setTimeout(() => setShowSuggestions(false), 200)}
@@ -491,7 +493,7 @@ export function LocationPickerField({
               id={`${id}-link`}
               value={linkValue}
               placeholder={t("linkPlaceholder")}
-              className="h-8 flex-1 text-xs"
+              className="h-8 flex-1 text-xs max-sm:text-base"
               onChange={(e) => {
                 setLinkValue(e.target.value);
                 setLinkError(null);

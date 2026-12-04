@@ -4,6 +4,7 @@ import Link from "next/link";
 import { PackageOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LoadErrorState } from "@/components/ui/load-error-state";
+import { RowList } from "@/components/ui/row-list";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PageLoader } from "@/components/ui/page-loader";
 import { CenteredEmptyState } from "@/components/ui/centered-empty-state";
@@ -57,9 +58,12 @@ export function Deliveries({
               onRetry={onRetry}
             />
           ) : deliveries.length > 0 ? (
-            deliveries.map((delivery) => (
-              <DeliveryCard key={delivery.id} delivery={delivery} />
-            ))
+            // Rows edge to edge on a phone, cards from `sm` (RowList).
+            <RowList className="flex flex-col gap-3">
+              {deliveries.map((delivery) => (
+                <DeliveryCard key={delivery.id} delivery={delivery} />
+              ))}
+            </RowList>
           ) : (
             <CenteredEmptyState
               variant="page"

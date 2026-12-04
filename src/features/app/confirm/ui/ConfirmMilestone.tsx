@@ -156,7 +156,7 @@ function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
       <Card className="w-full max-w-md">
-        <CardContent className="p-4 sm:p-8">{children}</CardContent>
+        <CardContent className="px-3 py-0 sm:p-8">{children}</CardContent>
       </Card>
     </div>
   );

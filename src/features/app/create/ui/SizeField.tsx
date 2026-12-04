@@ -15,7 +15,7 @@ import {
 } from "../cargo";
 import type { JobFormApi } from "../hooks/useJobForm";
 import { FieldError } from "./FieldError";
-import { OptionCard } from "./WeightBracketField";
+import { ChosenHint, OptionCard } from "./WeightBracketField";
 
 /**
  * Size, asked two ways: a standard format for someone who knows their sofa is
@@ -41,7 +41,7 @@ export function SizeField({
   const typed = { onChange: () => onChosen?.() };
 
   return (
-    <fieldset className="space-y-3">
+    <fieldset className="space-y-2 sm:space-y-3">
       <legend className="text-sm font-medium">{t("size")}</legend>
       <p className="text-xs text-muted-foreground">{t("sizeSkipHint")}</p>
 
@@ -65,29 +65,32 @@ export function SizeField({
       </ToggleGroup>
 
       {mode === "preset" ? (
-        <RadioGroup
-          value={preset ?? ""}
-          onValueChange={(value) => {
-            onChosen?.();
-            setValue("sizePreset", value as SizePresetId);
-          }}
-          className="grid grid-cols-2 gap-2 sm:grid-cols-3"
-        >
-          {SIZE_PRESET_IDS.map((id) => {
-            const { lengthCm, widthCm, heightCm } = SIZE_PRESET_DIMENSIONS[id];
-            return (
-              <OptionCard
-                key={id}
-                id={`size-${id}`}
-                value={id}
-                selected={preset === id}
-                label={t(`sizePresets.${id}.label`)}
-                hint={t(`sizePresets.${id}.example`)}
-                detail={t("sizeUpTo", { lengthCm, widthCm, heightCm })}
-              />
-            );
-          })}
-        </RadioGroup>
+        <>
+          <RadioGroup
+            value={preset ?? ""}
+            onValueChange={(value) => {
+              onChosen?.();
+              setValue("sizePreset", value as SizePresetId);
+            }}
+            className="grid grid-cols-3 gap-2"
+          >
+            {SIZE_PRESET_IDS.map((id) => {
+              const { lengthCm, widthCm, heightCm } = SIZE_PRESET_DIMENSIONS[id];
+              return (
+                <OptionCard
+                  key={id}
+                  id={`size-${id}`}
+                  value={id}
+                  selected={preset === id}
+                  label={t(`sizePresets.${id}.label`)}
+                  hint={t(`sizePresets.${id}.example`)}
+                  detail={t("sizeUpTo", { lengthCm, widthCm, heightCm })}
+                />
+              );
+            })}
+          </RadioGroup>
+          {preset && <ChosenHint>{t(`sizePresets.${preset}.example`)}</ChosenHint>}
+        </>
       ) : (
         // The form holds each box's text, « 45,5 » included; the schema
         // reads it (numeric_input_spec.md §7).

@@ -50,6 +50,32 @@ const typeColors: Record<NotificationType, string> = {
   payment: "tone-success",
 };
 
+/**
+ * The dismiss button. On a mouse it appears with the row's hover or the
+ * keyboard's focus, as before. A phone or a tablet has no hover, so there it
+ * is always shown, muted, with a 32px target around its 16px cross (negative
+ * margins keep the row's height) — hidden until hover it was never reachable
+ * by touch (mobile_density_spec.md §9.7).
+ */
+export const DISMISS_CLASS = cn(
+  "p-1 -mr-1 opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 hover:text-destructive",
+  "max-sm:flex max-sm:size-8 max-sm:-my-1.5 max-sm:-mr-2 max-sm:items-center max-sm:justify-center max-sm:text-muted-foreground max-sm:opacity-100",
+  "pointer-coarse:flex pointer-coarse:size-8 pointer-coarse:-my-1.5 pointer-coarse:-mr-2 pointer-coarse:items-center pointer-coarse:justify-center pointer-coarse:text-muted-foreground pointer-coarse:opacity-100",
+);
+
+/**
+ * The unread dot. With a mouse it sits in the row's top-right corner as it
+ * always did. Wherever the dismiss cross is always shown (a phone, or a touch
+ * screen of any width, as above) that corner is the cross's, so the dot moves
+ * to the row's left edge, level with the icon, clear of it; it never takes a
+ * tap (mobile_density_spec.md §9.8).
+ */
+export const UNREAD_DOT_CLASS = cn(
+  "pointer-events-none absolute top-3 right-3 size-2 rounded-full bg-primary sm:top-4 sm:right-4",
+  "max-sm:top-7 max-sm:right-auto max-sm:left-0.5",
+  "sm:pointer-coarse:top-8 sm:pointer-coarse:right-auto sm:pointer-coarse:left-1.5",
+);
+
 export function NotificationItem({
   id: _id,
   type,
@@ -75,8 +101,10 @@ export function NotificationItem({
   return (
     <div
       onClick={handleClick}
+      // 12px on a phone, where the list is edge-to-edge rows (RowList) and
+      // the text sits 12px from the screen; 16px from `sm`, as before.
       className={cn(
-        "group relative flex gap-4 rounded-lg border border-border bg-card p-4 transition-colors",
+        "group relative flex gap-3 rounded-lg border border-border bg-card p-3 transition-colors sm:gap-4 sm:p-4",
                 link && "cursor-pointer hover:bg-muted/40",
       )}
     >
@@ -131,7 +159,7 @@ export function NotificationItem({
                   onDismiss();
                 }}
                 aria-label={tItem("dismiss")}
-                className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity hover:text-destructive p-1 -mr-1"
+                className={DISMISS_CLASS}
               >
                 <X className="w-4 h-4" />
               </button>
@@ -167,7 +195,7 @@ export function NotificationItem({
       </div>
 
       {!read && (
-        <div className="absolute top-4 right-4 size-2 rounded-full bg-primary" />
+        <div className={UNREAD_DOT_CLASS} aria-hidden />
       )}
     </div>
   );

@@ -12,7 +12,7 @@ interface StepperProps {
 export function Stepper({ steps, currentStep, onStepClick }: StepperProps) {
   return (
     <div className="w-full">
-      <div className="mb-3 flex items-center justify-between sm:mb-4">
+      <div className="mb-2 flex items-center justify-between sm:mb-4">
         {steps.map((step, index) => (
           <div key={index} className="flex flex-col items-center flex-1">
             {/* Circle */}
@@ -39,7 +39,7 @@ export function Stepper({ steps, currentStep, onStepClick }: StepperProps) {
       </div>
 
       {/* Progress bar */}
-      <div className="mb-4 h-1 overflow-hidden rounded-full bg-muted sm:mb-6">
+      <div className="mb-3 h-1 overflow-hidden rounded-full bg-muted sm:mb-6">
         <div
           className="h-full bg-primary transition-all duration-300"
           style={{

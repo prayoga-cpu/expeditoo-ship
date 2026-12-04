@@ -153,7 +153,7 @@ function RouteCard({ shipment }: { shipment: DriverShipmentDetail }) {
 
   return (
     <Card className="overflow-hidden border">
-      <CardHeader className="pb-2 px-4 md:px-6">
+      <CardHeader className="pb-2 px-3 sm:px-4 md:px-6">
         <CardTitle className="text-base md:text-lg flex items-center gap-2">
           <MapPin className="w-4 h-4 md:w-5 md:h-5 text-primary" />
           {t("route")}
@@ -301,13 +301,13 @@ function CargoCard({ shipment }: { shipment: DriverShipmentDetail }) {
 
   return (
     <Card className="rounded-xl border">
-      <CardHeader className="px-4 md:px-6">
+      <CardHeader className="px-3 sm:px-4 md:px-6">
         <CardTitle className="text-base md:text-lg flex items-center gap-2">
           <Package className="w-4 h-4 md:w-5 md:h-5 text-primary" />
           {t("cargo")}
         </CardTitle>
       </CardHeader>
-      <CardContent className="space-y-4 md:space-y-6 px-4 md:px-6">
+      <CardContent className="space-y-4 md:space-y-6 px-3 sm:px-4 md:px-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
           {/* A move: its home's size, and a weight that is only derived. */}
           {moveSize && (
@@ -442,13 +442,13 @@ function TimelineCard({ shipment }: { shipment: DriverShipmentDetail }) {
 
   return (
     <Card className="rounded-xl border">
-      <CardHeader className="px-4 md:px-6">
+      <CardHeader className="px-3 sm:px-4 md:px-6">
         <CardTitle className="text-base md:text-lg flex items-center gap-2">
           <History className="w-4 h-4 md:w-5 md:h-5 text-primary" />
           {t("timeline")}
         </CardTitle>
       </CardHeader>
-      <CardContent className="px-4 md:px-6">
+      <CardContent className="px-3 sm:px-4 md:px-6">
         <ol className="space-y-4">
           {events.map((event) => (
             <li key={event.id} className="flex items-start gap-3">

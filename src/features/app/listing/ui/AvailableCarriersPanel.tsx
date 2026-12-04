@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { CenteredEmptyState } from "@/components/ui/centered-empty-state";
 import { PageLoader } from "@/components/ui/page-loader";
+import { RowList } from "@/components/ui/row-list";
 import {
   useContactCarrier,
   useListingCarriers,
@@ -63,22 +64,25 @@ export function AvailableCarriersPanel({ listingId }: { listingId: string }) {
               {t("truncated", { shown: items.length, total: data.total })}
             </p>
           )}
-          {items.map((match) => (
-            <CarrierMatchCard
-              key={match.matchId}
-              match={match}
-              // `variables` is the matchId in flight, so the spinner stays on
-              // the row that was tapped rather than on every button.
-              isContacting={
-                contact.isPending && contact.variables === match.matchId
-              }
-              // Every button locks while one is in flight: a success navigates
-              // away to the thread, so a second tap could only ever be a
-              // mistake or a double-fire.
-              disabled={contact.isPending}
-              onContact={(matchId) => contact.mutate(matchId)}
-            />
-          ))}
+          {/* Rows edge to edge on a phone, cards from `sm` (RowList). */}
+          <RowList className="grid gap-4">
+            {items.map((match) => (
+              <CarrierMatchCard
+                key={match.matchId}
+                match={match}
+                // `variables` is the matchId in flight, so the spinner stays on
+                // the row that was tapped rather than on every button.
+                isContacting={
+                  contact.isPending && contact.variables === match.matchId
+                }
+                // Every button locks while one is in flight: a success navigates
+                // away to the thread, so a second tap could only ever be a
+                // mistake or a double-fire.
+                disabled={contact.isPending}
+                onContact={(matchId) => contact.mutate(matchId)}
+              />
+            ))}
+          </RowList>
         </div>
       )}
     </div>

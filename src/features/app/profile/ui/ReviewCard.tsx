@@ -36,8 +36,9 @@ export function ReviewCard({
 }: ReviewCardProps) {
   const t = useTranslations("profile.reviews.card");
 
+  // 12px on a phone, where the reviews are edge-to-edge rows (RowList).
   return (
-    <div className="border border-border rounded-xl p-4 md:p-6 hover:bg-muted/30 transition-all duration-200 ease-out">
+    <div className="border border-border rounded-xl p-3 sm:p-4 md:p-6 hover:bg-muted/30 transition-all duration-200 ease-out">
       <div className="flex items-start gap-3 mb-3">
         <Avatar className="w-10 h-10 shrink-0">
           <AvatarImage src={authorImage || ""} />

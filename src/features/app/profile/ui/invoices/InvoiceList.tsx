@@ -72,7 +72,9 @@ export function InvoiceList() {
                 <div className="flex flex-col gap-3 pt-2 sm:flex-row">
                     <PeriodSelect value={period} onChange={setPeriod} />
 
-                    <Button asChild variant="outline">
+                    {/* The label may wrap on a phone: unbroken, it widened
+                        the header's grid track past a 360px screen. */}
+                    <Button asChild variant="outline" className="max-sm:h-auto max-sm:whitespace-normal">
                         <a href={getInvoiceStatementUrl(bounds)}>
                             <Download className="h-4 w-4" />
                             {t("downloadPeriod")}

@@ -1,13 +1,17 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { NAV_PRESS, usePendingNav } from "./use-pending-nav";
+import { useBottomBarHeight } from "./use-bottom-bar-height";
 
 export interface FloatingNavItem {
   href: string;
   label: string;
+  /** The full wording, read out when `label` is a shortened one: the visible
+   * label must stay on one line (MOBILE-UI.md), the name must not shrink. */
+  fullLabel?: string;
   icon: ReactNode;
   active: boolean;
   badge?: number;
@@ -49,11 +53,17 @@ function NavSlot() {
  * The shared look of every phone navigation bar: a floating, rounded, frosted
  * capsule that hovers above the content, after the new iOS tab bar.
  *
- * Height budget: the capsule is ~60px (64px when a label takes two lines) plus
- * 12px of air plus the safe area, which stays inside the
- * `88px + env(safe-area-inset-bottom)` the shells already reserve under
- * `<main>`, so nothing needed to move. The outer `nav` ignores pointer events
- * so the strip beside the capsule does not swallow taps.
+ * Height budget: the capsule is 58px on a phone (48px items, 4px of padding,
+ * a 1px border; 62px from `sm`, where the padding is 6px), 66px when a label
+ * takes two lines, plus 12px of air plus the safe area. MOBILE-UI.md asks for
+ * at most 60px: « Mes demandes » is « Demandes » on the bar so no label of the
+ * requester's, carrier's or driver's bar wraps. It measures itself and
+ * publishes the height (`useBottomBarHeight`), so
+ * the shells reserve exactly the capsule, the air, an 8px gap and the safe
+ * area under `<main>` (`--bottom-bar-reserve`, mobile_density_spec.md §9) —
+ * not a fixed 88px that was too much for one bar and too little for another.
+ * The outer `nav` ignores pointer events so the strip beside the capsule does
+ * not swallow taps.
  *
  * Width budget (2.91.0 #4/#28): labels were 10px and still ended on « … » —
  * five items share the capsule, and on a 390px phone each had ~55px of text.
@@ -76,7 +86,7 @@ export const FLOATING_NAV_OUTER =
 export const FLOATING_NAV_LABEL =
   "line-clamp-2 w-full text-center text-[11px] leading-[1.15] tracking-tight break-words";
 export const FLOATING_NAV_CAPSULE =
-  "pointer-events-auto mx-auto max-w-lg rounded-[30px] border border-white/40 bg-background/60 p-1.5 shadow-[0_8px_32px_rgba(0,0,0,0.16)] backdrop-blur-2xl backdrop-saturate-150 dark:border-white/10 dark:bg-background/50";
+  "pointer-events-auto mx-auto max-w-lg rounded-[30px] border border-white/40 bg-background/60 p-1.5 max-sm:p-1 shadow-[0_8px_32px_rgba(0,0,0,0.16)] backdrop-blur-2xl backdrop-saturate-150 dark:border-white/10 dark:bg-background/50";
 
 export function FloatingNav({
   items,
@@ -86,10 +96,12 @@ export function FloatingNav({
   ariaLabel?: string;
 }) {
   const { pendingHref, onNavigate } = usePendingNav();
+  const capsule = useRef<HTMLDivElement>(null);
+  useBottomBarHeight(capsule);
 
   return (
     <nav aria-label={ariaLabel} className={FLOATING_NAV_OUTER}>
-      <div className={cn(FLOATING_NAV_CAPSULE, "flex items-stretch gap-0.5")}>
+      <div ref={capsule} className={cn(FLOATING_NAV_CAPSULE, "flex items-stretch gap-0.5")}>
         {items.map((item) => {
           if (isSlot(item)) return <NavSlot key={item.key} />;
           // The tapped item reads as current while its page is on the way
@@ -103,6 +115,7 @@ export function FloatingNav({
             // land on a page, not on a spinner (2.96.0 #36).
             prefetch
             aria-current={item.active ? "page" : undefined}
+            aria-label={item.fullLabel}
             data-pending={pendingHref === item.href ? "" : undefined}
             onClick={(event) => onNavigate(event, item.href, item.active)}
             className={cn(

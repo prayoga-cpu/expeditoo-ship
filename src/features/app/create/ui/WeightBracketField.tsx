@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Label } from "@/components/ui/label";
 import { NumericInput, useNumericText } from "@/components/ui/numeric-input";
@@ -55,35 +55,46 @@ export function WeightBracketField({
   };
 
   return (
-    <fieldset className="space-y-3">
+    <fieldset className="space-y-2 sm:space-y-3">
       <legend className="text-sm font-medium">
         {t("weight")} <span aria-hidden="true" className="text-destructive">*</span>
       </legend>
 
-      <RadioGroup
-        value={bracket ?? ""}
-        onValueChange={(value) => {
-          onChosen?.();
-          setValue("weightBracket", value as WeightBracketId, {
-            shouldValidate: true,
-          });
-          // A figure typed for the bracket just left behind must not survive
-          // onto the new one — see the comment on `resolveWeightKg`.
-          setValue("exactWeightKg", undefined);
-        }}
-        className="grid grid-cols-2 gap-3 sm:grid-cols-3"
-      >
-        {WEIGHT_BRACKET_IDS.map((id) => (
-          <OptionCard
-            key={id}
-            id={`weight-${id}`}
-            value={id}
-            selected={bracket === id}
-            label={t(`weightBrackets.${id}.label`)}
-            hint={t(`weightBrackets.${id}.example`)}
-          />
-        ))}
-      </RadioGroup>
+      {/* The grid and its phone-only hint share one wrapper: from `sm` the
+          hint is `display: none`, and as the fieldset's last child it would
+          still make the grid "not last" for `space-y`, adding 12 px under the
+          cards in the « Je ne sais pas » state (mobile_density_spec.md §9.2). */}
+      <div>
+        <RadioGroup
+          value={bracket ?? ""}
+          onValueChange={(value) => {
+            onChosen?.();
+            setValue("weightBracket", value as WeightBracketId, {
+              shouldValidate: true,
+            });
+            // A figure typed for the bracket just left behind must not survive
+            // onto the new one — see the comment on `resolveWeightKg`.
+            setValue("exactWeightKg", undefined);
+          }}
+          className="grid grid-cols-3 gap-2 sm:gap-3"
+        >
+          {WEIGHT_BRACKET_IDS.map((id) => (
+            <OptionCard
+              key={id}
+              id={`weight-${id}`}
+              value={id}
+              selected={bracket === id}
+              label={t(`weightBrackets.${id}.label`)}
+              hint={t(`weightBrackets.${id}.example`)}
+            />
+          ))}
+        </RadioGroup>
+        {bracket && (
+          <ChosenHint className="mt-2">
+            {t(`weightBrackets.${bracket}.example`)}
+          </ChosenHint>
+        )}
+      </div>
       <FieldError message={formState.errors.weightBracket?.message} />
 
       {bracket === HEAVY_BRACKET_ID && (
@@ -220,10 +231,31 @@ function WeightUnitSelect({
 }
 
 /**
+ * The chosen card's example, under the grid, on a phone only: there the cards
+ * are chips that carry their label (and a size its centimetres) but not the
+ * example, which is said once here instead of in every chip
+ * (mobile_density_spec.md §9). From `sm` each card says its own.
+ */
+export function ChosenHint({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return <p className={cn("text-xs text-muted-foreground sm:hidden", className)}>{children}</p>;
+}
+
+/**
  * A radio that looks like a card. The input stays in the tree rather than being
  * replaced by a `<button>` so the group keeps radio semantics and arrow-key
  * navigation; `sr-only` hides it, and the focus ring moves to the card so a
  * keyboard user can still see where they are.
+ *
+ * Below `sm` it is a chip, three to a row: the label, and the `detail` where
+ * there is one (a size's centimetres, never hidden from the person choosing,
+ * cargo_input_spec.md §4); the example waits for `ChosenHint`. From `sm` it is
+ * the 92px card it always was.
  *
  * `sr-only` is `position: absolute`, so the card is `relative`: the input is
  * then placed against the card rather than the nearest positioned ancestor,
@@ -249,7 +281,7 @@ export function OptionCard({
     <Label
       htmlFor={id}
       className={cn(
-        "relative flex min-h-[92px] cursor-pointer flex-col items-start justify-center gap-1 rounded-lg border p-4 text-left transition-colors",
+        "relative flex min-h-9 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-lg border px-1 py-1.5 text-center transition-colors sm:min-h-[92px] sm:items-start sm:gap-1 sm:p-4 sm:text-left",
         "focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2",
         selected
           ? "border-primary bg-primary/5"
@@ -257,10 +289,10 @@ export function OptionCard({
       )}
     >
       <RadioGroupItem id={id} value={value} className="sr-only" />
-      <span className="text-base font-medium">{label}</span>
-      <span className="text-sm font-normal text-muted-foreground">{hint}</span>
+      <span className="text-sm font-medium sm:text-base">{label}</span>
+      <span className="hidden text-sm font-normal text-muted-foreground sm:inline">{hint}</span>
       {detail && (
-        <span className="font-mono text-xs font-normal text-muted-foreground">
+        <span className="font-mono text-xs font-normal tracking-tight text-muted-foreground sm:tracking-normal">
           {detail}
         </span>
       )}

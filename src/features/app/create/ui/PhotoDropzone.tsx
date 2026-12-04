@@ -95,8 +95,10 @@ export function PhotoDropzone({ photos, onPhotosChange }: PhotoDropzoneProps) {
   const removePhoto = (index: number) =>
     onPhotosChange(photos.filter((_, i) => i !== index));
 
+  // Below `sm` the dropzone is one row — icon beside the text — rather than
+  // a 240px tile, and the camera button is 40px (mobile_density_spec.md §9).
   return (
-    <div className="space-y-4">
+    <div className="space-y-2 sm:space-y-4">
       <input
         type="file"
         ref={fileInputRef}
@@ -120,7 +122,7 @@ export function PhotoDropzone({ photos, onPhotosChange }: PhotoDropzoneProps) {
         onDragOver={handleDrag}
         onDrop={handleDrop}
         onClick={() => !isFull && fileInputRef.current?.click()}
-        className={`group flex flex-col items-center justify-center gap-4 rounded-2xl border-2 border-dashed p-8 text-center transition-all duration-200 ${
+        className={`group flex flex-row items-center justify-start gap-3 rounded-2xl border-2 border-dashed p-3 text-left transition-all duration-200 sm:flex-col sm:justify-center sm:gap-4 sm:p-8 sm:text-center ${
           isFull
             ? "cursor-not-allowed border-border/50 bg-muted/20 opacity-60"
             : isDragActive
@@ -128,16 +130,16 @@ export function PhotoDropzone({ photos, onPhotosChange }: PhotoDropzoneProps) {
               : "cursor-pointer border-border/50 bg-muted/20 hover:border-primary/50 hover:bg-muted/40"
         }`}
       >
-        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-background shadow-sm">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-background shadow-sm sm:h-16 sm:w-16">
           {isUploading ? (
             <LottieLoader width={30} height={30} />
           ) : (
-            <Upload className="h-7 w-7 text-primary/80 group-hover:text-primary" />
+            <Upload className="h-5 w-5 text-primary/80 group-hover:text-primary sm:h-7 sm:w-7" />
           )}
         </div>
-        <div className="space-y-1">
-          <p className="text-lg font-semibold text-foreground">{t("title")}</p>
-          <p className="text-sm text-muted-foreground">
+        <div className="min-w-0 space-y-0.5 sm:space-y-1">
+          <p className="text-base font-semibold text-foreground sm:text-lg">{t("title")}</p>
+          <p className="text-xs text-muted-foreground sm:text-sm">
             {isFull ? t("full", { max: MAX_PHOTOS }) : t("subtitle")}
           </p>
           <p className="font-mono text-xs text-muted-foreground">
@@ -147,7 +149,7 @@ export function PhotoDropzone({ photos, onPhotosChange }: PhotoDropzoneProps) {
       </div>
 
       {photos.length > 0 && (
-        <div className="grid grid-cols-3 gap-4 md:grid-cols-5">
+        <div className="grid grid-cols-3 gap-2 sm:gap-4 md:grid-cols-5">
           {photos.map((photo, index) => (
             <div key={photo} className="group relative aspect-square">
               <div
@@ -170,7 +172,7 @@ export function PhotoDropzone({ photos, onPhotosChange }: PhotoDropzoneProps) {
       {!isFull && (
         <Button
           variant="outline"
-          className="h-12 w-full gap-2 rounded-xl border-primary/20 text-primary transition-all hover:border-primary/50 hover:bg-primary/5 hover:text-primary"
+          className="h-10 w-full gap-2 rounded-xl border-primary/20 text-primary transition-all hover:border-primary/50 hover:bg-primary/5 hover:text-primary sm:h-12"
           type="button"
           onClick={() => cameraInputRef.current?.click()}
           disabled={isUploading}

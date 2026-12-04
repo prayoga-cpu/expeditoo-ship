@@ -23,6 +23,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useToast } from "@/hooks/use-toast";
 import { PageLoader } from "@/components/ui/page-loader";
+import { RowList } from "@/components/ui/row-list";
 import {
   addressDisplayName,
   addressLabelPreset,
@@ -112,7 +113,7 @@ export function AddressManagement() {
 
       {isError ? (
         <Card>
-          <CardContent className="flex flex-wrap items-center justify-between gap-3 py-6">
+          <CardContent className="flex flex-wrap items-center justify-between gap-3 py-0 sm:py-6">
             <p className="text-sm text-destructive">{t("loadError")}</p>
             <Button variant="outline" onClick={() => refetch()}>
               {t("retry")}
@@ -158,7 +159,8 @@ export function AddressManagement() {
                 {drawer.length === 0 ? (
                   <p className="text-sm text-muted-foreground">{t("list.drawerEmpty")}</p>
                 ) : (
-                  <div className="grid gap-4 md:grid-cols-2">
+                  // Rows edge to edge on a phone, cards from `sm` (RowList).
+                  <RowList className="grid gap-4 md:grid-cols-2">
                     {drawer.map((address) => (
                       <AddressCard
                         key={address.id}
@@ -169,7 +171,7 @@ export function AddressManagement() {
                         settingDefault={setDefaultMutation.isPending}
                       />
                     ))}
-                  </div>
+                  </RowList>
                 )}
               </section>
             );
@@ -199,6 +201,8 @@ function AddressCard({
 
   return (
     <Card
+      // The default address keeps its colour as a bar on a phone's row.
+      data-accent={address.isDefault || undefined}
       className={`relative ${address.isDefault ? "border-primary shadow-sm" : ""}`}
     >
       <CardHeader className="pb-2">

@@ -49,6 +49,17 @@ describe("MessageRow", () => {
     expect(content?.children).toHaveLength(3);
   });
 
+  // 2.111.0 review R1-5: on a phone the list is edge-to-edge rows (RowList), so
+  // the line under a conversation is the row's own divider. A second `border-b`
+  // inside would draw two lines under every conversation.
+  it("draws one divider, on the item itself", () => {
+    const { container } = renderRow();
+
+    const withBorder = container.querySelectorAll(".border-b");
+    expect(withBorder).toHaveLength(1);
+    expect(withBorder[0]).toBe(container.firstElementChild);
+  });
+
   it("derives initials from the name when none were given", () => {
     renderRow({ initials: undefined, name: "Ana Silva" });
 

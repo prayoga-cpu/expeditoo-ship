@@ -10,6 +10,7 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { useReviews } from "../hooks/useReviews";
 import { PageLoader } from "@/components/ui/page-loader";
+import { RowList } from "@/components/ui/row-list";
 import type { ReviewTab } from "../types";
 import { useTranslations } from "next-intl";
 
@@ -94,13 +95,15 @@ export function Reviews({ userId }: { userId?: string }) {
       </div>
 
       {/* Tabs: the two sides of a delivery this person can be reviewed on —
-          as the requester who posted it, or as the transporter who ran it. */}
+          as the requester who posted it, or as the transporter who ran it.
+          They take ~600px on one line, so a phone wraps them: on one line the
+          third tab sat past the screen's edge, clipped and out of reach. */}
       <div className="mb-4 md:mb-6">
         <Tabs
           value={activeTab}
           onValueChange={(val) => setActiveTab(val as ReviewTab)}
         >
-          <TabsList className="w-full justify-start bg-transparent p-0 h-auto gap-2 border-0">
+          <TabsList className="w-full justify-start bg-transparent p-0 h-auto gap-2 border-0 max-sm:flex-wrap">
             <TabsTrigger
               value="all"
               className="px-4 py-2.5 rounded-lg font-medium text-sm text-muted-foreground data-[state=active]:text-primary data-[state=active]:bg-primary/8 border border-transparent data-[state=active]:border-primary/20 transition-all duration-200 hover:bg-muted/50"
@@ -132,18 +135,18 @@ export function Reviews({ userId }: { userId?: string }) {
         </Tabs>
       </div>
 
-      {/* Reviews List */}
-      <div className="space-y-3 md:space-y-4">
-        {reviews.length > 0 ? (
-          reviews.map((review) => <ReviewCard key={review.id} {...review} />)
-        ) : (
-          <div className="text-center py-12">
-            <p className="text-sm text-muted-foreground sm:text-base">
-              {t("empty")}
-            </p>
-          </div>
-        )}
-      </div>
+      {/* Reviews List: rows edge to edge on a phone, cards from `sm` (RowList). */}
+      {reviews.length > 0 ? (
+        <RowList className="space-y-3 md:space-y-4">
+          {reviews.map((review) => <ReviewCard key={review.id} {...review} />)}
+        </RowList>
+      ) : (
+        <div className="text-center py-12">
+          <p className="text-sm text-muted-foreground sm:text-base">
+            {t("empty")}
+          </p>
+        </div>
+      )}
     </div>
   );
 }

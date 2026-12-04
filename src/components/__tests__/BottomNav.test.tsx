@@ -169,6 +169,19 @@ describe("BottomNav", () => {
     expect(onError.mock.calls.map(([e]) => e.message)).toEqual([]);
   });
 
+  // MOBILE-UI.md: a bar label stays on one line, so the visible word is the
+  // short « Demandes »; the link keeps the full wording as its name.
+  it.each([
+    ["fr", "Demandes", "Mes demandes"],
+    ["en", "Requests", "My requests"],
+  ] as const)("shows one short word on the bar and keeps the full name (%s)", (locale, word, full) => {
+    renderWith(locale);
+
+    const link = screen.getByRole("link", { name: full });
+    expect(link).toHaveTextContent(new RegExp(`^${word}$`));
+    expect(link).toHaveAttribute("aria-label", full);
+  });
+
   it("gives an applicant the same slot: the application is not on the bar", () => {
     application = { status: "draft" } as CarrierApplication;
     renderWith();

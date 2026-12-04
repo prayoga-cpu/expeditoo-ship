@@ -211,7 +211,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
             MainLayout, where their escape showed up as a second scrollbar. */}
         <main
           ref={chrome.mainRef}
-          className="relative flex-1 min-h-0 overflow-y-auto overflow-x-hidden pb-[calc(88px_+_env(safe-area-inset-bottom))] lg:pb-0 overscroll-contain"
+          className="relative flex-1 min-h-0 overflow-y-auto overflow-x-hidden pb-[var(--bottom-bar-reserve)] lg:pb-0 overscroll-contain"
           style={{ scrollbarGutter: "stable" }}
         >
           <div className="p-2 md:p-6">{children}</div>

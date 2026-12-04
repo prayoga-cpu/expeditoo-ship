@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { render, screen } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -81,7 +83,7 @@ describe("AdminBottomNav", () => {
 
     renderWith();
 
-    expect(activeLabels()).toEqual(["Expedion clients"]);
+    expect(activeLabels()).toEqual(["Clients"]);
   });
 
   it("does not let the longer route claim the shorter one either", () => {
@@ -89,7 +91,7 @@ describe("AdminBottomNav", () => {
 
     renderWith();
 
-    expect(activeLabels()).toEqual(["Expedion bridge"]);
+    expect(activeLabels()).toEqual(["Bridge"]);
   });
 
   it("keeps a child route under its parent entry", () => {
@@ -98,5 +100,46 @@ describe("AdminBottomNav", () => {
     renderWith();
 
     expect(activeLabels()).toEqual(["Users"]);
+  });
+
+  // MOBILE-UI.md: labels 11px on one line, a bar of at most 60px. A two-word
+  // label wrapped and made the capsule 66px; the four long ones carry a short
+  // word on the bar and keep the full wording as the link's name.
+  it.each([
+    ["en", en, ["Bridge", "Clients", "Support"]],
+    ["fr", fr, ["Passerelle", "Attribution", "Clients", "Support"]],
+  ] as const)("shows one short word in %s and names the link in full", (locale, messages, words) => {
+    renderWith(locale, messages);
+
+    const items = screen.getAllByRole("menuitem");
+    const visible = items.map((el) => el.textContent?.trim() ?? "");
+    for (const word of words) expect(visible).toContain(word);
+    // Nothing the bar shows is two words, except an entry that needs no
+    // shortening ("Award queue", "Settings"…): none longer than 12 letters.
+    for (const text of visible) expect(text.length).toBeLessThanOrEqual(12);
+
+    const named = items.filter((el) => el.hasAttribute("aria-label"));
+    expect(named.length).toBeGreaterThanOrEqual(words.length - 1);
+    for (const el of named) {
+      // Label in name: the visible word is part of the accessible name.
+      expect(el.getAttribute("aria-label")!.toLowerCase()).toContain(
+        el.textContent!.trim().toLowerCase()
+      );
+    }
+  });
+
+  it("keeps the full wording for the sidebar and the page headings", () => {
+    expect(en.admin.navigation.expedion).toBe("Expedion bridge");
+    expect(fr.admin.navigation.expedion).toBe("Passerelle Expedion");
+    expect(fr.admin.navigation.supportChats).toBe("Chats de support");
+  });
+
+  it("is a 48px item in a 58px capsule, on one line", () => {
+    const source = readFileSync(
+      join(process.cwd(), "src/features/app/admin/ui/AdminBottomNav.tsx"),
+      "utf8"
+    );
+    expect(source).toContain("min-h-12 w-[76px]");
+    expect(source).not.toContain("min-h-14");
   });
 });

@@ -10,6 +10,7 @@ import { MessageRow } from "./MessageRow";
 import { ConversationFilterBar } from "./ConversationFilters";
 import { useConversationFilter } from "../hooks/useConversationFilter";
 import { PageLoader } from "@/components/ui/page-loader";
+import { RowList } from "@/components/ui/row-list";
 import { CenteredEmptyState } from "@/components/ui/centered-empty-state";
 import type { ListingChip, Message } from "../types";
 import { useTranslations } from "next-intl";
@@ -74,8 +75,11 @@ export function Messages({
 
   return (
     <div className="h-full flex flex-col   mx-auto w-full">
-      {/* Header */}
-      <div className="pb-4 border-b border-border sticky top-0 bg-background/95 backdrop-blur">
+      {/* Header. On a phone it spans the screen like the rows under it
+          (RowList), so its line meets theirs and nothing scrolls past it at
+          the sides; `z-10` keeps the rows' avatars and swipe layers (each a
+          stacking context) under it while they scroll. */}
+      <div className="pb-4 border-b border-border sticky top-0 bg-background/95 backdrop-blur max-sm:-mx-2 max-sm:px-2 max-sm:z-10">
         <div className="hidden md:flex items-center justify-between mb-4">
           <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground">
             {t("title")}
@@ -83,10 +87,11 @@ export function Messages({
         </div>
         <div className="relative">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground pointer-events-none" />
+          {/* 16px on a phone, where iOS zooms the page on focus under it. */}
           <Input
             type="text"
             placeholder={t("search")}
-            className="pl-12 h-10 rounded-full text-sm"
+            className="pl-12 h-10 rounded-full text-sm max-sm:text-base"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
           />
@@ -125,10 +130,14 @@ export function Messages({
         ) : null}
       </div>
 
-      {/* Messages List */}
-      <div className="flex-1 overflow-y-auto flex flex-col">
+      {/* Messages List. `<main>` scrolls it (this box has no height of its
+          own), so on a phone it does not clip: the rows reach past it to the
+          screen's edges (RowList). */}
+      <div className="flex-1 overflow-y-auto flex flex-col max-sm:overflow-visible">
         {messages.length > 0 ? (
-          <div>
+          // Already rows; on a phone they also reach the screen's edges
+          // (RowList), with the avatar 12px in.
+          <RowList>
             {messages.map((message) => (
               <MessageRow
                 key={message.id}
@@ -137,7 +146,7 @@ export function Messages({
                 basePath={basePath}
               />
             ))}
-          </div>
+          </RowList>
         ) : stateFilter !== "all" ? (
           // Nothing in this state — which is not « no messages ». Asked first:
           // with a job picked as well, « no conversation on this route yet »

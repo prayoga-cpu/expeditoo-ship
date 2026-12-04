@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import { describe, expect, it, vi } from "vitest";
 
@@ -88,5 +88,33 @@ describe("OfferCard — Expeditop's pick", () => {
     expect(screen.getByText(fr.negotiation.proposedForYou)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: fr.negotiation.payToConfirm }));
     expect(onAccept).toHaveBeenCalledWith("offer-1", "ahead");
+  });
+});
+
+/**
+ * 2.111.0 review R1-5. A highlighted offer keeps its colour on a phone as a bar
+ * on its row (RowList reads `data-accent`); without the attribute the accepted
+ * or recommended offer would be an unmarked row among the others. Which offers
+ * are highlighted is the card's decision, so it is pinned here.
+ */
+describe("OfferCard — data-accent", () => {
+  const accentOf = (o: Offer) => {
+    renderCard(o);
+    return document.getElementById("offer-offer-1")?.hasAttribute("data-accent");
+  };
+  const ahead = () => [slot("ahead", 30 * HOUR)];
+
+  it("marks the accepted offer", () => {
+    expect(accentOf({ ...offer(ahead()), status: "accepted" })).toBe(true);
+  });
+
+  it("marks Expeditop's pick while it is pending", () => {
+    expect(accentOf({ ...offer(ahead()), proposedAt: iso(-HOUR) })).toBe(true);
+  });
+
+  it("leaves an ordinary pending offer, and a recommended one that was refused, unmarked", () => {
+    expect(accentOf(offer(ahead()))).toBe(false);
+    cleanup();
+    expect(accentOf({ ...offer(ahead()), status: "rejected", proposedAt: iso(-HOUR) })).toBe(false);
   });
 });

@@ -21,6 +21,9 @@ interface NavItem {
    * sidebar's: five items share a phone's width, and « Demander un
    * transport » at a readable size ended on « … » (2.91.0 #4/#28). */
   labelKey: string;
+  /** Under `common.navigation`: the full wording, for a screen reader, when
+   * the bar's visible label had to be shortened to stay on one line. */
+  fullLabelKey?: string;
   icon: React.ReactNode;
   badge?: number;
 }
@@ -33,6 +36,7 @@ export function BottomNav() {
   const pathname = usePathname();
   const { unreadCount } = useUnreadMessages();
   const t = useTranslations("common.navigation.bar");
+  const tFull = useTranslations("common.navigation");
   const { user, isLoading: sessionLoading } = useAuth();
   const { mode } = useActiveAccessMode();
 
@@ -140,6 +144,7 @@ export function BottomNav() {
       : {
           href: "/listings/me",
           labelKey: "myRequests",
+          fullLabelKey: "myRequests",
           icon: <Package className="w-5 h-5" />,
         },
     {
@@ -159,6 +164,7 @@ export function BottomNav() {
   const toEntry = (item: NavItem): FloatingNavEntry => ({
     href: item.href,
     label: t(item.labelKey),
+    fullLabel: item.fullLabelKey ? tFull(item.fullLabelKey) : undefined,
     icon: item.icon,
     badge: item.badge,
     active: Boolean(pathname?.startsWith(item.href)),

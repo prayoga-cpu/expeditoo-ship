@@ -33,7 +33,7 @@
       "bar": {
         "home": "Accueil",
         "requestTransport": "Demander",
-        "myRequests": "Mes demandes",
+        "myRequests": "Demandes",
         "shipments": "Suivi",
         "messages": "Messages",
         "jobs": "Missions",
@@ -2902,7 +2902,13 @@
       "feedback": "Retours",
       "settings": "Paramètres",
       "bottomLabel": "Navigation d'administration",
-      "bottomMenu": "Menu d'administration — faites défiler pour voir la suite"
+      "bottomMenu": "Menu d'administration — faites défiler pour voir la suite",
+      "bar": {
+        "expedion": "Passerelle",
+        "awards": "Attribution",
+        "expedionClients": "Clients",
+        "supportChats": "Support"
+      }
     },
     "table": {
       "total": "total",

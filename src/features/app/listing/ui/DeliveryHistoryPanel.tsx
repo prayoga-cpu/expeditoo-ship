@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { CenteredEmptyState } from "@/components/ui/centered-empty-state";
 import { LoadErrorState } from "@/components/ui/load-error-state";
 import { PageLoader } from "@/components/ui/page-loader";
+import { RowList } from "@/components/ui/row-list";
 import { useDeliveryHistory } from "../hooks/useMyRequests";
 import { DeliveredRequestCard } from "./DeliveredRequestCard";
 
@@ -49,13 +50,16 @@ export function DeliveryHistoryPanel() {
       <p className="text-sm text-muted-foreground">
         {t("count", { count: deliveries.length })}
       </p>
-      {deliveries.map((entry) => (
-        <DeliveredRequestCard
-          key={entry.delivery.shipmentId}
-          job={entry.job}
-          delivery={entry.delivery}
-        />
-      ))}
+      {/* Rows edge to edge on a phone, cards from `sm` (RowList). */}
+      <RowList className="space-y-3">
+        {deliveries.map((entry) => (
+          <DeliveredRequestCard
+            key={entry.delivery.shipmentId}
+            job={entry.job}
+            delivery={entry.delivery}
+          />
+        ))}
+      </RowList>
     </div>
   );
 }

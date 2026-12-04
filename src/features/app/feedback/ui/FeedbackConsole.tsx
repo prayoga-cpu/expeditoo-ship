@@ -30,6 +30,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { CenteredEmptyState } from "@/components/ui/centered-empty-state";
+import { RowList } from "@/components/ui/row-list";
 import { cn } from "@/lib/utils";
 
 import {
@@ -277,11 +278,12 @@ export function FeedbackConsole() {
         />
       ) : (
         <>
-          <div className="space-y-3">
+          {/* Rows edge to edge on a phone, cards from `sm` (RowList). */}
+          <RowList className="space-y-3">
             {items.map((item) => (
               <FeedbackRow key={item.id} item={item} />
             ))}
-          </div>
+          </RowList>
 
           <div className="flex items-center justify-between border-t pt-4 text-sm text-muted-foreground">
             <span>
@@ -327,7 +329,7 @@ function FeedbackRow({ item }: { item: AdminFeedbackView }) {
   const isLong = item.description.length > DESCRIPTION_CLAMP;
 
   return (
-    <Card className={cn("gap-0 space-y-3 p-4", STATUS_STYLE[item.status].card)}>
+    <Card className={cn("gap-0 space-y-3 p-3 sm:p-4", STATUS_STYLE[item.status].card)}>
       <div className="flex flex-wrap items-center gap-2">
         <Badge variant={TYPE_TONE[item.type]}>{t(`types.${item.type}`)}</Badge>
         <span className={cn("text-xs font-medium", PRIORITY_TONE[item.priority])}>

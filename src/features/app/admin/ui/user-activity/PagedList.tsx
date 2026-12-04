@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { CenteredEmptyState } from "@/components/ui/centered-empty-state";
 import { LoadErrorState } from "@/components/ui/load-error-state";
 import { LottieLoader } from "@/components/ui/lottie-loader";
+import { RowList } from "@/components/ui/row-list";
 import { Skeleton } from "@/components/ui/skeleton";
 
 interface PagedListProps<P, T> {
@@ -63,7 +64,10 @@ export function PagedList<P, T>({
 
   return (
     <div className="space-y-3" data-testid={testId}>
-      <ul className="space-y-3">{items.map(renderItem)}</ul>
+      {/* Rows edge to edge on a phone, cards from `sm` (RowList). */}
+      <RowList asChild>
+        <ul className="space-y-3">{items.map(renderItem)}</ul>
+      </RowList>
       {query.hasNextPage && (
         <div className="flex justify-center">
           <Button

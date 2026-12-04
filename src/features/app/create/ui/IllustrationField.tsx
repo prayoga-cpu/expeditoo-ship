@@ -61,7 +61,7 @@ export function IllustrationField({
               if (accepted) form.setValue("illustration", option);
             }}
             className={cn(
-              "relative h-16 w-16 overflow-hidden rounded-lg border-2 transition-colors",
+              "relative h-12 w-12 overflow-hidden rounded-lg border-2 transition-colors sm:h-16 sm:w-16",
               kind === option ? "border-primary" : "border-transparent opacity-70 hover:opacity-100"
             )}
           >

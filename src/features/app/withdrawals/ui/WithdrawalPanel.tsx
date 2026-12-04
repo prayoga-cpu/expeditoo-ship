@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { CenteredEmptyState } from "@/components/ui/centered-empty-state";
 import { PageLoader } from "@/components/ui/page-loader";
+import { RowList } from "@/components/ui/row-list";
 import { formatCurrency } from "@/lib/currency";
 import { cn } from "@/lib/utils";
 import {
@@ -186,11 +187,15 @@ export function WithdrawalPanel() {
       {data.history.length > 0 && (
         <section className="space-y-3">
           <h2 className="font-semibold">{t("historyTitle")}</h2>
-          <div className="space-y-2">
+          {/* Rows edge to edge on a phone, cards from `sm` (RowList). */}
+          <RowList className="space-y-2">
             {data.history.map((row) => (
+              // A row on a phone: status and amount left, date right. From
+              // `sm` the card stays the column it has always been (the
+              // primitive's `flex-col` wins there; STATUS 2.111.0 « open »).
               <Card
                 key={row.id}
-                className="flex flex-wrap items-center justify-between gap-3 p-3 text-sm"
+                className="flex flex-wrap items-center justify-between gap-3 p-3 text-sm max-sm:flex-row"
               >
                 <div className="flex items-center gap-3">
                   <Badge variant="outline" className={TONE[row.status]}>
@@ -215,7 +220,7 @@ export function WithdrawalPanel() {
                 </div>
               </Card>
             ))}
-          </div>
+          </RowList>
         </section>
       )}
     </div>

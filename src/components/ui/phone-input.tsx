@@ -145,12 +145,13 @@ export function PhoneInput({
         </PopoverTrigger>
         <PopoverContent className="w-64 p-0" align="start">
           <div className="border-b p-2">
+            {/* Focused on open: 16px on a phone, or iOS zooms the page. */}
             <Input
               autoFocus
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t("searchPlaceholder")}
-              className="h-8 text-sm"
+              className="h-8 text-sm max-sm:text-base"
             />
           </div>
           <div className="max-h-64 overflow-y-auto p-1">

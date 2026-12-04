@@ -85,11 +85,17 @@ export function OfferCard({
   const slotLabel = (slot: OfferSlot) =>
     t("slotLine", { day: dayLabel(slot.day), period: t(`slot.${slot.slot}`) });
 
+  // The chosen offer and Expeditop's pick stand out: a ring on a card, a bar
+  // on a phone's row (RowList).
+  const accent =
+    offer.status === "accepted" || (offer.status === "pending" && !!offer.proposedAt);
+
   return (
     <Card
       id={`offer-${offer.id}`}
+      data-accent={accent || undefined}
       className={cn(
-        "scroll-mt-28 p-4 sm:p-5 transition-colors duration-200",
+        "scroll-mt-28 p-3 sm:p-5 transition-colors duration-200",
         offer.status === "accepted" && "border-success ring-1 ring-success/30",
         offer.status === "pending" &&
           offer.proposedAt &&

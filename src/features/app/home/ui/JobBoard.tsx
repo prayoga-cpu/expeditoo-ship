@@ -27,6 +27,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { RowList } from "@/components/ui/row-list";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { cn } from "@/lib/utils";
@@ -356,7 +357,8 @@ export function JobBoard({ origin }: { origin?: "direct" | "expedion" } = {}) {
         </CenteredEmptyState>
       ) : (
         <>
-          <div className="space-y-2 sm:space-y-3">
+          {/* Rows edge to edge on a phone, cards from `sm` (RowList). */}
+          <RowList className="space-y-2 sm:space-y-3">
             {jobs.map((job) => (
               <div
                 key={job.id}
@@ -371,7 +373,7 @@ export function JobBoard({ origin }: { origin?: "direct" | "expedion" } = {}) {
                 />
               </div>
             ))}
-          </div>
+          </RowList>
 
           {total > jobs.length && (
             <div className="flex items-center justify-between pt-2">

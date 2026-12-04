@@ -71,7 +71,7 @@ export function MovingFields({
   const byVolume = watch("movingSizeMode") === "volume";
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-3 sm:space-y-5">
       <h2 className="font-semibold">{t("heading")}</h2>
 
       <div>

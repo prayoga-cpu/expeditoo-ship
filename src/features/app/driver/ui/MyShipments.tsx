@@ -30,6 +30,7 @@ import {
 import { routeTowns } from "@/lib/route-label";
 import { useDriverShipments } from "../hooks/useDriverShipments";
 import { PageLoader } from "@/components/ui/page-loader";
+import { RowList } from "@/components/ui/row-list";
 import { CenteredEmptyState } from "@/components/ui/centered-empty-state";
 import { LoadErrorState } from "@/components/ui/load-error-state";
 import {
@@ -173,12 +174,16 @@ export function MyShipments() {
             ) : null}
           </CenteredEmptyState>
         ) : (
-          <div className="grid gap-4">
+          // Rows edge to edge on a phone, cards from `sm` (RowList).
+          <RowList className="grid gap-4">
             {filteredShipments.map((shipment) => (
-              <Card key={shipment.id} className="overflow-hidden">
+              // The row pads itself, so on a phone the card adds no vertical
+              // padding: 12px from the border, not 12 + 16
+              // (mobile_density_spec.md §9).
+              <Card key={shipment.id} className="overflow-hidden py-0 sm:py-6">
                 <CardContent className="p-0">
                   <div className="flex flex-col md:flex-row md:items-center">
-                    <div className="flex-1 p-4 md:p-6 space-y-4 md:space-y-0 md:grid md:grid-cols-12 md:gap-4 items-center">
+                    <div className="flex-1 p-3 sm:p-4 md:p-6 space-y-4 md:space-y-0 md:grid md:grid-cols-12 md:gap-4 items-center">
                       {/* Title & Status */}
                       <div className="col-span-4 space-y-1">
                         <div className="flex items-center gap-2">
@@ -240,7 +245,7 @@ export function MyShipments() {
                 </CardContent>
               </Card>
             ))}
-          </div>
+          </RowList>
         )}
       </div>
     </div>

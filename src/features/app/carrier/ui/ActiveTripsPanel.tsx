@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Truck } from "lucide-react";
 
 import { PageLoader } from "@/components/ui/page-loader";
+import { RowList } from "@/components/ui/row-list";
 import { CenteredEmptyState } from "@/components/ui/centered-empty-state";
 import { useActiveTrips } from "../hooks/useCarrierTrips";
 import { ActiveTripCard } from "./ActiveTripCard";
@@ -40,11 +41,11 @@ export function ActiveTripsPanel() {
           </Button>
         </CenteredEmptyState>
       ) : (
-        <div className="grid gap-3">
+        <RowList className="grid gap-3">
           {trips.map((trip) => (
             <ActiveTripCard key={trip.id} trip={trip} />
           ))}
-        </div>
+        </RowList>
       )}
     </div>
   );
