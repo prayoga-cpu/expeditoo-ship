@@ -18,6 +18,9 @@ vi.mock("../../api", () => ({
   setDefaultAddress: vi.fn(),
 }));
 vi.mock("@/hooks/use-toast", () => ({ useToast: () => ({ toast: vi.fn() }) }));
+// The loader's lazy WASM player never resolves on a CI runner, and a suspended
+// root commits nothing: the sibling profile tests stub it the same way.
+vi.mock("@/components/ui/page-loader", () => ({ PageLoader: () => null }));
 
 import { AddressManagement } from "../AddressManagement";
 
@@ -44,12 +47,10 @@ describe("AddressManagement — data-accent", () => {
       </QueryClientProvider>
     );
 
-    // A slow CI runner takes longer than findBy's default 1 s to resolve the
-    // query and paint the list, so give the first read room.
     const row = async (street: string) =>
-      (await screen.findByText(street, {}, { timeout: 15_000 })).closest("[data-slot=card]");
+      (await screen.findByText(street)).closest("[data-slot=card]");
 
     expect(await row("Bureau rue de la Paix")).toHaveAttribute("data-accent", "true");
     expect(await row("Entrepôt rue de la Paix")).not.toHaveAttribute("data-accent");
-  }, 20_000);
+  });
 });
