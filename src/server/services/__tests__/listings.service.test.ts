@@ -12,6 +12,9 @@ vi.mock("@/db", () => ({
 }));
 vi.mock("@/server/dal/listings.dal", () => ({ listingsDal: {} }));
 vi.mock("@/server/dal/shipments.dal", () => ({ shipmentsDal: {} }));
+vi.mock("@/server/dal/messages.dal", () => ({
+  messagesDAL: { countUnreadByListing: vi.fn().mockResolvedValue(new Map()) },
+}));
 vi.mock("@/server/services/offers.service", () => ({
   offersService: { expirePendingOffers: vi.fn().mockResolvedValue([]) },
 }));
@@ -53,6 +56,7 @@ import {
 } from "../listings.service";
 import { listingsDal } from "@/server/dal/listings.dal";
 import { shipmentsDal } from "@/server/dal/shipments.dal";
+import { messagesDAL } from "@/server/dal/messages.dal";
 import { offersService } from "@/server/services/offers.service";
 import { notificationsService } from "@/server/services/notifications.service";
 import { emailService } from "@/server/services/email.service";
@@ -100,6 +104,7 @@ beforeEach(() => {
   Object.assign(shipmentsDal, {
     listDeliveredForListings: vi.fn().mockResolvedValue([]),
   });
+  vi.mocked(messagesDAL.countUnreadByListing).mockResolvedValue(new Map());
   vi.mocked(offersService.expirePendingOffers).mockResolvedValue([]);
 });
 
@@ -1271,6 +1276,30 @@ describe("getMyListings", () => {
         rating: 4.5,
       },
     });
+  });
+
+  it("counts the unread conversations of each request, zero where there are none (U10)", async () => {
+    vi.mocked(listingsDal.getByShipperId).mockResolvedValue([
+      job({ id: "job-1" }),
+      job({ id: "job-2" }),
+    ] as never);
+    vi.mocked(messagesDAL.countUnreadByListing).mockResolvedValue(new Map([["job-2", 3]]));
+
+    const rows = await listingsService.getMyListings("shipper-1");
+
+    expect(messagesDAL.countUnreadByListing).toHaveBeenCalledWith("shipper-1", ["job-1", "job-2"]);
+    expect(rows.map((row) => row.unreadMessages)).toEqual([0, 3]);
+  });
+
+  it("still lists the requests when the unread count cannot be read", async () => {
+    const quiet = vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.mocked(listingsDal.getByShipperId).mockResolvedValue([job()] as never);
+    vi.mocked(messagesDAL.countUnreadByListing).mockRejectedValue(new Error("db down"));
+
+    const [row] = await listingsService.getMyListings("shipper-1");
+
+    expect(row.unreadMessages).toBe(0);
+    quiet.mockRestore();
   });
 
   it("leaves delivery null when nothing was delivered", async () => {

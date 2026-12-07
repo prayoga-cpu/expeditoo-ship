@@ -395,3 +395,71 @@ describe("a bid that came from the job page", () => {
     expect(screen.getByText(fr.messages.offer.card.awaitingRequester)).toBeInTheDocument();
   });
 });
+
+describe("the counter-price in the thread (T10, B4)", () => {
+  const countered = offer({
+    senderId: "user-me",
+    offer: {
+      id: "offer-1",
+      listingId: "listing-1",
+      status: "pending",
+      priceCents: 18000,
+      proposedAt: null,
+      counterPriceCents: 15000,
+      counterNote: "Mon budget",
+    },
+  });
+
+  it("lets the carrier answer the client's price from their own card", () => {
+    renderBubble({ offer: countered, isOwn: true });
+
+    expect(screen.getByText(/Mon budget/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: copy("negotiation.acceptClientPrice") })).toBeEnabled();
+    expect(screen.getByRole("button", { name: copy("negotiation.keepMine") })).toBeEnabled();
+    expect(screen.getByRole("button", { name: copy("negotiation.otherPrice") })).toBeEnabled();
+  });
+
+  it("tells the requester their price waits on the carrier, with no answer buttons", () => {
+    renderBubble({ offer: countered, isOwn: false });
+
+    expect(screen.getByText(/en attente de sa réponse/)).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: copy("negotiation.acceptClientPrice") })
+    ).toBeNull();
+  });
+
+  it("offers no answer once the bid is no longer live", () => {
+    renderBubble({
+      offer: offer({
+        senderId: "user-me",
+        offer: { ...countered.offer!, status: "accepted" },
+      }),
+      isOwn: true,
+    });
+
+    expect(
+      screen.queryByRole("button", { name: copy("negotiation.acceptClientPrice") })
+    ).toBeNull();
+  });
+
+  it("shows where the price started when the bid's price moved", () => {
+    renderBubble({
+      offer: offer({
+        priceCents: 18000,
+        offer: { id: "offer-1", listingId: "listing-1", status: "pending", priceCents: 15000 },
+      }),
+    });
+
+    expect(screen.getByText(/Prix initial/)).toHaveTextContent("180,00");
+  });
+
+  it("says nothing about a first price that did not move", () => {
+    renderBubble({
+      offer: offer({
+        offer: { id: "offer-1", listingId: "listing-1", status: "pending", priceCents: 18000 },
+      }),
+    });
+
+    expect(screen.queryByText(/Prix initial/)).toBeNull();
+  });
+});

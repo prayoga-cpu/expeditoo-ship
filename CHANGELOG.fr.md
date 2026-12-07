@@ -18,6 +18,15 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.113.0] - 2026-12-07 · feat
+
+Répondre au prix d'un client sans quitter la conversation, et voir quelles demandes ont des messages non lus.
+
+- **Les chauffeurs peuvent répondre au prix du client directement dans la conversation.** Quand un client propose un autre prix, la carte de l'offre dans vos messages l'affiche, avec son message, et vous permet de l'accepter, de garder votre prix ou d'en proposer un autre.
+- **La carte de l'offre montre le prix de départ.** Quand un prix a changé après l'envoi de l'offre, la carte affiche le nouveau prix et, en dessous, le premier.
+- **Les clients voient que leur prix attend la réponse du chauffeur**, sur la même carte de la conversation.
+- **Chaque demande de « Mes demandes » affiche ses messages non lus.** Une petite pastille compte les conversations avec un message que vous n'avez pas lu, et la vue détaillée a un lien direct vers elles.
+
 ## [2.112.0] - 2026-12-07 · ux
 
 Des mots plus justes après une négociation de prix, et quelques corrections pour les chauffeurs.

@@ -14,6 +14,15 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.113.0] - 2026-12-07 · feat
+
+Answer a client's price without leaving the conversation, and see which of your requests have unread messages.
+
+- **Drivers can answer the client's price right in the conversation.** When a client proposes another price, the offer card in your messages now shows it, with their note, and lets you accept it, keep your price or send another one.
+- **The offer card shows where the price started.** When a price changed after the offer was sent, the card shows the new price and the first one under it.
+- **Clients see that their price is waiting for the driver**, on the same card in the conversation.
+- **Each request in « My requests » shows its unread messages.** A small badge counts the conversations with a message you have not read, and the detailed view has a link straight to them.
+
 ## [2.112.0] - 2026-12-07 · ux
 
 Clearer words after a price negotiation, and a few smaller fixes for drivers.

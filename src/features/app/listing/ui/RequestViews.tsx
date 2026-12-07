@@ -20,6 +20,7 @@ import { STATUS_TONE, displayStatus } from "../statusTone";
 import type { Job } from "../types";
 import { ListingReference } from "./ListingReference";
 import { UrgencyBadge } from "./UrgencyBadge";
+import { UnreadBadge } from "./UnreadMessages";
 
 /**
  * The ways to look at one's own requests (client feedback 2026-10-21, §D1–D2:
@@ -171,6 +172,7 @@ export function RequestCompactRow({ job }: { job: Job }) {
       <div className="flex shrink-0 flex-col items-start gap-1">
         <StatusBadge job={job} />
         <UrgencyBadge job={job} />
+        <UnreadBadge count={job.unreadMessages} />
       </div>
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-semibold group-hover:text-primary">
@@ -204,6 +206,7 @@ export function RequestTile({ job }: { job: Job }) {
         <div className="flex flex-wrap items-center gap-1.5">
           <StatusBadge job={job} />
           <UrgencyBadge job={job} />
+          <UnreadBadge count={job.unreadMessages} />
         </div>
         <p className="line-clamp-2 text-sm font-semibold group-hover:text-primary">
           {job.title}

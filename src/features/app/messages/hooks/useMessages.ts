@@ -64,6 +64,13 @@ export function useMessages() {
   const [debouncedSearch] = useDebounce(searchQuery, 300);
   // A job picked from the chips under the search box (§D5).
   const [listingFilter, setListingFilter] = useState<string | null>(null);
+  // « Lire les messages non lus » on a request opens the inbox on that request
+  // (`?listing=`, U10). Read after mount: the page renders on the server, and
+  // reading `window` during render would be a hydration mismatch.
+  useEffect(() => {
+    const fromUrl = new URLSearchParams(window.location.search).get("listing");
+    if (fromUrl) setListingFilter(fromUrl);
+  }, []);
   // The state of the job, held in the URL so Back restores it (#26).
   const { filter: stateFilter, setFilter: setStateFilter } = useConversationFilter();
   const queryClient = useQueryClient();

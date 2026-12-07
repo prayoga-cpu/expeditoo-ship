@@ -788,7 +788,9 @@
           "withdrawAndRepropose": "Withdraw and offer another price",
           "refused": "The other person declined this price. You can send them a new offer.",
           "repropose": "Offer another price"
-        }
+        },
+        "initialPrice": "First offered: {price}",
+        "counterSent": "Price proposed to the carrier: {price} · waiting for their answer"
       },
       "errors": {
         "CONVERSATION_HAS_NO_LISTING": "This conversation is not about a job.",
@@ -1840,7 +1842,9 @@
         "LISTING_NOT_ENDED": "This request is still running: it cannot be posted again.",
         "generic": "That did not go through. Please try again."
       }
-    }
+    },
+    "unread": "{count, plural, one {# unread message} other {# unread messages}}",
+    "unreadOpen": "{count, plural, one {Read the unread message} other {Read the # unread messages}}"
   },
   "driver": {
     "panelTitle": "Driver panel",

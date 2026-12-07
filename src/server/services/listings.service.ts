@@ -4,6 +4,7 @@ import { listingPinsService } from "@/server/services/listing-pins.service";
 import { db } from "@/db";
 import { listingsDal, type BrowseFilters } from "@/server/dal/listings.dal";
 import { shipmentsDal } from "@/server/dal/shipments.dal";
+import { messagesDAL } from "@/server/dal/messages.dal";
 import { offersService } from "@/server/services/offers.service";
 import { notificationsService } from "@/server/services/notifications.service";
 import { carrierRouteAlertsService } from "@/server/services/carrier-route-alerts.service";
@@ -713,9 +714,11 @@ export const listingsService = {
     const listings = await listingsDal.getByShipperId(shipperId, status);
     if (listings.length === 0) return [];
 
-    const deliveries = await shipmentsDal.listDeliveredForListings(
-      listings.map((listing) => listing.id)
-    );
+    const ids = listings.map((listing) => listing.id);
+    const [deliveries, unread] = await Promise.all([
+      shipmentsDal.listDeliveredForListings(ids),
+      unreadByListing(shipperId, ids),
+    ]);
 
     // `shipment_listing_idx` is not unique, so a listing can in principle carry
     // more than one delivered shipment - an award revoked after delivery would
@@ -734,6 +737,7 @@ export const listingsService = {
       (listing): OwnRequest => ({
         ...toListingView(listing, "full"),
         delivery: toDelivery(byListing.get(listing.id)),
+        unreadMessages: unread.get(listing.id) ?? 0,
       })
     );
   },
@@ -821,10 +825,24 @@ type DeliveredRow = Awaited<
   ReturnType<typeof shipmentsDal.listDeliveredForListings>
 >[number];
 
-/** One of the caller's own requests: the full view, and its delivery if any. */
+/** One of the caller's own requests: the full view, its delivery if any, and its unread conversations. */
 type OwnRequest = Record<string, unknown> & {
   delivery: ReturnType<typeof toDelivery>;
+  unreadMessages: number;
 };
+
+/**
+ * The unread badge on each request (U10). Contained: a count that cannot be
+ * read costs the badge, never the list of requests.
+ */
+async function unreadByListing(userId: string, listingIds: string[]) {
+  try {
+    return await messagesDAL.countUnreadByListing(userId, listingIds);
+  } catch (error) {
+    console.error("[listings.service] unread count per request failed", error);
+    return new Map<string, number>();
+  }
+}
 
 /**
  * The delivery block the requester's history is drawn from.

@@ -1,6 +1,6 @@
 # STATUS.md
 
-## Client feedback portal: every open point, one list (as of 2026-12-07, on 2.112.0)
+## Client feedback portal: every open point, one list (as of 2026-12-07, on 2.113.0)
 
 _Owner: this section is for you, and it is the one place to follow client feedback. It merges every source into one list. **Only open
 points are listed**, except the December spreadsheet, which is here in full. Closed rows of the two WhatsApp batches were cleared on your
@@ -36,29 +36,29 @@ column of §4: recount it when a state changes.
 
 ### At a glance
 
-**117 rows** (a row may carry two or three IDs of the same point). **37 are built** and wait only for the client's eyes. **8 entries can be built now** with no decision and no answer (§1a), and 8 more are one word away (§1b). The rest wait on your decision, on the client, on a device or on a spec. Most urgent now: two paid runs, 100024 and 100025, still sit at `PENDING` in production and need their driver or an operator (the fix for #ZFTICMKE is live since 2.111.2); and the timing rule that lets a paid Expedion job expire (P1 = X2; the alert exists since 2.111.3, the rule is your decision).
+**117 rows** (a row may carry two or three IDs of the same point). **40 are built** and wait only for the client's eyes. **6 entries can be built now** with no decision and no answer (§1a), and 8 more are one word away (§1b). The rest wait on your decision, on the client, on a device or on a spec. Most urgent now: two paid runs, 100024 and 100025, still sit at `PENDING` in production and need their driver or an operator (the fix for #ZFTICMKE is live since 2.111.2); and the timing rule that lets a paid Expedion job expire (P1 = X2; the alert exists since 2.111.3, the rule is your decision).
 
 | Area | Rows | 🐞 | ✏️ | 🆕 | 📝 | 🟠 | ⚖️ | ❓ | 🔍 | ✅ |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 4.1 Public site and home page | 14 | – | – | 1 | 2 | 2 | 2 | 6 | – | 1 |
 | 4.2 Sign-up, sign-in and the driver application | 10 | – | 1 | 1 | – | 2 | 3 | 2 | – | 1 |
 | 4.3 Request form (`/create`) and the assistant | 24 | – | 1 | 2 | 2 | 4 | 1 | 6 | 1 | 7 |
-| 4.4 Requester: « Mes demandes », the job page, offers and payment | 15 | – | – | 2 | – | 1 | 4 | 1 | – | 7 |
-| 4.5 Messages and notifications | 16 | – | – | 1 | – | 3 | 2 | 4 | 1 | 5 |
+| 4.4 Requester: « Mes demandes », the job page, offers and payment | 15 | – | – | 1 | – | 1 | 4 | 1 | – | 8 |
+| 4.5 Messages and notifications | 16 | – | – | 1 | – | 1 | 2 | 4 | 1 | 7 |
 | 4.6 Driver: board, dashboard, offers, trips and runs | 26 | – | 1 | 2 | – | 3 | 2 | 3 | 1 | 14 |
 | 4.7 Admin | 5 | – | – | – | – | 2 | 1 | – | 1 | 1 |
 | 4.8 Phone layout and device checks | 7 | – | – | – | – | 2 | 1 | – | 3 | 1 |
-| **Total** | **117** | **0** | **3** | **9** | **4** | **19** | **16** | **22** | **7** | **37** |
+| **Total** | **117** | **0** | **3** | **8** | **4** | **17** | **16** | **22** | **7** | **40** |
 
 | What a row waits on | Where | Rows |
 |---|---|---|
-| Nothing: it can be built now | §1a | 8 entries |
+| Nothing: it can be built now | §1a | 6 entries |
 | One word from you or the client, then a small change | §1b | 8 |
 | Your decision | §2 | 18 points |
 | The client's answer | §3 | 28 questions |
 | A real device | §5 step 5 | 7 |
 | A spec or a design brief | §5 step 6 | 4 rows marked 📝, plus the larger features |
-| The client's eyes on something already built | ✅ rows in §4 | 37 |
+| The client's eyes on something already built | ✅ rows in §4 | 40 |
 | A human hand outside the code | §6 | 13 tasks |
 
 ### 1. Ready to build
@@ -67,14 +67,12 @@ column of §4: recount it when a state changes.
 
 Built since the first version of this list and no longer here: X1, X2 (the sweep and the alert; the timing rule is in §2), X3 / T14, R8,
 U12 (the hint), U5, X5, X6 (2.111.3), X7 (2.111.3: `DeliveryDetail` uses `initialsOf` too); L2, T12, the counter note of T11, the
-titles of T14 and the two strings of U7 (2.112.0). U4 left this list: what is left of it is a decision (§2).
+titles of T14 and the two strings of U7 (2.112.0); T10 + B4 and U10 (2.113.0). U4 left this list: what is left of it is a decision (§2).
 
 | Rows | What is wrong or missing | What to build | Size |
 |---|---|---|---|
 | **R1** (parts) | « Arrêter » does not analyse; Firefox's `audio/ogg` is sent as `request.webm` (`assistant.api.ts:48`, unconfirmed) | Analyse on « Arrêter »; name the file by its real type | S |
 | **N2** | The assistant asks for missing dates, not for a missing budget | Ask for the budget too. It still never posts | S |
-| **T10 + B4** | A counter-price never reaches the chat, and a revised price makes no new card | Carry the counter fields in the thread join and render `CounterResponse` in the bubble | M |
-| **U10** | Unread exists per conversation and in total, not per request | Count unread conversations by `listing_id` in `/api/listings/me`; a badge on each request | M |
 | **T17** | The trip form's street, postal code and town are free text with no lookup | Hide the street; add a postcode ↔ town lookup | S–M |
 | **T20** (direct jobs) | The 5-star review exists only on `/deliveries/[id]` | A review button on the driver's run page. Escalated jobs stay as they are until T20 is decided (§2) | S |
 | **U9** | An offer shows a rating with no count and no link; `PublicProfile` is mounted only in admin | A `/carriers/[id]` page reusing `Reviews`, linked from the offer card. Short spec in the same release | M |
@@ -232,7 +230,7 @@ Each of these is a small change once one question is answered. The question is a
 | U6 | Sheet · user | « dans page mes demandes : supprimer la catégorie planifiée qui fait doublon avec attribuée » | ❓ | They do not overlap: « Planifiée » = `scheduled` (a future go-live, invisible to carriers), « Attribuée » = `awarded` (`MyRequestsPanel.tsx:44-53`). Rename « Publication programmée » rather than delete | XS | — |
 | X6 | Code | The « En cours » filter on « Mes demandes » is always empty | ✅ 2.111.3 | **Built**: « En cours » is no longer offered on « Mes demandes »; old rows still read « En cours » | S | U7 |
 | U9 | Sheet · user | « créer rubrique avis et consulter les avis transporteur » | 🟠 | Reviews are left on `/deliveries/[id]` and read on `/profile/reviews`; an offer shows the rating only, with no count or link (`OfferCard.tsx:134-137`); `PublicProfile` is mounted only in admin. A `/carriers/[id]` page reusing `Reviews` | M | T20 |
-| U10 | Sheet · user | « créer une pastille au niveau de l'annonce pour signifier un message non lu » | 🆕 | Unread exists per conversation and in total, not per request. Count unread conversations by `listing_id` in `/api/listings/me` | M | — |
+| U10 | Sheet · user | « créer une pastille au niveau de l'annonce pour signifier un message non lu » | ✅ 2.113.0 | **Built**: `GET /api/listings/me` carries `unreadMessages` per request (`messagesDAL.countUnreadByListing`, the inbox's own rule, checked on a real Postgres); a « N messages non lus » badge on the list, card and detailed views and on the home digest, and on the detailed row « Lire les messages non lus » opens `/messages?listing=<id>`. Opening Messages marks every conversation seen, as it always has, so every badge clears together | M | — |
 | U11 | Sheet · user | « ajouter le prénom du chauffeur - initiales + pseudo dans le détail de l'offre envoyée » | ✅ 2.111.3 | **Built**: « Jean D. · @pseudo » on an offer, from `firstName`, `alias` and the last word of `name` (the last name itself is never sent); avatar initials « JD » | S | N32, X7 |
 | X7 | Code | Avatar initials take the first two letters (« JE » for Jean Dupont) | ✅ 2.111.3 | **Built**: `OfferCard` and `DeliveryDetail` both use `initialsOf` (`@/features/app/messages/lib/initials`); seen in the code at `333a98d`. The portal still listed the second one as open until 2.111.4 | XS | U11 |
 | U12 † | Sheet · user | « problème de blocage sur la contre-proposition à 0,50 € au lieu de 1,00 € » + « passe à 1,00 » | ⚖️ | **Hint built in 2.111.3**: « Minimum 1,00 € » under both price fields, in the error tone when below it. **Left**: whether 0,50 € should be accepted (it would also move the floor for bids) | XS | B1 |
@@ -254,10 +252,10 @@ Each of these is a small change once one question is answered. The question is a
 | U7 | Sheet · user | « dans page mes messages remplacer "Toutes" par "Tous" » + « ajouter catégorie validation - retrait fait - livraison faite » | 🆕 | **Rename built in 2.111.3**: « Tous » and « Terminés ». **Left**: the « validation / retrait fait / livraison faite » categories (join `shipments` in `messages.dal.ts:248`; X6 showed the listing status cannot say « retrait fait »). The two strings beside the chips were reworded in 2.112.0: « Aucune conversation pour le filtre « {filter} » » and « Revenir à « Tous » », which reads the chip's own label | M | C9, U2, X6 |
 | C9 = N26 | 1 Dec; 19 Nov | Status filters « concern the adds, not the messages » | ❓ | The four chips (2.92.0) are on Messages; « Mes demandes » has two tabs. Move them, or keep both? Answer with U2 and U7 | S | U2, U7 |
 | U8 | Sheet · user | « faire afficher les téléphones dans la rubrique de confirmation et donner la possibilité de continuer à échanger les messages » | ⚖️ | Messaging never closes (no status check; the composer always renders). The requester never sees the carrier's phone (projection id/name/image, `shipment.service.ts:151`); the carrier sees on-site contacts only on the driver page (#ZFTICMKE). A privacy call (`user-contact-details.ts`) | S–M | U1, B8 |
-| T10 | Sheet · chauffeur | « créer un bouton dans le message reçu par chauffeur pour pouvoir accepter la proposition directement plutot que de devoir retourner dans l'annonce » | 🟠 | A counter never reaches the chat: the join carries no counter fields (`messages.dal.ts:298-301`) and the bubble links to the job (`ThreadOfferBubble.tsx:272-279`). The driver answers on the job page, « Mes offres » and « Mes trajets » (2.101.0). Render `CounterResponse` in the bubble | M | B1, B4, T14 |
+| T10 | Sheet · chauffeur | « créer un bouton dans le message reçu par chauffeur pour pouvoir accepter la proposition directement plutot que de devoir retourner dans l'annonce » | ✅ 2.113.0 | **Built**: the thread's join carries the bid's counter-price, note and Expeditop's pick (`messages.dal.ts`), and the carrier's own card renders `CounterResponse`: accept the client's price, keep theirs or send another, in the thread. The requester's card reads « Prix proposé au transporteur : X · en attente de sa réponse ». Answering refreshes the thread. The other side's open thread is not pushed the change (no realtime event); it shows on its next fetch | M | B1, B4, T14 |
 | T11 | Sheet · chauffeur | « le message transmis dans la rubrique n'est pas transmis au chauffeur » | ❓ | **Built in 2.112.0**: the client's note on a counter-price is in the driver's notification (« Message du client : « … » »); the e-mail and SMS still never quote the client, by design (`DriverAlertEmail.tsx`). **Left**: the access note and on-site contacts reach the shipment but show only on `/driver/shipments/[id]`, which carrier links never open. Which field did he mean? | S | #ZFTICMKE |
 | T12 | Sheet · chauffeur | « changer le terme "proposé" par "accepté" dans le message de notification de l'acceptation de la contre-proposition » | ✅ 2.112.0 | **Built**: `offers.counter_answer` (migration 0049: `accepted` / `declined` / `revised`), written by `respondToCounter` and cleared by a new counter-price. The driver's card on the job page reads « Vous avez accepté le prix du client : X » after taking it, « Vous avez proposé X » otherwise. The requester's notification already said « a accepté votre prix » | S + mig. | — |
-| B4 | 1 Dec | A driver's price does not appear in Messages (Nicolas) | 🟠 | A revised price shows on the existing card (2.101.0) but makes no new one. A dropped realtime message (`publishNewMessage` is fire-and-forget on Vercel) is not confirmed | S | T10 |
+| B4 | 1 Dec | A driver's price does not appear in Messages (Nicolas) | ✅ 2.113.0 | **Built**: a card whose bid's price moved (a counter-price taken, a revised bid) shows the new price and, under it, « Prix initial : X ». No new card is posted for a revision. A dropped realtime message (`publishNewMessage` is fire-and-forget on Vercel) is still not confirmed either way | S | T10 |
 | B3 (tail) | 1 Dec | Refused chat card (Evan) | ⚖️ | « Retirer et proposer un autre prix » on a refused-but-live card withdraws the bid and any counter without a warning | XS | — |
 | B7 | 1 Dec | Clicking a driver's message does nothing (Nicolas) | 🔍 | Not reproduced; needs his device. If it recurs: make the row a `<Link>` | XS | — |
 | B8 | 1 Dec | « Should appear a field to fill for answer » (Nicolas) | ❓ | The bar covering the composer, or the counter answer (B1)? The bar and its reserve changed in 2.108.0–2.111.0: ask him to retest | — | U8 |
@@ -320,7 +318,7 @@ Each of these is a small change once one question is answered. The question is a
 
 1. **By hand, today**: runs 100024 and 100025 (§6). They are paid and have not started since 30 Nov.
 2. **Build §1a**, in three releases on `dev`: first the small set (L2, T12, the T11 note, the T14 and U7 tails: **done in 2.112.0**); then the
-   negotiation and message set (T10 + B4, U10); then the driver set (T17, T20 on direct jobs, U9, T15) with R1's parts and N2.
+   negotiation and message set (T10 + B4, U10: **done in 2.113.0**); then the driver set (T17, T20 on direct jobs, U9, T15) with R1's parts and N2.
 3. **Send the questions** in §3 in one message, and ask the client to retest B8, N3, N4, N17, N32 and N35 on the current build.
 4. **Take the decisions** in §2, the three of §1b first (R2, C15, U12): each one unlocks a change of under a day.
 5. **Device checks**, none of which can be done from a laptop: N18 (one live read of the assistant's dates), B7 (his device), T16 (a
@@ -991,6 +989,20 @@ than leaving it in a chat message.
       after approval (the 2.61.0 entry, "What was wrong" item 4). To restore them, open
       `/admin/users`, then the roles dialog for that account, and add both.
       Until then its application page says driver access is off.
+
+---
+
+## ✅ 2026-12-07 — Portal §1a, second batch: answer a counter-price in the conversation, unread messages on each request (2.113.0)
+
+*The owner: « commit to dev and go ahead implement the 1a ».* The negotiation and message set of §5 step 2: T10 with B4, and U10.
+
+- **T10, the counter-price in the thread.** The counter notification sends the carrier to the job, and the thread card linked there too: the join in `messagesDAL.getMessages` carried no counter field. It now selects `proposedAt`, `counterPriceCents` and `counterNote` on the bid (`ThreadOfferView.offer` gained them, optional), and `ThreadOfferBubble` mounts `CounterResponse` on the carrier's own card while the bid is `pending`. `CounterResponse` takes a `CounterResponseOffer` (a `Pick` of the five fields it reads) so the bubble can pass the joined bid; the job page and « Mes offres » pass the whole offer as before. On the requester's side the card says their price waits on the carrier and offers no answer, which is not theirs to give. Every negotiation mutation (`useNegotiationMutation`) now also invalidates `["messages", "thread"]`. No new route and no new permission: the answer is the same `POST /api/offers/:id/counter/respond`, which checks the carrier.
+- **B4, the moved price.** The card already showed the bid's current price (2.101.0); it now also says where it started, « Prix initial : X », when the two differ. A revision still posts no new card: the card is the bid, by design (`thread_offer_spec.md`).
+- **U10, unread per request.** `messagesDAL.countUnreadByListing(userId, listingIds)` is `getUnreadCount`'s rule (participant not deleted, a message, `last_message_at > last_read_at` or never read) grouped by `conversations.listing_id`, written with typed operators rather than raw `sql` (gotcha 23). `listingsService.getMyListings` runs it beside the deliveries query and adds `unreadMessages` to each own request; a failure is logged and costs the badge, not the list (`unreadByListing`). `UnreadBadge` (`tone-info`) sits in the list row, the card, the detailed row and therefore the home digest; `UnreadMessagesLink` sits under the detailed row, outside its link, and opens `/messages?listing=<id>`, which `useMessages` reads after mount into the existing job filter.
+
+**Verification.** `tsc --noEmit`: no errors. ESLint on the changed and new TypeScript files: 0 problems. Vitest: `listing` + `messages` + `dashboard` feature folders 288 / 288 (with the new `UnreadMessages.test.tsx`, 6 cases, and 5 thread-card cases for T10 and B4); `listings.service` 116 / 116 (two U10 cases: the count per request, and a failed count that still lists); `messages` + `carrier` + `offers` + `listing` folders 425 / 425. **`countUnreadByListing` run on a real Postgres** (a scratch database built from all 49 migrations, then dropped): three requests, five conversations; it answered `L1 → 2` for the requester (one thread never read, one read before its last message) and left out the read thread, the deleted one and the one with no message; the carrier's own view gave `L1 → 1`. Full suite before the push: 395 files, **5,370 / 5,370**.
+
+**Known limits.** The other side of a thread sees an answer to a counter-price on its next fetch, not live: `respondToCounter` publishes no realtime event. `?listing=` sets the inbox's job filter but adds no chip when the request is not among the chips (the list is still filtered). Opening Messages marks every conversation seen (`markAllAsSeen`, unchanged), so all the badges clear at once. Not looked at in a browser.
 
 ---
 

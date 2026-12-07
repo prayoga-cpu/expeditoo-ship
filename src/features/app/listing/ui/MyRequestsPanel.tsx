@@ -22,6 +22,7 @@ import { RowList } from "@/components/ui/row-list";
 import { formatCurrency } from "@/lib/currency";
 import { useMyRequests } from "../hooks/useMyRequests";
 import { RequestSummary } from "./RequestSummary";
+import { UnreadBadge, UnreadMessagesLink } from "./UnreadMessages";
 import { ListingReference } from "./ListingReference";
 import { UrgencyBadge } from "./UrgencyBadge";
 import { DraftActions } from "./DraftActions";
@@ -167,6 +168,7 @@ function JobRow({ job }: { job: Job }) {
               </Badge>
               <ListingReference reference={job.reference} />
               <UrgencyBadge job={job} />
+              <UnreadBadge count={job.unreadMessages} />
             </div>
             <div className="mt-1.5 sm:mt-2">
               <RequestSummary
@@ -189,6 +191,9 @@ function JobRow({ job }: { job: Job }) {
 
         <RowDate job={job} />
       </Link>
+
+      {/* Outside the row's link, so it can lead to the conversations (U10). */}
+      <UnreadMessagesLink jobId={job.id} count={job.unreadMessages} />
 
       {isUnpublished(job) ? (
         <DraftActions job={job} className="mt-1 sm:mt-3" />

@@ -788,7 +788,9 @@
           "withdrawAndRepropose": "Retirer et proposer un autre prix",
           "refused": "Votre interlocuteur a refusé ce prix. Vous pouvez lui envoyer une nouvelle offre.",
           "repropose": "Proposer un autre prix"
-        }
+        },
+        "initialPrice": "Prix initial : {price}",
+        "counterSent": "Prix proposé au transporteur : {price} · en attente de sa réponse"
       },
       "errors": {
         "CONVERSATION_HAS_NO_LISTING": "Cette conversation ne porte pas sur une annonce.",
@@ -1840,7 +1842,9 @@
         "LISTING_NOT_ENDED": "Cette demande est encore en cours : elle ne peut pas être republiée.",
         "generic": "L'action n'a pas abouti. Réessayez."
       }
-    }
+    },
+    "unread": "{count, plural, one {# message non lu} other {# messages non lus}}",
+    "unreadOpen": "{count, plural, one {Lire le message non lu} other {Lire les # messages non lus}}"
   },
   "driver": {
     "panelTitle": "Espace chauffeur",
