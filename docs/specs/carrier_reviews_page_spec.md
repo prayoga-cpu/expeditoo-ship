@@ -22,7 +22,10 @@ admin only.
   « Retour ». Any other failure shows `LoadErrorState` with « Réessayer »
   (no_dead_ends_spec.md).
 - **The way in**: on `OfferCard`, the rating line is a link,
-  « ★ 4,5 · voir les avis » → `/carriers/{carrier.id}`.
+  « ★ 4,5 · voir les avis » → `/carriers/{carrier.id}`. « voir les avis »
+  wears the link colour at rest (`text-info-ink`, 2.114.1): a phone has no
+  hover, and muted grey made it read as one more fact line. The link is a
+  32 px target without moving the row.
 
 ## 2. What it reads
 

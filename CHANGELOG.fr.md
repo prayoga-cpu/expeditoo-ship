@@ -18,6 +18,12 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.114.1] - 2026-12-07 · fix
+
+Le lien vers les avis d'un transporteur se repère mieux sur téléphone.
+
+- **« voir les avis » sur une offre ressemble maintenant à un lien.** Il était gris comme les lignes autour, et un téléphone ne montre rien sous le doigt avant qu'on touche : rien n'indiquait qu'il ouvrait les avis du transporteur. Il est maintenant bleu, bien lisible aussi en mode sombre, et plus facile à toucher.
+
 ## [2.114.0] - 2026-12-07 · feat
 
 Des trajets par ville et par taille, les avis des transporteurs à portée de main, un rappel pour noter après une livraison, et un assistant de dictée qui demande votre budget.

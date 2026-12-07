@@ -14,6 +14,12 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.114.1] - 2026-12-07 · fix
+
+The link to a carrier's reviews is easier to spot on a phone.
+
+- **« see reviews » on an offer now looks like a link.** It was grey like the lines around it, and a phone shows nothing under your finger before you tap, so nothing said it opened the carrier's reviews. It is now blue, easy to read in dark mode too, and easier to tap.
+
 ## [2.114.0] - 2026-12-07 · feat
 
 Trips by town and by size, carriers' reviews one tap away, a reminder to rate after a delivery, and a dictation assistant that asks for your budget.

@@ -1,6 +1,6 @@
 # STATUS.md
 
-## Client feedback portal: every open point, one list (as of 2026-12-07, on 2.114.0)
+## Client feedback portal: every open point, one list (as of 2026-12-07, on 2.114.1)
 
 _Owner: this section is for you, and it is the one place to follow client feedback. It merges every source into one list. **Only open
 points are listed**, except the December spreadsheet, which is here in full. Closed rows of the two WhatsApp batches were cleared on your
@@ -224,7 +224,7 @@ Each of these is a small change once one question is answered. The question is a
 | U5 | Sheet · user | « dans tableau de bord remplacer le texte "missions ouvertes aux offres" par "mes demandes" » | ✅ 2.111.3 | **Built**: in requester mode the first tile is « Mes demandes » with the live count, → `/listings/me` (this is also U4). Driver mode keeps « Missions ouvertes aux offres » until T3 is decided | S | T3, U4 |
 | U6 | Sheet · user | « dans page mes demandes : supprimer la catégorie planifiée qui fait doublon avec attribuée » | ❓ | They do not overlap: « Planifiée » = `scheduled` (a future go-live, invisible to carriers), « Attribuée » = `awarded` (`MyRequestsPanel.tsx:44-53`). Rename « Publication programmée » rather than delete | XS | — |
 | X6 | Code | The « En cours » filter on « Mes demandes » is always empty | ✅ 2.111.3 | **Built**: « En cours » is no longer offered on « Mes demandes »; old rows still read « En cours » | S | U7 |
-| U9 | Sheet · user | « créer rubrique avis et consulter les avis transporteur » | ✅ 2.114.0 | **Built**: `/carriers/[id]` shows a carrier's reviews (average, distribution, list) under « Jean D. », authors shortened too, and only for an account with the carrier role; the offer card's rating links to it (« voir les avis »). No new endpoint. The count is on the page, not on the card (`carrier_reviews_page_spec.md`) | M | T20 |
+| U9 | Sheet · user | « créer rubrique avis et consulter les avis transporteur » | ✅ 2.114.0 | **Built**: `/carriers/[id]` shows a carrier's reviews (average, distribution, list) under « Jean D. », authors shortened too, and only for an account with the carrier role; the offer card's rating links to it (« voir les avis », in the link colour at rest since 2.114.1: a phone has no hover). No new endpoint. The count is on the page, not on the card (`carrier_reviews_page_spec.md`) | M | T20 |
 | U10 | Sheet · user | « créer une pastille au niveau de l'annonce pour signifier un message non lu » | ✅ 2.113.0 | **Built**: `GET /api/listings/me` carries `unreadMessages` per request (`messagesDAL.countUnreadByListing`, the inbox's own rule, checked on a real Postgres); a « N messages non lus » badge on the list, card and detailed views and on the home digest, and on the detailed row « Lire les messages non lus » opens `/messages?listing=<id>`. Opening Messages marks every conversation seen, as it always has, so every badge clears together | M | — |
 | U11 | Sheet · user | « ajouter le prénom du chauffeur - initiales + pseudo dans le détail de l'offre envoyée » | ✅ 2.111.3 | **Built**: « Jean D. · @pseudo » on an offer, from `firstName`, `alias` and the last word of `name` (the last name itself is never sent); avatar initials « JD » | S | N32, X7 |
 | X7 | Code | Avatar initials take the first two letters (« JE » for Jean Dupont) | ✅ 2.111.3 | **Built**: `OfferCard` and `DeliveryDetail` both use `initialsOf` (`@/features/app/messages/lib/initials`); seen in the code at `333a98d`. The portal still listed the second one as open until 2.111.4 | XS | U11 |
@@ -279,7 +279,7 @@ Each of these is a small change once one question is answered. The question is a
 | T9 | Sheet · chauffeur | « créer un répertoire des users favoris avec la liste des villes associées (… enregister ce user dans mes favoris) » | 🆕 | Nothing exists; every escalated job has the same owner (the Expedion system account). A privacy call | M–L + mig. | U3 |
 | T13 | Sheet · chauffeur | « AJOUTER UN BOUTON POUR VOIR LES OFFRES PRESENTEES D'APRES LE TRAJET » | ✅ | « Voir les courses correspondantes » on each trip (`TripRouteCard.tsx:129-134`, fixed in 2.32.0) filters the board by corridor, radius, days and capacity. It says « courses »: show him, or rename it | — | — |
 | T15 | Sheet · chauffeur | « page mes trajets : capacité disponible du véhicule : indiquer les tailles plus que le poids » | ✅ 2.114.0 | **Built**: « Place disponible » XS…XXL comes first on the trip form (`carrier_routes.capacity_size`, `0050`), the weight stays optional in a box that reads « 45,5 », the card shows « Jusqu'à M », and trip alerts and « Transporteurs disponibles » skip a job too big for the size. The board link still filters on weight only: the board has no size filter (`carrier_trip_capacity_size_spec.md` §5) | M + mig. | R3 |
-| T16 | Sheet · chauffeur | « la sélection du trajet n'est pas possible » | 🔍 | The likely cause is fixed in 2.114.0: the town list opened inside the map box, which clipped it (176 px on a phone, so about 130 of its 192 px showed); the map is now clipped inside its own layer and the list is not. Read from code: still needs a device or a screenshot to confirm | S | T17 |
+| T16 | Sheet · chauffeur | « la sélection du trajet n'est pas possible » | 🔍 | The likely cause is fixed in 2.114.0: the town list opened inside the map box, which clipped it (176 px on a phone, so about 130 of its 192 px showed); the map is now clipped inside its own layer and the list is not. Seen in Chromium at 390 px in both themes (2.114.1 browser check): the list opens whole, on top of the map. Still needs a real phone or the client's screenshot to close | S | T17 |
 | T17 | Sheet · chauffeur | « il faut supprimer le champ adresse et rétablir le lien entre ville et code postal plus carte pour l'enregistrement des trajets » | ✅ 2.114.0 | **Built**: the trip form has no street box (`townOnly`); typing a postcode fills the town and typing a town fills the postcode, in that end's country, and the map moves to it. A street kept from an older trip is dropped on its next save | S–M | #RZVALKCR, T16 |
 | #RZVALKCR | Console · IN_PROGRESS | Trip form: map optional, country per end, trips abroad, tail lift (Nicolas, Sept) | ✅ 2.111.2 | **Built**: a country per end (`CountrySelect`), the map and postal-code format follow it, the DTO takes any ISO country and a 4–12 character code, `locate()` receives the ISO code. Tail lift, optional map and country were already done | S | T17, N19 |
 | T18 | Sheet · chauffeur | « classer les annonces acceptées par date de retrait » | ✅ 2.111.3 | **Built**: the active runs on « Mes trajets » sort by pickup date, earliest first, undated last. `/driver/shipments` keeps its own delivery-date toggle | S | — |
@@ -376,6 +376,11 @@ adversarial verification pass — treat their detail as slightly less certain.
 Work that needs a human hand outside the codebase. Add to this list rather
 than leaving it in a chat message.
 
+- [ ] (2.114.1) **Check the OpenAI account behind production's `OPENAI_API_KEY`.** The key in `.env.local` has
+  no credit (OpenAI answers 429 « no credits remaining »). Production's value is Sensitive, and its logs had no
+  assistant call in the 48 h before 2026-12-07, so nobody knows whether it works there. Open `/create` on
+  www.expeditop.fr, type one sentence and press « Analyser »: a reading means it is fine; « Nous n'avons pas pu
+  lire votre demande » means the account needs credit (platform.openai.com → Billing), or a new key in Vercel.
 - [x] ~~(2.95.1) `VERCEL_TOKEN` (repo secret, a team-scoped read token) for the weekly env audit~~ — **done by the
   owner 2026-11-25** (Vercel dashboard token, scope Epidom; the CLI's own login cannot mint one: 403). First green
   run the same day, `45515203150`: « No production value is shared with Preview. » The token expires on the date
@@ -985,6 +990,42 @@ than leaving it in a chat message.
       after approval (the 2.61.0 entry, "What was wrong" item 4). To restore them, open
       `/admin/users`, then the roles dialog for that account, and add both.
       Until then its application page says driver access is off.
+
+---
+
+## ✅ 2026-12-07 — The 2.114.0 screens checked in a browser; « voir les avis » reads as a link (2.114.1)
+
+*The owner: « do the browser check », then « once validated merge to main ».* 2.114.0's known limit was that its screens had been
+tested in jsdom only. They were checked in Chromium on a production build of `1a50a32`, against a scratch database built from all
+51 migrations and filled by `db:seed:demo`, at 390 px (overflow also at 360 and 430), light and dark — `MOBILE-UI.md` §7.
+
+- **69 of 69 scripted checks pass.** `/carrier/trips`: the card prints « Jusqu'à M »; the new-trip dialog has no street box, six size
+  chips, « Jusqu'à 80 × 60 × 50 cm » under M, `69001` fills « Lyon » on blur, and the destination's place list opens whole and on top
+  (`elementFromPoint` at its last row lands in it — T16's likely cause, seen gone). The driver's run page shows « Noter le client » →
+  `/deliveries/{id}` on an unreviewed direct run, « Noté » on a reviewed one, and nothing on an escalated one. The offer card links to
+  `/carriers/demo_julien`, which reads « Julien M. · Transporteur · Membre depuis juillet 2026 » with authors shortened; a non-carrier id
+  and an unknown id read « Utilisateur introuvable » with « Retour ». No horizontal overflow on any of these at 360, 390 or 430 px.
+- **The assistant (N2)** opens from its collapsed phone card. The local `OPENAI_API_KEY` has no credit (OpenAI answers 429), so a real
+  reading failed — and the failure screen did its job: the text kept, the message shown, « Réessayer » offered. The reading itself was
+  checked with `POST /api/listings/assist` stubbed in the browser: a stated 450 € prints « 450,00 € » on the Budget row, and with no
+  figure the row reads « À préciser » and nothing is invented.
+- **Fixed: « voir les avis » did not read as a link.** It was `text-muted-foreground` with an underline on hover only — on a phone,
+  identical to the vehicle and date lines under it. It is now `text-info-ink` at rest (as `UnreadMessages` writes its link; `primary`
+  is 3.55:1 on a dark card, `info-ink` 9.4:1, and 7.6:1 on white), with `py-1.5` and negative margins for a 32 px target that leaves
+  the row where it was. Re-checked in Chromium in both themes: 32 px tall, both edges hit the link, a tap opens the carrier page.
+
+**Verification.** `OfferCard` tests 9 / 9; `tsc`, ESLint and the full suite before the push (below). The browser check above; its
+scripts deleted and its scratch database dropped afterwards.
+
+**Known limits.**
+- `text-primary` is 3.55–3.88:1 on dark surfaces wherever it colours text across the app. Only this link moved off it; the token is a
+  design call, not part of this patch.
+- The place search shows « Bordeaux, Gironde, … » twice: Nominatim returns the town and its administrative boundary under one display
+  name, and `searchAddress` does not merge them. True of every place search, not new here.
+- R1's dictation could not be exercised headless (no microphone); its two parts are covered by unit tests only.
+- **The local OpenAI key is out of credit.** Production's key is Sensitive and unreadable from a laptop; its logs show no assistant
+  error in the last 48 h, but no assistant call either, so whether it has credit is unknown. If it shares the local key, `/create`'s
+  assistant fails for everyone — gracefully, with the form still usable. → Operator to-do.
 
 ---
 
