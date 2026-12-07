@@ -190,12 +190,14 @@ export function WithdrawalPanel() {
           {/* Rows edge to edge on a phone, cards from `sm` (RowList). */}
           <RowList className="space-y-2">
             {data.history.map((row) => (
-              // A row on a phone: status and amount left, date right. From
-              // `sm` the card stays the column it has always been (the
-              // primitive's `flex-col` wins there; STATUS 2.111.0 « open »).
+              // A row at every width: status and amount left, date right.
+              // `flex-row` replaces the primitive's `flex-col` (tailwind-merge);
+              // it used to be `max-sm:` only, so from `sm` the row fell back
+              // to a centred column (STATUS L2).
               <Card
                 key={row.id}
-                className="flex flex-wrap items-center justify-between gap-3 p-3 text-sm max-sm:flex-row"
+                data-testid="withdrawal-row"
+                className="flex flex-row flex-wrap items-center justify-between gap-3 p-3 text-sm"
               >
                 <div className="flex items-center gap-3">
                   <Badge variant="outline" className={TONE[row.status]}>

@@ -195,6 +195,7 @@ export const offersDal = {
         | "counterNote"
         | "counteredAt"
         | "counterRounds"
+        | "counterAnswer"
       >
     >,
     tx: Executor = db

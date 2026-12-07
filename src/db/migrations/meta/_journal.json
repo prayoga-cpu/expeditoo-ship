@@ -337,6 +337,13 @@
       "when": 1788951600000,
       "tag": "0048_in_house_driver_no_siret",
       "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1789038000000,
+      "tag": "0049_offer_counter_answer",
+      "breakpoints": true
     }
   ]
 }

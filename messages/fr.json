@@ -713,9 +713,9 @@
       "active": "En cours",
       "done": "Terminés",
       "none": "Sans annonce",
-      "emptyTitle": "Aucune conversation dans « {filter} »",
+      "emptyTitle": "Aucune conversation pour le filtre « {filter} »",
       "emptyDescription": "Vos autres conversations sont toujours là, sous un autre filtre.",
-      "showAll": "Voir toutes les conversations"
+      "showAll": "Revenir à « {all} »"
     },
     "search": "Rechercher : nom, ville, trajet (Paris → Lyon), référence…",
     "empty": {
@@ -1055,7 +1055,8 @@
         "title": "Vous avez proposé {price}",
         "description": "Votre offre attend le choix du demandeur. Vous pouvez la retirer pour en faire une autre.",
         "all": "Mes offres",
-        "withdraw": "Retirer mon offre"
+        "withdraw": "Retirer mon offre",
+        "titleAccepted": "Vous avez accepté le prix du client : {price}"
       },
       "myOffers": {
         "title": "Mes offres",

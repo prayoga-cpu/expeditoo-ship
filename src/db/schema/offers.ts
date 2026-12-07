@@ -14,6 +14,10 @@ import { user } from "./users";
 import { listings } from "./listings";
 import { vehicles } from "./carriers";
 
+/** How a carrier answered a counter-price (migration 0049). */
+export const COUNTER_ANSWERS = ["accepted", "declined", "revised"] as const;
+export type CounterAnswer = (typeof COUNTER_ANSWERS)[number];
+
 // ========================================
 // Offer Status Enum
 // ========================================
@@ -113,6 +117,13 @@ export const offers = pgTable(
     counteredAt: timestamp("countered_at"),
     /** How many counter-prices the requester has sent; capped by the service. */
     counterRounds: integer("counter_rounds").default(0).notNull(),
+    /**
+     * How the carrier answered the latest counter-price (migration 0049, T12):
+     * written by `respondToCounter`, cleared by a new counter-price. Lets the
+     * carrier's card say « Vous avez accepté le prix de X » rather than
+     * « Vous avez proposé X » when X is the client's price.
+     */
+    counterAnswer: text("counter_answer", { enum: COUNTER_ANSWERS }),
 
     createdAt: timestamp("created_at").defaultNow().notNull(),
     updatedAt: timestamp("updated_at")

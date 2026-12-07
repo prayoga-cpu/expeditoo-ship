@@ -714,9 +714,9 @@
       "active": "In progress",
       "done": "Finished",
       "none": "No listing",
-      "emptyTitle": "No conversation under “{filter}”",
+      "emptyTitle": "No conversation for the filter “{filter}”",
       "emptyDescription": "Your other conversations are still there, under another filter.",
-      "showAll": "See all conversations"
+      "showAll": "Back to “{all}”"
     },
     "empty": {
       "title": "No messages yet",
@@ -1055,7 +1055,8 @@
         "title": "You offered {price}",
         "description": "Your offer is waiting for the requester's choice. You can withdraw it to make another.",
         "all": "My offers",
-        "withdraw": "Withdraw my offer"
+        "withdraw": "Withdraw my offer",
+        "titleAccepted": "You accepted the client's price: {price}"
       },
       "myOffers": {
         "title": "My offers",

@@ -250,6 +250,33 @@ describe("WithdrawalPanel, with nothing earned", () => {
     expect(screen.queryByText("Nothing earned yet")).toBeNull();
   });
 
+  it("lays a past withdrawal out as a row at every width, not a column from `sm` (L2)", () => {
+    balance.data = {
+      ...NOTHING,
+      history: [
+        {
+          id: "wd-0",
+          carrierId: "c-1",
+          amountCents: 24_000,
+          currency: "EUR",
+          status: "paid",
+          reference: null,
+          decisionNote: null,
+          createdAt: new Date("2026-07-01").toISOString(),
+          decidedAt: null,
+          paidAt: null,
+        },
+      ],
+    };
+
+    renderWith();
+
+    const row = screen.getByTestId("withdrawal-row");
+    expect(row.className).toMatch(/(^|\s)flex-row(\s|$)/);
+    expect(row.className).not.toMatch(/(^|\s)flex-col(\s|$)/);
+    expect(row.className).not.toMatch(/max-sm:flex-row/);
+  });
+
   it("shows the failure, not the pitch, when the call broke", () => {
     // Order matters: an unreachable endpoint is not an empty balance, and a
     // driver with money must never be told they have never earned any.

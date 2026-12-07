@@ -274,6 +274,12 @@ export interface Offer {
   counterNote: string | null;
   counteredAt: string | null;
   counterRounds: number;
+  /**
+   * How the carrier answered the latest counter-price (T12): `accepted` means
+   * `priceCents` is now the client's price. Null when nobody countered, or
+   * while a new counter-price waits.
+   */
+  counterAnswer?: "accepted" | "declined" | "revised" | null;
 }
 
 /**

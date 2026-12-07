@@ -38,7 +38,7 @@ import {
 } from "@/server/dto/offers.dto";
 import type { InsertListing, Listing } from "@/db/schema/listings";
 import { formatCurrency } from "@/lib/currency";
-import { offers, type Offer } from "@/db/schema/offers";
+import { offers, type CounterAnswer, type Offer } from "@/db/schema/offers";
 import type { Vehicle } from "@/db/schema/carriers";
 
 // ========================================
@@ -183,6 +183,13 @@ function withoutProposer<T>(offer: T): Omit<T, "proposedBy"> {
 }
 
 export { MAX_COUNTER_ROUNDS };
+
+/** What `respondToCounter` records for each answer (offers.counter_answer, T12). */
+const ANSWER_OF: Record<CounterResponseInput["action"], CounterAnswer> = {
+  accept: "accepted",
+  decline: "declined",
+  revise: "revised",
+};
 
 /** A pending offer on a job still taking offers — what B1 and B6 act on. */
 async function loadNegotiable(offerId: string) {
@@ -686,12 +693,19 @@ export const offersService = {
       counterNote: input.note,
       counteredAt: new Date(),
       counterRounds: offer.counterRounds + 1,
+      // A new price is a new question: the last answer no longer describes it.
+      counterAnswer: null,
     });
     if (!updated) throw err("OFFER_NOT_PENDING", 409);
 
+    // The client's note travels with the price (T11): it was stored on the
+    // offer and shown on the job page only, so a driver answering from the
+    // bell never read it. In-app only — the e-mail and SMS never quote the
+    // client (DriverAlertEmail.tsx).
+    const note = input.note ? ` Message du client : « ${input.note} »` : "";
     await notify(offer.carrierId, "offer_countered", {
       title: "Le client vous propose un prix",
-      message: `${euroLabel(input.priceCents)} au lieu de ${euroLabel(offer.priceCents)} pour « ${listing.title} ».`,
+      message: `${euroLabel(input.priceCents)} au lieu de ${euroLabel(offer.priceCents)} pour « ${listing.title} ».${note}`,
       listingId: listing.id,
       offerId,
     });
@@ -736,6 +750,7 @@ export const offersService = {
       counterPriceCents: null,
       counterNote: null,
       counteredAt: null,
+      counterAnswer: ANSWER_OF[input.action],
     });
     if (!updated) throw err("OFFER_NOT_PENDING", 409);
 

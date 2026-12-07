@@ -155,10 +155,27 @@ describe("counterOffer (§B6)", () => {
       counterNote: "Mon budget",
       counteredAt: expect.any(Date),
       counterRounds: 1,
+      counterAnswer: null,
     });
     expect(m.notify).toHaveBeenCalledWith(
       expect.objectContaining({ userId: "carrier-1", type: "offer_countered" })
     );
+  });
+
+  it("carries the client's note into the driver's notification (T11)", async () => {
+    await offersService.counterOffer("requester-1", "o1", input);
+    expect(m.notify).toHaveBeenCalledWith(
+      expect.objectContaining({
+        type: "offer_countered",
+        message: expect.stringContaining("Message du client : « Mon budget »"),
+      })
+    );
+  });
+
+  it("adds nothing to the notification when the client wrote no note", async () => {
+    await offersService.counterOffer("requester-1", "o1", { priceCents: 16_000, note: null });
+    const call = m.notify.mock.calls.find(([arg]) => arg.type === "offer_countered");
+    expect(call?.[0].message).not.toMatch(/Message du client/);
   });
 
   it("emails and texts the driver with the proposed price and the job", async () => {
@@ -225,7 +242,11 @@ describe("respondToCounter (§B6)", () => {
 
   it("accepting makes the client's price the offer's price", async () => {
     await offersService.respondToCounter("carrier-1", "o1", { action: "accept" });
-    expect(m.offers.updateNegotiation).toHaveBeenCalledWith("o1", { priceCents: 16_000, ...cleared });
+    expect(m.offers.updateNegotiation).toHaveBeenCalledWith("o1", {
+      priceCents: 16_000,
+      ...cleared,
+      counterAnswer: "accepted",
+    });
     expect(m.notify).toHaveBeenCalledWith(
       expect.objectContaining({ userId: "requester-1", type: "offer_counter_answered" })
     );
@@ -254,12 +275,20 @@ describe("respondToCounter (§B6)", () => {
 
   it("declining keeps the carrier's price", async () => {
     await offersService.respondToCounter("carrier-1", "o1", { action: "decline" });
-    expect(m.offers.updateNegotiation).toHaveBeenCalledWith("o1", { priceCents: 20_000, ...cleared });
+    expect(m.offers.updateNegotiation).toHaveBeenCalledWith("o1", {
+      priceCents: 20_000,
+      ...cleared,
+      counterAnswer: "declined",
+    });
   });
 
   it("revising answers with a new price", async () => {
     await offersService.respondToCounter("carrier-1", "o1", { action: "revise", priceCents: 18_000 });
-    expect(m.offers.updateNegotiation).toHaveBeenCalledWith("o1", { priceCents: 18_000, ...cleared });
+    expect(m.offers.updateNegotiation).toHaveBeenCalledWith("o1", {
+      priceCents: 18_000,
+      ...cleared,
+      counterAnswer: "revised",
+    });
   });
 
   it("is the carrier's own offer only", async () => {

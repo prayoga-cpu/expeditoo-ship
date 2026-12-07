@@ -141,6 +141,16 @@ describe("PendingOffersPanel", () => {
     expect(onError).not.toHaveBeenCalled();
   });
 
+  it("opens the job from its title, as the active and completed cards do (T14)", async () => {
+    api.mine.mockResolvedValue([OFFER]);
+    renderPanel();
+
+    expect(await screen.findByRole("link", { name: "Armoire normande" })).toHaveAttribute(
+      "href",
+      "/listing/job_1"
+    );
+  });
+
   it("names no other slots when only one was proposed", async () => {
     api.mine.mockResolvedValue([{ ...OFFER, slots: [OFFER.slots[0]] }]);
     renderPanel();

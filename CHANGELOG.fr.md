@@ -18,6 +18,16 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.112.0] - 2026-12-07 · ux
+
+Des mots plus justes après une négociation de prix, et quelques corrections pour les chauffeurs.
+
+- **Quand vous acceptez le prix du client, votre offre le dit.** Sur la page de la mission, votre offre affiche désormais « Vous avez accepté le prix du client » au lieu de « Vous avez proposé », qui laissait croire que le prix venait de vous.
+- **Le message du client vous parvient avec son prix.** Quand un client propose un autre prix avec un message, ce message figure maintenant dans votre notification, et plus seulement sur la page de la mission.
+- **Dans « Mes trajets », le titre d'une offre en attente de réponse ouvre la mission**, comme c'était déjà le cas pour les courses en cours et terminées.
+- **Dans Messages, un filtre vide le dit simplement**, et son bouton vous ramène à « Tous ».
+- **Vos retraits passés s'alignent en lignes** sur une tablette ou un ordinateur, comme c'était déjà le cas sur téléphone.
+
 ## [2.111.4] - 2026-12-07 · infra
 
 Rien de visible ne change. La liste qui suit les retours des testeurs a été mise à jour après la dernière version.

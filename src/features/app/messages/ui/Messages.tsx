@@ -158,7 +158,9 @@ export function Messages({
             description={t("tabs.emptyDescription")}
           >
             <Button variant="outline" onClick={() => setStateFilter("all")}>
-              {t("tabs.showAll")}
+              {/* Names the chip it returns to, so it agrees with « Tous »
+                  whatever the chip is called (U7). */}
+              {t("tabs.showAll", { all: t("tabs.all") })}
             </Button>
           </CenteredEmptyState>
         ) : picked ? (

@@ -1,6 +1,6 @@
 # STATUS.md
 
-## Client feedback portal: every open point, one list (as of 2026-12-07, on 2.111.3)
+## Client feedback portal: every open point, one list (as of 2026-12-07, on 2.112.0)
 
 _Owner: this section is for you, and it is the one place to follow client feedback. It merges every source into one list. **Only open
 points are listed**, except the December spreadsheet, which is here in full. Closed rows of the two WhatsApp batches were cleared on your
@@ -36,29 +36,29 @@ column of §4: recount it when a state changes.
 
 ### At a glance
 
-**117 rows** (a row may carry two or three IDs of the same point). **34 are built** and wait only for the client's eyes. **14 entries can be built now** with no decision and no answer (§1a), and 8 more are one word away (§1b). The rest wait on your decision, on the client, on a device or on a spec. Most urgent now: two paid runs, 100024 and 100025, still sit at `PENDING` in production and need their driver or an operator (the fix for #ZFTICMKE is live since 2.111.2); and the timing rule that lets a paid Expedion job expire (P1 = X2; the alert exists since 2.111.3, the rule is your decision).
+**117 rows** (a row may carry two or three IDs of the same point). **37 are built** and wait only for the client's eyes. **8 entries can be built now** with no decision and no answer (§1a), and 8 more are one word away (§1b). The rest wait on your decision, on the client, on a device or on a spec. Most urgent now: two paid runs, 100024 and 100025, still sit at `PENDING` in production and need their driver or an operator (the fix for #ZFTICMKE is live since 2.111.2); and the timing rule that lets a paid Expedion job expire (P1 = X2; the alert exists since 2.111.3, the rule is your decision).
 
 | Area | Rows | 🐞 | ✏️ | 🆕 | 📝 | 🟠 | ⚖️ | ❓ | 🔍 | ✅ |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 4.1 Public site and home page | 14 | – | – | 1 | 2 | 2 | 2 | 6 | – | 1 |
 | 4.2 Sign-up, sign-in and the driver application | 10 | – | 1 | 1 | – | 2 | 3 | 2 | – | 1 |
 | 4.3 Request form (`/create`) and the assistant | 24 | – | 1 | 2 | 2 | 4 | 1 | 6 | 1 | 7 |
-| 4.4 Requester: « Mes demandes », the job page, offers and payment | 15 | – | – | 2 | – | 2 | 4 | 1 | – | 6 |
-| 4.5 Messages and notifications | 16 | – | 1 | 1 | – | 3 | 2 | 4 | 1 | 4 |
+| 4.4 Requester: « Mes demandes », the job page, offers and payment | 15 | – | – | 2 | – | 1 | 4 | 1 | – | 7 |
+| 4.5 Messages and notifications | 16 | – | – | 1 | – | 3 | 2 | 4 | 1 | 5 |
 | 4.6 Driver: board, dashboard, offers, trips and runs | 26 | – | 1 | 2 | – | 3 | 2 | 3 | 1 | 14 |
 | 4.7 Admin | 5 | – | – | – | – | 2 | 1 | – | 1 | 1 |
-| 4.8 Phone layout and device checks | 7 | 1 | – | – | – | 2 | 1 | – | 3 | – |
-| **Total** | **117** | **1** | **4** | **9** | **4** | **20** | **16** | **22** | **7** | **34** |
+| 4.8 Phone layout and device checks | 7 | – | – | – | – | 2 | 1 | – | 3 | 1 |
+| **Total** | **117** | **0** | **3** | **9** | **4** | **19** | **16** | **22** | **7** | **37** |
 
 | What a row waits on | Where | Rows |
 |---|---|---|
-| Nothing: it can be built now | §1a | 14 entries (15 rows) |
+| Nothing: it can be built now | §1a | 8 entries |
 | One word from you or the client, then a small change | §1b | 8 |
-| Your decision | §2 | 17 points |
+| Your decision | §2 | 18 points |
 | The client's answer | §3 | 28 questions |
 | A real device | §5 step 5 | 7 |
 | A spec or a design brief | §5 step 6 | 4 rows marked 📝, plus the larger features |
-| The client's eyes on something already built | ✅ rows in §4 | 34 |
+| The client's eyes on something already built | ✅ rows in §4 | 37 |
 | A human hand outside the code | §6 | 13 tasks |
 
 ### 1. Ready to build
@@ -66,15 +66,11 @@ column of §4: recount it when a state changes.
 #### 1a. Needs no decision and no answer
 
 Built since the first version of this list and no longer here: X1, X2 (the sweep and the alert; the timing rule is in §2), X3 / T14, R8,
-U12 (the hint), U5, X5, X6 (2.111.3), and X7 (2.111.3: `DeliveryDetail` uses `initialsOf` too).
+U12 (the hint), U5, X5, X6 (2.111.3), X7 (2.111.3: `DeliveryDetail` uses `initialsOf` too); L2, T12, the counter note of T11, the
+titles of T14 and the two strings of U7 (2.112.0). U4 left this list: what is left of it is a decision (§2).
 
 | Rows | What is wrong or missing | What to build | Size |
 |---|---|---|---|
-| **L2** | `WithdrawalPanel`'s history is a centred column from `sm` (`WithdrawalPanel.tsx:198`, seen in the code on 2.111.3) | Align it as a row at every width | XS |
-| **T12** | The job card says « Vous avez proposé X » after the driver accepted the client's price. `offers` has no column that says how the driver answered (seen in `src/db/schema/offers.ts` on 2.111.3) | Add `offers.counter_answer`, write it in `respondToCounter`, switch the card's sentence | S + mig. |
-| **T11** (the known half) | The counter note is missing from its notification text (`offers.service.ts:666-671`) | Put the note in the text. The rest of T11 waits on the client's screenshot | XS |
-| **T14** (tail) | « En attente » card titles on « Mes trajets » are not links | Make them links to the job | XS |
-| **U7** (tail) | Two strings stayed feminine beside « Tous » / « Terminés » | « Aucune conversation dans … » and « Voir toutes les conversations » reworded | XS |
 | **R1** (parts) | « Arrêter » does not analyse; Firefox's `audio/ogg` is sent as `request.webm` (`assistant.api.ts:48`, unconfirmed) | Analyse on « Arrêter »; name the file by its real type | S |
 | **N2** | The assistant asks for missing dates, not for a missing budget | Ask for the budget too. It still never posts | S |
 | **T10 + B4** | A counter-price never reaches the chat, and a revised price makes no new card | Carry the counter fields in the thread join and render `CounterResponse` in the bubble | M |
@@ -83,7 +79,6 @@ U12 (the hint), U5, X5, X6 (2.111.3), and X7 (2.111.3: `DeliveryDetail` uses `in
 | **T20** (direct jobs) | The 5-star review exists only on `/deliveries/[id]` | A review button on the driver's run page. Escalated jobs stay as they are until T20 is decided (§2) | S |
 | **U9** | An offer shows a rating with no count and no link; `PublicProfile` is mounted only in admin | A `/carriers/[id]` page reusing `Reviews`, linked from the offer card. Short spec in the same release | M |
 | **T15** | `carrier_routes.capacity_kg` only; the board filters on weight | Sizes on a trip's capacity, reusing `SIZE_PRESET_IDS`. Short spec in the same release | M + mig. |
-| **U4** | « Mes demandes » as a button | Done for the requester's home tile by U5 (2.111.3). Left: the phone bar hides it from an account with a driver role | S |
 
 #### 1b. One word away
 
@@ -126,6 +121,9 @@ Each of these is a small change once one question is answered. The question is a
 - **T20** — On an escalated job the carrier would rate the Expedion system account: hide the review, or rate the Expedion client?
 - **B3 (tail)** — Warn before « Retirer et proposer un autre prix » withdraws a bid and its counter?
 - **N10** — Private drivers stay approved by hand (declined on 22 Nov). Overrule?
+- **U4 (tail)** — An account with a driver role, in User mode, gets « Missions » on the phone bar where a requester gets « Mes demandes »
+  (pinned by `BottomNav.test.tsx`: the board must not vanish from someone who can bid). Swap it for « Mes demandes », drop
+  « Livraisons » for « Missions », or keep it as it is?
 - **C15 (tail)** — Admin `grantRole` writes an empty address for a driver.
 
 ### 3. Questions for the client (ready to paste)
@@ -229,7 +227,7 @@ Each of these is a small change once one question is answered. The question is a
 | ID | From | The point | State | Cause / what is left (at `3f758d9`) | Size | Linked |
 |---|---|---|---|---|---|---|
 | U3 | Sheet · user | « créer un répertoire des chauffeurs favoris avec la liste des villes associées (… enregistrer ce chauffeur dans mes favoris) » | 🆕 | Nothing exists. Declared trips are private unless the driver opted in (`is_discoverable`); towns of jobs done together raise no consent question | L + mig. | T9 |
-| U4 | Sheet · user | « créer un bouton mes annonces » | 🟠 | « Mes demandes » is in the sidebar (xl+) and, only without a driver role, in the phone bar (`BottomNav.tsx:142-150`); on `/home` only `RequestsDigest`, empty when nothing is live. Do it through U5 | S | U5 |
+| U4 | Sheet · user | « créer un bouton mes annonces » | ✅ 2.111.3 | **Built** for the person who wrote it: a requester has « Mes demandes » on the phone bar (since 2.91.0), in the sidebar from `xl`, and as the first home tile (U5, 2.111.3). **Not changed, a decision (§2)**: an account with a driver role browsing in User mode gets « Missions » in that bar slot instead, on purpose and pinned by `BottomNav.test.tsx` | S | U5 |
 | U5 | Sheet · user | « dans tableau de bord remplacer le texte "missions ouvertes aux offres" par "mes demandes" » | ✅ 2.111.3 | **Built**: in requester mode the first tile is « Mes demandes » with the live count, → `/listings/me` (this is also U4). Driver mode keeps « Missions ouvertes aux offres » until T3 is decided | S | T3, U4 |
 | U6 | Sheet · user | « dans page mes demandes : supprimer la catégorie planifiée qui fait doublon avec attribuée » | ❓ | They do not overlap: « Planifiée » = `scheduled` (a future go-live, invisible to carriers), « Attribuée » = `awarded` (`MyRequestsPanel.tsx:44-53`). Rename « Publication programmée » rather than delete | XS | — |
 | X6 | Code | The « En cours » filter on « Mes demandes » is always empty | ✅ 2.111.3 | **Built**: « En cours » is no longer offered on « Mes demandes »; old rows still read « En cours » | S | U7 |
@@ -249,16 +247,16 @@ Each of these is a small change once one question is answered. The question is a
 | ID | From | The point | State | Cause / what is left (at `3f758d9`) | Size | Linked |
 |---|---|---|---|---|---|---|
 | X1 † | Code | Anyone signed in can post into any conversation whose id they hold | ✅ 2.111.3 | **Built**: `sendMessage` refuses a non-participant (403) and an unknown thread (404); staff still join a support thread. Pinned by `messages.service.test.ts` and a route test | S, security | — |
-| T14 = X3 † | Sheet · chauffeur; Code | « AJOUTER UN BOUTON ou rendre cliquable pour avoir le detail de l'offre concernée » | ✅ 2.111.3 | **Built**: the row's `link_url` now reaches the client (DTO, realtime event) and wins over the guess; only a single-slash path is followed (`notification-link.ts`). « En attente » card titles on « Mes trajets » are still not links | S | T2, T10 |
+| T14 = X3 † | Sheet · chauffeur; Code | « AJOUTER UN BOUTON ou rendre cliquable pour avoir le detail de l'offre concernée » | ✅ 2.111.3 | **Built**: the row's `link_url` now reaches the client (DTO, realtime event) and wins over the guess; only a single-slash path is followed (`notification-link.ts`). Since 2.112.0 the « En attente » card titles on « Mes trajets » open the job too (the title only: the card also holds the counter form and the withdraw button) | S | T2, T10 |
 | U13 = U14 † | Sheet · user | « la contre-proposition ne déclenche pas d'envoi de mail » / « pas de notif par mail de la contre-proposition » | ✅ 2.111.3 | **Built**: an e-mail (and the SMS lane) to the driver for a counter-price, an e-mail to the requester for the driver's answer, in `driver-alerts` / `requester-alerts`; e-mail not yet looked at in a real inbox (render tests only) | S–M | X8 |
 | X8 | Code | No e-mail to the requester for a new offer or for Expeditop's pick | ✅ 2.111.3 | **Built**: the requester is e-mailed for a new offer (a burst is one mail) and for Expeditop's pick, on direct requests only | S | U13 |
 | U2 | Sheet · user | « ajouter une icône message avec menu déroulant des types » | ❓ | No message icon in the header (`MainLayout.tsx:403-408`); the « types » are the `/messages` chips, already held in the URL. An envelope with a menu like `NotificationBell`: S | S | C9, U7 |
-| U7 | Sheet · user | « dans page mes messages remplacer "Toutes" par "Tous" » + « ajouter catégorie validation - retrait fait - livraison faite » | 🆕 | **Rename built in 2.111.3**: « Tous » and « Terminés ». **Left**: the « validation / retrait fait / livraison faite » categories (join `shipments` in `messages.dal.ts:248`; X6 showed the listing status cannot say « retrait fait »). Two strings now sit beside masculine chips: « Aucune conversation dans « Terminés » » and « Voir toutes les conversations » | XS + M | C9, U2, X6 |
+| U7 | Sheet · user | « dans page mes messages remplacer "Toutes" par "Tous" » + « ajouter catégorie validation - retrait fait - livraison faite » | 🆕 | **Rename built in 2.111.3**: « Tous » and « Terminés ». **Left**: the « validation / retrait fait / livraison faite » categories (join `shipments` in `messages.dal.ts:248`; X6 showed the listing status cannot say « retrait fait »). The two strings beside the chips were reworded in 2.112.0: « Aucune conversation pour le filtre « {filter} » » and « Revenir à « Tous » », which reads the chip's own label | M | C9, U2, X6 |
 | C9 = N26 | 1 Dec; 19 Nov | Status filters « concern the adds, not the messages » | ❓ | The four chips (2.92.0) are on Messages; « Mes demandes » has two tabs. Move them, or keep both? Answer with U2 and U7 | S | U2, U7 |
 | U8 | Sheet · user | « faire afficher les téléphones dans la rubrique de confirmation et donner la possibilité de continuer à échanger les messages » | ⚖️ | Messaging never closes (no status check; the composer always renders). The requester never sees the carrier's phone (projection id/name/image, `shipment.service.ts:151`); the carrier sees on-site contacts only on the driver page (#ZFTICMKE). A privacy call (`user-contact-details.ts`) | S–M | U1, B8 |
 | T10 | Sheet · chauffeur | « créer un bouton dans le message reçu par chauffeur pour pouvoir accepter la proposition directement plutot que de devoir retourner dans l'annonce » | 🟠 | A counter never reaches the chat: the join carries no counter fields (`messages.dal.ts:298-301`) and the bubble links to the job (`ThreadOfferBubble.tsx:272-279`). The driver answers on the job page, « Mes offres » and « Mes trajets » (2.101.0). Render `CounterResponse` in the bubble | M | B1, B4, T14 |
-| T11 | Sheet · chauffeur | « le message transmis dans la rubrique n'est pas transmis au chauffeur » | ❓ | Likely a bug: the access note and on-site contacts reach the shipment but show only on `/driver/shipments/[id]`, which carrier links never open (#ZFTICMKE); the counter note is missing from its notification text (`offers.service.ts:666-671`). Which field? | S | #ZFTICMKE |
-| T12 | Sheet · chauffeur | « changer le terme "proposé" par "accepté" dans le message de notification de l'acceptation de la contre-proposition » | ✏️ | Not built: no offer field says whether the driver accepted the client's price or kept their own, so the card cannot switch to « Vous avez accepté le prix de X ». Needs an `offers.counter_answer` column (`accepted` / `declined` / `revised`) written by `respondToCounter`: S + mig. | XS | — |
+| T11 | Sheet · chauffeur | « le message transmis dans la rubrique n'est pas transmis au chauffeur » | ❓ | **Built in 2.112.0**: the client's note on a counter-price is in the driver's notification (« Message du client : « … » »); the e-mail and SMS still never quote the client, by design (`DriverAlertEmail.tsx`). **Left**: the access note and on-site contacts reach the shipment but show only on `/driver/shipments/[id]`, which carrier links never open. Which field did he mean? | S | #ZFTICMKE |
+| T12 | Sheet · chauffeur | « changer le terme "proposé" par "accepté" dans le message de notification de l'acceptation de la contre-proposition » | ✅ 2.112.0 | **Built**: `offers.counter_answer` (migration 0049: `accepted` / `declined` / `revised`), written by `respondToCounter` and cleared by a new counter-price. The driver's card on the job page reads « Vous avez accepté le prix du client : X » after taking it, « Vous avez proposé X » otherwise. The requester's notification already said « a accepté votre prix » | S + mig. | — |
 | B4 | 1 Dec | A driver's price does not appear in Messages (Nicolas) | 🟠 | A revised price shows on the existing card (2.101.0) but makes no new one. A dropped realtime message (`publishNewMessage` is fire-and-forget on Vercel) is not confirmed | S | T10 |
 | B3 (tail) | 1 Dec | Refused chat card (Evan) | ⚖️ | « Retirer et proposer un autre prix » on a refused-but-live card withdraws the bid and any counter without a warning | XS | — |
 | B7 | 1 Dec | Clicking a driver's message does nothing (Nicolas) | 🔍 | Not reproduced; needs his device. If it recurs: make the row a `<Link>` | XS | — |
@@ -316,12 +314,12 @@ Each of these is a small change once one question is answered. The question is a
 | N36 | 19 Nov | 3–4 taps on the bottom bar | 🔍 | Fixed in dev measurements (2.96.0). Needs a production look | — | — |
 | D3 | 1 Dec | Bars hide when scrolling down | 🔍 | Built in 2.102.0. Check once on a real iPhone: iOS Safari's own URL bar is not emulated | — | — |
 | L1 | 2.111.0 | Some rows are still taller than the phone standard | ⚖️ | « Mes demandes » detailed view (~280–340 px), the job page's offers, « Mes offres » with a counter-offer. Which facts a row keeps is a product call | S | #TFR7X4RW |
-| L2 | 2.111.0 | `WithdrawalPanel` history rows | 🐞 | A centred column from `sm`, a layout bug older than the standard | XS | — |
+| L2 | 2.111.0 | `WithdrawalPanel` history rows | ✅ 2.112.0 | **Built**: a row at every width (`flex-row` replaces the primitive's `flex-col`; it was `max-sm:` only). Not looked at in a browser | XS | — |
 
 ### 5. Order of work proposed
 
 1. **By hand, today**: runs 100024 and 100025 (§6). They are paid and have not started since 30 Nov.
-2. **Build §1a**, in three releases on `dev`: first the small set (L2, T12, the T11 note, the T14 and U7 tails, U4's phone bar); then the
+2. **Build §1a**, in three releases on `dev`: first the small set (L2, T12, the T11 note, the T14 and U7 tails: **done in 2.112.0**); then the
    negotiation and message set (T10 + B4, U10); then the driver set (T17, T20 on direct jobs, U9, T15) with R1's parts and N2.
 3. **Send the questions** in §3 in one message, and ask the client to retest B8, N3, N4, N17, N32 and N35 on the current build.
 4. **Take the decisions** in §2, the three of §1b first (R2, C15, U12): each one unlocks a change of under a day.
@@ -993,6 +991,23 @@ than leaving it in a chat message.
       after approval (the 2.61.0 entry, "What was wrong" item 4). To restore them, open
       `/admin/users`, then the roles dialog for that account, and add both.
       Until then its application page says driver access is off.
+
+---
+
+## ✅ 2026-12-07 — Portal §1a, first batch: « accepté » after taking the client's price, the client's note in the bell, linked titles, withdrawal rows (2.112.0)
+
+*The owner: « commit to dev and go ahead implement the 1a ».* The small set of §1a, as §5 ordered it. The portal rows are flipped in the same commit and the « At a glance » table is recounted from §4.
+
+- **T12, how the carrier answered a counter-price.** Nothing in an offer said it, so the carrier's own card on the job page read « Vous avez proposé 160 € » after they had taken the client's 160 €. `offers.counter_answer` (migration `0049_offer_counter_answer`, nullable text with a `CHECK` on `accepted` / `declined` / `revised`, journal `when` 1789038000000) is written by `respondToCounter` through `ANSWER_OF` and set back to null by `counterOffer`, since a new price is a new question. `MyOfferCard` (`JobBidSection.tsx`) reads `listing.bid.mine.titleAccepted` « Vous avez accepté le prix du client : {price} » on `accepted`. Offers leave the server whole (only `proposedBy` is stripped), so the field needed no projection change; it is optional on the client's `Offer` type so older fixtures stay valid.
+- **T11, the half the code could answer.** `counterOffer`'s notification now ends with « Message du client : « … » » when the client wrote a note (500 characters at most, `counterOfferSchema`). The e-mail and the SMS do not carry it: `DriverAlertEmail.tsx` says it never quotes the client's message, and that stays. The other half (the access note and on-site contacts shown only on `/driver/shipments/[id]`) still waits on which field he meant.
+- **T14's tail.** `PendingOfferCard`'s title is a link to `/listing/:id`. Only the title: the card holds `CounterResponse`'s form and the withdraw button, which a whole-card link (as on `ActiveTripCard`) would swallow.
+- **U7's tail.** `messages.tabs.emptyTitle` « Aucune conversation pour le filtre « {filter} » » and `messages.tabs.showAll` « Revenir à « {all} » », which `Messages.tsx` fills with the chip's own label, so the button names « Tous » whatever the chip is called.
+- **L2.** The withdrawal history `Card` is `flex-row` at every width; `tailwind-merge` drops the primitive's `flex-col`. It was `max-sm:flex-row`, so from `sm` the row fell back to a column.
+- **U4 is not built, and left §1a.** The bar's « Mes demandes » slot goes to « Missions » for a driver-role account in User mode on purpose, and `BottomNav.test.tsx` pins it (« keeps the board on the bar of an approved … browsing in User mode »). Overriding a pinned design is a decision: it is in §2 now. For a plain requester, who wrote the point, the bar slot and the home tile exist, so the row reads ✅.
+
+**Verification.** `tsc --noEmit`: no errors. ESLint on the 13 changed TypeScript files: 0 problems. Vitest on the touched suites, all passing: both `JobBidSection` suites + `offers.negotiation` + `migrations-journal` (46); `offers.negotiation` again with the T11 cases + `WithdrawalPanel` (63); `PendingOffersPanel` (11); `ConversationFilters` + `MessagesChips` (11). New tests: `JobBidSection.counterAnswer.test.tsx` (4), two T11 cases, one L2 case, one T14 case; the `respondToCounter` cases now assert the answer written. Migration 0049 applied twice to a scratch local Postgres (re-runnable), and an `INSERT` of `'maybe'` was refused by the check. Full suite before the push: 394 files, **5,357 / 5,357**.
+
+**Known limits.** Not looked at in a browser: the withdrawal rows from `sm`, the linked titles. The requester's offer card does not say how the carrier answered either; nobody asked for it.
 
 ---
 

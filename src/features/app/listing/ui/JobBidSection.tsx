@@ -221,7 +221,11 @@ function MyOfferCard({ offer }: { offer: Offer }) {
           </div>
           <div>
             <p className="font-semibold">
-              {t("title", { price: formatCurrency(offer.priceCents) })}
+              {/* T12: after taking the client's price the bid is theirs, not
+                  « proposé » by the carrier. */}
+              {t(offer.counterAnswer === "accepted" ? "titleAccepted" : "title", {
+                price: formatCurrency(offer.priceCents),
+              })}
             </p>
             <p className="mt-0.5 text-sm text-muted-foreground">{t("description")}</p>
           </div>

@@ -14,6 +14,16 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.112.0] - 2026-12-07 · ux
+
+Clearer words after a price negotiation, and a few smaller fixes for drivers.
+
+- **When you take the client's price, your bid says so.** On the job page your offer now reads « You accepted the client's price » instead of « You offered », which made it look like the price was your own.
+- **The client's note reaches you with their price.** When a client proposes another price with a message, the message is now in your notification, not only on the job page.
+- **On « My trips », the title of a bid waiting for an answer opens the job**, as it already did for runs in progress and finished.
+- **In Messages, an empty filter says so plainly** and its button takes you back to « All ».
+- **Your past withdrawals line up as rows** on a tablet or a computer, as they already did on a phone.
+
 ## [2.111.4] - 2026-12-07 · infra
 
 Nothing you can see changes. The list that tracks testers' feedback was brought up to date after the last release.
