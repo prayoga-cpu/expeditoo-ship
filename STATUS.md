@@ -1,6 +1,6 @@
 # STATUS.md
 
-## Client feedback portal: every open point, one list (as of 2026-12-07, on 2.114.1)
+## Client feedback portal: every open point, one list (as of 2026-12-07, on 2.114.2)
 
 _Owner: this section is for you, and it is the one place to follow client feedback. It merges every source into one list. **Only open
 points are listed**, except the December spreadsheet, which is here in full. Closed rows of the two WhatsApp batches were cleared on your
@@ -9,8 +9,8 @@ instruction on 2026-12-07; they remain in git history (`git show 3f758d9:STATUS.
 _**How current it is.** Every cause was first read against `3f758d9` (2.111.0) on 2026-12-07. The rows built by 2.111.2 and 2.111.3 were
 then set to ✅ by those releases. On the same day the list was read again against `333a98d` (2.111.3, the last commit): X7, L2 and T12
 were opened in the code, and the rest of §1 still carries the cause from the first read. « Read from code » means not reproduced on a
-device or in a browser; **†** marks a cause that was re-read by hand after the first pass. **Production serves 2.111.3** (checked on
-`www.expeditop.fr/changelog`); `dev` and `main` are identical. Specs: `docs/specs/client_feedback_2026_11_19_spec.md`,
+device or in a browser; **†** marks a cause that was re-read by hand after the first pass. **Production serves 2.114.1** (launched by PR #21 on
+2026-12-07, checked on `www.expeditop.fr/changelog`); `dev` is one documentation release ahead (2.114.2). Specs: `docs/specs/client_feedback_2026_11_19_spec.md`,
 `docs/specs/client_feedback_2026_12_01_spec.md`._
 
 | Source | IDs | Points | In this list |
@@ -36,30 +36,30 @@ column of §4: recount it when a state changes.
 
 ### At a glance
 
-**117 rows** (a row may carry two or three IDs of the same point). **44 are built** and wait only for the client's eyes. **Nothing is left to build without a decision or an answer** (§1a is empty since 2.114.0), and 8 rows are one word away (§1b). The rest wait on your decision, on the client, on a device or on a spec. Most urgent now: two paid runs, 100024 and 100025, still sit at `PENDING` in production and need their driver or an operator (the fix for #ZFTICMKE is live since 2.111.2); and the timing rule that lets a paid Expedion job expire (P1 = X2; the alert exists since 2.111.3, the rule is your decision).
+**117 rows** (a row may carry two or three IDs of the same point). **44 are built** and wait only for the client's eyes. **Nothing is left to build without a decision or an answer** (§1a is empty since 2.114.0), and 8 rows are one word away (§1b). The rest wait on your decision, on the client, on a device or on a spec. Most urgent now: **every OpenAI feature is down in production** — the `/create` assistant, typed or dictated, and the AI price suggestion — because the OpenAI account has no credit (§6; it is R1's error); two paid runs, 100024 and 100025, still sit at `PENDING` in production and need their driver or an operator (the fix for #ZFTICMKE is live since 2.111.2); and the timing rule that lets a paid Expedion job expire (P1 = X2; the alert exists since 2.111.3, the rule is your decision).
 
 | Area | Rows | 🐞 | ✏️ | 🆕 | 📝 | 🟠 | ⚖️ | ❓ | 🔍 | ✅ |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 4.1 Public site and home page | 14 | – | – | 1 | 2 | 2 | 2 | 6 | – | 1 |
 | 4.2 Sign-up, sign-in and the driver application | 10 | – | 1 | 1 | – | 2 | 3 | 2 | – | 1 |
-| 4.3 Request form (`/create`) and the assistant | 24 | – | 1 | 2 | 2 | 3 | 1 | 6 | 1 | 8 |
+| 4.3 Request form (`/create`) and the assistant | 24 | – | 1 | 2 | 2 | 4 | 1 | 5 | 1 | 8 |
 | 4.4 Requester: « Mes demandes », the job page, offers and payment | 15 | – | – | 1 | – | – | 4 | 1 | – | 9 |
 | 4.5 Messages and notifications | 16 | – | – | 1 | – | 1 | 2 | 4 | 1 | 7 |
 | 4.6 Driver: board, dashboard, offers, trips and runs | 26 | – | 1 | 1 | – | 1 | 3 | 3 | 1 | 16 |
 | 4.7 Admin | 5 | – | – | – | – | 2 | 1 | – | 1 | 1 |
 | 4.8 Phone layout and device checks | 7 | – | – | – | – | 2 | 1 | – | 3 | 1 |
-| **Total** | **117** | **0** | **3** | **7** | **4** | **13** | **17** | **22** | **7** | **44** |
+| **Total** | **117** | **0** | **3** | **7** | **4** | **14** | **17** | **21** | **7** | **44** |
 
 | What a row waits on | Where | Rows |
 |---|---|---|
 | Nothing: it can be built now | §1a | none left |
 | One word from you or the client, then a small change | §1b | 8 |
 | Your decision | §2 | 18 points |
-| The client's answer | §3 | 28 questions |
+| The client's answer | §3 | 27 questions |
 | A real device | §5 step 5 | 7 |
 | A spec or a design brief | §5 step 6 | 4 rows marked 📝, plus the larger features |
 | The client's eyes on something already built | ✅ rows in §4 | 44 |
-| A human hand outside the code | §6 | 13 tasks |
+| A human hand outside the code | §6 | 14 tasks |
 
 ### 1. Ready to build
 
@@ -136,7 +136,6 @@ Each of these is a small change once one question is answered. The question is a
 - T5 — Le libellé exact souhaité pour « offres en attente » ?
 - #HSNKRU1M / #DLGSIYBD — Sur quel écran voyez-vous le délai d'un jour pour une mission le jour même ?
 - T11 / T12 / T16 / N30 — Une capture d'écran de chacun : le message non transmis, la notification « proposé », la sélection de trajet impossible, l'erreur de code d'accès.
-- R1 — Mode dictée : y a-t-il eu une erreur, ou est-ce trop d'étapes ?
 - R3 — Les dimensions souhaitées pour chaque taille (XS à XXL) ?
 - R4 — Le champ « Hauteur maximale d'accès au véhicule » : à la fin de quelle étape, et aussi pour un déménagement ?
 - R5 — À quel champ ajouter « à préciser dans la rubrique commentaire », et quelle est la rubrique commentaire ?
@@ -191,7 +190,7 @@ Each of these is a small change once one question is answered. The question is a
 | ID | From | The point | State | Cause / what is left (at `3f758d9`) | Size | Linked |
 |---|---|---|---|---|---|---|
 | H1 | Sheet · home | « créer un bouton pour dicter et poster ma demande » (« je souhaite faire retirer mon "objet" à partir de "ville de départ (pays)" vers "ville de destination (pays)" à partir du "date" ») | ⚖️ | The assistant, dictation included, is only on `/create` step « Quoi », and its routes answer 401 signed out. « Dicter **et poster** » conflicts with `request_assistant_spec.md` §2 (it fills, never posts), and a budget is required. Within the rule: a home button that opens `/create` with the assistant open, after sign-in. The sentence template is already what the assistant reads | S–M | R1 |
-| R1 | Sheet · demander | « revoir le dépôt d'annonce en mode dictée » | ❓ | **2.114.0 built the two known parts**: « Arrêter » now analyses (one press fewer: unfold, « Dicter », « Arrêter », « Remplir le formulaire », then the 4 steps), and Firefox's Ogg recording goes up as `request.ogg` rather than `request.webm` (`audioFileName`). Fills the object, quantity, weight, size, towns, postal codes, countries, one date per end and a budget the person states; never the street, pin, hour, fragile, help, floors or place type. Hidden without `OPENAI_API_KEY`; never tried on a real phone. Still the client's question: was there an error, or too many steps? | S | H1, N2, N18 |
+| R1 | Sheet · demander | « revoir le dépôt d'annonce en mode dictée » | 🟠 | **The error is real** (production's logs, read in 2.114.2): three dictations on www.expeditop.fr on 5 Dec — 17:28, 17:29 and 23:15 UTC — failed with OpenAI's `429 insufficient_quota` (`credit_balance_exhausted`). The OpenAI account has no credit, so the assistant fails for everyone, typed or dictated (§6). **2.114.0 built the two known parts**: « Arrêter » now analyses (one press fewer: unfold, « Dicter », « Arrêter », « Remplir le formulaire », then the 4 steps), and Firefox's Ogg recording goes up as `request.ogg` rather than `request.webm` (`audioFileName`). Fills the object, quantity, weight, size, towns, postal codes, countries, one date per end and a budget the person states; never the street, pin, hour, fragile, help, floors or place type. Hidden without `OPENAI_API_KEY`; never tried on a real phone. Left: credit on the account, then one dictation on a phone; whether the steps are too many is worth asking once it works. | S | H1, N2, N18 |
 | N2 | 19 Nov | Assistant should keep asking for what is missing | ✅ 2.114.0 | **Built**: « budget » is asked last, after the dates, and a figure the person states is read into the Budget step's box. Only a figure written in what they said is kept, never an estimate (`statedBudget`); it still never posts (`request_assistant_spec.md` §2) | S | R1 |
 | N18 | 19 Nov | Assistant ignored the dates | 🔍 | One live read of the model's date arithmetic | — | R1 |
 | R2 | Sheet · demander | « créer un bouton pour dupliquer l'annonce » | 🟠 | « Republier » (`copyAsDraft`, 2.75.0) is offered only on **ended** requests (`listings.service.ts:118`, `REPOSTABLE`). Widen it and label it « Dupliquer » | S | — |
@@ -325,6 +324,11 @@ Each of these is a small change once one question is answered. The question is a
 
 ### 6. Operator to-do (feedback)
 
+- [ ] **Add credit to the OpenAI account behind production's `OPENAI_API_KEY`** (R1, found in 2.114.2). Production's logs show it
+      empty: three dictations on 5 Dec failed with `429 insufficient_quota` / `credit_balance_exhausted`. One key serves every OpenAI
+      feature (`src/lib/ai/openai.ts`): the `/create` assistant, typed and dictated, the Expedion AI price suggestion and slip reading.
+      Add credit at platform.openai.com → Billing, or put a funded key in Vercel Production and redeploy; then type one sentence on
+      www.expeditop.fr/create and press « Analyser ». The key in `.env.local` is out of credit too.
 - [ ] **Runs 100024 and 100025** have sat at `PENDING`, payment captured, since 30 Nov (#ZFTICMKE). The fix is live since 2.111.2: their
       driver opens each run from « Mes trajets → En cours » and starts it, or an operator reassigns. Nothing in a release writes
       production data.
@@ -376,11 +380,6 @@ adversarial verification pass — treat their detail as slightly less certain.
 Work that needs a human hand outside the codebase. Add to this list rather
 than leaving it in a chat message.
 
-- [ ] (2.114.1) **Check the OpenAI account behind production's `OPENAI_API_KEY`.** The key in `.env.local` has
-  no credit (OpenAI answers 429 « no credits remaining »). Production's value is Sensitive, and its logs had no
-  assistant call in the 48 h before 2026-12-07, so nobody knows whether it works there. Open `/create` on
-  www.expeditop.fr, type one sentence and press « Analyser »: a reading means it is fine; « Nous n'avons pas pu
-  lire votre demande » means the account needs credit (platform.openai.com → Billing), or a new key in Vercel.
 - [x] ~~(2.95.1) `VERCEL_TOKEN` (repo secret, a team-scoped read token) for the weekly env audit~~ — **done by the
   owner 2026-11-25** (Vercel dashboard token, scope Epidom; the CLI's own login cannot mint one: 403). First green
   run the same day, `45515203150`: « No production value is shared with Preview. » The token expires on the date
@@ -993,6 +992,37 @@ than leaving it in a chat message.
 
 ---
 
+## ✅ 2026-12-07 — Production's assistant is down: its OpenAI account has no credit (2.114.2)
+
+*The owner: « check the assistant on production ».* No account an agent holds can sign in to production, so the check read
+production's runtime logs (Vercel, seven days) instead of pressing « Analyser ».
+
+- **Every OpenAI call in production fails.** Three dictations on www.expeditop.fr on 5 December, at 17:28, 17:29 and 23:15 UTC,
+  failed at `POST /api/listings/assist/transcribe` with `429 insufficient_quota`, `code: 'credit_balance_exhausted'`. One key serves
+  every OpenAI feature (`src/lib/ai/openai.ts`): the `/create` assistant, reading and dictation; the Expedion AI price suggestion
+  (`/api/ai/recommend-price`); slip reading (`/api/ai/process-slip`). Nobody typed a reading in the window, but it goes through the same
+  client and key. The person gets an error and the form, never a blank screen (2.114.1's browser check saw that screen).
+- **That is R1's error.** The December sheet's « revoir le dépôt d'annonce en mode dictée » left open whether there was an error:
+  there was. R1 moves ❓ → 🟠 (its code is built; credit and a phone check are left), its §3 question is withdrawn, and the task is
+  first in §6. Counts: 🟠 13 → 14, ❓ 22 → 21, §3 28 → 27 questions, §6 13 → 14 tasks. The release-log Operator to-do item 2.114.1
+  added is folded into §6.
+- **Corrected: 2.114.1 said production's state was unknown.** Its search looked for « model call failed », the reading's message, and
+  missed « transcription failed ». The 2.114.1 entry now says so.
+- **The launch of 2.111.4 → 2.114.1 is confirmed in production.** PR #21 merged at 09:23 UTC as `98c954d`; the production build ran
+  the gate, migrated (`0049` and `0050`: « Migrations completed successfully! », each `DROP CONSTRAINT IF EXISTS` skipped as expected
+  on a first run) and deployed; `/api/public/changelog` lists 2.114.1 from 09:25:57 UTC. The portal header now says so.
+
+**Verification.** `changelog:check`. No code changed.
+
+**Known limits.**
+- No reading was made on production: that needs a signed-in account. The logs are the evidence; the operator's one sentence after
+  adding credit is the check.
+- The same logs carry a `TimeoutNegativeWarning` (« Timeout duration was set to 1 ») on `/api/notifications/unread-count` and a few
+  page loads, from 1 to 7 December. A `setTimeout` somewhere is given a negative delay; Node runs it at once. Harmless as far as the
+  logs show, and not traced here.
+
+---
+
 ## ✅ 2026-12-07 — The 2.114.0 screens checked in a browser; « voir les avis » reads as a link (2.114.1)
 
 *The owner: « do the browser check », then « once validated merge to main ».* 2.114.0's known limit was that its screens had been
@@ -1023,9 +1053,8 @@ scripts deleted and its scratch database dropped afterwards.
 - The place search shows « Bordeaux, Gironde, … » twice: Nominatim returns the town and its administrative boundary under one display
   name, and `searchAddress` does not merge them. True of every place search, not new here.
 - R1's dictation could not be exercised headless (no microphone); its two parts are covered by unit tests only.
-- **The local OpenAI key is out of credit.** Production's key is Sensitive and unreadable from a laptop; its logs show no assistant
-  error in the last 48 h, but no assistant call either, so whether it has credit is unknown. If it shares the local key, `/create`'s
-  assistant fails for everyone — gracefully, with the form still usable. → Operator to-do.
+- **The local OpenAI key is out of credit, and production's is too.** This entry first said production's state was unknown: its log
+  search looked for « model call failed » and missed three failed dictations logged as « transcription failed ». Corrected in 2.114.2.
 
 ---
 

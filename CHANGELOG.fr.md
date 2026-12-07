@@ -18,6 +18,12 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.114.2] - 2026-12-07 · infra
+
+Rien de visible ne change. La liste qui suit les retours des testeurs a été mise à jour après une vérification de l'assistant de demande sur le site en ligne.
+
+- **La liste des retours explique pourquoi la dictée a échoué :** le problème signalé par un testeur avec l'assistant de dictée venait du service extérieur dont il dépend, pas de l'application, et la liste indique maintenant ce qui le corrige.
+
 ## [2.114.1] - 2026-12-07 · fix
 
 Le lien vers les avis d'un transporteur se repère mieux sur téléphone.

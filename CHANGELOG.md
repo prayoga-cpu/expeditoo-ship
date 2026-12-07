@@ -14,6 +14,12 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.114.2] - 2026-12-07 · infra
+
+Nothing you can see changes. The list that tracks testers' feedback was updated after a check of the request assistant on the live site.
+
+- **The feedback list says why dictation failed:** the problem a tester reported with the dictation assistant came from the outside service it relies on, not from the app, and the list now names what fixes it.
+
 ## [2.114.1] - 2026-12-07 · fix
 
 The link to a carrier's reviews is easier to spot on a phone.
