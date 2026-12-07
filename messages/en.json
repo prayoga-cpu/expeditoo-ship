@@ -368,7 +368,8 @@
       "noListingsDesc": "This user has no open transport request right now.",
       "loginToMessage": "Sign in to send a message",
       "selfMessage": "You cannot message yourself",
-      "messageError": "Something went wrong"
+      "messageError": "Something went wrong",
+      "carrier": "Carrier"
     },
     "header": {
       "reviews": "reviews",
@@ -714,9 +715,9 @@
       "active": "In progress",
       "done": "Finished",
       "none": "No listing",
-      "emptyTitle": "No conversation under “{filter}”",
+      "emptyTitle": "No conversation for the filter “{filter}”",
       "emptyDescription": "Your other conversations are still there, under another filter.",
-      "showAll": "See all conversations"
+      "showAll": "Back to “{all}”"
     },
     "empty": {
       "title": "No messages yet",
@@ -788,7 +789,9 @@
           "withdrawAndRepropose": "Withdraw and offer another price",
           "refused": "The other person declined this price. You can send them a new offer.",
           "repropose": "Offer another price"
-        }
+        },
+        "initialPrice": "First offered: {price}",
+        "counterSent": "Price proposed to the carrier: {price} · waiting for their answer"
       },
       "errors": {
         "CONVERSATION_HAS_NO_LISTING": "This conversation is not about a job.",
@@ -1017,7 +1020,8 @@
         "accept": "Accept",
         "acceptSlot": "Accept this slot",
         "accepting": "Accepting…",
-        "slotsPassed": "The proposed slots have passed: this carrier needs to send a new offer."
+        "slotsPassed": "The proposed slots have passed: this carrier needs to send a new offer.",
+        "seeReviews": "see reviews"
       },
       "toast": {
         "submitted": "Offer sent",
@@ -1055,7 +1059,8 @@
         "title": "You offered {price}",
         "description": "Your offer is waiting for the requester's choice. You can withdraw it to make another.",
         "all": "My offers",
-        "withdraw": "Withdraw my offer"
+        "withdraw": "Withdraw my offer",
+        "titleAccepted": "You accepted the client's price: {price}"
       },
       "myOffers": {
         "title": "My offers",
@@ -1114,7 +1119,8 @@
         "weight": "Weight",
         "pickup": "Pickup",
         "dropoff": "Delivery",
-        "when": "Dates"
+        "when": "Dates",
+        "budget": "Budget"
       },
       "toSpecify": "To be specified",
       "quantity": "{title} × {count}",
@@ -1126,7 +1132,8 @@
         "weight": "Roughly how much does it weigh?",
         "pickup": "Which town should it be collected from?",
         "dropoff": "Which town should it be delivered to?",
-        "when": "Which day should it be collected, and delivered?"
+        "when": "Which day should it be collected, and delivered?",
+        "budget": "What budget do you have in mind for this transport? You can change it before publishing."
       },
       "askMore": "Anything else to add or correct?",
       "fill": "Fill in the form",
@@ -1839,7 +1846,9 @@
         "LISTING_NOT_ENDED": "This request is still running: it cannot be posted again.",
         "generic": "That did not go through. Please try again."
       }
-    }
+    },
+    "unread": "{count, plural, one {# unread message} other {# unread messages}}",
+    "unreadOpen": "{count, plural, one {Read the unread message} other {Read the # unread messages}}"
   },
   "driver": {
     "panelTitle": "Driver panel",
@@ -4380,7 +4389,7 @@
         "vehicle": "Vehicle",
         "vehiclePlaceholder": "Choose a vehicle",
         "noVehicle": "No specific vehicle",
-        "capacity": "Available capacity (kg)",
+        "capacity": "Maximum weight (kg), optional",
         "capacityPlaceholder": "e.g. 800",
         "notify": "Alert me about matching jobs",
         "notifyHint": "You'll get a notification when a new job matches this trip.",
@@ -4388,7 +4397,9 @@
         "discoverableHint": "People whose job runs along this trip, and the platform's operators, can see that you pass by and contact you. They never see your address: only the two cities and the upcoming dates.",
         "cancel": "Cancel",
         "create": "Add trip",
-        "save": "Save"
+        "save": "Save",
+        "capacitySize": "Space available",
+        "capacitySizeHint": "The largest size you can still take on this trip. Optional."
       },
       "completed": {
         "searchPlaceholder": "Search by title, reference, city…",
@@ -4472,7 +4483,8 @@
           "title": "No job in progress",
           "description": "As soon as one of your offers is accepted, the job appears here until it is delivered."
         }
-      }
+      },
+      "capacitySizeUpTo": "Up to {size}"
     },
     "planner": {
       "title": "Route planner",

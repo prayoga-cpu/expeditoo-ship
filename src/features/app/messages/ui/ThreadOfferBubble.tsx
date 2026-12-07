@@ -18,6 +18,7 @@ import { useThreadOffer } from "../hooks/useThreadOffer";
 import { AcceptPaymentDialog } from "@/features/app/offers/ui/AcceptPaymentDialog";
 import { useAcceptReturn } from "@/features/app/offers/hooks/useAcceptReturn";
 import { useVehicleLabel } from "@/features/app/carrier/hooks/useVehicleLabel";
+import { CounterResponse } from "@/features/app/carrier/ui/CounterResponse";
 
 /**
  * What the card actually shows.
@@ -148,6 +149,9 @@ export function ThreadOfferBubble({
   // the carrier revised, the card's frozen price would disagree with what the
   // accept dialog charges (2.101.0, B3).
   const shownPrice = offer.offer?.priceCents ?? offer.priceCents;
+  // The bid is still live, so the negotiation on it still is (T10).
+  const liveBid = offer.offer?.status === "pending" ? offer.offer : null;
+  const counterCents = liveBid?.counterPriceCents ?? null;
 
   return (
     <div className={cn("flex gap-3 mb-4", isOwn && "flex-row-reverse")}>
@@ -186,6 +190,14 @@ export function ThreadOfferBubble({
             priceCents={shownPrice}
             budgetCents={budgetCents}
           />
+          {/* A price that moved since the card was sent — a counter-price
+              taken or a revised bid — says where it started, so the change
+              reads in the thread and not only on the job page (B4). */}
+          {isJobLane && shownPrice !== offer.priceCents && (
+            <p className="-mt-2 text-xs text-muted-foreground">
+              {t("card.initialPrice", { price: formatCurrency(offer.priceCents) })}
+            </p>
+          )}
 
           <dl className="space-y-1 text-sm">
             <div className="flex justify-between gap-3">
@@ -227,6 +239,25 @@ export function ThreadOfferBubble({
               under the rows it summarises reads as a stutter. */}
           {offer.note && (
             <p className="text-sm text-foreground/90">{offer.note}</p>
+          )}
+
+          {/* The carrier answers the client's price where its notification
+              sends them — here — rather than only on the job page (T10). */}
+          {isOwn && liveBid && (
+            <CounterResponse
+              offer={{
+                id: liveBid.id,
+                priceCents: shownPrice,
+                proposedAt: liveBid.proposedAt ?? null,
+                counterPriceCents: counterCents,
+                counterNote: liveBid.counterNote ?? null,
+              }}
+            />
+          )}
+          {!isOwn && counterCents !== null && (
+            <p className="text-xs text-muted-foreground">
+              {t("card.counterSent", { price: formatCurrency(counterCents) })}
+            </p>
           )}
 
           {/* A standalone offer moves no money and creates no shipment. Saying

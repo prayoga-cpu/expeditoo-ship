@@ -151,6 +151,12 @@ export interface Job {
    * consequence written separately (my_requests_history_spec.md §3).
    */
   delivery?: JobDelivery | null;
+
+  /**
+   * Conversations about this request with a message the owner has not read
+   * (U10). Only on the owner's own list (`GET /api/listings/me`).
+   */
+  unreadMessages?: number;
 }
 
 /**
@@ -274,6 +280,12 @@ export interface Offer {
   counterNote: string | null;
   counteredAt: string | null;
   counterRounds: number;
+  /**
+   * How the carrier answered the latest counter-price (T12): `accepted` means
+   * `priceCents` is now the client's price. Null when nobody countered, or
+   * while a new counter-price waits.
+   */
+  counterAnswer?: "accepted" | "declined" | "revised" | null;
 }
 
 /**

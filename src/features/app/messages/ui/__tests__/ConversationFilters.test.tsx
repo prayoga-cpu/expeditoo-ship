@@ -32,9 +32,9 @@ const catalogue = {
       active: "En cours",
       done: "Terminés",
       none: "Sans annonce",
-      emptyTitle: "Aucune conversation dans « {filter} »",
+      emptyTitle: "Aucune conversation pour le filtre « {filter} »",
       emptyDescription: "Vos autres conversations sont toujours là, sous un autre filtre.",
-      showAll: "Voir toutes les conversations",
+      showAll: "Revenir à « {all} »",
     },
   },
 } as unknown as Catalogue;
@@ -107,7 +107,7 @@ describe("Messages with a state filter in the URL", () => {
       screen.getByText(tr("messages.tabs.emptyTitle", { filter: "Terminés" }))
     ).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "Voir toutes les conversations" }));
+    fireEvent.click(screen.getByRole("button", { name: "Revenir à « Tous »" }));
 
     expect(window.location.search).toBe("");
     expect(screen.getByText(tr("messages.empty.title"))).toBeInTheDocument();

@@ -18,6 +18,47 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.114.1] - 2026-12-07 · fix
+
+Le lien vers les avis d'un transporteur se repère mieux sur téléphone.
+
+- **« voir les avis » sur une offre ressemble maintenant à un lien.** Il était gris comme les lignes autour, et un téléphone ne montre rien sous le doigt avant qu'on touche : rien n'indiquait qu'il ouvrait les avis du transporteur. Il est maintenant bleu, bien lisible aussi en mode sombre, et plus facile à toucher.
+
+## [2.114.0] - 2026-12-07 · feat
+
+Des trajets par ville et par taille, les avis des transporteurs à portée de main, un rappel pour noter après une livraison, et un assistant de dictée qui demande votre budget.
+
+- **Les chauffeurs déclarent un trajet de ville à ville.** Le formulaire de trajet ne demande plus de rue : tapez un code postal et la ville se remplit, ou tapez une ville et le code postal se remplit, et la carte suit. La liste des villes n'est plus coupée par la carte.
+- **Les chauffeurs indiquent la place disponible en taille.** « Place disponible » propose les mêmes tailles que le formulaire de demande, de XS à XXL ; le poids reste, facultatif. Un trajet ne vous alerte, et ne vous montre aux clients, que pour les demandes qui rentrent.
+- **Les clients peuvent lire les avis d'un transporteur avant de choisir.** La note de chaque offre ouvre la page du transporteur, avec sa moyenne, son nombre d'avis et ce que les clients ont écrit.
+- **Les deux côtés sont invités à noter après une livraison.** Quand une course pour une demande publiée sur Expeditop est livrée, la notification du client l'invite à noter le transporteur et celle du chauffeur à noter le client ; la page de la course du chauffeur a son propre bouton « Noter le client ».
+- **L'assistant de dictée va plus vite et demande votre budget.** « Arrêter » analyse maintenant ce que vous avez dit tout de suite, la dictée fonctionne dans Firefox, et l'assistant demande votre budget en dernier. Il ne garde qu'un montant que vous avez dit vous-même, et vous le vérifiez avant de publier.
+
+## [2.113.0] - 2026-12-07 · feat
+
+Répondre au prix d'un client sans quitter la conversation, et voir quelles demandes ont des messages non lus.
+
+- **Les chauffeurs peuvent répondre au prix du client directement dans la conversation.** Quand un client propose un autre prix, la carte de l'offre dans vos messages l'affiche, avec son message, et vous permet de l'accepter, de garder votre prix ou d'en proposer un autre.
+- **La carte de l'offre montre le prix de départ.** Quand un prix a changé après l'envoi de l'offre, la carte affiche le nouveau prix et, en dessous, le premier.
+- **Les clients voient que leur prix attend la réponse du chauffeur**, sur la même carte de la conversation.
+- **Chaque demande de « Mes demandes » affiche ses messages non lus.** Une petite pastille compte les conversations avec un message que vous n'avez pas lu, et la vue détaillée a un lien direct vers elles.
+
+## [2.112.0] - 2026-12-07 · ux
+
+Des mots plus justes après une négociation de prix, et quelques corrections pour les chauffeurs.
+
+- **Quand vous acceptez le prix du client, votre offre le dit.** Sur la page de la mission, votre offre affiche désormais « Vous avez accepté le prix du client » au lieu de « Vous avez proposé », qui laissait croire que le prix venait de vous.
+- **Le message du client vous parvient avec son prix.** Quand un client propose un autre prix avec un message, ce message figure maintenant dans votre notification, et plus seulement sur la page de la mission.
+- **Dans « Mes trajets », le titre d'une offre en attente de réponse ouvre la mission**, comme c'était déjà le cas pour les courses en cours et terminées.
+- **Dans Messages, un filtre vide le dit simplement**, et son bouton vous ramène à « Tous ».
+- **Vos retraits passés s'alignent en lignes** sur une tablette ou un ordinateur, comme c'était déjà le cas sur téléphone.
+
+## [2.111.4] - 2026-12-07 · infra
+
+Rien de visible ne change. La liste qui suit les retours des testeurs a été mise à jour après la dernière version.
+
+- **La liste des retours correspond maintenant à ce qui est en ligne :** elle montre quels points sont déjà réalisés, lesquels peuvent l'être sans attendre personne, et lesquels attendent une décision, une réponse ou une vérification sur un vrai téléphone.
+
 ## [2.111.3] - 2026-12-07 · fix
 
 La grille de retours de décembre, première série : personne ne peut écrire dans une conversation dont il ne fait pas partie, une contre-proposition de prix arrive maintenant par e-mail, les notifications ouvrent ce qu'elles annoncent et le formulaire de demande est plus facile à suivre.

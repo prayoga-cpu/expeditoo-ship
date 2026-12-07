@@ -84,7 +84,22 @@ export function PendingOfferCard({
       <CardContent className="space-y-3 px-3 py-0 sm:p-4">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <p className="font-semibold">{listing?.title ?? t("untitledJob")}</p>
+            {/* The title opens the job, as the active and completed cards do
+                (T14). Only the title: the card also holds the counter-price
+                form and the withdraw button, which a whole-card link would
+                swallow. */}
+            <p className="font-semibold">
+              {listing ? (
+                <Link
+                  href={`/listing/${offer.listingId}`}
+                  className="underline-offset-4 hover:underline"
+                >
+                  {listing.title}
+                </Link>
+              ) : (
+                t("untitledJob")
+              )}
+            </p>
             {listing && (
               <div>
                 <ListingReference reference={listing.reference} />

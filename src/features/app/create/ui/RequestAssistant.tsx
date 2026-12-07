@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useId, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import {
   CheckCircle2,
@@ -18,6 +18,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { countryName, DEFAULT_COUNTRY } from "@/lib/countries";
 import { ApiError } from "@/lib/fetcher";
 import { numberToInput } from "@/lib/numeric-input";
+import { formatCurrency } from "@/lib/currency";
 import {
   ASSISTANT_FIELDS,
   ASSISTANT_TEXT_MAX,
@@ -61,13 +62,25 @@ export function RequestAssistant({ onApply }: RequestAssistantProps) {
   const titleId = useId();
   const bodyId = useId();
 
-  const addSpoken = useCallback(
-    (spoken: string) =>
-      setText((current) =>
-        [current.trim(), spoken].filter(Boolean).join(" ").slice(0, ASSISTANT_TEXT_MAX)
-      ),
-    []
-  );
+  // Read by the dictation callback, which the recorder captured when it
+  // started: the latest text and the latest `say`, not those of that render.
+  const latest = useRef({ text, say: assistant.say });
+  useEffect(() => {
+    latest.current = { text, say: assistant.say };
+  });
+
+  // « Arrêter » analyses (R1): what was said is read as soon as it is
+  // transcribed, instead of waiting in the box for a third press on
+  // « Analyser ». The sentence stays in the box until it has been read, and
+  // anything to correct is said or typed after, like any follow-up.
+  const addSpoken = useCallback((spoken: string) => {
+    const next = [latest.current.text.trim(), spoken]
+      .filter(Boolean)
+      .join(" ")
+      .slice(0, ASSISTANT_TEXT_MAX);
+    setText(next);
+    if (next.trim().length >= 3) latest.current.say(next, () => setText(""));
+  }, []);
   const voice = useVoiceInput(addSpoken);
 
   if (!assistant.available) return null;
@@ -329,6 +342,7 @@ function useReadingValues(draft: RequestDraft): Record<AssistantField, string | 
         : pickupDate
           ? t("dates.pickup", { date: dayText(pickupDate) })
           : deliveryDate && t("dates.delivery", { date: dayText(deliveryDate) }),
+    budget: draft.budgetEuros === null ? null : formatCurrency(Math.round(draft.budgetEuros * 100)),
   };
 }
 

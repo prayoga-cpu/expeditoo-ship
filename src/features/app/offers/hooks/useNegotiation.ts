@@ -39,6 +39,8 @@ function useNegotiationMutation<TInput>(
       toast.success(t(successKey(input)));
       queryClient.invalidateQueries({ queryKey: ["job"] });
       queryClient.invalidateQueries({ queryKey: ["carrier-offers"] });
+      // The thread card shows the counter-price and the bid's price too (T10).
+      queryClient.invalidateQueries({ queryKey: ["messages", "thread"] });
     },
     onError: (error) => {
       const code = error instanceof ApiError ? error.code : "";

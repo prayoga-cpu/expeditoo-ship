@@ -20,6 +20,8 @@ import {
   type SizePresetId,
 } from "@/features/app/create/cargo";
 
+export { SIZE_PRESET_DIMENSIONS, SIZE_PRESET_IDS, type SizePresetId };
+
 export type CargoSizeLabel = SizePresetId | "xxxl";
 
 export interface CargoDimensions {
@@ -58,4 +60,24 @@ export function cargoSizeLabel(
   }
 
   return "xxxl";
+}
+
+/**
+ * Does a job fit a trip declared « jusqu'à {capacity} » (T15)?
+ *
+ * The presets nest — each one's sorted sides are at least the last one's — so
+ * a load fits a capacity exactly when its own label is that preset or a
+ * smaller one. No capacity, or a job that never said how big it is, excludes
+ * nothing: the same rule as a trip with no weight (carriers_on_route_spec.md
+ * §3.4). Anything past XXL fits no declared size.
+ */
+export function fitsSizeCapacity(
+  dimensions: CargoDimensions,
+  capacity: SizePresetId | null | undefined
+): boolean {
+  if (!capacity) return true;
+  const label = cargoSizeLabel(dimensions);
+  if (label === null) return true;
+  if (label === "xxxl") return false;
+  return SIZE_PRESET_IDS.indexOf(label) <= SIZE_PRESET_IDS.indexOf(capacity);
 }

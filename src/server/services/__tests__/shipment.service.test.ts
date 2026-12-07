@@ -807,3 +807,80 @@ describe("shipmentService.updateStatus — the closed back door", () => {
     expect(shipmentsDal.createEvent).not.toHaveBeenCalled();
   });
 });
+
+// ========================================
+// T20: the carrier is asked to rate the client
+// ========================================
+
+describe("shipmentService.updateStatus — the review invitation (T20)", () => {
+  const create = vi.mocked(notificationsService.createNotification);
+
+  const move = (from: string, to: string) => {
+    vi.mocked(shipmentsDal.getOwnership).mockResolvedValue({
+      id: "ship-1",
+      shipperId: "shipper-1",
+      carrierId: "carrier-1",
+      driverId: "driver-1",
+      status: from,
+      listingId: "job-1",
+    } as never);
+    return shipmentService.updateStatus("ship-1", to as never, {
+      userId: "carrier-1",
+    });
+  };
+
+  const reminders = () =>
+    create.mock.calls.filter(([input]) => input.type === "review_reminder");
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.unstubAllEnvs();
+    Object.assign(shipmentsDal, {
+      getOwnership: vi.fn(),
+      updateStatus: vi.fn().mockResolvedValue({ id: "ship-1" }),
+      createEvent: vi.fn().mockResolvedValue({}),
+    });
+    Object.assign(listingsDal, {
+      update: vi.fn().mockResolvedValue({}),
+      getById: vi.fn().mockResolvedValue({ id: "job-1", title: "Pallet" }),
+    });
+  });
+
+  it("asks the carrier to rate the client once a direct job is delivered", async () => {
+    await move("IN_TRANSIT", "DELIVERED");
+
+    expect(reminders()).toHaveLength(1);
+    expect(reminders()[0][0]).toMatchObject({
+      userId: "carrier-1",
+      title: "Livré : notez votre client",
+      linkUrl: "/deliveries/ship-1",
+    });
+  });
+
+  it("tells the requester the review is open on the page the bell opens", async () => {
+    await move("IN_TRANSIT", "DELIVERED");
+
+    expect(create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        userId: "shipper-1",
+        type: "shipment_update",
+        title: "Livré : notez votre transporteur",
+        linkUrl: "/deliveries/ship-1",
+      })
+    );
+  });
+
+  it("invites nothing on an escalated job, whose owner is the system account", async () => {
+    vi.stubEnv("EXPEDION_SYSTEM_USER_ID", "shipper-1");
+
+    await move("IN_TRANSIT", "DELIVERED");
+
+    expect(reminders()).toHaveLength(0);
+  });
+
+  it("invites nothing before the goods arrived", async () => {
+    await move("ASSIGNED", "PICKED_UP");
+
+    expect(reminders()).toHaveLength(0);
+  });
+});

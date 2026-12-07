@@ -46,6 +46,11 @@ function jobFor(listing: Listing): MatchTarget | null {
     pickupFrom: listing.pickupFrom,
     pickupUntil: listing.pickupUntil,
     weightKg: listing.weightKg,
+    dimensions: {
+      lengthCm: listing.lengthCm,
+      widthCm: listing.widthCm,
+      heightCm: listing.heightCm,
+    },
   };
 }
 

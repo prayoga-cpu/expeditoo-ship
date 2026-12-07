@@ -225,6 +225,7 @@ const matchCandidateColumns = {
   destinationLng: carrierRoutes.destinationLng,
   radiusKm: carrierRoutes.radiusKm,
   capacityKg: carrierRoutes.capacityKg,
+  capacitySize: carrierRoutes.capacitySize,
 } as const;
 
 /**

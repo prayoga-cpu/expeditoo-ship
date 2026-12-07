@@ -16,6 +16,7 @@ import {
   ASSISTANT_READ_TIMEOUT_MS,
   ASSISTANT_TIMEOUT,
   assistantApi,
+  audioFileName,
 } from "../api/assistant.api";
 
 beforeEach(() => {
@@ -65,5 +66,21 @@ describe("assistantApi.understand", () => {
       code: "RATE_LIMITED",
     });
     expect(vi.getTimerCount()).toBe(0);
+  });
+});
+
+// R1: Firefox records Ogg, and its file went up named `request.webm`.
+describe("audioFileName", () => {
+  it("names each browser's recording by its own container", () => {
+    expect(audioFileName("audio/ogg; codecs=opus")).toBe("request.ogg");
+    expect(audioFileName("audio/webm;codecs=opus")).toBe("request.webm");
+    expect(audioFileName("audio/mp4")).toBe("request.mp4");
+    expect(audioFileName("audio/x-m4a")).toBe("request.mp4");
+    expect(audioFileName("audio/mpeg")).toBe("request.mp3");
+    expect(audioFileName("audio/wav")).toBe("request.wav");
+  });
+
+  it("falls back to WebM when the browser names no type", () => {
+    expect(audioFileName("")).toBe("request.webm");
   });
 });

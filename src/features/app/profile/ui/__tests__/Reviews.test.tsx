@@ -96,3 +96,12 @@ describe("ReviewCard", () => {
     expect(screen.getByText("profile.reviews.card.asRequester")).toBeInTheDocument();
   });
 });
+
+describe("Reviews on someone else's page (U9)", () => {
+  it("takes the page title it is given in place of its own", () => {
+    render(<Reviews userId="carrier-1" heading={<h1>Jean D.</h1>} />);
+
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Jean D.");
+    expect(screen.queryByText("profile.reviews.title")).toBeNull();
+  });
+});

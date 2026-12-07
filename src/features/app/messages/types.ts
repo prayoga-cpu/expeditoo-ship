@@ -81,6 +81,10 @@ export interface ThreadOfferView {
     priceCents?: number;
     /** Which slots the bid proposes; absent where a projection does not load them. */
     slots?: { id: string }[];
+    /** Expeditop's pick (§B1), and the requester's counter-price waiting on the carrier (§B6, T10). */
+    proposedAt?: string | null;
+    counterPriceCents?: number | null;
+    counterNote?: string | null;
   } | null;
   vehicle: {
     id: string;

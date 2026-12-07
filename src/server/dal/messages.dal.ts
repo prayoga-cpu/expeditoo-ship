@@ -12,7 +12,7 @@ import {
   type InsertConversation,
   type InsertMessage,
 } from "@/db/schema/messages";
-import { eq, and, sql, inArray, gt, lt, asc, max, count, isNull } from "drizzle-orm";
+import { eq, and, sql, inArray, gt, lt, asc, max, count, isNull, isNotNull, or } from "drizzle-orm";
 import { nanoid } from "nanoid";
 
 export const messagesDAL = {
@@ -298,7 +298,18 @@ export const messagesDAL = {
               // `priceCents` is the bid's price *now*: a counter the carrier
               // accepted or a revised bid moves it, and the card's own price
               // is frozen at the moment it was sent (2.101.0, B3).
-              columns: { id: true, listingId: true, status: true, priceCents: true },
+              // The counter-price fields let the carrier answer a client's
+              // price in the thread, where its notification is read (T10);
+              // both sides already see them on the job page.
+              columns: {
+                id: true,
+                listingId: true,
+                status: true,
+                priceCents: true,
+                proposedAt: true,
+                counterPriceCents: true,
+                counterNote: true,
+              },
               with: { slots: { columns: { id: true } } },
             },
             vehicle: {
@@ -440,6 +451,45 @@ export const messagesDAL = {
     `);
 
     return Number(result[0]?.count || 0);
+  },
+
+  /**
+   * Unread conversations per request, for the requester's « Mes demandes »
+   * (U10). The same rule as `getUnreadCount` — a conversation this user has
+   * not deleted, with a message after their last read — counted per
+   * `listing_id`. Requests with nothing unread are absent from the map.
+   */
+  async countUnreadByListing(userId: string, listingIds: string[]) {
+    if (listingIds.length === 0) return new Map<string, number>();
+    const rows = await db
+      .select({
+        listingId: conversations.listingId,
+        unread: sql<number>`count(distinct ${conversations.id})::int`,
+      })
+      .from(conversations)
+      .innerJoin(
+        conversationParticipants,
+        eq(conversationParticipants.conversationId, conversations.id)
+      )
+      .where(
+        and(
+          eq(conversationParticipants.userId, userId),
+          isNull(conversationParticipants.deletedAt),
+          isNotNull(conversations.lastMessageAt),
+          inArray(conversations.listingId, listingIds),
+          or(
+            isNull(conversationParticipants.lastReadAt),
+            gt(conversations.lastMessageAt, conversationParticipants.lastReadAt)
+          )
+        )
+      )
+      .groupBy(conversations.listingId);
+
+    const byListing = new Map<string, number>();
+    for (const row of rows) {
+      if (row.listingId) byListing.set(row.listingId, Number(row.unread));
+    }
+    return byListing;
   },
 
   /**

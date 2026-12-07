@@ -23,8 +23,15 @@ formulaire » writes that reading onto the form.
   output is values for the form. The requester still walks the four steps and
   presses « Publier »; every rule in `jobFormSchema` and `createListing` still
   decides what reaches the board.
-- It does not set a budget, a street, a pin, a contact, photos, an hour or
-  `origin`. None of those are in its answer's shape.
+- It does not set a street, a pin, a contact, photos, an hour or `origin`.
+  None of those are in its answer's shape.
+- **Since 2.114.0 it reads a budget the person states, and only that (N2).**
+  The client asked that it keep asking for what is missing, and the Budget
+  step cannot be passed without one, so « budget » is asked last. It never
+  proposes or estimates a price: the model is told so, and its figure is kept
+  only when the same figure is written in what the person said (§4.1). The
+  amount lands in the Budget step's box, which the person reads and confirms
+  before « Publier ».
 - `requestAssistantService` has no path to `listingsService` and must not grow
   one: it answers values, and the form is the only thing that posts.
 - **Until 2.91.0 it did not set dates either, by rule. That rule is reversed,
@@ -66,7 +73,8 @@ per user. Answers a `RequestDraft`:
 | `dimensions` | Only three measurements the person **stated**; else `null` |
 | `pickup` / `dropoff` | `{ city, postalCode, country }`, or `null` |
 | `pickupDate` / `deliveryDate` | A day the person **stated**, `YYYY-MM-DD`, already checked (§4.6); else `null` |
-| `missing` | Subset of `title, size, weight, pickup, dropoff, when`, in that order |
+| `budgetEuros` | Euros to the cent, only an amount the person **stated and wrote**, within the server's bounds (1 € – 100 000 €); else `null` |
+| `missing` | Subset of `title, size, weight, pickup, dropoff, when, budget`, in that order |
 | `outOfArea` | Ends named in a country outside `JOB_COUNTRIES` |
 
 Stateless. A follow-up answer is sent as the earlier text plus the new line,
@@ -110,6 +118,10 @@ to the transcription model and dropped.
   nothing.
 - A figure outside the form's range (weight > 44 t, a side > 20 m, ≤ 0) is
   dropped, not clamped.
+- **Budget (N2).** Kept only when the model's amount equals a figure written in
+  the text — « 80,50 € », « 1 500 euros » and « 1.500 » all read — and lies
+  within `MIN_BUDGET_CENTS`–`MAX_BUDGET_CENTS`. An amount the person never
+  wrote is dropped, however plausible.
 
 ### 4.2 Towns
 
@@ -156,6 +168,8 @@ to the transcription model and dropped.
 ### 4.4 Filling the form (`applyRequestDraft`)
 
 - Only non-null fields are written; anything else keeps what was typed.
+- A budget is written as the text the Budget box shows (« 80,5 »), never as a
+  number: the box is a `NumericInput` holding text (gotcha 15).
 - An end is replaced whole: town, postal code, country, no street, no pin,
   `locationEntry: "address"` so the Where step opens on the typed town.
 - Once the assistant has filled an end, the address book no longer auto-fills
@@ -170,7 +184,13 @@ to the transcription model and dropped.
 ### 4.5 Dictation
 
 - Recording stops on « Arrêter » or after 60 seconds. The text is appended to
-  the box, where it can be edited before it is read.
+  the box **and read at once (R1, 2.114.0)**: the client found « Dicter »,
+  « Arrêter », « Analyser » one press too many. A correction is said or typed
+  after the reading, like any follow-up; a reading that fails leaves the text
+  in the box to send again.
+- The recording is uploaded under a name that matches its container —
+  `request.ogg` from Firefox, `request.mp4` from Safari, `request.webm` from
+  Chrome (`audioFileName`); Firefox's Ogg used to go up as `request.webm`.
 - A refused microphone and a failed transcription each have their own message.
 
 ### 4.6 Days

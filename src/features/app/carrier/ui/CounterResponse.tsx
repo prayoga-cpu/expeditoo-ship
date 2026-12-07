@@ -14,12 +14,24 @@ import { MAX_OFFER_CENTS, MIN_OFFER_CENTS } from "@/server/dto/offers.dto";
 import { useRespondToCounter } from "@/features/app/offers/hooks/useNegotiation";
 import type { Offer } from "@/features/app/listing/types";
 
+/** What the answer needs of a bid: the job page, « Mes offres » and the thread card all have it (T10). */
+export type CounterResponseOffer = Pick<
+  Offer,
+  "id" | "priceCents" | "proposedAt" | "counterPriceCents" | "counterNote"
+>;
+
 /**
  * The carrier's side of the negotiation (client_feedback_2026_10_29_spec.md
  * §B6): the client's price, and three answers — take it, keep yours, or
  * answer with another. Also says when Expeditop recommended this offer (§B1).
  */
-export function CounterResponse({ offer, className }: { offer: Offer; className?: string }) {
+export function CounterResponse({
+  offer,
+  className,
+}: {
+  offer: CounterResponseOffer;
+  className?: string;
+}) {
   const t = useTranslations("negotiation");
   const respond = useRespondToCounter();
   const [revising, setRevising] = useState(false);

@@ -4,6 +4,7 @@ import { shipmentsDal } from "@/server/dal/shipments.dal";
 import { carriersDal } from "@/server/dal/carriers.dal";
 import { listingsDal } from "@/server/dal/listings.dal";
 import { getUserById } from "@/server/dal/users.dal";
+import { isSystemAccount } from "@/server/services/account-policy";
 import { notificationsService } from "@/server/services/notifications.service";
 import { emailService } from "@/server/services/email.service";
 import {
@@ -130,6 +131,9 @@ const DRIVER_LISTING_FIELDS = [
   "needsHelp",
   "needsProtection",
   "needsPackaging",
+  // Who awards and who is rated: « Noter le client » is offered on a direct
+  // job only (T20) — an escalated job's owner is the Expedion system account.
+  "origin",
   // Where the run starts and ends, as towns. Public listing columns, not a
   // commercial term — and the shipment itself carries only each street line,
   // optional since 2026-11-06, so without these a driver's card has no town
@@ -441,6 +445,7 @@ export const shipmentService = {
     if (next === "DELIVERED") {
       await listingsDal.update(ownership.listingId, { status: "completed" });
       await settleDelivery(shipmentId, ownership.carrierId);
+      await inviteCarrierReview(ownership);
     }
 
     await notifyShipmentUpdate(ownership.shipperId, shipmentId, next);
@@ -510,9 +515,26 @@ const SHIPMENT_UPDATE_TITLES: Record<ShipmentStatusType, string> = {
   ASSIGNED: "Transporteur attribué",
   PICKED_UP: "Colis récupéré",
   IN_TRANSIT: "En cours de livraison",
-  DELIVERED: "Livré",
+  // The review is offered on the page this opens (T20): say so where the
+  // requester reads that their goods arrived.
+  DELIVERED: "Livré : notez votre transporteur",
   CANCELLED: "Livraison annulée",
 };
+
+/**
+ * The carrier's half of the review (T20): the run is delivered, the client
+ * can be rated, on the page this opens. Not on an escalated job, whose owner
+ * is the Expedion system account — rating it is the open question T20 leaves
+ * to the owner (STATUS portal §2), so nothing invites it.
+ */
+async function inviteCarrierReview(ownership: {
+  id: string;
+  shipperId: string;
+  carrierId: string | null;
+}) {
+  if (!ownership.carrierId || isSystemAccount(ownership.shipperId)) return;
+  await notify(ownership.carrierId, "review_reminder", "Livré : notez votre client", ownership.id);
+}
 
 /**
  * The push/in-app half of a shipment status change, gated by

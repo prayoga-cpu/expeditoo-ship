@@ -131,6 +131,11 @@ async function matchesFor(
     pickupFrom: listing.pickupFrom,
     pickupUntil: listing.pickupUntil,
     weightKg: listing.weightKg,
+    dimensions: {
+      lengthCm: listing.lengthCm,
+      widthCm: listing.widthCm,
+      heightCm: listing.heightCm,
+    },
   };
 
   const candidates = await carrierRoutesDal.findMatchCandidates(

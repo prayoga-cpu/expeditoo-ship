@@ -27,6 +27,7 @@ import {
   type DateLike,
   type MatchableRoute,
 } from "./carrier-route-matching";
+import { fitsSizeCapacity, type CargoDimensions } from "./cargo-size";
 
 /** Rows the SQL prefilter may hand back before the real predicate runs. */
 export const MAX_MATCH_CANDIDATES = 500;
@@ -44,6 +45,8 @@ export interface MatchTarget {
   pickupFrom: DateLike;
   pickupUntil: DateLike;
   weightKg: number;
+  /** The load's sides, null when it never said (T15). Absent = unknown. */
+  dimensions?: CargoDimensions;
 }
 
 export interface RouteMatch {
@@ -70,6 +73,7 @@ export type MatchableTrajet = Pick<
   | "destinationLng"
   | "radiusKm"
   | "capacityKg"
+  | "capacitySize"
 >;
 
 const asDate = (value: DateLike) =>
@@ -79,7 +83,7 @@ const asDate = (value: DateLike) =>
  * Does this trajet cover this job, and when?
  *
  * Null on any failure — off the corridor, travelling the wrong way, too heavy,
- * or not running inside the job's pickup window.
+ * too big for the size declared, or not running inside the job's pickup window.
  */
 export function matchRoute(
   route: MatchableTrajet,
@@ -87,6 +91,11 @@ export function matchRoute(
   now = new Date()
 ): RouteMatch | null {
   if (route.capacityKg !== null && route.capacityKg < job.weightKg) return null;
+  // The trip's free space as a size (T15). The SQL prefilter does not read it:
+  // it may narrow, never decide, and this is decided here.
+  if (job.dimensions && !fitsSizeCapacity(job.dimensions, route.capacitySize)) {
+    return null;
+  }
 
   const path = corridorPath([
     { lat: route.originLat, lng: route.originLng },

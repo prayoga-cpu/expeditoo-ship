@@ -15,12 +15,13 @@ import fr from "../../../../../messages/fr.json";
  */
 const availability = vi.fn();
 const understand = vi.fn();
+const transcribe = vi.fn();
 vi.mock("../api/assistant.api", async (original) => ({
   ...(await original<typeof import("../api/assistant.api")>()),
   assistantApi: {
     availability: () => availability(),
     understand: (text: string) => understand(text),
-    transcribe: vi.fn(),
+    transcribe: (audio: Blob, locale: string) => transcribe(audio, locale),
   },
 }));
 
@@ -51,6 +52,7 @@ const draft = (over: Partial<RequestDraft> = {}): RequestDraft => ({
   dropoff: { city: "Bruxelles", postalCode: "1000", country: "BE" },
   pickupDate: "2026-11-24",
   deliveryDate: null,
+  budgetEuros: 450,
   missing: [],
   ...over,
 });
@@ -156,7 +158,8 @@ describe("RequestAssistant", () => {
         pickup: null,
         dropoff: null,
         pickupDate: null,
-        missing: ["title", "size", "weight", "pickup", "dropoff", "when"],
+        budgetEuros: null,
+        missing: ["title", "size", "weight", "pickup", "dropoff", "when", "budget"],
       })
     );
     renderBox();
@@ -388,6 +391,56 @@ describe("RequestAssistant", () => {
       vi.unstubAllGlobals();
       Reflect.deleteProperty(navigator, "mediaDevices");
     }
+  });
+
+  // R1: « Arrêter » analyses — no third press on « Analyser » after speaking.
+  it("reads a dictated sentence as soon as it is transcribed", async () => {
+    class FakeRecorder {
+      state = "inactive";
+      mimeType = "audio/ogg; codecs=opus";
+      stream = { getTracks: () => [{ stop: vi.fn() }] };
+      ondataavailable: ((event: { data: Blob }) => void) | null = null;
+      onstop: (() => void) | null = null;
+      start() {
+        this.state = "recording";
+      }
+      stop() {
+        this.state = "inactive";
+        this.ondataavailable?.({ data: new Blob(["voice"], { type: this.mimeType }) });
+        this.onstop?.();
+      }
+    }
+    vi.stubGlobal("MediaRecorder", FakeRecorder);
+    Object.defineProperty(navigator, "mediaDevices", {
+      configurable: true,
+      value: { getUserMedia: vi.fn().mockResolvedValue({}) },
+    });
+    transcribe.mockResolvedValue({ text: "un canapé de Lyon à Bordeaux" });
+    understand.mockResolvedValue(draft());
+    try {
+      renderBox();
+      fireEvent.click(await screen.findByRole("button", { name: t.record }));
+      fireEvent.click(await screen.findByRole("button", { name: t.stopRecording }));
+
+      await waitFor(() => expect(understand).toHaveBeenCalledWith("un canapé de Lyon à Bordeaux"));
+      expect(await screen.findByText(t.understood)).toBeInTheDocument();
+    } finally {
+      vi.unstubAllGlobals();
+      Reflect.deleteProperty(navigator, "mediaDevices");
+    }
+  });
+
+  it("asks for the budget last, and shows one the person stated (N2)", async () => {
+    understand.mockResolvedValueOnce(draft({ budgetEuros: null, missing: ["budget"] }));
+    renderBox();
+    await say("un canapé de Lyon à Bruxelles");
+
+    expect(await screen.findByText(t.ask.budget)).toBeInTheDocument();
+
+    understand.mockResolvedValueOnce(draft());
+    await say("450 euros", t.add);
+
+    expect(await screen.findByText(/450,00\s?€/)).toBeInTheDocument();
   });
 
   it("does not touch a recording when the box is opened, or folded with none running", async () => {

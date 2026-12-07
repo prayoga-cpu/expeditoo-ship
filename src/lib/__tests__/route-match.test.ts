@@ -228,6 +228,38 @@ describe("matchRoute — capacity", () => {
   });
 });
 
+// T15: the trip's free space as a `/create` size.
+describe("matchRoute — size capacity", () => {
+  const suitcase = { lengthCm: 70, widthCm: 50, heightCm: 30 }; // M
+  const sofa = { lengthCm: 200, widthCm: 90, heightCm: 80 }; // XL
+
+  it("refuses a load bigger than the size declared", () => {
+    expect(
+      matchRoute(trajet({ capacitySize: "m" }), job({ dimensions: sofa }), NOW)
+    ).toBeNull();
+  });
+
+  it("admits a load of the size declared, or smaller", () => {
+    expect(
+      matchRoute(trajet({ capacitySize: "m" }), job({ dimensions: suitcase }), NOW)
+    ).not.toBeNull();
+    expect(
+      matchRoute(trajet({ capacitySize: "xxl" }), job({ dimensions: sofa }), NOW)
+    ).not.toBeNull();
+  });
+
+  it("excludes nothing when either side says nothing", () => {
+    expect(
+      matchRoute(trajet({ capacitySize: null }), job({ dimensions: sofa }), NOW)
+    ).not.toBeNull();
+    const unknown = { lengthCm: null, widthCm: null, heightCm: null };
+    expect(
+      matchRoute(trajet({ capacitySize: "xs" }), job({ dimensions: unknown }), NOW)
+    ).not.toBeNull();
+    expect(matchRoute(trajet({ capacitySize: "xs" }), job(), NOW)).not.toBeNull();
+  });
+});
+
 describe("matchRoute — runs", () => {
   const everyDay = trajet({ daysOfWeek: [1, 2, 3, 4, 5, 6, 7] });
   const month = job({

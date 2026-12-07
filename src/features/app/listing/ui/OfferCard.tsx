@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { format } from "date-fns";
 import { enUS, fr } from "date-fns/locale";
 import { Truck, Clock, Star, BadgeCheck } from "lucide-react";
@@ -140,10 +141,24 @@ export function OfferCard({
               )}
             </div>
 
-            <div className="mt-1 flex items-center gap-1 text-sm text-muted-foreground">
+            {/* The rating opens the carrier's reviews (U9): a figure with no
+                way to read what is behind it was all an offer gave. A phone
+                has no hover, so « voir les avis » wears the link colour at
+                rest — `info-ink`, as `UnreadMessages` does, because
+                `primary` is 3.5:1 on a dark card; the padding makes a 32 px
+                target and the negative margins keep the row where it was
+                (MOBILE-UI.md). */}
+            <Link
+              href={`/carriers/${offer.carrier.id}`}
+              className="-mt-0.5 -mb-1.5 inline-flex items-center gap-1 py-1.5 text-sm text-muted-foreground"
+            >
               <Star className="h-3.5 w-3.5 fill-warning text-warning" />
               <span className="font-mono">{formatRating(offer.carrier.rating)}</span>
-            </div>
+              <span aria-hidden>·</span>
+              <span className="font-medium text-info-ink underline-offset-4 hover:underline">
+                {t("seeReviews")}
+              </span>
+            </Link>
 
             <dl className="mt-3 space-y-1.5 text-sm">
               <div className="flex items-center gap-2 text-muted-foreground">

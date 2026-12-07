@@ -12,6 +12,7 @@ import {
 } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
 import { carriers, vehicles } from "./carriers";
+import { SIZE_PRESET_IDS } from "@/lib/cargo-size";
 
 // ========================================
 // Enums
@@ -87,6 +88,9 @@ export const carrierRoutes = pgTable(
       onDelete: "set null",
     }),
     capacityKg: doublePrecision("capacity_kg"),
+    // The free space as a `/create` size preset (T15, 0050). Null excludes
+    // nothing, like a null weight (carrier_trip_capacity_size_spec.md).
+    capacitySize: text("capacity_size", { enum: SIZE_PRESET_IDS }),
 
     // Stored now, consumed by a later cron (carrier_trips_spec.md §9).
     notifyOnMatch: boolean("notify_on_match").default(true).notNull(),

@@ -14,6 +14,47 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.114.1] - 2026-12-07 · fix
+
+The link to a carrier's reviews is easier to spot on a phone.
+
+- **« see reviews » on an offer now looks like a link.** It was grey like the lines around it, and a phone shows nothing under your finger before you tap, so nothing said it opened the carrier's reviews. It is now blue, easy to read in dark mode too, and easier to tap.
+
+## [2.114.0] - 2026-12-07 · feat
+
+Trips by town and by size, carriers' reviews one tap away, a reminder to rate after a delivery, and a dictation assistant that asks for your budget.
+
+- **Drivers declare a trip from town to town.** The trip form no longer asks for a street: type a postcode and the town fills in, or type a town and the postcode fills in, and the map follows. The list of towns is no longer cut off by the map.
+- **Drivers say how much space is left, as a size.** « Space available » offers the same sizes as the request form, from XS to XXL; the weight stays, optional. A trip only alerts you, and only shows you to clients, for jobs that fit.
+- **Clients can read a carrier's reviews before choosing.** The rating on each offer opens the carrier's page, with their average, how many reviews they have and what clients wrote.
+- **Both sides are reminded to rate after a delivery.** When a run for a request posted on Expeditop is delivered, the client's notification invites them to rate the driver and the driver's invites them to rate the client; the driver's run page has its own « Rate the client » button.
+- **The dictation assistant goes one step faster and asks for your budget.** « Stop » now reads what you said straight away, dictation works in Firefox, and the assistant asks for your budget last. It only keeps an amount you said yourself, and you still check it before publishing.
+
+## [2.113.0] - 2026-12-07 · feat
+
+Answer a client's price without leaving the conversation, and see which of your requests have unread messages.
+
+- **Drivers can answer the client's price right in the conversation.** When a client proposes another price, the offer card in your messages now shows it, with their note, and lets you accept it, keep your price or send another one.
+- **The offer card shows where the price started.** When a price changed after the offer was sent, the card shows the new price and the first one under it.
+- **Clients see that their price is waiting for the driver**, on the same card in the conversation.
+- **Each request in « My requests » shows its unread messages.** A small badge counts the conversations with a message you have not read, and the detailed view has a link straight to them.
+
+## [2.112.0] - 2026-12-07 · ux
+
+Clearer words after a price negotiation, and a few smaller fixes for drivers.
+
+- **When you take the client's price, your bid says so.** On the job page your offer now reads « You accepted the client's price » instead of « You offered », which made it look like the price was your own.
+- **The client's note reaches you with their price.** When a client proposes another price with a message, the message is now in your notification, not only on the job page.
+- **On « My trips », the title of a bid waiting for an answer opens the job**, as it already did for runs in progress and finished.
+- **In Messages, an empty filter says so plainly** and its button takes you back to « All ».
+- **Your past withdrawals line up as rows** on a tablet or a computer, as they already did on a phone.
+
+## [2.111.4] - 2026-12-07 · infra
+
+Nothing you can see changes. The list that tracks testers' feedback was brought up to date after the last release.
+
+- **The feedback list now matches what is live:** it shows which points are already built, which can be built without waiting on anyone, and which wait on a decision, an answer or a check on a real phone.
+
 ## [2.111.3] - 2026-12-07 · fix
 
 The December review sheet, first batch: nobody can write into a conversation they are not part of, a counter-price now reaches people by e-mail, notifications open what they announce, and the request form is easier to follow.
