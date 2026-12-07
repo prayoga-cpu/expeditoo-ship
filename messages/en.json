@@ -181,7 +181,7 @@
       "orContinueWith": "Or continue with",
       "signInWithGoogle": "Sign in with Google",
       "noAccount": "Don't have an account?",
-      "signUp": "Sign up",
+      "signUp": "Sign up for free",
       "loading": "Signing in…",
       "errors": {
         "emailRequired": "Email is required",
@@ -1248,11 +1248,11 @@
       "fragile": "Fragile",
       "fragileHint": "Needs careful handling",
       "fragileNoteLabel": "Note for the carrier (optional)",
-      "accessHeight": "Maximum access height",
+      "accessHeight": "Maximum access height for the vehicle",
       "accessHeightHint": "Car park, archway, passage: the lowest clearance the carrier has to get through (optional).",
       "accessHeightPlaceholder": "e.g. 190",
       "fragileNotePlaceholder": "e.g. glass top, keep upright",
-      "help": "Help with loading",
+      "help": "Help with loading and/or unloading",
       "helpHint": "The carrier must help load and unload",
       "packaging": "Packaging",
       "packagingHint": "Tell us how the item is prepared, or what the carrier needs to do.",
@@ -1318,8 +1318,7 @@
           "example": "We'll match a vehicle that fits most items"
         }
       },
-      "size": "Size (optional)",
-      "sizeSkipHint": "Skip this step if you don't know.",
+      "size": "Size",
       "sizeHint": "Helps the carrier pick a vehicle.",
       "sizeModes": {
         "preset": "Standard size",
@@ -1667,7 +1666,7 @@
     "detail": {
       "tab": "Details",
       "fragile": "Fragile",
-      "needsHelp": "Help with loading",
+      "needsHelp": "Help with loading and/or unloading",
       "packaging": {
         "protected": "Already protected",
         "boxed": "Already packaged"
@@ -1678,7 +1677,7 @@
       "weight": "Weight",
       "quantity": "Quantity",
       "dimensions": "Dimensions",
-      "accessHeight": "Maximum access height",
+      "accessHeight": "Maximum access height for the vehicle",
       "route": "Route",
       "pickup": "Pickup",
       "dropoff": "Delivery",
@@ -1731,6 +1730,9 @@
         "alt": "Photo {index} of the request",
         "previous": "Previous",
         "next": "Next"
+      },
+      "map": {
+        "label": "Route from {from} to {to}"
       }
     },
     "carriers": {
@@ -1769,7 +1771,7 @@
       "load": "Load",
       "weight": "{weight} kg",
       "quantity": "{count, plural, one {# item} other {# items}}",
-      "needsHelp": "Help with loading",
+      "needsHelp": "Help with loading and/or unloading",
       "flexible": "Flexible dates"
     },
     "draft": {
@@ -1916,7 +1918,7 @@
       "cargo": "Cargo",
       "quantity": "Quantity",
       "fragile": "Fragile",
-      "needsHelp": "Loading help required",
+      "needsHelp": "Loading and/or unloading help required",
       "needsProtection": "Protection required",
       "needsPackaging": "Packaging required",
       "timeline": "History",
@@ -2655,7 +2657,7 @@
       "stepNumber": "Step {n}:",
       "step1": {
         "title": "Describe your shipment",
-        "desc": "What you are sending, where from, where to and your dates. Add photos if you like."
+        "desc": "What you are sending, where from, where to and your dates. Add photos to help the carrier."
       },
       "step2": {
         "title": "Receive offers",
@@ -2687,7 +2689,7 @@
       "parcels": {
         "tab": "Parcels and items",
         "title": "Parcels and items",
-        "desc": "A box, a suitcase, a bike, a painting: give its weight and size, and add a photo if you like. Carriers send you their price.",
+        "desc": "A box, a suitcase, a bike, a painting: give its weight and size, and add photos to help the carrier. Carriers send you their price.",
         "cta": "Post a request"
       },
       "furniture": {
@@ -4537,13 +4539,17 @@
     "stats": {
       "openJobs": "Jobs open for offers",
       "activeRuns": "Active runs",
-      "liveOffers": "Offers awaiting a decision"
+      "liveOffers": "Offers awaiting a decision",
+      "myRequests": "My requests",
+      "assignedRuns": "Assigned missions",
+      "endedRuns": "Cancelled or withdrawn runs"
     },
     "myRequests": {
       "title": "{count, plural, one {Your live request} other {Your # live requests}}",
       "all": "See all",
       "more": "{count, plural, one {And # more in “My requests”} other {And # more in “My requests”}}"
-    }
+    },
+    "approvedBadge": "Approved driver"
   },
   "listingReference": {
     "label": "Ref. {reference}",
@@ -4634,7 +4640,7 @@
       "youBid": "You bid",
       "urgent": "CLOSING SOON",
       "fragile": "Fragile",
-      "needsHelp": "Help loading",
+      "needsHelp": "Help loading and/or unloading",
       "needsProtection": "Needs protection",
       "needsPackaging": "Needs packaging",
       "sizeTitle": "Size {size}",
@@ -5289,7 +5295,8 @@
         "PRICE_OUT_OF_RANGE": "The price must be between €1 and €100,000.",
         "generic": "Something went wrong. Try again."
       }
-    }
+    },
+    "minPrice": "Minimum {price}"
   },
   "booking": {
     "pickup": "Pickup:",

@@ -32,6 +32,8 @@ import { ShipmentPhotoGallery } from "@/features/app/common/ui/ShipmentPhotoGall
 import { ShipmentIncidentsSection } from "@/features/app/incidents/ui";
 import { StopTransportDialog } from "@/features/app/common/ui/StopTransportDialog";
 import { ListingReference } from "@/features/app/listing/ui/ListingReference";
+import { initialsOf } from "@/features/app/messages/lib/initials";
+import { ShipmentActions } from "@/features/app/driver/ui/ShipmentActions";
 import type { CancellationCategory } from "@/lib/cancellation-policy";
 import { ShipmentStatusBadge } from "./ShipmentStatusBadge";
 import { Timeline } from "./Timeline";
@@ -100,6 +102,15 @@ export function DeliveryDetail({
 
       <RouteCard delivery={delivery} />
 
+      {/* Where a carrier lands from « Mes trajets » and the home page. The
+          controls used to exist only under /driver/shipments, which nothing in
+          the carrier's own navigation linked to, so a paid run sat at PENDING
+          with no way to start it. Live runs only: a finished one already shows
+          its photos and timeline below. */}
+      {isRunner(delivery) && (
+        <ShipmentActions shipment={delivery} />
+      )}
+
       <ClientAttestationCard delivery={delivery} />
 
       <ShipmentIncidentsSection
@@ -129,6 +140,12 @@ export function DeliveryDetail({
       {delivery.status === "DELIVERED" && <ReviewSection delivery={delivery} />}
     </div>
   );
+}
+
+/** The person doing the run, while it is still live. */
+function isRunner(delivery: DeliveryDetailView): boolean {
+  const live = delivery.status !== "DELIVERED" && delivery.status !== "CANCELLED";
+  return live && (delivery.role === "carrier" || delivery.role === "driver");
 }
 
 /**
@@ -348,7 +365,7 @@ function CounterpartCard({
         <Avatar className="h-11 w-11">
           <AvatarImage src={delivery.counterpart.image ?? undefined} />
           <AvatarFallback>
-            {delivery.counterpart.name.slice(0, 2).toUpperCase()}
+            {initialsOf(delivery.counterpart)}
           </AvatarFallback>
         </Avatar>
         <div className="min-w-0 flex-1">

@@ -31,7 +31,10 @@ import { listingsDal } from "@/server/dal/listings.dal";
 
 const carrierAccount = {
   id: "carrier-1",
-  name: "Transports Martin",
+  name: "Jean Martin",
+  firstName: "Jean",
+  lastName: "Martin-Dupont",
+  alias: "jmartin",
   image: null,
   rating: 4.8,
   email: "martin@example.com",
@@ -78,17 +81,22 @@ beforeEach(() => {
 });
 
 describe("the requester's list of bids", () => {
-  it("shows each carrier as a name, a face and a rating", async () => {
+  it("shows each carrier as a name, a first name, an alias, a face and a rating", async () => {
     const result = await offersService.getOffersForViewer("job-1", "requester-1");
     if (result.scope !== "full") throw new Error("expected the full scope");
 
     expect(result.offers[0].carrier).toEqual({
       id: "carrier-1",
-      name: "Transports Martin",
+      name: "Jean Martin",
+      firstName: "Jean",
+      alias: "jmartin",
       image: null,
       rating: 4.8,
     });
-    expect(JSON.stringify(result)).not.toMatch(/martin@example\.com|acct_martin/);
+    // The last name travels only inside the display name that was already
+    // there; the separate column is not part of the projection.
+    expect(result.offers[0].carrier).not.toHaveProperty("lastName");
+    expect(JSON.stringify(result)).not.toMatch(/martin@example\.com|acct_martin|Martin-Dupont/);
   });
 
   it("shows the vehicle without its plate", async () => {

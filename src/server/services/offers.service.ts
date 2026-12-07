@@ -9,6 +9,8 @@ import { carriersDal } from "@/server/dal/carriers.dal";
 import { userHasRole } from "@/server/dal/users.dal";
 import { notificationsService } from "@/server/services/notifications.service";
 import { driverAlertsService } from "@/server/services/driver-alerts.service";
+import { plainSpaces } from "@/lib/plain-spaces";
+import { requesterAlertsService, type OfferAlertKind } from "@/server/services/requester-alerts.service";
 import { listingPinsService } from "@/server/services/listing-pins.service";
 import { paymentsService } from "@/server/services/payments.service";
 import { stripeService } from "@/server/services/stripe.service";
@@ -213,6 +215,23 @@ async function notify(
       data: { listingId: n.listingId, offerId: n.offerId },
     })
     .catch((e) => console.error(`${type} notification failed`, e));
+}
+
+/**
+ * The requester's email for what happened to an offer, beside the in-app
+ * notice. Best-effort: a failed mail never fails the negotiation. Direct
+ * requests only — the alert itself refuses an escalated job and the system
+ * account that owns it.
+ */
+async function emailRequester(
+  kind: OfferAlertKind,
+  offer: Pick<Offer, "id"> & { createdAt?: Date },
+  listing: Pick<Listing, "id" | "title" | "shipperId" | "origin">,
+  detail: string
+) {
+  await requesterAlertsService
+    .onOfferEvent({ kind, offerId: offer.id, listing, detail: plainSpaces(detail), at: offer.createdAt })
+    .catch((e) => console.error(`${kind} requester email failed`, e));
 }
 
 /** An offer's own columns: the row, without anything the DAL loads beside it. */
@@ -501,6 +520,12 @@ export const offersService = {
         data: { listingId, offerId: offer.id },
       })
       .catch((e) => console.error("offer_received notification failed", e));
+    await emailRequester(
+      "received",
+      offer,
+      listing,
+      `propose ${euroLabel(data.priceCents)}`
+    );
 
     return offer;
   },
@@ -628,6 +653,7 @@ export const offersService = {
       listingId: listing.id,
       offerId,
     });
+    await emailRequester("proposed", offer, listing, `de ${euroLabel(offer.priceCents)}`);
     return withoutProposer(proposed);
   },
 
@@ -669,6 +695,14 @@ export const offersService = {
       listingId: listing.id,
       offerId,
     });
+    await driverAlertsService
+      .onCounterOffer({
+        carrierUserId: offer.carrierId,
+        jobTitle: listing.title,
+        listingId: listing.id,
+        priceCents: input.priceCents,
+      })
+      .catch((e) => console.error("offer_countered alert failed", e));
     return withoutProposer(updated);
   },
 
@@ -716,6 +750,7 @@ export const offersService = {
       listingId: listing.id,
       offerId,
     });
+    await emailRequester("counter_answered", offer, listing, said);
     return withoutProposer(updated);
   },
 

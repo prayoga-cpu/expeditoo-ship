@@ -14,6 +14,40 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.111.3] - 2026-12-07 · fix
+
+The December review sheet, first batch: nobody can write into a conversation they are not part of, a counter-price now reaches people by e-mail, notifications open what they announce, and the request form is easier to follow.
+
+- **Only the people in a conversation can write in it.** Until now anyone signed in who held a conversation's link could post a message into it.
+- **A counter-price reaches you by e-mail.** The driver is e-mailed when the client proposes another price, and the client when the driver answers. The client also receives an e-mail for each new offer on a request and for Expeditop's recommended offer.
+- **A notification opens what it is about.** A counter-price, an acceptance, a cancelled or withdrawn run now take you to the right page instead of the list of notifications.
+- **The home screen follows who you are.** A client sees « My requests » with the number of live requests, a driver sees « Assigned missions » (only the runs they carry), and a driver gets a red « Cancelled or withdrawn runs » count when a run was ended.
+- **When a paid Expedion job closes with no driver, the team is told.** Administrators and operators receive a notice pointing to the Expedion page, and a job awarded at the last moment can no longer be closed over.
+- **The price boxes say what the minimum is.** Under the counter-price fields, « Minimum €1.00 » appears, in red when the amount is below it.
+- **An offer shows the driver's first name and pseudonym** (« Jean D. · @pseudo »), and the round avatar shows both initials.
+- **The request form opens each step at the top.** After « Next » or « Back », the next step no longer starts halfway down the page.
+- **Dates start where people expect.** Pickup starts today and runs for 15 days, delivery follows a day later, and the « past slots » notice no longer appears on a form nobody has touched.
+- **Wording:** « Maximum access height for the vehicle », « Help with loading and/or unloading », « Add photos to help the carrier », « Sign up for free », and « All » / « Completed » in the conversations filter (French « Tous » / « Terminés »). The lorry picture that read as the carrier's truck is no longer offered.
+- **Lists:** « Mes trajets » shows the runs in pickup order and no longer lists your own requests under « Completed », « My requests » no longer offers an « In progress » filter that was always empty, and the administrator's user list shows each person's phone above their e-mail.
+
+## [2.111.2] - 2026-12-07 · fix
+
+A driver can finish a run again, the job board and « My offers » can be read as cards or as a list, the job page shows its route on a map, and trips can start or end abroad.
+
+- **A driver can start, photograph and deliver a run from the page « My trips » opens.** « My trips → In progress » and the « Open the run » button on the home page led to the tracking page the client sees, which had no buttons, so two paid runs could not be finished. The tracking page now carries the same controls as the driver's own page — confirm the pickup, confirm the delivery, up to six photos per step — for the run's own driver, and for nobody else. After a move, the run, « My trips » and the home page all update at once.
+- **The job board reads as cards or as a list.** Cards come first, as asked; the list is one line per job (title, both towns, day, price) and fits seven or eight jobs on a phone. The choice is remembered. The search card is now darker, with a firm border, so it stands apart from the jobs in light and dark.
+- **« My offers » has the same two views,** and on a phone each offer keeps only what you need: status, reference, price, title, both towns and the dates asked for. Your own slot comes back on a tablet or computer, and on an accepted offer. The status colours were changed to the shared ones, so a rejected or withdrawn offer is readable in dark mode. **« View the job »** now shows on any offer whose job can still be opened; « Find another job » only appears when the job is gone.
+- **The job page shows its route.** On a computer the mission is on the left and a map on the right, with the two towns and the line between them; on a phone the map is a short strip above the details. A job with no map position has no map.
+- **A trip can start or end in another country.** Each end of a trip has its own country; the map and the postal-code format follow it, and a trip abroad no longer refuses a code that is not five digits.
+- **The driver's home page puts the three counters first.** A « driver approved » badge sits at the top right, and « Run in progress » comes last.
+- **Two wordings are back, with a test so they stay:** the board is titled « Voir les demandes », and the size field of the request form is « Taille », with no « facultatif » and no « passez cette étape » line.
+
+## [2.111.1] - 2026-12-07 · infra
+
+Nothing you can see changes. Feedback about the app is now tracked in one place.
+
+- **Every point testers have raised is tracked in one list:** the December review sheet, the messages of November and the feedback button in the app, each with its state and what is left to do, so none is lost between channels.
+
 ## [2.111.0] - 2026-12-04 · ux
 
 On a phone, lists now run from one edge of the screen to the other, the request form is much shorter, cards stop doubling their margins, the bottom bar fits on one line, and the space kept for it matches the bar.

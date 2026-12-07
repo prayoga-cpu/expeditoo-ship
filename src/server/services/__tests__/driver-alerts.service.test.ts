@@ -117,6 +117,42 @@ describe("driverAlertsService.onOfferAccepted", () => {
   });
 });
 
+describe("driverAlertsService.onCounterOffer", () => {
+  const counter = { carrierUserId: "driver-1", jobTitle: "Armoire", listingId: "job-1", priceCents: 16_000 };
+
+  it("emails the driver the proposed price and a link to the job, and texts once Twilio exists", async () => {
+    const result = await driverAlertsService.onCounterOffer(counter);
+
+    expect(result).toEqual({ sms: false, email: true });
+    expect(m.sendDriverAlertEmail).toHaveBeenCalledWith(
+      "paul@example.com",
+      expect.objectContaining({
+        kind: "counter",
+        jobTitle: "Armoire",
+        amountLabel: "160,00 €",
+        url: expect.stringMatching(/\/listing\/job-1$/),
+      })
+    );
+    const [phone, text] = m.send.mock.calls[0];
+    expect(phone).toBe("06 12 34 56 78");
+    expect(text).toContain("160,00 €");
+    expect(text).toContain("« Armoire »");
+    expect(text).not.toMatch(/[\u00a0\u202f]/);
+  });
+
+  it("alerts nobody who is not a driver", async () => {
+    m.getByUserId.mockResolvedValue(undefined);
+    expect((await driverAlertsService.onCounterOffer(counter)).skippedReason).toBe("NOT_A_DRIVER");
+    expect(m.sendDriverAlertEmail).not.toHaveBeenCalled();
+    expect(m.send).not.toHaveBeenCalled();
+  });
+
+  it("keeps the email when the text fails", async () => {
+    m.send.mockRejectedValue(new Error("twilio down"));
+    expect(await driverAlertsService.onCounterOffer(counter)).toEqual({ sms: false, email: true });
+  });
+});
+
 describe("onNewJob", () => {
   const listing = {
     id: "job-1",

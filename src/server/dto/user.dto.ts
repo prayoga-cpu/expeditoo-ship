@@ -56,6 +56,9 @@ export const userListItemSchema = z.object({
   lastLoginAt: z.date().nullable(),
   // The nickname chosen at sign-up, shown beside the name in the admin tables.
   alias: z.string().nullable().optional(),
+  // The phone the person gave (profile), else a driver's application phone;
+  // null when there is none. Admin list only — see `usersDAL.getPhonesByUserIds`.
+  phone: z.string().nullable(),
   // Which product the account was created in, so the table can label an
   // Expedion client apart from an EXPEDITOP driver.
   origin: z.enum(["expeditoo", "expedion"]),

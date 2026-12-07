@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { describe, expect, it, vi } from "vitest";
@@ -119,5 +119,45 @@ describe("MyOffers — what each bid is on", () => {
     expect(card.textContent).toContain(M.status.expired);
     // Gone or not, the next step is the board.
     expect(within(card).getByRole("link", { name: M.findAnother }).getAttribute("href")).toBe("/expedion");
+  });
+});
+
+// Tickets #NR2PI5T- (a list and a card view) and T8 (« Voir la mission »
+// whenever the job can still be opened).
+describe("MyOffers — views and the way on", () => {
+  it("offers « Voir la mission » on a spent bid whose job can still be opened", async () => {
+    mine.mockResolvedValue([{ ...OFFER, status: "rejected" }]);
+    show();
+
+    const card = await screen.findByTestId("my-offer");
+    expect(within(card).getByRole("link", { name: M.viewJob }).getAttribute("href")).toBe("/listing/job_1");
+    expect(within(card).queryByRole("link", { name: M.findAnother })).toBeNull();
+  });
+
+  it("sends a spent bid whose job is cancelled to the board", async () => {
+    mine.mockResolvedValue([
+      { ...OFFER, status: "withdrawn", listing: { ...OFFER.listing!, status: "cancelled" } },
+    ]);
+    show();
+
+    const card = await screen.findByTestId("my-offer");
+    expect(within(card).getByRole("link", { name: M.findAnother }).getAttribute("href")).toBe("/expedion");
+  });
+
+  it("reads as cards first, then as one line each, and remembers it", async () => {
+    window.localStorage.clear();
+    mine.mockResolvedValue([OFFER]);
+    show();
+
+    expect(await screen.findByTestId("my-offer")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: fr.myJobs.views.list }));
+
+    const line = await screen.findByTestId("my-offer-line");
+    expect(screen.queryByTestId("my-offer")).toBeNull();
+    expect(line.getAttribute("href")).toBe("/listing/job_1");
+    expect(line.textContent).toContain("Lille → Bruxelles (Belgique)");
+    expect(line.textContent).toContain("180,00");
+    expect(window.localStorage.getItem("expeditoo.myOffers.view")).toBe("list");
+    window.localStorage.clear();
   });
 });

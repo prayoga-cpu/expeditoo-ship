@@ -6,6 +6,7 @@ import { offersApi } from "@/features/app/offers/api/offers.api";
 import { deliveriesApi } from "@/features/app/deliveries/api/deliveries.api";
 import { useCarrierApplication } from "@/features/app/carrier/hooks/useCarrier";
 import { useAuth } from "@/lib/auth-context";
+import { getNotifications } from "@/features/app/notifications/api";
 import { isRefusal } from "@/lib/fetcher";
 import { useMyRequests } from "@/features/app/listing/hooks/useMyRequests";
 import { useSavedCards } from "@/features/app/profile/hooks/useSavedCards";
@@ -30,6 +31,14 @@ export function countNewJobs(
 }
 
 const ACTIVE_SHIPMENT_STATUSES = "PENDING,ASSIGNED,PICKED_UP,IN_TRANSIT";
+
+/** Notices that say a run was ended by the other side or taken off the driver. */
+export const RUN_ENDED_NOTICE_TYPES = ["shipment_cancelled", "shipment_withdrawn"];
+
+/** How many unread notices of those two kinds a page of notices holds. */
+export function countUnreadRunEndings(items: { type: string; isRead: boolean }[]) {
+  return items.filter((n) => !n.isRead && RUN_ENDED_NOTICE_TYPES.includes(n.type)).length;
+}
 
 /** A requester still owes a card once one of these is open with none on file. */
 const NEEDS_CARD_STATUSES: ListingStatus[] = ["open", "awarded"];
@@ -86,6 +95,22 @@ export function useDriverDashboard() {
 
   const runs = activeRuns.data?.items ?? [];
 
+  // Runs the user carries, not every run they are party to: a carrier who also
+  // posts requests is a party to those too, and « missions attribuées » is the
+  // driver's own work.
+  const carriedRuns = runs.filter(
+    (run) => user?.id && (run.carrierId === user.id || run.driverId === user.id)
+  );
+
+  // A cancelled or withdrawn run leaves the active list, so the only trace a
+  // driver has on this screen is its unread notice.
+  const runEndings = useQuery({
+    queryKey: ["dashboard", "run-endings"],
+    queryFn: () => getNotifications(50, 0, "unread"),
+    enabled: isCarrier,
+    staleTime: 60_000,
+  });
+
   // The API sorts by `desc(createdAt)` — "most recently awarded", not "what am
   // I doing right now". Reorder so the card leads with the job underway.
   const sortedRuns = orderRunsByProgress(runs);
@@ -127,6 +152,8 @@ export function useDriverDashboard() {
     isOffersLoading: liveOffers.isLoading,
 
     activeRuns: sortedRuns,
+    carriedRunCount: carriedRuns.length,
+    runEndingCount: countUnreadRunEndings(runEndings.data?.notifications ?? []),
     // The one to lead with: whatever the driver is physically doing now.
     currentRun: sortedRuns[0] ?? null,
     isRunsLoading: activeRuns.isLoading,

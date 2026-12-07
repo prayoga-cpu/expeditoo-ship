@@ -9,7 +9,7 @@ vi.mock("@/db", () => ({
 
 import { db } from "@/db";
 import { userRoleEnum } from "@/db/schema";
-import { assignDefaultRole } from "../users.dal";
+import { assignDefaultRole, getPhonesByUserIds } from "../users.dal";
 
 describe("usersDAL", () => {
   beforeEach(() => {
@@ -39,6 +39,38 @@ describe("usersDAL", () => {
       // guard against any future default that the enum does not contain.
       expect(userRoleEnum.enumValues).toContain(inserted[0].role);
       expect(row).toMatchObject({ role: "shipper" });
+    });
+  });
+
+  describe("getPhonesByUserIds", () => {
+    const rowsFor = (rows: Record<string, unknown>[]) =>
+      vi.mocked(db.select).mockReturnValue({
+        from: () => ({
+          leftJoin: () => ({ leftJoin: () => ({ where: async () => rows }) }),
+        }),
+      } as never);
+
+    it("asks nothing for an empty page", async () => {
+      expect((await getPhonesByUserIds([])).size).toBe(0);
+      expect(db.select).not.toHaveBeenCalled();
+    });
+
+    it("prefers the profile phone, falls back to the driver's, and skips blanks", async () => {
+      rowsFor([
+        { userId: "both", profilePhone: " +33600000001 ", driverPhone: "+33600000002" },
+        { userId: "driver-only", profilePhone: null, driverPhone: "+33600000002" },
+        { userId: "blank-profile", profilePhone: "  ", driverPhone: "+33600000003" },
+        { userId: "none", profilePhone: null, driverPhone: null },
+        { userId: "blank-both", profilePhone: "", driverPhone: " " },
+      ]);
+
+      const phones = await getPhonesByUserIds(["both", "driver-only", "blank-profile", "none", "blank-both"]);
+
+      expect(Object.fromEntries(phones)).toEqual({
+        both: "+33600000001",
+        "driver-only": "+33600000002",
+        "blank-profile": "+33600000003",
+      });
     });
   });
 });

@@ -60,6 +60,8 @@ export const notificationEventSchema = z.object({
   message: z.string(),
   createdAt: z.string(),
   isRead: z.boolean().default(false),
+  /** The row's `link_url`: where a tap on this notification goes. */
+  linkUrl: z.string().nullish(),
   data: z.record(z.unknown()).optional(),
 });
 

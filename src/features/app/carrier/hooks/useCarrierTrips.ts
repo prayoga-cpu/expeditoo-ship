@@ -40,6 +40,15 @@ const ACTIVE_STATUSES = "PENDING,ASSIGNED,PICKED_UP,IN_TRANSIT";
 /** The ceiling both list routes accept (`carrierOffersQuerySchema`, `/api/shipments`). */
 const LIST_LIMIT = 50;
 
+/**
+ * `/api/shipments` answers every run the caller is party to, the ones they
+ * *requested* included. Without this a carrier who also posts requests would
+ * find their own deliveries listed among the journeys they are driving — in
+ * progress or finished.
+ */
+const carriedBy = (shipment: Shipment, userId: string) =>
+  shipment.carrierId === userId || shipment.driverId === userId;
+
 type Translate = (key: string) => string;
 
 function describe(error: unknown, t: Translate, fallbackKey: string): string {
@@ -134,6 +143,9 @@ export interface CompletedTrip {
  * authoritative without hiding a cancelled run.
  */
 export function useCompletedTrips(filters: EarningsFilters = {}) {
+  const { user, isLoading: sessionLoading } = useAuth();
+  const userId = user?.id ?? null;
+
   const shipments = useQuery({
     queryKey: tripKeys.completed,
     queryFn: () => deliveriesApi.list({ status: COMPLETED_STATUSES }),
@@ -151,17 +163,22 @@ export function useCompletedTrips(filters: EarningsFilters = {}) {
       (earnings.data?.items ?? []).map((item) => [item.shipmentId, item])
     );
 
-    return (shipments.data?.items ?? []).map((shipment) => ({
-      shipment,
-      earnings: byShipment.get(shipment.id) ?? null,
-    }));
-  }, [shipments.data, earnings.data]);
+    // Only the runs this user carried: a request they posted and had cancelled
+    // is the requester's history, not a trip they made.
+    if (!userId) return [];
+    return (shipments.data?.items ?? [])
+      .filter((shipment) => carriedBy(shipment, userId))
+      .map((shipment) => ({
+        shipment,
+        earnings: byShipment.get(shipment.id) ?? null,
+      }));
+  }, [shipments.data, earnings.data, userId]);
 
   return {
     trips,
     summary: earnings.data?.summary ?? null,
     commissionRetainsAll: earnings.data?.commissionRetainsAll ?? false,
-    isLoading: shipments.isLoading,
+    isLoading: shipments.isLoading || sessionLoading,
     error: shipments.error,
     // Only the run list decides failure: the ledger answering nothing is the
     // normal state of an account with no carrier record.
@@ -243,12 +260,19 @@ export type ActiveTrip = Omit<Shipment, "listing"> & {
 };
 
 /**
- * `/api/shipments` answers every run the caller is party to, the ones they
- * *requested* included. Without this a carrier who also posts requests would
- * find their own deliveries listed among the journeys they are driving.
+ * Soonest pickup first, runs with no date last. `Array.sort` is stable, so
+ * two runs on the same day keep the order the API gave them.
  */
-const carriedBy = (shipment: Shipment, userId: string) =>
-  shipment.carrierId === userId || shipment.driverId === userId;
+function byPickupAsc<T extends { scheduledPickup: string | null }>(trips: T[]): T[] {
+  const time = (trip: T) =>
+    trip.scheduledPickup ? Date.parse(trip.scheduledPickup) : Number.NaN;
+  return [...trips].sort((a, b) => {
+    const [ta, tb] = [time(a), time(b)];
+    if (Number.isNaN(ta)) return Number.isNaN(tb) ? 0 : 1;
+    if (Number.isNaN(tb)) return -1;
+    return ta - tb;
+  });
+}
 
 /** Runs awarded to the carrier and not finished yet. */
 export function useActiveTrips() {
@@ -264,7 +288,7 @@ export function useActiveTrips() {
   const trips = useMemo<ActiveTrip[]>(
     () =>
       userId
-        ? (shipments.data?.items ?? []).filter((s) => carriedBy(s, userId))
+        ? byPickupAsc((shipments.data?.items ?? []).filter((s) => carriedBy(s, userId)))
         : [],
     [shipments.data, userId]
   );

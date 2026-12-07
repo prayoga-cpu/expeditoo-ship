@@ -14,6 +14,7 @@ import { carrierKindLabel } from "@/lib/carrier-kind";
 import { PayoutEmail, type PayoutEmailProps } from "@/server/emails/PayoutEmail";
 import { RequesterMessageEmail, type RequesterMessageEmailProps } from "@/server/emails/RequesterMessageEmail";
 import { DriverAlertEmail, type DriverAlertEmailProps } from "@/server/emails/DriverAlertEmail";
+import { RequesterOfferEmail, type RequesterOfferEmailProps } from "@/server/emails/RequesterOfferEmail";
 import { render } from "@react-email/components";
 
 export const emailService = {
@@ -130,10 +131,25 @@ export const emailService = {
     const emailHtml = await render(DriverAlertEmail(params));
     return this.sendEmail({
       to,
-      subject:
-        params.kind === "message"
-          ? `Nouveau message au sujet de « ${params.jobTitle} »`
-          : `Offre acceptée : « ${params.jobTitle} »`,
+      subject: {
+        message: `Nouveau message au sujet de « ${params.jobTitle} »`,
+        accepted: `Offre acceptée : « ${params.jobTitle} »`,
+        counter: `Le client vous propose un prix : « ${params.jobTitle} »`,
+      }[params.kind],
+      html: emailHtml,
+    });
+  },
+
+  /** The requester hears what happened to an offer on their request. */
+  async sendRequesterOfferEmail(to: string, params: RequesterOfferEmailProps) {
+    const emailHtml = await render(RequesterOfferEmail(params));
+    return this.sendEmail({
+      to,
+      subject: {
+        received: `Nouvelle offre pour « ${params.jobTitle} »`,
+        proposed: `Expeditop vous recommande un transporteur pour « ${params.jobTitle} »`,
+        counter_answered: `Le transporteur a répondu à votre prix : « ${params.jobTitle} »`,
+      }[params.kind],
       html: emailHtml,
     });
   },

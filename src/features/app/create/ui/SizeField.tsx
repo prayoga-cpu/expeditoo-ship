@@ -43,7 +43,6 @@ export function SizeField({
   return (
     <fieldset className="space-y-2 sm:space-y-3">
       <legend className="text-sm font-medium">{t("size")}</legend>
-      <p className="text-xs text-muted-foreground">{t("sizeSkipHint")}</p>
 
       <ToggleGroup
         type="single"

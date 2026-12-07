@@ -147,6 +147,61 @@ describe('messagesService', () => {
         });
     });
 
+    describe('sendMessage into a conversation id', () => {
+        const thread = (type: string, ids: string[]) => ({
+            id: 'conv-x',
+            type,
+            participants: ids.map((id) => ({ user: { id } })),
+        }) as any;
+
+        it('answers 404 for an unknown id and writes nothing', async () => {
+            vi.mocked(messagesDAL.getConversationById).mockResolvedValue(null as never);
+            await expect(
+                messagesService.sendMessage('user-1', { conversationId: 'nope', content: 'Hi' })
+            ).rejects.toMatchObject({ code: 'CONVERSATION_NOT_FOUND', status: 404 });
+            expect(messagesDAL.createMessage).not.toHaveBeenCalled();
+        });
+
+        it('refuses a signed-in user who is not in the thread (403)', async () => {
+            vi.mocked(messagesDAL.getConversationById).mockResolvedValue(thread('DIRECT', ['a', 'b']));
+            await expect(
+                messagesService.sendMessage('intruder', { conversationId: 'conv-x', content: 'Hi' })
+            ).rejects.toMatchObject({ code: 'FORBIDDEN', status: 403 });
+            expect(messagesDAL.createMessage).not.toHaveBeenCalled();
+            expect(messagesDAL.addParticipant).not.toHaveBeenCalled();
+        });
+
+        it('refuses a non-staff user on a SUPPORT thread they are not in', async () => {
+            vi.mocked(messagesDAL.getConversationById).mockResolvedValue(thread('SUPPORT', ['a']));
+            vi.mocked(userService.hasRole).mockResolvedValue(false);
+            await expect(
+                messagesService.sendMessage('intruder', { conversationId: 'conv-x', content: 'Hi' })
+            ).rejects.toMatchObject({ status: 403 });
+            expect(messagesDAL.createMessage).not.toHaveBeenCalled();
+        });
+
+        it('refuses staff on a non-SUPPORT thread they are not in', async () => {
+            vi.mocked(messagesDAL.getConversationById).mockResolvedValue(thread('DIRECT', ['a', 'b']));
+            vi.mocked(userService.hasRole).mockResolvedValue(true);
+            await expect(
+                messagesService.sendMessage('admin-user', { conversationId: 'conv-x', content: 'Hi' })
+            ).rejects.toMatchObject({ status: 403 });
+            expect(messagesDAL.createMessage).not.toHaveBeenCalled();
+        });
+
+        it('lets a participant post and names the other one as recipient', async () => {
+            vi.mocked(messagesDAL.getConversationById).mockResolvedValue(thread('DIRECT', ['a', 'b']));
+            vi.mocked(messagesDAL.createMessage).mockResolvedValue({ id: 'msg-1', createdAt: new Date() } as any);
+            const result = await messagesService.sendMessage('a', { conversationId: 'conv-x', content: 'Hi' });
+            expect(result.conversationId).toBe('conv-x');
+            expect(messagesDAL.createMessage).toHaveBeenCalled();
+            expect(messagesDAL.addParticipant).not.toHaveBeenCalled();
+            expect(requesterAlertsService.onDriverMessage).toHaveBeenCalledWith(
+                expect.objectContaining({ senderId: 'a', recipientId: 'b' })
+            );
+        });
+    });
+
     describe('getOrCreateSupportConversation', () => {
         it('returns the existing thread without creating a new one', async () => {
             vi.mocked(messagesDAL.findSupportConversation).mockResolvedValue({ id: 'support-1' } as any);

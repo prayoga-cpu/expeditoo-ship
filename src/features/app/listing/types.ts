@@ -198,6 +198,9 @@ export interface JobDelivery {
 export interface OfferCarrier {
   id: string;
   name: string;
+  /** Null on an account made before sign-up asked for the parts (2.63.0). */
+  firstName?: string | null;
+  alias?: string | null;
   image: string | null;
   rating: number;
 }

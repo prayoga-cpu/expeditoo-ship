@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { NumericInput } from "@/components/ui/numeric-input";
 import { Textarea } from "@/components/ui/textarea";
 import { formatCurrency } from "@/lib/currency";
+import { cn } from "@/lib/utils";
 import { NUMERIC_RULES, parseCents } from "@/lib/numeric-input";
 import {
   MAX_COUNTER_ROUNDS,
@@ -53,6 +54,9 @@ export function OfferNegotiation({
     cents >= MIN_OFFER_CENTS &&
     cents <= MAX_OFFER_CENTS &&
     cents !== offer.priceCents;
+  // A price typed under the floor was only a greyed-out button: say why.
+  const belowMin = cents !== null && cents < MIN_OFFER_CENTS;
+  const minId = `counter-min-${offer.id}`;
 
   return (
     <div className="mt-3 space-y-2 border-t pt-3">
@@ -72,7 +76,15 @@ export function OfferNegotiation({
               rules={NUMERIC_RULES.MONEY}
               value={price}
               onChange={(e) => setPrice(e.target.value)}
+              aria-invalid={belowMin || undefined}
+              aria-describedby={minId}
             />
+            <p
+              id={minId}
+              className={cn("text-xs", belowMin ? "text-destructive" : "text-muted-foreground")}
+            >
+              {t("minPrice", { price: formatCurrency(MIN_OFFER_CENTS) })}
+            </p>
           </div>
           <div className="space-y-1">
             <Label htmlFor={`counter-note-${offer.id}`}>{t("counterNote")}</Label>

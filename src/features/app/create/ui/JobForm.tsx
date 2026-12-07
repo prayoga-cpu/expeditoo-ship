@@ -72,6 +72,7 @@ export function JobForm(props: JobFormApi) {
   const t = useTranslations("create");
   const {
     form,
+    formTopRef,
     photos,
     isResuming,
     snappedTimes,
@@ -99,7 +100,10 @@ export function JobForm(props: JobFormApi) {
   const isMoving = form.watch("jobKind") === "moving";
 
   return (
-    <div className="mx-auto w-full max-w-2xl space-y-3 p-0 sm:space-y-6 sm:p-6 xl:max-w-3xl 2xl:max-w-4xl">
+    <div
+      ref={formTopRef}
+      className="mx-auto w-full max-w-2xl space-y-3 p-0 sm:space-y-6 sm:p-6 xl:max-w-3xl 2xl:max-w-4xl"
+    >
       <header className="space-y-1">
         <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">
           {t(isResuming ? "resume.title" : isMoving ? "moving.pageTitle" : "title")}

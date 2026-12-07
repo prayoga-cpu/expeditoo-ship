@@ -83,15 +83,24 @@ function JobThumbnail({
   url,
   title,
   illustration,
+  compact = false,
 }: {
   url?: string;
   title: string;
   illustration?: IllustrationKind | null;
+  /** Fill the parent's box instead of drawing its own (the list row). */
+  compact?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
 
   return (
-    <div className="h-14 w-14 shrink-0 overflow-hidden rounded-md border border-border bg-muted sm:h-20 sm:w-20">
+    <div
+      className={
+        compact
+          ? "h-full w-full"
+          : "h-14 w-14 shrink-0 overflow-hidden rounded-md border border-border bg-muted sm:h-20 sm:w-20"
+      }
+    >
       {url && !failed ? (
         <img
           src={url}
@@ -315,6 +324,55 @@ export function JobCard({
         </div>
       )}
     </Card>
+  );
+}
+
+/**
+ * The same job as one compact line, for the board's « Liste » view (ticket
+ * #FRXVXN6L, « jobs as list or cards »): what a driver decides on, no more —
+ * title, the two towns, the day, the price. Everything else is one tap away on
+ * the job page, so a phone shows seven or eight jobs where a card shows two.
+ */
+export function JobRow({ job, isHighlighted = false }: Pick<JobCardProps, "job" | "isHighlighted">) {
+  const t = useTranslations("jobBoard.card");
+  const locale = useLocale();
+  const dateLocale = locale === "fr" ? fr : enUS;
+  const pickupWindow = describeWindow(job.pickupFrom, job.pickupUntil, dateLocale, t);
+
+  return (
+    <Link
+      href={`/listing/${job.id}`}
+      data-accent={isHighlighted || undefined}
+      className={cn(
+        "flex items-center gap-2.5 rounded-lg border bg-card px-3 py-2 transition-colors",
+        "hover:border-primary/40 focus-visible:border-primary",
+        isHighlighted && "border-primary"
+      )}
+    >
+      <div className="h-10 w-10 shrink-0 overflow-hidden rounded-md border bg-muted">
+        <JobThumbnail
+          url={leadPhotoUrl(job.photos)}
+          title={job.title}
+          illustration={job.illustration}
+          compact
+        />
+      </div>
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-sm font-semibold">{job.title}</p>
+        <p className="text-muted-foreground truncate text-xs">
+          {job.pickupCity} → {job.dropoffCity}
+        </p>
+        <p className="text-muted-foreground truncate text-xs">
+          {pickupWindow}
+          {job.hasBid && (
+            <span className="text-foreground font-medium"> · {t("youBid")}</span>
+          )}
+        </p>
+      </div>
+      <p className="shrink-0 font-mono text-sm font-semibold tabular-nums">
+        {euros(job.budgetCents)}
+      </p>
+    </Link>
   );
 }
 

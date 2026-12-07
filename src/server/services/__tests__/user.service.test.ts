@@ -15,6 +15,7 @@ vi.mock('@/server/dal/users.dal', () => ({
   userHasRole: vi.fn(),
   getUserRoles: vi.fn(),
   getUsers: vi.fn(),
+  getPhonesByUserIds: vi.fn(),
 }));
 
 vi.mock('@/server/services/carrier.service', () => {
@@ -147,6 +148,7 @@ describe('userService', () => {
             vi.mocked(carriersDal.statusesByUserIds).mockResolvedValue(
                 new Map([['applicant', 'submitted']]) as any
             );
+            vi.mocked(usersDAL.getPhonesByUserIds).mockResolvedValue(new Map());
 
             const result = await userService.getUsers({}, 'admin-id');
 
@@ -157,10 +159,41 @@ describe('userService', () => {
             ]);
         });
 
+        it('adds each account\'s phone, null when it has none (client feedback of December, P2)', async () => {
+            vi.mocked(usersDAL.getUserById).mockResolvedValue({ roles: [{ role: 'admin' }] } as any);
+            const row = (id: string) => ({
+                id, email: `${id}@example.com`, name: id, image: null,
+                emailVerified: true, isVerified: false, banned: false,
+                roles: [], createdAt: new Date(), lastLoginAt: null, alias: null, origin: 'expeditoo',
+            });
+            vi.mocked(usersDAL.getUsers).mockResolvedValue({
+                users: [row('with'), row('without')],
+                total: 2, page: 1, pageSize: 50, totalPages: 1,
+            } as any);
+            vi.mocked(carriersDal.statusesByUserIds).mockResolvedValue(new Map() as any);
+            vi.mocked(usersDAL.getPhonesByUserIds).mockResolvedValue(new Map([['with', '+33612345678']]));
+
+            const result = await userService.getUsers({}, 'admin-id');
+
+            expect(usersDAL.getPhonesByUserIds).toHaveBeenCalledWith(['with', 'without']);
+            expect(result.users.map((u) => [u.id, u.phone])).toEqual([
+                ['with', '+33612345678'],
+                ['without', null],
+            ]);
+        });
+
+        it('reads no phone for someone who is not an admin', async () => {
+            vi.mocked(usersDAL.getUserById).mockResolvedValue({ roles: [{ role: 'support' }] } as any);
+
+            await expect(userService.getUsers({}, 'staff-id')).rejects.toThrow('Unauthorized: Admin role required');
+            expect(usersDAL.getPhonesByUserIds).not.toHaveBeenCalled();
+        });
+
         it('filters on several roles at once, for the Drivers list', async () => {
             vi.mocked(usersDAL.getUserById).mockResolvedValue({ roles: [{ role: 'admin' }] } as any);
             vi.mocked(usersDAL.getUsers).mockResolvedValue({ users: [], total: 0, page: 1, pageSize: 50, totalPages: 0 } as any);
             vi.mocked(carriersDal.statusesByUserIds).mockResolvedValue(new Map() as any);
+            vi.mocked(usersDAL.getPhonesByUserIds).mockResolvedValue(new Map());
 
             await userService.getUsers({ role: 'carrier,driver' }, 'admin-id');
 

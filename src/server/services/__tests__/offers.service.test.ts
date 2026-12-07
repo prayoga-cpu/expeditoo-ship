@@ -23,6 +23,9 @@ vi.mock("@/server/dal/users.dal", () => ({ userHasRole: vi.fn() }));
 vi.mock("@/server/services/notifications.service", () => ({
   notificationsService: { createNotification: vi.fn().mockResolvedValue({}) },
 }));
+vi.mock("@/server/services/requester-alerts.service", () => ({
+  requesterAlertsService: { onOfferEvent: vi.fn().mockResolvedValue({ email: true }) },
+}));
 vi.mock("@/server/services/payments.service", () => ({
   paymentsService: {
     chargeForShipment: vi.fn(),
@@ -41,6 +44,7 @@ import { threadOffersDal } from "@/server/dal/thread-offers.dal";
 import { carriersDal } from "@/server/dal/carriers.dal";
 import { userHasRole } from "@/server/dal/users.dal";
 import { paymentsService } from "@/server/services/payments.service";
+import { requesterAlertsService } from "@/server/services/requester-alerts.service";
 import {
   TIME_SLOTS,
   slotInterval,
@@ -178,6 +182,24 @@ describe("offersService.submitOffer", () => {
       1,
       expect.anything()
     );
+  });
+
+  it("emails the requester about the new offer, and survives the mail failing", async () => {
+    await offersService.submitOffer("carrier-1", "job-1", offerInput());
+    expect(requesterAlertsService.onOfferEvent).toHaveBeenCalledWith(
+      expect.objectContaining({
+        kind: "received",
+        listing: expect.objectContaining({ id: "job-1", shipperId: "shipper-1" }),
+        detail: expect.stringContaining("propose 180,00"),
+      })
+    );
+
+    vi.mocked(requesterAlertsService.onOfferEvent).mockRejectedValueOnce(new Error("resend down"));
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    await expect(
+      offersService.submitOffer("carrier-1", "job-1", offerInput())
+    ).resolves.toMatchObject({ status: "pending" });
+    spy.mockRestore();
   });
 
   it("rejects a carrier whose application is not approved", async () => {

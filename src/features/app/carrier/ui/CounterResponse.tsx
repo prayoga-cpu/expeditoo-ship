@@ -32,6 +32,9 @@ export function CounterResponse({ offer, className }: { offer: Offer; className?
   const cents = parseCents(price);
   const priceValid =
     cents !== null && cents >= MIN_OFFER_CENTS && cents <= MAX_OFFER_CENTS;
+  // A price typed under the floor was only a greyed-out button: say why.
+  const belowMin = cents !== null && cents < MIN_OFFER_CENTS;
+  const minId = `revise-min-${offer.id}`;
 
   return (
     <div className={cn("space-y-2 rounded-md border border-primary/30 bg-primary/5 p-3", className)}>
@@ -61,7 +64,15 @@ export function CounterResponse({ offer, className }: { offer: Offer; className?
                 rules={NUMERIC_RULES.MONEY}
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
+                aria-invalid={belowMin || undefined}
+                aria-describedby={minId}
               />
+              <p
+                id={minId}
+                className={cn("text-xs", belowMin ? "text-destructive" : "text-muted-foreground")}
+              >
+                {t("minPrice", { price: formatCurrency(MIN_OFFER_CENTS) })}
+              </p>
             </div>
           )}
           <div className="flex flex-wrap justify-end gap-2">

@@ -181,7 +181,7 @@
       "orContinueWith": "Ou continuer avec",
       "signInWithGoogle": "Se connecter avec Google",
       "noAccount": "Pas encore de compte ?",
-      "signUp": "S'inscrire",
+      "signUp": "S'inscrire gratuitement",
       "loading": "Connexion en cours…",
       "errors": {
         "emailRequired": "L'e-mail est requis",
@@ -707,11 +707,11 @@
   "messages": {
     "title": "Messages",
     "tabs": {
-      "all": "Toutes",
+      "all": "Tous",
       "label": "Filtrer les conversations par état de l'annonce",
       "waiting": "En attente de transporteur",
       "active": "En cours",
-      "done": "Terminées",
+      "done": "Terminés",
       "none": "Sans annonce",
       "emptyTitle": "Aucune conversation dans « {filter} »",
       "emptyDescription": "Vos autres conversations sont toujours là, sous un autre filtre.",
@@ -1248,11 +1248,11 @@
       "fragile": "Fragile",
       "fragileHint": "Nécessite une manipulation soignée",
       "fragileNoteLabel": "Note pour le transporteur (facultatif)",
-      "accessHeight": "Hauteur maximale d'accès",
+      "accessHeight": "Hauteur maximale d'accès au véhicule",
       "accessHeightHint": "Parking, porche, passage : la plus petite hauteur sous laquelle le transporteur devra passer (facultatif).",
       "accessHeightPlaceholder": "ex. 190",
       "fragileNotePlaceholder": "ex. plateau en verre, à garder à l'endroit",
-      "help": "Aide au chargement",
+      "help": "Aide au chargement et/ou déchargement",
       "helpHint": "Le transporteur doit aider à charger et décharger",
       "packaging": "Emballage",
       "packagingHint": "Dites-nous comment l'objet est préparé, ou ce que le transporteur doit faire.",
@@ -1318,8 +1318,7 @@
           "example": "Nous choisirons un véhicule adapté à la plupart des objets"
         }
       },
-      "size": "Taille (facultatif)",
-      "sizeSkipHint": "Passez cette étape si vous ne savez pas.",
+      "size": "Taille",
       "sizeHint": "Aide le transporteur à choisir son véhicule.",
       "sizeModes": {
         "preset": "Taille standard",
@@ -1667,7 +1666,7 @@
     "detail": {
       "tab": "Détails",
       "fragile": "Fragile",
-      "needsHelp": "Aide au chargement",
+      "needsHelp": "Aide au chargement et/ou déchargement",
       "packaging": {
         "protected": "Déjà protégé",
         "boxed": "Déjà emballé"
@@ -1678,7 +1677,7 @@
       "weight": "Poids",
       "quantity": "Quantité",
       "dimensions": "Dimensions",
-      "accessHeight": "Hauteur maximale d'accès",
+      "accessHeight": "Hauteur maximale d'accès au véhicule",
       "route": "Trajet",
       "pickup": "Retrait",
       "dropoff": "Livraison",
@@ -1731,6 +1730,9 @@
         "alt": "Photo {index} de la demande",
         "previous": "Précédente",
         "next": "Suivante"
+      },
+      "map": {
+        "label": "Itinéraire de {from} à {to}"
       }
     },
     "carriers": {
@@ -1769,7 +1771,7 @@
       "load": "Marchandise",
       "weight": "{weight} kg",
       "quantity": "{count, plural, one {# objet} other {# objets}}",
-      "needsHelp": "Aide au chargement",
+      "needsHelp": "Aide au chargement et/ou déchargement",
       "flexible": "Dates flexibles"
     },
     "draft": {
@@ -1916,7 +1918,7 @@
       "cargo": "Chargement",
       "quantity": "Quantité",
       "fragile": "Fragile",
-      "needsHelp": "Aide au chargement requise",
+      "needsHelp": "Aide au chargement et/ou déchargement requise",
       "needsProtection": "Protection requise",
       "needsPackaging": "Emballage requis",
       "timeline": "Historique",
@@ -2709,7 +2711,7 @@
       "stepNumber": "Étape {n} :",
       "step1": {
         "title": "Décrivez votre envoi",
-        "desc": "Ce que vous transportez, le départ, l'arrivée et vos dates. Ajoutez des photos si vous le souhaitez."
+        "desc": "Ce que vous transportez, le départ, l'arrivée et vos dates. Ajoutez des photos pour aider le transporteur."
       },
       "step2": {
         "title": "Recevez des offres",
@@ -2741,7 +2743,7 @@
       "parcels": {
         "tab": "Colis et objets",
         "title": "Colis et objets",
-        "desc": "Un carton, une valise, un vélo, un tableau : indiquez son poids et sa taille, ajoutez une photo si vous le souhaitez. Les transporteurs vous proposent leur prix.",
+        "desc": "Un carton, une valise, un vélo, un tableau : indiquez son poids et sa taille, ajoutez des photos pour aider le transporteur. Les transporteurs vous proposent leur prix.",
         "cta": "Publier une demande"
       },
       "furniture": {
@@ -4537,13 +4539,17 @@
     "stats": {
       "openJobs": "Missions ouvertes aux offres",
       "activeRuns": "Courses en cours",
-      "liveOffers": "Offres en attente de décision"
+      "liveOffers": "Offres en attente de décision",
+      "myRequests": "Mes demandes",
+      "assignedRuns": "Missions attribuées",
+      "endedRuns": "Courses annulées ou retirées"
     },
     "myRequests": {
       "title": "{count, plural, one {Votre demande en cours} other {Vos # demandes en cours}}",
       "all": "Tout voir",
       "more": "{count, plural, one {Et # autre dans « Mes demandes »} other {Et # autres dans « Mes demandes »}}"
-    }
+    },
+    "approvedBadge": "Chauffeur approuvé"
   },
   "listingReference": {
     "label": "Réf. {reference}",
@@ -4552,7 +4558,7 @@
     "copyFailed": "Impossible de copier la référence"
   },
   "jobBoard": {
-    "title": "Missions ouvertes",
+    "title": "Voir les demandes",
     "loading": "Chargement…",
     "count": "{count, plural, =0 {Aucune mission ouverte aux offres} one {# mission ouverte aux offres} other {# missions ouvertes aux offres}}",
     "countOne": "{count} mission ouverte aux offres",
@@ -4634,7 +4640,7 @@
       "youBid": "Offre envoyée",
       "urgent": "CLÔTURE PROCHE",
       "fragile": "Fragile",
-      "needsHelp": "Aide au chargement",
+      "needsHelp": "Aide au chargement et/ou déchargement",
       "needsProtection": "À protéger",
       "needsPackaging": "À emballer",
       "sizeTitle": "Taille {size}",
@@ -5289,7 +5295,8 @@
         "PRICE_OUT_OF_RANGE": "Le prix doit être compris entre 1 € et 100 000 €.",
         "generic": "Une erreur est survenue. Réessayez."
       }
-    }
+    },
+    "minPrice": "Minimum {price}"
   },
   "booking": {
     "pickup": "Retrait :",

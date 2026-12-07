@@ -16,8 +16,9 @@ import {
   toListingView,
   viewFor,
 } from "@/server/services/listing-view";
-import { getUserById } from "@/server/dal/users.dal";
+import { getUserById, getUsersByRole } from "@/server/dal/users.dal";
 import { formatCurrency } from "@/lib/currency";
+import { formatListingReference } from "@/lib/listing-reference";
 import {
   biddingDeadline,
   biddingRunsUntil,
@@ -31,6 +32,39 @@ import {
 } from "@/server/dto/listings.dto";
 import type { InsertListing, Listing } from "@/db/schema/listings";
 import type { Viewer } from "@/server/services/shipment.service";
+
+/**
+ * An escalated job belongs to a system account nobody reads, and its client
+ * has already paid: when it closes with no driver, staff must hear of it or
+ * nobody assigns one. Best effort — a failure never stops the sweep.
+ */
+async function alertOperatorsOfExpiry(listing: Listing) {
+  try {
+    const staff = [
+      ...(await getUsersByRole("admin")),
+      ...(await getUsersByRole("operator")),
+    ];
+    const ids = [...new Set(staff.filter(Boolean).map((u) => u.id))];
+    const ref =
+      typeof listing.reference === "number"
+        ? ` (n° ${formatListingReference(listing.reference)})`
+        : "";
+    await Promise.allSettled(
+      ids.map((userId) =>
+        notificationsService.createNotification({
+          userId,
+          type: "listing_expired",
+          title: "Mission Expedion expirée sans transporteur",
+          message: `« ${listing.title} »${ref} s'est clôturée sans transporteur. Le client a déjà payé : assignez un chauffeur.`,
+          linkUrl: "/admin/expedion",
+          data: { listingId: listing.id },
+        })
+      )
+    );
+  } catch (e) {
+    console.error("expired Expedion job: operator alert failed", e);
+  }
+}
 
 // ========================================
 // Errors
@@ -707,10 +741,16 @@ export const listingsService = {
   /** Expiry cron: a job whose window closed with no carrier selected. */
   async expireDueListings(now = new Date()) {
     const due = await listingsDal.findExpired(now);
+    let expired = 0;
 
-    for (const listing of due) {
+    for (const candidate of due) {
+      // One conditional write decides: a job awarded since the read is left
+      // alone, and so are its offers.
+      const listing = await listingsDal.markExpired(candidate.id);
+      if (!listing) continue;
+      expired += 1;
+
       await offersService.expirePendingOffers(listing.id);
-      await listingsDal.update(listing.id, { status: "expired" });
       await notificationsService
         .createNotification({
           userId: listing.shipperId,
@@ -721,9 +761,11 @@ export const listingsService = {
           data: { listingId: listing.id },
         })
         .catch((e) => console.error("listing_expired notification failed", e));
+
+      if (listing.origin === "expedion") await alertOperatorsOfExpiry(listing);
     }
 
-    return due.length;
+    return expired;
   },
 
   /**

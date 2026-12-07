@@ -19,17 +19,42 @@ import * as React from "react";
  */
 
 export interface DriverAlertEmailProps {
-  kind: "message" | "accepted";
+  kind: "message" | "accepted" | "counter";
   recipientName?: string | null;
   jobTitle: string;
   url: string;
+  /** The price the client proposes: set for « counter » only. */
+  amountLabel?: string;
 }
 
-export const DriverAlertEmail = ({ kind, recipientName, jobTitle, url }: DriverAlertEmailProps) => {
-  const title =
-    kind === "message"
-      ? `Nouveau message au sujet de « ${jobTitle} »`
-      : `Votre offre pour « ${jobTitle} » est acceptée`;
+const TITLES = {
+  message: (jobTitle: string) => `Nouveau message au sujet de « ${jobTitle} »`,
+  accepted: (jobTitle: string) => `Votre offre pour « ${jobTitle} » est acceptée`,
+  counter: () => "Le client vous propose un prix",
+} as const;
+
+const BODIES = {
+  message: () => "Votre client vous a écrit. Répondez-lui depuis la conversation.",
+  accepted: () =>
+    "Le client a retenu votre offre. Retrouvez les détails de la mission et préparez le retrait.",
+  counter: (jobTitle: string, amountLabel?: string) =>
+    `Le client vous propose ${amountLabel ?? "un autre prix"} pour « ${jobTitle} ». Acceptez, gardez votre prix ou faites une contre-proposition depuis la mission.`,
+} as const;
+
+const BUTTONS = {
+  message: "Ouvrir la conversation",
+  accepted: "Voir la mission",
+  counter: "Répondre à la proposition",
+} as const;
+
+export const DriverAlertEmail = ({
+  kind,
+  recipientName,
+  jobTitle,
+  url,
+  amountLabel,
+}: DriverAlertEmailProps) => {
+  const title = TITLES[kind](jobTitle);
 
   return (
     <Html>
@@ -45,16 +70,14 @@ export const DriverAlertEmail = ({ kind, recipientName, jobTitle, url }: DriverA
               {recipientName ? `Bonjour ${recipientName},` : "Bonjour,"}
             </Text>
             <Text className="text-black text-[14px] leading-[24px]">
-              {kind === "message"
-                ? "Votre client vous a écrit. Répondez-lui depuis la conversation."
-                : "Le client a retenu votre offre. Retrouvez les détails de la mission et préparez le retrait."}
+              {BODIES[kind](jobTitle, amountLabel)}
             </Text>
             <Section className="text-center mt-[32px] mb-[32px]">
               <Link
                 href={url}
                 className="bg-[#000000] rounded text-white text-[12px] font-semibold no-underline text-center px-5 py-3"
               >
-                {kind === "message" ? "Ouvrir la conversation" : "Voir la mission"}
+                {BUTTONS[kind]}
               </Link>
             </Section>
           </Container>

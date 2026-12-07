@@ -64,6 +64,25 @@ describe("CounterResponse", () => {
     });
   });
 
+  it("says what the minimum is under « autre prix », and flags a price under it", () => {
+    renderIt(offer());
+    fireEvent.click(screen.getByRole("button", { name: t.otherPrice }));
+    const box = screen.getByLabelText(t.yourNewPrice);
+    const hint = document.getElementById(box.getAttribute("aria-describedby") ?? "none");
+
+    expect(hint?.textContent?.replace(/\s/g, " ")).toBe("Minimum 1,00 €");
+    expect(hint).toHaveClass("text-muted-foreground");
+
+    fireEvent.change(box, { target: { value: "0,50" } });
+    expect(hint).toHaveClass("text-destructive");
+    expect(box).toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByRole("button", { name: t.sendNewPrice })).toBeDisabled();
+
+    fireEvent.change(box, { target: { value: "1,50" } });
+    expect(hint).toHaveClass("text-muted-foreground");
+    expect(screen.getByRole("button", { name: t.sendNewPrice })).toBeEnabled();
+  });
+
   it("says when Expeditop recommended the offer, with no counter-price out", () => {
     renderIt(offer({ counterPriceCents: null, proposedAt: "2026-10-29T10:00:00.000Z" }));
     expect(screen.getByText(t.proposedToClient)).toBeInTheDocument();

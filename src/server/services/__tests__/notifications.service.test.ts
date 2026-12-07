@@ -51,6 +51,33 @@ describe('notificationsService', () => {
         });
     });
 
+    describe('createNotification link', () => {
+        it('carries the row link_url in the realtime event', async () => {
+            vi.mocked(notificationsDal.create).mockResolvedValue({
+                id: 'notif-2',
+                type: 'offer_received',
+                title: 'T',
+                message: 'M',
+                createdAt: new Date(),
+                userId: 'user-1',
+                linkUrl: '/listing/job-1',
+            } as any);
+
+            await notificationsService.createNotification({
+                userId: 'user-1',
+                type: 'offer_received',
+                title: 'T',
+                message: 'M',
+                linkUrl: '/listing/job-1',
+            });
+
+            expect(ablyServer.publishNotification).toHaveBeenCalledWith(
+                'user-1',
+                expect.objectContaining({ linkUrl: '/listing/job-1' })
+            );
+        });
+    });
+
     describe('getUserNotifications', () => {
         it('should return paginated notifications', async () => {
             vi.mocked(notificationsDal.getByUserId).mockResolvedValue({

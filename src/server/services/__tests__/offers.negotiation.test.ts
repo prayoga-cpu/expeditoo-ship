@@ -14,6 +14,8 @@ const m = vi.hoisted(() => ({
   listings: { getById: vi.fn() },
   carriers: { getByUserId: vi.fn() },
   notify: vi.fn().mockResolvedValue({}),
+  onCounterOffer: vi.fn().mockResolvedValue({ sms: false, email: true }),
+  onOfferEvent: vi.fn().mockResolvedValue({ email: true }),
 }));
 
 // The pin lookup reaches Nominatim; these suites test their own service, so it
@@ -30,6 +32,12 @@ vi.mock("@/server/dal/carriers.dal", () => ({ carriersDal: m.carriers }));
 vi.mock("@/server/dal/users.dal", () => ({ userHasRole: vi.fn() }));
 vi.mock("@/server/services/notifications.service", () => ({
   notificationsService: { createNotification: m.notify },
+}));
+vi.mock("@/server/services/driver-alerts.service", () => ({
+  driverAlertsService: { onCounterOffer: m.onCounterOffer, onOfferAccepted: vi.fn() },
+}));
+vi.mock("@/server/services/requester-alerts.service", () => ({
+  requesterAlertsService: { onOfferEvent: m.onOfferEvent },
 }));
 vi.mock("@/server/services/payments.service", () => ({ paymentsService: {} }));
 vi.mock("@/server/services/expedion-bridge.service", () => ({
@@ -89,6 +97,25 @@ describe("proposeOffer (§B1)", () => {
     expect(result).not.toHaveProperty("proposedBy");
   });
 
+  it("also emails the requester about the recommendation, with a plain-space amount", async () => {
+    await offersService.proposeOffer(operator, "o1");
+    expect(m.onOfferEvent).toHaveBeenCalledWith(
+      expect.objectContaining({
+        kind: "proposed",
+        offerId: "o1",
+        listing: expect.objectContaining({ id: "job-1", shipperId: "requester-1", origin: "direct" }),
+        detail: expect.stringMatching(/^de 200,00 €$/),
+      })
+    );
+  });
+
+  it("does not fail the pick when the email fails", async () => {
+    m.onOfferEvent.mockRejectedValueOnce(new Error("resend down"));
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    await expect(offersService.proposeOffer(operator, "o1")).resolves.toBeDefined();
+    spy.mockRestore();
+  });
+
   it("is for staff only", async () => {
     await expect(offersService.proposeOffer({ userId: "requester-1" }, "o1")).rejects.toMatchObject({
       code: "FORBIDDEN_NOT_OPERATOR",
@@ -132,6 +159,28 @@ describe("counterOffer (§B6)", () => {
     expect(m.notify).toHaveBeenCalledWith(
       expect.objectContaining({ userId: "carrier-1", type: "offer_countered" })
     );
+  });
+
+  it("emails and texts the driver with the proposed price and the job", async () => {
+    await offersService.counterOffer("requester-1", "o1", input);
+    expect(m.onCounterOffer).toHaveBeenCalledWith({
+      carrierUserId: "carrier-1",
+      jobTitle: "Armoire",
+      listingId: "job-1",
+      priceCents: 16_000,
+    });
+  });
+
+  it("does not fail the counter when the driver alert fails", async () => {
+    m.onCounterOffer.mockRejectedValueOnce(new Error("resend down"));
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    await expect(offersService.counterOffer("requester-1", "o1", input)).resolves.toBeDefined();
+    spy.mockRestore();
+  });
+
+  it("alerts nobody when the counter is refused", async () => {
+    await offersService.counterOffer("someone", "o1", input).catch(() => undefined);
+    expect(m.onCounterOffer).not.toHaveBeenCalled();
   });
 
   it("is the job's owner's alone", async () => {
@@ -180,6 +229,27 @@ describe("respondToCounter (§B6)", () => {
     expect(m.notify).toHaveBeenCalledWith(
       expect.objectContaining({ userId: "requester-1", type: "offer_counter_answered" })
     );
+  });
+
+  it.each([
+    ["accept", { action: "accept" }, /a accepté votre prix de 160,00 €/],
+    ["decline", { action: "decline" }, /maintient son prix de 200,00 €/],
+    ["revise", { action: "revise", priceCents: 18_000 }, /propose désormais 180,00 €/],
+  ] as const)("emails the requester the outcome of a %s", async (_name, input, said) => {
+    await offersService.respondToCounter("carrier-1", "o1", input);
+    expect(m.onOfferEvent).toHaveBeenCalledWith(
+      expect.objectContaining({
+        kind: "counter_answered",
+        listing: expect.objectContaining({ id: "job-1", shipperId: "requester-1" }),
+        detail: expect.stringMatching(said),
+      })
+    );
+  });
+
+  it("sends no email when the award won the race", async () => {
+    m.offers.updateNegotiation.mockResolvedValue(undefined);
+    await offersService.respondToCounter("carrier-1", "o1", { action: "accept" }).catch(() => undefined);
+    expect(m.onOfferEvent).not.toHaveBeenCalled();
   });
 
   it("declining keeps the carrier's price", async () => {

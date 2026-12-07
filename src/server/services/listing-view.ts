@@ -109,8 +109,14 @@ export const PRIVATE_LISTING_FIELDS = [
   "scheduledPublishAt",
 ] as const;
 
-/** A person beside a job: enough for an avatar, a name and a rating. */
-export const PARTY_FIELDS = ["id", "name", "image", "rating"] as const;
+/** The requester beside a job: enough for an avatar, a name and a rating. */
+export const REQUESTER_FIELDS = ["id", "name", "image", "rating"] as const;
+/**
+ * The carrier beside a bid: the same, plus the first name and the alias the
+ * offer card shows (« Jean D. · @pseudo », client feedback of December, U11).
+ * Never the last name on its own, an email or a phone.
+ */
+export const PARTY_FIELDS = [...REQUESTER_FIELDS, "firstName", "alias"] as const;
 const PHOTO_FIELDS = ["id", "url", "order"] as const;
 const CATEGORY_FIELDS = ["id", "name", "slug"] as const;
 
@@ -145,7 +151,7 @@ const roughly = (value: unknown) =>
 
 /**
  * One listing as `audience` may read it. Relations are projected too: the
- * requester to `PARTY_FIELDS` for every audience — staff read their email
+ * requester to `REQUESTER_FIELDS` for every audience — staff read their email
  * through the admin endpoints, not these.
  */
 export function toListingView(
@@ -161,7 +167,7 @@ export function toListingView(
     view.photos = listing.photos.map((photo) => project(photo, PHOTO_FIELDS));
   }
   if ("category" in listing) view.category = project(listing.category, CATEGORY_FIELDS);
-  if ("shipper" in listing) view.shipper = project(listing.shipper, PARTY_FIELDS);
+  if ("shipper" in listing) view.shipper = project(listing.shipper, REQUESTER_FIELDS);
   return view;
 }
 

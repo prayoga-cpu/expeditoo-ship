@@ -41,12 +41,18 @@ const RequestsMap = dynamic(
 import { STATUS_TONE, displayStatus } from "../statusTone";
 import type { Job, ListingStatus } from "../types";
 
-const STATUSES: ListingStatus[] = [
+/**
+ * What the filter offers. `in_progress` is a valid status for old data and
+ * still reads « En cours » on a row, but nothing writes it any more
+ * (`listings.service.ts` leaves an awarded job `awarded` until it completes),
+ * so a filter on it always answered « nothing » (client feedback of
+ * December, X6).
+ */
+export const REQUEST_FILTER_STATUSES: ListingStatus[] = [
   "draft",
   "scheduled",
   "open",
   "awarded",
-  "in_progress",
   "completed",
   "cancelled",
   "expired",
@@ -78,7 +84,7 @@ export function MyRequestsPanel() {
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">{t("filters.all")}</SelectItem>
-            {STATUSES.map((value) => (
+            {REQUEST_FILTER_STATUSES.map((value) => (
               <SelectItem key={value} value={value}>
                 {t(`status.${value}`)}
               </SelectItem>

@@ -395,17 +395,110 @@ export function defaultEndpointTiming(date: string): EndpointTiming {
   };
 }
 
-/** Sensible defaults: pickup tomorrow, delivery the day after,
- * each as a one-day flexible range. */
-export function defaultTimingState(): TimingState {
-  const day = 24 * 60 * 60 * 1000;
-  const now = Date.now();
+/** How long a flexible pickup window is by default, in days past its start. */
+export const DEFAULT_PICKUP_WINDOW_DAYS = 15;
+
+/**
+ * Sensible defaults (client feedback of December): a flexible pickup from
+ * today to fifteen days on, the delivery a day behind it at both ends.
+ *
+ * The delivery follows the pickup's window rather than a one-day range of its
+ * own: a flexible direct request takes bids until six hours before its pickup
+ * window *ends* (`biddingRunsUntil`, CLAUDE.md gotcha 21), and a delivery
+ * window closing before the pickup one does would be a request nobody can
+ * meet. « Du » = today is not a promise of today: `resolveFlexible` starts the
+ * window at the first usable slot (a late evening rolls to the next morning),
+ * so the pristine form always publishes.
+ */
+export function defaultTimingState(now: Date = new Date()): TimingState {
+  const today = toDayString(now);
+  const pickup = defaultEndpointTiming(today);
+  const dropoff = defaultEndpointTiming(addDays(today, 1));
 
   return {
     mode: "flexible",
-    pickup: defaultEndpointTiming(toDayString(new Date(now + day))),
-    dropoff: defaultEndpointTiming(toDayString(new Date(now + 2 * day))),
+    pickup: { ...pickup, dateUntil: addDays(today, DEFAULT_PICKUP_WINDOW_DAYS) },
+    dropoff: { ...dropoff, dateUntil: addDays(today, DEFAULT_PICKUP_WINDOW_DAYS + 1) },
   };
+}
+
+/**
+ * The one-day shape a date carried from the landing page starts from: that
+ * day as a one-day range, the delivery the day after. Not the default's
+ * fifteen-day window, which nobody asked for there.
+ */
+export function oneDayTimingState(now: Date = new Date()): TimingState {
+  const today = toDayString(now);
+  return {
+    mode: "flexible",
+    pickup: defaultEndpointTiming(today),
+    dropoff: defaultEndpointTiming(addDays(today, 1)),
+  };
+}
+
+/** The slot a time of day falls in, or `null` outside 06:00-22:00. */
+function slotAt(hour: number): TimeSlot | null {
+  return TIME_SLOTS.find((slot) => hour >= SLOT_HOURS[slot].start && hour < SLOT_HOURS[slot].end) ?? null;
+}
+
+/** The day whose morning is the next one to start after `at`. */
+function nextMorning(at: Date): string {
+  const day = toDayString(at);
+  return at.getHours() < SLOT_HOURS.morning.start ? day : addDays(day, 1);
+}
+
+/**
+ * The When step after a press on the mode toggle. Going to « Date précise »
+ * gives the pickup the first moment the form can promise (today's next free
+ * half hour, or the next morning at night) when what the shared fields hold —
+ * a day plus the morning's first hour — is already gone, so the notice about a
+ * time in the past or too close does not greet someone who has typed nothing.
+ * A delivery that would then fall before the pickup moves to the day after.
+ * Nothing the requester chose is touched: only a moment already behind the
+ * clock moves, and « Du » / « Au » stay what they were except to stay ordered.
+ */
+export function switchTimingMode(
+  timing: TimingState,
+  mode: TimingMode,
+  now: Date = new Date()
+): TimingState {
+  if (mode === timing.mode) return timing;
+  if (mode === "flexible") return { ...timing, mode };
+
+  const first = firstUsablePickup(now);
+  const stamp = (endpoint: EndpointTiming) => `${endpoint.date}T${endpoint.hour}`;
+  let { pickup, dropoff } = timing;
+
+  if (
+    pickup.slot !== ANY_PERIOD &&
+    isAvailabilityDay(pickup.date) &&
+    stamp(pickup) < forInput(first.getTime())
+  ) {
+    const slot = slotAt(first.getHours());
+    // Outside 06:00-22:00 there is no hour to offer: the next morning's first.
+    const day = slot ? toDayString(first) : nextMorning(first);
+    const fallback: TimeSlot = "morning";
+    pickup = {
+      ...pickup,
+      date: day,
+      dateUntil: pickup.dateUntil < day ? day : pickup.dateUntil,
+      slot: slot ?? fallback,
+      hour: slot
+        ? `${pad(first.getHours())}:${pad(first.getMinutes())}`
+        : defaultHourForSlot(fallback),
+    };
+  }
+
+  if (stamp(dropoff) < stamp(pickup)) {
+    const next = addDays(pickup.date, 1);
+    dropoff = {
+      ...dropoff,
+      date: next,
+      dateUntil: dropoff.dateUntil < next ? next : dropoff.dateUntil,
+    };
+  }
+
+  return { mode, pickup, dropoff };
 }
 
 export { ISO_WEEKDAYS, TIME_SLOTS, type IsoWeekday, type TimeSlot };

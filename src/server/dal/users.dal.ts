@@ -1,6 +1,8 @@
 import { db } from "@/db";
 import {
+  carriers,
   user,
+  userContactDetails,
   userRoles,
   type InsertUser,
   type UserRoleEnum,
@@ -400,6 +402,39 @@ export async function getRecentUsers(limit: number = 10) {
  */
 export async function assignDefaultRole(userId: string) {
   return assignRole(userId, "shipper");
+}
+
+/**
+ * The phone to show beside each account on the admin users table: the one the
+ * person gave on their profile (`user_contact_details.phone`), else — for a
+ * driver — the one on their application (`carriers.contact_phone`). One query
+ * for the whole page; an account with neither has no entry.
+ *
+ * Staff-only by caller, not by this function: the DAL is permission-blind, and
+ * `userService.getUsers` is the only caller (it checks for an admin first).
+ * Nothing else may put this on a response — the contact table is kept apart
+ * from `user` on purpose (`user-contact-details.ts`).
+ */
+export async function getPhonesByUserIds(userIds: string[]) {
+  const phones = new Map<string, string>();
+  if (userIds.length === 0) return phones;
+
+  const rows = await db
+    .select({
+      userId: user.id,
+      profilePhone: userContactDetails.phone,
+      driverPhone: carriers.contactPhone,
+    })
+    .from(user)
+    .leftJoin(userContactDetails, eq(userContactDetails.userId, user.id))
+    .leftJoin(carriers, eq(carriers.userId, user.id))
+    .where(inArray(user.id, userIds));
+
+  for (const row of rows) {
+    const phone = row.profilePhone?.trim() || row.driverPhone?.trim();
+    if (phone) phones.set(row.userId, phone);
+  }
+  return phones;
 }
 
 /**

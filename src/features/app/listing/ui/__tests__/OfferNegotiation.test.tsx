@@ -72,6 +72,30 @@ describe("OfferNegotiation", () => {
     expect(screen.getByRole("button", { name: t.sendCounter })).toBeDisabled();
   });
 
+  it("says what the minimum is, and turns it to an error under it", () => {
+    renderIt(offer(), false, true);
+    fireEvent.click(screen.getByRole("button", { name: t.counter }));
+    const box = screen.getByLabelText(t.counterPrice);
+    const hint = document.getElementById(box.getAttribute("aria-describedby") ?? "none");
+
+    // Rested: the floor, muted — « Minimum 1,00 € », in the app's currency format.
+    expect(hint?.textContent?.replace(/\s/g, " ")).toBe("Minimum 1,00 €");
+    expect(hint).toHaveClass("text-muted-foreground");
+    expect(box).not.toHaveAttribute("aria-invalid");
+
+    // Under it: the same words in the error tone, and the box is marked.
+    fireEvent.change(box, { target: { value: "0,50" } });
+    expect(hint).toHaveClass("text-destructive");
+    expect(box).toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByRole("button", { name: t.sendCounter })).toBeDisabled();
+
+    // At the floor it is a price again.
+    fireEvent.change(box, { target: { value: "1" } });
+    expect(hint).toHaveClass("text-muted-foreground");
+    expect(box).not.toHaveAttribute("aria-invalid");
+    expect(screen.getByRole("button", { name: t.sendCounter })).toBeEnabled();
+  });
+
   it("waits for the carrier while a counter-price is out", () => {
     renderIt(offer({ counterPriceCents: 16_000 }), false, true);
     expect(screen.getByText(/attend la réponse du transporteur/)).toBeInTheDocument();

@@ -169,3 +169,22 @@ describe("UsersTable role column", () => {
     );
   });
 });
+
+/** Client feedback of December, P2: the phone, above the e-mail. */
+describe("UsersTable phone line", () => {
+  it("prints the phone as a muted line above the e-mail", () => {
+    renderTable([{ ...SHIPPER_ONLY, phone: "+33 6 12 34 56 78" }]);
+
+    const phone = screen.getByText("+33 6 12 34 56 78");
+    const email = screen.getByText("shipper@example.com");
+    expect(phone).toHaveClass("text-muted-foreground");
+    expect(phone.compareDocumentPosition(email) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it.each([null, undefined, "   "])("prints nothing for a blank phone (%s)", (phone) => {
+    renderTable([{ ...SHIPPER_ONLY, phone }]);
+
+    // The line above the e-mail is the name block, not a phone paragraph.
+    expect(screen.getByText("shipper@example.com").previousElementSibling?.tagName).toBe("DIV");
+  });
+});

@@ -118,3 +118,27 @@ describe("OfferCard — data-accent", () => {
     expect(accentOf({ ...offer(ahead()), status: "rejected", proposedAt: iso(-HOUR) })).toBe(false);
   });
 });
+
+/** Client feedback of December, U11 / X7: a first name and an alias, not the whole name. */
+describe("OfferCard — who the carrier is", () => {
+  const withCarrier = (carrier: Record<string, unknown>) => {
+    const base = offer([slot("ahead", 30 * HOUR)]);
+    return { ...base, carrier: { ...base.carrier, ...carrier } } as Offer;
+  };
+
+  it("shows the first name, the surname's initial and the alias, and JD as initials", () => {
+    renderCard(withCarrier({ name: "Jean Dupont", firstName: "Jean", alias: "jdup" }));
+
+    expect(screen.getByText("Jean D.", { exact: false })).toBeInTheDocument();
+    expect(screen.getByText(/@jdup/)).toBeInTheDocument();
+    expect(screen.queryByText(/Dupont/)).not.toBeInTheDocument();
+    expect(screen.getByText("JD")).toBeInTheDocument();
+  });
+
+  it("shows no alias line for an account without one", () => {
+    renderCard(withCarrier({ name: "Jean Dupont", firstName: null, alias: null }));
+
+    expect(screen.getByText("Jean D.")).toBeInTheDocument();
+    expect(screen.queryByText(/@/)).not.toBeInTheDocument();
+  });
+});

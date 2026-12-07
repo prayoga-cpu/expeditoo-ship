@@ -82,6 +82,65 @@ beforeEach(() => {
 // ========================================
 
 describe("createCarrierRouteSchema", () => {
+  // Feedback #RZVALKCR (Nicolas, Sept 2026): « impossible to plan a trip to and
+  // from foreign countries like Belgium ». A trip's ends each have a country,
+  // and the postal code is read in that country's format.
+  describe("a trip abroad", () => {
+    const BRUSSELS = { address: "", city: "Bruxelles", postalCode: "1000", lat: 50.85, lng: 4.35 };
+    const abroad = (overrides: Record<string, unknown> = {}) => ({
+      kind: "recurring",
+      origin: LYON,
+      destination: BRUSSELS,
+      destinationCountry: "BE",
+      daysOfWeek: [2],
+      ...overrides,
+    });
+
+    it("takes a four-digit Belgian postcode at an end that is in Belgium", () => {
+      const parsed = createCarrierRouteSchema.parse(abroad());
+      expect(parsed.destinationCountry).toBe("BE");
+      expect(parsed.originCountry).toBe("FR");
+    });
+
+    it("still refuses a four-digit postcode at an end that is in France", () => {
+      expect(() =>
+        createCarrierRouteSchema.parse(abroad({ destinationCountry: "FR" }))
+      ).toThrow(/INVALID_POSTAL_CODE/);
+    });
+
+    it("reads a country given as a name, and a row stored before the picker", () => {
+      const named = createCarrierRouteSchema.parse(abroad({ destinationCountry: "Belgique" }));
+      expect(named.destinationCountry).toBe("BE");
+      // `carrier_routes.*_country` defaulted to « France » for every old row.
+      expect(createCarrierRouteSchema.parse(abroad({ destinationCountry: "BE", originCountry: "France" })).originCountry).toBe("FR");
+    });
+
+    it("refuses a country nobody can place", () => {
+      expect(() =>
+        createCarrierRouteSchema.parse(abroad({ destinationCountry: "non précisé" }))
+      ).toThrow(/INVALID_COUNTRY/);
+    });
+
+    it("lets a country whose postcode format is unknown leave it blank", () => {
+      const parsed = createCarrierRouteSchema.parse(
+        abroad({ destinationCountry: "HK", destination: { ...BRUSSELS, city: "Hong Kong", postalCode: "" } })
+      );
+      expect(parsed.destination.postalCode).toBe("");
+    });
+
+    it("looks a pinless end up in its own country, not France", async () => {
+      locate.mockResolvedValue({ lat: 50.85, lng: 4.35 });
+      vi.mocked(carrierRoutesDal.create).mockResolvedValue({ id: "route-1" } as never);
+
+      await carrierRoutesService.create(
+        "user-1",
+        createCarrierRouteSchema.parse(abroad({ destination: { address: "", city: "Bruxelles", postalCode: "1000" } }))
+      );
+
+      expect(locate).toHaveBeenCalledWith("", "1000", "Bruxelles", "BE");
+    });
+  });
+
   it("rejects a recurring trip with no weekday", () => {
     expect(() =>
       createCarrierRouteSchema.parse({
@@ -542,7 +601,7 @@ describe("a trip declared without a street or a pin", () => {
       })
     );
 
-    expect(locate).toHaveBeenCalledWith("", "75001", "Paris", "fr");
+    expect(locate).toHaveBeenCalledWith("", "75001", "Paris", "FR");
     expect(vi.mocked(carrierRoutesDal.create).mock.calls[0][0]).toMatchObject({
       originLat: 48.86,
       destinationLng: 4.83,
