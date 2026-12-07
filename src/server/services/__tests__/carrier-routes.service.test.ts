@@ -82,6 +82,13 @@ beforeEach(() => {
 // ========================================
 
 describe("createCarrierRouteSchema", () => {
+  // T15: the trip's free space as one of the `/create` sizes, and nothing else.
+  it("takes a size preset as the trip's capacity, and refuses any other word", () => {
+    expect(recurringInput({ capacitySize: "m" }).capacitySize).toBe("m");
+    expect(recurringInput().capacitySize).toBeUndefined();
+    expect(() => recurringInput({ capacitySize: "huge" })).toThrow();
+  });
+
   // Feedback #RZVALKCR (Nicolas, Sept 2026): « impossible to plan a trip to and
   // from foreign countries like Belgium ». A trip's ends each have a country,
   // and the postal code is read in that country's format.
@@ -314,6 +321,7 @@ describe("carrierRoutesService.update", () => {
     validUntil: null,
     vehicleId: null,
     capacityKg: null,
+    capacitySize: "l" as const,
     notifyOnMatch: true,
     isActive: true,
     // Deliberately false: the stored value is the one a patch must carry
@@ -356,6 +364,19 @@ describe("carrierRoutesService.update", () => {
     await expect(
       carrierRoutesService.update("u1", "r1", { kind: "recurring" })
     ).rejects.toThrow(/RECURRING_REQUIRES_DAYS/);
+  });
+
+  // T15: a trip's size is kept by an edit about something else, changed by
+  // one that sends it, and cleared by an explicit null.
+  it("keeps, changes and clears the trip's size", async () => {
+    await carrierRoutesService.update("u1", "r1", { radiusKm: 90 });
+    await carrierRoutesService.update("u1", "r1", { capacitySize: "xl" });
+    await carrierRoutesService.update("u1", "r1", { capacitySize: null });
+
+    const sizes = vi
+      .mocked(carrierRoutesDal.update)
+      .mock.calls.map(([, columns]) => columns.capacitySize);
+    expect(sizes).toEqual(["l", "xl", null]);
   });
 
   it("accepts a kind flip that brings its own schedule", async () => {

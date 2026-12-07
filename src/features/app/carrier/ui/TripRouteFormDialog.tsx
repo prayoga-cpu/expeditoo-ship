@@ -22,6 +22,9 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { NumericInput } from "@/components/ui/numeric-input";
+import { NUMERIC_RULES, parseDecimal } from "@/lib/numeric-input";
+import { SIZE_PRESET_DIMENSIONS, SIZE_PRESET_IDS, type SizePresetId } from "@/lib/cargo-size";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Slider } from "@/components/ui/slider";
@@ -68,6 +71,8 @@ export interface FormState {
   /** `yyyy-mm-dd`, the value a native date input produces. */
   dates: string[];
   vehicleId: string;
+  /** « Jusqu'à … », first: the client asked for sizes rather than weight (T15). */
+  capacitySize: SizePresetId | "";
   capacityKg: string;
   notifyOnMatch: boolean;
   isActive: boolean;
@@ -85,6 +90,7 @@ export const blankForm = (): FormState => ({
   daysOfWeek: [],
   dates: [],
   vehicleId: NO_VEHICLE,
+  capacitySize: "",
   capacityKg: "",
   notifyOnMatch: true,
   isActive: true,
@@ -115,6 +121,7 @@ function formFromRoute(route: CarrierRoute): FormState {
     daysOfWeek: route.daysOfWeek,
     dates: route.dates.map((d) => d.date.slice(0, 10)),
     vehicleId: route.vehicleId ?? NO_VEHICLE,
+    capacitySize: route.capacitySize ?? "",
     capacityKg: route.capacityKg === null ? "" : String(route.capacityKg),
     notifyOnMatch: route.notifyOnMatch,
     isActive: route.isActive,
@@ -138,16 +145,19 @@ export function missingFor(form: FormState): "origin" | "destination" | "days" |
   return form.dates.length > 0 ? null : "dates";
 }
 
-function toInput(form: FormState): CarrierRouteInput {
+export function toInput(form: FormState): CarrierRouteInput {
   const point = (value: LocationPickerValue) => ({
-    address: value.address,
+    // A trip runs town to town: the street box is gone (T17), and a street
+    // kept from an older trip is dropped on its next save.
+    address: "",
     city: value.city,
     postalCode: value.postalCode,
     // Only a pin the map actually gave; the server looks one up otherwise.
     ...(value.lat !== null && value.lng !== null ? { lat: value.lat, lng: value.lng } : {}),
   });
 
-  const capacity = Number.parseFloat(form.capacityKg);
+  // « 45,5 » is 45.5: `parseFloat` stopped at the comma (gotcha 18).
+  const capacity = parseDecimal(form.capacityKg);
 
   return {
     label: form.label.trim() || undefined,
@@ -164,7 +174,8 @@ function toInput(form: FormState): CarrierRouteInput {
         ? form.dates.map((d) => new Date(`${d}T00:00:00`).toISOString())
         : undefined,
     vehicleId: form.vehicleId === NO_VEHICLE ? null : form.vehicleId,
-    capacityKg: Number.isFinite(capacity) && capacity > 0 ? capacity : null,
+    capacitySize: form.capacitySize || null,
+    capacityKg: capacity !== null && capacity > 0 ? capacity : null,
     notifyOnMatch: form.notifyOnMatch,
     isActive: form.isActive,
     isDiscoverable: form.isDiscoverable,
@@ -274,6 +285,7 @@ export function TripRouteFormDialog({
                 id="trip-origin"
                 countryCode={form.originCountry}
                 postalCodePlaceholder={postalHint(form.originCountry)}
+                townOnly
                 value={form.origin}
                 onChange={(origin) => patch({ origin })}
               />
@@ -292,6 +304,7 @@ export function TripRouteFormDialog({
                 id="trip-destination"
                 countryCode={form.destinationCountry}
                 postalCodePlaceholder={postalHint(form.destinationCountry)}
+                townOnly
                 value={form.destination}
                 onChange={(destination) => patch({ destination })}
               />
@@ -332,6 +345,11 @@ export function TripRouteFormDialog({
             <p className="text-xs text-muted-foreground">{t("radiusHint")}</p>
           </div>
 
+          <CapacitySizeField
+            value={form.capacitySize}
+            onChange={(capacitySize) => patch({ capacitySize })}
+          />
+
           <div className="grid gap-4 md:grid-cols-2">
             <div className="space-y-2">
               <Label>{t("vehicle")}</Label>
@@ -355,11 +373,9 @@ export function TripRouteFormDialog({
 
             <div className="space-y-2">
               <Label htmlFor="trip-capacity">{t("capacity")}</Label>
-              <Input
+              <NumericInput
                 id="trip-capacity"
-                type="number"
-                min={0}
-                inputMode="decimal"
+                rules={NUMERIC_RULES.KG}
                 value={form.capacityKg}
                 onChange={(e) => patch({ capacityKg: e.target.value })}
                 placeholder={t("capacityPlaceholder")}
@@ -497,6 +513,48 @@ function DateList({
           ))}
         </div>
       )}
+    </div>
+  );
+}
+
+/**
+ * The trip's free space as the sizes `/create` offers (T15): XS…XXL, the same
+ * « Jusqu'à L × l × h cm » a requester picks from, so a trip and a job speak
+ * one vocabulary. Optional: pressing the chosen size again clears it.
+ */
+export function CapacitySizeField({
+  value,
+  onChange,
+}: {
+  value: SizePresetId | "";
+  onChange: (value: SizePresetId | "") => void;
+}) {
+  const t = useTranslations("carrier.trips.form");
+  const sizes = useTranslations("create.what");
+  const chosen = value ? SIZE_PRESET_DIMENSIONS[value] : null;
+
+  return (
+    <div className="space-y-2">
+      <Label id="trip-capacity-size">{t("capacitySize")}</Label>
+      <ToggleGroup
+        type="single"
+        variant="outline"
+        aria-labelledby="trip-capacity-size"
+        value={value}
+        onValueChange={(next) => onChange((next as SizePresetId) || "")}
+        className="grid w-full grid-cols-6"
+      >
+        {SIZE_PRESET_IDS.map((id) => (
+          <ToggleGroupItem key={id} value={id} className="font-semibold">
+            {sizes(`sizePresets.${id}.label`)}
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
+      <p className="text-xs text-muted-foreground">
+        {chosen && value
+          ? `${sizes("sizeUpTo", chosen)} · ${sizes(`sizePresets.${value}.example`)}`
+          : t("capacitySizeHint")}
+      </p>
     </div>
   );
 }

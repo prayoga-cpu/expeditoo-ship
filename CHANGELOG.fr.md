@@ -18,6 +18,16 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.114.0] - 2026-12-07 · feat
+
+Des trajets par ville et par taille, les avis des transporteurs à portée de main, un rappel pour noter après une livraison, et un assistant de dictée qui demande votre budget.
+
+- **Les chauffeurs déclarent un trajet de ville à ville.** Le formulaire de trajet ne demande plus de rue : tapez un code postal et la ville se remplit, ou tapez une ville et le code postal se remplit, et la carte suit. La liste des villes n'est plus coupée par la carte.
+- **Les chauffeurs indiquent la place disponible en taille.** « Place disponible » propose les mêmes tailles que le formulaire de demande, de XS à XXL ; le poids reste, facultatif. Un trajet ne vous alerte, et ne vous montre aux clients, que pour les demandes qui rentrent.
+- **Les clients peuvent lire les avis d'un transporteur avant de choisir.** La note de chaque offre ouvre la page du transporteur, avec sa moyenne, son nombre d'avis et ce que les clients ont écrit.
+- **Les deux côtés sont invités à noter après une livraison.** Quand une course pour une demande publiée sur Expeditop est livrée, la notification du client l'invite à noter le transporteur et celle du chauffeur à noter le client ; la page de la course du chauffeur a son propre bouton « Noter le client ».
+- **L'assistant de dictée va plus vite et demande votre budget.** « Arrêter » analyse maintenant ce que vous avez dit tout de suite, la dictée fonctionne dans Firefox, et l'assistant demande votre budget en dernier. Il ne garde qu'un montant que vous avez dit vous-même, et vous le vérifiez avant de publier.
+
 ## [2.113.0] - 2026-12-07 · feat
 
 Répondre au prix d'un client sans quitter la conversation, et voir quelles demandes ont des messages non lus.

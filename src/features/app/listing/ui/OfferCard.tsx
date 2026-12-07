@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { format } from "date-fns";
 import { enUS, fr } from "date-fns/locale";
 import { Truck, Clock, Star, BadgeCheck } from "lucide-react";
@@ -140,10 +141,16 @@ export function OfferCard({
               )}
             </div>
 
-            <div className="mt-1 flex items-center gap-1 text-sm text-muted-foreground">
+            {/* The rating opens the carrier's reviews (U9): a figure with no
+                way to read what is behind it was all an offer gave. */}
+            <Link
+              href={`/carriers/${offer.carrier.id}`}
+              className="mt-1 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground hover:underline"
+            >
               <Star className="h-3.5 w-3.5 fill-warning text-warning" />
               <span className="font-mono">{formatRating(offer.carrier.rating)}</span>
-            </div>
+              <span>· {t("seeReviews")}</span>
+            </Link>
 
             <dl className="mt-3 space-y-1.5 text-sm">
               <div className="flex items-center gap-2 text-muted-foreground">

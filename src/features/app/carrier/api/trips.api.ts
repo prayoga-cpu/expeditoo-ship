@@ -1,3 +1,4 @@
+import type { SizePresetId } from "@/lib/cargo-size";
 import { api, toQuery } from "@/lib/fetcher";
 
 /**
@@ -53,6 +54,8 @@ export interface CarrierRoute {
   vehicleId: string | null;
   vehicle: CarrierRouteVehicle | null;
   capacityKg: number | null;
+  /** « Jusqu'à M » — a `/create` size preset (T15). Absent before 2.114.0. */
+  capacitySize?: SizePresetId | null;
   notifyOnMatch: boolean;
   isActive: boolean;
   /** Whether requesters whose job runs along this trajet may see and contact you. */
@@ -74,6 +77,7 @@ export interface CarrierRouteInput {
   dates?: string[];
   vehicleId?: string | null;
   capacityKg?: number | null;
+  capacitySize?: SizePresetId | null;
   notifyOnMatch: boolean;
   isActive: boolean;
   isDiscoverable: boolean;

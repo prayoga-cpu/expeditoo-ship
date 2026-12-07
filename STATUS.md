@@ -1,6 +1,6 @@
 # STATUS.md
 
-## Client feedback portal: every open point, one list (as of 2026-12-07, on 2.113.0)
+## Client feedback portal: every open point, one list (as of 2026-12-07, on 2.114.0)
 
 _Owner: this section is for you, and it is the one place to follow client feedback. It merges every source into one list. **Only open
 points are listed**, except the December spreadsheet, which is here in full. Closed rows of the two WhatsApp batches were cleared on your
@@ -36,29 +36,29 @@ column of §4: recount it when a state changes.
 
 ### At a glance
 
-**117 rows** (a row may carry two or three IDs of the same point). **40 are built** and wait only for the client's eyes. **6 entries can be built now** with no decision and no answer (§1a), and 8 more are one word away (§1b). The rest wait on your decision, on the client, on a device or on a spec. Most urgent now: two paid runs, 100024 and 100025, still sit at `PENDING` in production and need their driver or an operator (the fix for #ZFTICMKE is live since 2.111.2); and the timing rule that lets a paid Expedion job expire (P1 = X2; the alert exists since 2.111.3, the rule is your decision).
+**117 rows** (a row may carry two or three IDs of the same point). **44 are built** and wait only for the client's eyes. **Nothing is left to build without a decision or an answer** (§1a is empty since 2.114.0), and 8 rows are one word away (§1b). The rest wait on your decision, on the client, on a device or on a spec. Most urgent now: two paid runs, 100024 and 100025, still sit at `PENDING` in production and need their driver or an operator (the fix for #ZFTICMKE is live since 2.111.2); and the timing rule that lets a paid Expedion job expire (P1 = X2; the alert exists since 2.111.3, the rule is your decision).
 
 | Area | Rows | 🐞 | ✏️ | 🆕 | 📝 | 🟠 | ⚖️ | ❓ | 🔍 | ✅ |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 4.1 Public site and home page | 14 | – | – | 1 | 2 | 2 | 2 | 6 | – | 1 |
 | 4.2 Sign-up, sign-in and the driver application | 10 | – | 1 | 1 | – | 2 | 3 | 2 | – | 1 |
-| 4.3 Request form (`/create`) and the assistant | 24 | – | 1 | 2 | 2 | 4 | 1 | 6 | 1 | 7 |
-| 4.4 Requester: « Mes demandes », the job page, offers and payment | 15 | – | – | 1 | – | 1 | 4 | 1 | – | 8 |
+| 4.3 Request form (`/create`) and the assistant | 24 | – | 1 | 2 | 2 | 3 | 1 | 6 | 1 | 8 |
+| 4.4 Requester: « Mes demandes », the job page, offers and payment | 15 | – | – | 1 | – | – | 4 | 1 | – | 9 |
 | 4.5 Messages and notifications | 16 | – | – | 1 | – | 1 | 2 | 4 | 1 | 7 |
-| 4.6 Driver: board, dashboard, offers, trips and runs | 26 | – | 1 | 2 | – | 3 | 2 | 3 | 1 | 14 |
+| 4.6 Driver: board, dashboard, offers, trips and runs | 26 | – | 1 | 1 | – | 1 | 3 | 3 | 1 | 16 |
 | 4.7 Admin | 5 | – | – | – | – | 2 | 1 | – | 1 | 1 |
 | 4.8 Phone layout and device checks | 7 | – | – | – | – | 2 | 1 | – | 3 | 1 |
-| **Total** | **117** | **0** | **3** | **8** | **4** | **17** | **16** | **22** | **7** | **40** |
+| **Total** | **117** | **0** | **3** | **7** | **4** | **13** | **17** | **22** | **7** | **44** |
 
 | What a row waits on | Where | Rows |
 |---|---|---|
-| Nothing: it can be built now | §1a | 6 entries |
+| Nothing: it can be built now | §1a | none left |
 | One word from you or the client, then a small change | §1b | 8 |
 | Your decision | §2 | 18 points |
 | The client's answer | §3 | 28 questions |
 | A real device | §5 step 5 | 7 |
 | A spec or a design brief | §5 step 6 | 4 rows marked 📝, plus the larger features |
-| The client's eyes on something already built | ✅ rows in §4 | 40 |
+| The client's eyes on something already built | ✅ rows in §4 | 44 |
 | A human hand outside the code | §6 | 13 tasks |
 
 ### 1. Ready to build
@@ -67,16 +67,11 @@ column of §4: recount it when a state changes.
 
 Built since the first version of this list and no longer here: X1, X2 (the sweep and the alert; the timing rule is in §2), X3 / T14, R8,
 U12 (the hint), U5, X5, X6 (2.111.3), X7 (2.111.3: `DeliveryDetail` uses `initialsOf` too); L2, T12, the counter note of T11, the
-titles of T14 and the two strings of U7 (2.112.0); T10 + B4 and U10 (2.113.0). U4 left this list: what is left of it is a decision (§2).
+titles of T14 and the two strings of U7 (2.112.0); T10 + B4 and U10 (2.113.0); T17, T20 on direct jobs, U9, T15, R1's two parts and N2
+(2.114.0), with T16's likely cause. U4 left this list: what is left of it is a decision (§2).
 
-| Rows | What is wrong or missing | What to build | Size |
-|---|---|---|---|
-| **R1** (parts) | « Arrêter » does not analyse; Firefox's `audio/ogg` is sent as `request.webm` (`assistant.api.ts:48`, unconfirmed) | Analyse on « Arrêter »; name the file by its real type | S |
-| **N2** | The assistant asks for missing dates, not for a missing budget | Ask for the budget too. It still never posts | S |
-| **T17** | The trip form's street, postal code and town are free text with no lookup | Hide the street; add a postcode ↔ town lookup | S–M |
-| **T20** (direct jobs) | The 5-star review exists only on `/deliveries/[id]` | A review button on the driver's run page. Escalated jobs stay as they are until T20 is decided (§2) | S |
-| **U9** | An offer shows a rating with no count and no link; `PublicProfile` is mounted only in admin | A `/carriers/[id]` page reusing `Reviews`, linked from the offer card. Short spec in the same release | M |
-| **T15** | `carrier_routes.capacity_kg` only; the board filters on weight | Sizes on a trip's capacity, reusing `SIZE_PRESET_IDS`. Short spec in the same release | M + mig. |
+**Nothing is left here.** Every row that needed neither a decision nor an answer is built. The next work comes from §1b once its word is
+given, from §2 and §3, and from the specs of §5 step 6.
 
 #### 1b. One word away
 
@@ -196,8 +191,8 @@ Each of these is a small change once one question is answered. The question is a
 | ID | From | The point | State | Cause / what is left (at `3f758d9`) | Size | Linked |
 |---|---|---|---|---|---|---|
 | H1 | Sheet · home | « créer un bouton pour dicter et poster ma demande » (« je souhaite faire retirer mon "objet" à partir de "ville de départ (pays)" vers "ville de destination (pays)" à partir du "date" ») | ⚖️ | The assistant, dictation included, is only on `/create` step « Quoi », and its routes answer 401 signed out. « Dicter **et poster** » conflicts with `request_assistant_spec.md` §2 (it fills, never posts), and a budget is required. Within the rule: a home button that opens `/create` with the assistant open, after sign-in. The sentence template is already what the assistant reads | S–M | R1 |
-| R1 | Sheet · demander | « revoir le dépôt d'annonce en mode dictée » | ❓ | On a phone: unfold (2.111.0), « Dicter », « Arrêter », « Analyser », « Remplir le formulaire », then the 4 steps. Fills the object, quantity, weight, size, towns, postal codes, countries and one date per end; never the street, pin, hour, budget, fragile, help, floors or place type. Hidden without `OPENAI_API_KEY`; never tried on a real phone. Unconfirmed: Firefox's `audio/ogg` is sent as `request.webm` (`assistant.api.ts:48`). Analysing on « Arrêter »: S | S | H1, N2, N18 |
-| N2 | 19 Nov | Assistant should keep asking for what is missing | 🟠 | Dates are asked; budget is not | S | R1 |
+| R1 | Sheet · demander | « revoir le dépôt d'annonce en mode dictée » | ❓ | **2.114.0 built the two known parts**: « Arrêter » now analyses (one press fewer: unfold, « Dicter », « Arrêter », « Remplir le formulaire », then the 4 steps), and Firefox's Ogg recording goes up as `request.ogg` rather than `request.webm` (`audioFileName`). Fills the object, quantity, weight, size, towns, postal codes, countries, one date per end and a budget the person states; never the street, pin, hour, fragile, help, floors or place type. Hidden without `OPENAI_API_KEY`; never tried on a real phone. Still the client's question: was there an error, or too many steps? | S | H1, N2, N18 |
+| N2 | 19 Nov | Assistant should keep asking for what is missing | ✅ 2.114.0 | **Built**: « budget » is asked last, after the dates, and a figure the person states is read into the Budget step's box. Only a figure written in what they said is kept, never an estimate (`statedBudget`); it still never posts (`request_assistant_spec.md` §2) | S | R1 |
 | N18 | 19 Nov | Assistant ignored the dates | 🔍 | One live read of the model's date arithmetic | — | R1 |
 | R2 | Sheet · demander | « créer un bouton pour dupliquer l'annonce » | 🟠 | « Republier » (`copyAsDraft`, 2.75.0) is offered only on **ended** requests (`listings.service.ts:118`, `REPOSTABLE`). Widen it and label it « Dupliquer » | S | — |
 | R3 | Sheet · demander | « revoir les dimensions des catégories par taille » | ❓ | « Jusqu'à »: XS 20×20×20 · S 40×30×25 · M 80×60×50 · L 180×80×120 · XL 220×100×200 · XXL 300×150×220 cm (`create/cargo.ts:106-113`). A change relabels existing jobs on the board and shifts estimates. Need his target sizes | S | #M_WZBE34, T15 |
@@ -229,7 +224,7 @@ Each of these is a small change once one question is answered. The question is a
 | U5 | Sheet · user | « dans tableau de bord remplacer le texte "missions ouvertes aux offres" par "mes demandes" » | ✅ 2.111.3 | **Built**: in requester mode the first tile is « Mes demandes » with the live count, → `/listings/me` (this is also U4). Driver mode keeps « Missions ouvertes aux offres » until T3 is decided | S | T3, U4 |
 | U6 | Sheet · user | « dans page mes demandes : supprimer la catégorie planifiée qui fait doublon avec attribuée » | ❓ | They do not overlap: « Planifiée » = `scheduled` (a future go-live, invisible to carriers), « Attribuée » = `awarded` (`MyRequestsPanel.tsx:44-53`). Rename « Publication programmée » rather than delete | XS | — |
 | X6 | Code | The « En cours » filter on « Mes demandes » is always empty | ✅ 2.111.3 | **Built**: « En cours » is no longer offered on « Mes demandes »; old rows still read « En cours » | S | U7 |
-| U9 | Sheet · user | « créer rubrique avis et consulter les avis transporteur » | 🟠 | Reviews are left on `/deliveries/[id]` and read on `/profile/reviews`; an offer shows the rating only, with no count or link (`OfferCard.tsx:134-137`); `PublicProfile` is mounted only in admin. A `/carriers/[id]` page reusing `Reviews` | M | T20 |
+| U9 | Sheet · user | « créer rubrique avis et consulter les avis transporteur » | ✅ 2.114.0 | **Built**: `/carriers/[id]` shows a carrier's reviews (average, distribution, list) under « Jean D. », authors shortened too, and only for an account with the carrier role; the offer card's rating links to it (« voir les avis »). No new endpoint. The count is on the page, not on the card (`carrier_reviews_page_spec.md`) | M | T20 |
 | U10 | Sheet · user | « créer une pastille au niveau de l'annonce pour signifier un message non lu » | ✅ 2.113.0 | **Built**: `GET /api/listings/me` carries `unreadMessages` per request (`messagesDAL.countUnreadByListing`, the inbox's own rule, checked on a real Postgres); a « N messages non lus » badge on the list, card and detailed views and on the home digest, and on the detailed row « Lire les messages non lus » opens `/messages?listing=<id>`. Opening Messages marks every conversation seen, as it always has, so every badge clears together | M | — |
 | U11 | Sheet · user | « ajouter le prénom du chauffeur - initiales + pseudo dans le détail de l'offre envoyée » | ✅ 2.111.3 | **Built**: « Jean D. · @pseudo » on an offer, from `firstName`, `alias` and the last word of `name` (the last name itself is never sent); avatar initials « JD » | S | N32, X7 |
 | X7 | Code | Avatar initials take the first two letters (« JE » for Jean Dupont) | ✅ 2.111.3 | **Built**: `OfferCard` and `DeliveryDetail` both use `initialsOf` (`@/features/app/messages/lib/initials`); seen in the code at `333a98d`. The portal still listed the second one as open until 2.111.4 | XS | U11 |
@@ -283,12 +278,12 @@ Each of these is a small change once one question is answered. The question is a
 | T8 | Sheet · chauffeur | « page mes offres : intérêt du bouton trouver une autre mission » | ✅ 2.111.2 | **Built**: « Voir la mission » while the job can still be opened (open, awarded, in progress, completed, expired); the board button only when it is draft, scheduled, cancelled or gone | S | — |
 | T9 | Sheet · chauffeur | « créer un répertoire des users favoris avec la liste des villes associées (… enregister ce user dans mes favoris) » | 🆕 | Nothing exists; every escalated job has the same owner (the Expedion system account). A privacy call | M–L + mig. | U3 |
 | T13 | Sheet · chauffeur | « AJOUTER UN BOUTON POUR VOIR LES OFFRES PRESENTEES D'APRES LE TRAJET » | ✅ | « Voir les courses correspondantes » on each trip (`TripRouteCard.tsx:129-134`, fixed in 2.32.0) filters the board by corridor, radius, days and capacity. It says « courses »: show him, or rename it | — | — |
-| T15 | Sheet · chauffeur | « page mes trajets : capacité disponible du véhicule : indiquer les tailles plus que le poids » | 🆕 | `carrier_routes.capacity_kg` only, typed in a `type="number"` box (gotcha 18, `TripRouteFormDialog.tsx:333-344`); the board filters on weight. Reuse `SIZE_PRESET_IDS` (`create/cargo.ts:95-113`) | M + mig. | R3 |
-| T16 | Sheet · chauffeur | « la sélection du trajet n'est pas possible » | 🔍 | Likely: the town list opens inside the map box, which clips it (176 px on a phone since 2.111.0, so about 130 of its 192 px show; `location-picker-field.tsx:367,388`). Needs a device or a screenshot | S | T17 |
-| T17 | Sheet · chauffeur | « il faut supprimer le champ adresse et rétablir le lien entre ville et code postal plus carte pour l'enregistrement des trajets » | 🟠 | The map is there; street, postal code and town are free text with no lookup either way (`TripRouteFormDialog.tsx:247-276`). Hide the street, add a postcode ↔ town lookup | S–M | #RZVALKCR, T16 |
+| T15 | Sheet · chauffeur | « page mes trajets : capacité disponible du véhicule : indiquer les tailles plus que le poids » | ✅ 2.114.0 | **Built**: « Place disponible » XS…XXL comes first on the trip form (`carrier_routes.capacity_size`, `0050`), the weight stays optional in a box that reads « 45,5 », the card shows « Jusqu'à M », and trip alerts and « Transporteurs disponibles » skip a job too big for the size. The board link still filters on weight only: the board has no size filter (`carrier_trip_capacity_size_spec.md` §5) | M + mig. | R3 |
+| T16 | Sheet · chauffeur | « la sélection du trajet n'est pas possible » | 🔍 | The likely cause is fixed in 2.114.0: the town list opened inside the map box, which clipped it (176 px on a phone, so about 130 of its 192 px showed); the map is now clipped inside its own layer and the list is not. Read from code: still needs a device or a screenshot to confirm | S | T17 |
+| T17 | Sheet · chauffeur | « il faut supprimer le champ adresse et rétablir le lien entre ville et code postal plus carte pour l'enregistrement des trajets » | ✅ 2.114.0 | **Built**: the trip form has no street box (`townOnly`); typing a postcode fills the town and typing a town fills the postcode, in that end's country, and the map moves to it. A street kept from an older trip is dropped on its next save | S–M | #RZVALKCR, T16 |
 | #RZVALKCR | Console · IN_PROGRESS | Trip form: map optional, country per end, trips abroad, tail lift (Nicolas, Sept) | ✅ 2.111.2 | **Built**: a country per end (`CountrySelect`), the map and postal-code format follow it, the DTO takes any ISO country and a 4–12 character code, `locate()` receives the ISO code. Tail lift, optional map and country were already done | S | T17, N19 |
 | T18 | Sheet · chauffeur | « classer les annonces acceptées par date de retrait » | ✅ 2.111.3 | **Built**: the active runs on « Mes trajets » sort by pickup date, earliest first, undated last. `/driver/shipments` keeps its own delivery-date toggle | S | — |
-| T20 | Sheet · chauffeur | « créer un bouton pour donner un avis et la notation 5 étoiles » | 🟠 | The two-way 5-star review works once DELIVERED, but only on `/deliveries/[id]`; nothing on the driver page and no reminder. On an escalated job the carrier would rate the system account | S | U9 |
+| T20 | Sheet · chauffeur | « créer un bouton pour donner un avis et la notation 5 étoiles » | ⚖️ | **Direct jobs built in 2.114.0**: on « Livré » the carrier gets « Livré : notez votre client » in the bell, the requester's reads « Livré : notez votre transporteur », and the driver's run page has « Noter le client » (or « Noté »), opening the review on `/deliveries/[id]`. Left: escalated jobs, where the carrier would rate the system account (§2) | S | U9 |
 | X5 | Code | A carrier who also posts requests sees them under « Terminés » | ✅ 2.111.3 | **Built**: « Terminés » keeps only the runs the user carried (`useCompletedTrips`) | XS | — |
 | N35 | 19 Nov | Bottom bar: requests instead of « Devenir chauffeur » | 🟠 | The entry lives in the access badge's menu and on the profile. Confirm | — | — |
 
@@ -318,7 +313,8 @@ Each of these is a small change once one question is answered. The question is a
 
 1. **By hand, today**: runs 100024 and 100025 (§6). They are paid and have not started since 30 Nov.
 2. **Build §1a**, in three releases on `dev`: first the small set (L2, T12, the T11 note, the T14 and U7 tails: **done in 2.112.0**); then the
-   negotiation and message set (T10 + B4, U10: **done in 2.113.0**); then the driver set (T17, T20 on direct jobs, U9, T15) with R1's parts and N2.
+   negotiation and message set (T10 + B4, U10: **done in 2.113.0**); then the driver set (T17, T20 on direct jobs, U9, T15) with R1's parts
+   and N2: **done in 2.114.0**. §1a is empty.
 3. **Send the questions** in §3 in one message, and ask the client to retest B8, N3, N4, N17, N32 and N35 on the current build.
 4. **Take the decisions** in §2, the three of §1b first (R2, C15, U12): each one unlocks a change of under a day.
 5. **Device checks**, none of which can be done from a laptop: N18 (one live read of the assistant's dates), B7 (his device), T16 (a
@@ -989,6 +985,63 @@ than leaving it in a chat message.
       after approval (the 2.61.0 entry, "What was wrong" item 4). To restore them, open
       `/admin/users`, then the roles dialog for that account, and add both.
       Until then its application page says driver access is off.
+
+---
+
+## ✅ 2026-12-07 — Portal §1a, third batch: town-only trips, sizes on a trip, the carrier's reviews, review reminders, the assistant asks for the budget (2.114.0)
+
+*The owner: « commit to dev and go ahead implement the 1a ».* The driver set of §5 step 2 — T17, T20 on direct jobs, U9, T15 — with R1's
+two known parts and N2. §1a is now empty.
+
+- **T17, a trip is town to town.** `LocationPickerField` takes `townOnly`: no street box, and a postcode or a town typed by hand looks up
+  the other on blur (`searchAddress` in the end's country, then `reverseGeocode`), fills it, pins the map and zooms to 11. A partner field
+  the person typed is never overwritten; one the lookup filled is (`lookupFilled`). `TripRouteFormDialog` sets it on both ends and sends
+  `address: ""`, so an older trip's street goes on its next save. **T16** stays 🔍: its likely cause — the suggestion list clipped by the
+  map box's `overflow-hidden` — is gone, because the map is now clipped in its own absolutely placed layer; nobody has seen it on a phone.
+- **T20 on direct jobs.** `updateStatus` → `DELIVERED` calls `inviteCarrierReview`: a `review_reminder` « Livré : notez votre client » to
+  the carrier, linked to `/deliveries/{id}`, unless the requester is the system account (`isSystemAccount`). The requester's bell title for
+  the same move reads « Livré : notez votre transporteur » (it was « Livré »). The driver's run page mounts `RateClientLink`: « Noter le
+  client » → `/deliveries/{id}`, or « Noté », only when `useCanReview` says the viewer is the carrier and the job is `direct` — `origin`
+  joined `DRIVER_LISTING_FIELDS` for that. Nothing changed for escalated jobs: whether anyone rates there is still the §2 question.
+- **U9, `/carriers/[id]`.** `CarrierProfile` reads `GET /api/users/[id]` and renders `Reviews` for that user, with a `heading` (avatar,
+  « Jean D. », the verified badge, « Transporteur · Membre depuis … ») and `shortAuthors`, so each review's author prints as « Jean D. »
+  too — your own `/profile/reviews` and the admin view keep full names. An account without the `carrier` role, or a 404, reads « Utilisateur
+  introuvable » with « Retour »; any other failure gets `LoadErrorState`. On `OfferCard` the rating line is the link (« ★ 4,5 · voir les
+  avis »). No new endpoint; `/carrier` in `src/proxy.ts` already makes `/carriers` need a session. `carrier_reviews_page_spec.md`.
+- **T15, a trip's space as a size.** Migration `0050_carrier_route_capacity_size`: `carrier_routes.capacity_size`, nullable text checked to
+  the six `/create` preset ids (re-exported by `src/lib/cargo-size.ts`). The DTOs take it (`z.enum(SIZE_PRESET_IDS)`, nullable on update),
+  the service stores, carries and clears it through `coalesce`, and the DAL's candidate columns select it. `matchRoute` refuses a job that
+  `fitsSizeCapacity` says is bigger than the size — `cargoSizeLabel`'s sorted sides against the preset order, which nests — and admits
+  anything when either side is silent, as a trip with no weight does. The SQL prefilter does not read it. The form puts « Place disponible »
+  XS…XXL first (`CapacitySizeField`, a single `ToggleGroup`, cleared by a second press) and the weight became « Poids maximum (kg),
+  facultatif » in a `NumericInput` read with `parseDecimal` — `parseFloat` read « 45,5 » as 45. The card shows « Jusqu'à M ».
+  `carrier_trip_capacity_size_spec.md`.
+- **R1, two parts.** `useVoiceInput`'s text now goes straight to `assistant.say` once transcribed, so « Arrêter » analyses; the latest text
+  and `say` are read through a ref, because the recorder captured the callback when it started. `audioFileName` names the upload by its
+  container: Firefox's `audio/ogg; codecs=opus` went up as `request.webm` and now goes as `request.ogg` (Safari `mp4`, Chrome `webm`).
+  R1 itself stays ❓: whether there was an error, or only too many steps, is the client's to say.
+- **N2, the budget is asked for.** `ASSISTANT_FIELDS` ends with `budget`, after `when`. The model schema gained `budgetEuros` with a
+  « never estimate » rule in the prompt, and `statedBudget` keeps the figure only when the same amount is written in the text
+  (`figuresIn` reads « 80,50 € », « 1 500 euros », « 1.500 ») and lies within `MIN_BUDGET_CENTS`–`MAX_BUDGET_CENTS`. `applyRequestDraft`
+  writes it into `budgetEuros` as the box's text (« 80,5 »), never a number (gotcha 15). **This reverses « it does not set a budget » in
+  `request_assistant_spec.md` §2**, recorded there and in CLAUDE.md: it still proposes no price and posts nothing.
+
+**Verification.** `tsc --noEmit`: no errors. ESLint on every changed and new TypeScript file: 0 problems. New tests: `location-picker-field
+.townOnly` 7; `RateClientLink` 5 and 4 in `shipment.service` (reminder to the carrier, the requester's title, none on an escalated job,
+none before delivery); `CarrierProfile` 4, `Reviews` +1, `OfferCard` +1; `cargo-size-capacity` 5, `route-match` +3, `carrier-routes.service`
++2, `tripCapacitySize` 4; `request-assistant.service` +5, `assistant` +2, `assistant.api` +2, `RequestAssistant` +2 (a dictation read on
+« Arrêter »; the budget asked last and shown). **Migration `0050` on a real Postgres**: a scratch database built from all 50 migrations,
+`0050` run a second time without error, the constraint accepting `m` and null and refusing `huge`; then dropped. Full suite before the push:
+400 files, **5,417 / 5,417**.
+
+**Known limits.**
+- **Not checked in a browser.** These screens — the trip form at 360–430 px, `/carriers/[id]`, the run page's review button, the
+  assistant's budget row — were tested in jsdom only; the owner's rule (`MOBILE-UI.md` §7) wants Chromium at 390 px in both themes.
+- T16 is fixed in the code only; T20 on escalated jobs is §2; the trip's « Voir les demandes » still filters the board on weight, because
+  the board has no size filter and a hidden one would hide jobs with no reason on screen.
+- The review count is on the carrier page, not on the offer card: it would need `carriers.total_ratings` in the offer projection.
+- The budget guard checks that the figure was written, not that it was meant as a budget: « le 20 » and « 20 € » both write 20. The person
+  sees « Budget : 20,00 € » in the reading and again on the Budget step.
 
 ---
 

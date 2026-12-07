@@ -95,6 +95,13 @@ export interface LocationPickerFieldProps {
   searchPlaceholder?: string;
   /** The country's postal code shape, « Ex. 1000 ». */
   postalCodePlaceholder?: string;
+  /**
+   * A place that is a town, not an address: no street box, and the postcode
+   * and the town fill each other — typing one and leaving the box looks the
+   * other up and drops the pin there (« Mes trajets », T17). The street, if a
+   * value carries one, is left as it is and not shown.
+   */
+  townOnly?: boolean;
 }
 
 export function LocationPickerField({
@@ -109,6 +116,7 @@ export function LocationPickerField({
   addressLabel,
   searchPlaceholder,
   postalCodePlaceholder,
+  townOnly = false,
 }: LocationPickerFieldProps) {
   const t = useTranslations("common.locationPicker");
   const locale = useLocale();
@@ -181,6 +189,42 @@ export function LocationPickerField({
   // « Paris » over the address of somewhere in the Rhône
   // (client feedback 2026-11-25, « Mes trajets »).
   const typedByHand = useRef(false);
+
+  // Which box the last postcode ↔ town lookup wrote (T17): that box may be
+  // rewritten by the next lookup; a box the person typed in never is.
+  const lookupFilled = useRef<"city" | "postalCode" | null>(null);
+
+  /**
+   * The postcode found from the town, or the town from the postcode, and the
+   * pin with it. The search finds the place; the reverse lookup of its centre
+   * names it, because a postcode's own search hit rarely carries its town and
+   * a large town's hit carries no postcode.
+   */
+  const lookUpPartner = async (typed: "city" | "postalCode") => {
+    if (!townOnly) return;
+    const partner = typed === "city" ? "postalCode" : "city";
+    const text = value[typed].trim();
+    if (text.length < 3) return;
+    if (value[partner].trim() && lookupFilled.current !== partner) return;
+    try {
+      const [hit] = await searchAddress(
+        scope.suffix ? `${text}, ${scope.suffix}` : text,
+        scope.countrycodes,
+        1
+      );
+      if (!hit) return;
+      const [lng, lat] = hit.center;
+      const named = await reverseGeocode(lat, lng);
+      const found =
+        partner === "city" ? hit.city || named?.city : hit.postalCode || named?.postalCode;
+      if (!found) return;
+      lookupFilled.current = partner;
+      setViewState((prev) => ({ ...prev, longitude: lng, latitude: lat, zoom: 11 }));
+      onChange({ ...value, [typed]: text, [partner]: found, lat, lng });
+    } catch {
+      // A lookup that fails leaves the boxes as typed; the server finds a pin.
+    }
+  };
 
   // The escape hatch for a place the search box and the pin cannot find.
   const [showLinkInput, setShowLinkInput] = useState(false);
@@ -363,8 +407,11 @@ export function LocationPickerField({
           </ToggleGroup>
         </>
       ) : (
-      // 176px on a phone, 224px from `sm` (mobile_density_spec.md §9).
-      <div className="relative h-44 w-full overflow-hidden rounded-lg border sm:h-56">
+      // 176px on a phone, 224px from `sm` (mobile_density_spec.md §9). Not
+      // `overflow-hidden`: the list of places opens below the search box and
+      // is taller than a phone's map, which cut it off (T16). The map clips
+      // itself instead.
+      <div className="relative h-44 w-full rounded-lg border sm:h-56">
         <div className="absolute top-2 left-2 right-2 z-10">
           <div className="relative">
             <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-2.5 z-50 h-3.5 w-3.5 -translate-y-1/2" />
@@ -403,6 +450,7 @@ export function LocationPickerField({
           </div>
         </div>
 
+        <div className="absolute inset-0 overflow-hidden rounded-lg">
         <Map
           ref={mapRef}
           mapLib={maplibregl}
@@ -427,6 +475,7 @@ export function LocationPickerField({
             </Marker>
           ) : null}
         </Map>
+        </div>
 
         {!hasPin && !isGeocoding && !locationError ? (
           <div className="bg-background/90 pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full border px-3 py-1 text-[11px] font-medium shadow">
@@ -564,6 +613,7 @@ export function LocationPickerField({
       {/* A link fills these in; until it has, there is nothing to show. */}
       {linkMode && !hasPin ? null : (
       <div className="grid grid-cols-3 gap-x-2 gap-y-3">
+        {townOnly ? null : (
         <div className="col-span-3 space-y-1.5">
           {/* A caller that names the field — « Adresse de retrait » on
               /create — is naming what its block is for, so it is the block's
@@ -586,6 +636,7 @@ export function LocationPickerField({
             }}
           />
         </div>
+        )}
         <div className="space-y-1">
           <Label htmlFor={`${id}-postal`}>
             {t("postalCode")}
@@ -597,8 +648,10 @@ export function LocationPickerField({
             disabled={fieldsLocked}
             onChange={(e) => {
               typedByHand.current = true;
+              if (lookupFilled.current === "postalCode") lookupFilled.current = null;
               onChange({ ...value, postalCode: e.target.value });
             }}
+            onBlur={() => void lookUpPartner("postalCode")}
           />
         </div>
         <div className="col-span-2 space-y-1">
@@ -611,8 +664,10 @@ export function LocationPickerField({
             disabled={fieldsLocked}
             onChange={(e) => {
               typedByHand.current = true;
+              if (lookupFilled.current === "city") lookupFilled.current = null;
               onChange({ ...value, city: e.target.value });
             }}
+            onBlur={() => void lookUpPartner("city")}
           />
         </div>
       </div>

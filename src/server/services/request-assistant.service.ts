@@ -44,6 +44,7 @@ import {
   type JobCountry,
 } from "@/lib/countries";
 import { reverseGeocode, searchAddress } from "@/lib/geocoding";
+import { MAX_BUDGET_CENTS, MIN_BUDGET_CENTS } from "@/server/dto/listings.dto";
 import {
   ASSISTANT_AUDIO_MAX_BYTES,
   ASSISTANT_FIELDS,
@@ -74,6 +75,9 @@ const TRANSCRIBE_MODEL = "gpt-4o-mini-transcribe";
 const TITLE_MAX = 120;
 const QUANTITY_MAX = 99_999;
 const WEIGHT_MAX_KG = 44_000;
+/** The form's own bounds (`BUDGET_EUROS`), from the server's. */
+const BUDGET_MIN_EUROS = MIN_BUDGET_CENTS / 100;
+const BUDGET_MAX_EUROS = MAX_BUDGET_CENTS / 100;
 /** No van carries a thing longer than this; past it the model misread a unit. */
 const DIMENSION_MAX_CM = 2_000;
 
@@ -124,6 +128,7 @@ const modelDraftSchema = z.object({
   dropoffCountry: country,
   pickupDate: text,
   deliveryDate: text,
+  budgetEuros: figure,
 });
 
 type ModelDraft = z.infer<typeof modelDraftSchema>;
@@ -184,6 +189,10 @@ const JSON_SCHEMA = {
       "string",
       "Day the goods are to be delivered, as YYYY-MM-DD, ONLY if the person says when. null otherwise."
     ),
+    budgetEuros: nullable(
+      "number",
+      "The amount in euros the person says they will pay for the transport, ONLY if they state one (\"budget 150 €\", \"je peux mettre 80 euros\"). Never estimate a price. null otherwise."
+    ),
   },
   required: Object.keys(modelDraftSchema.shape),
 } as const;
@@ -200,6 +209,7 @@ Rules:
 - Convert units: 1 m = 100 cm, 1 t = 1000 kg. French decimals use a comma.
 - weightBracket and sizePreset are estimates the person will confirm. Give both for any everyday object when no figure was stated; leave them null only for something unusual.
 - Dates: work them out from today's date, given below. A day of the month with no month ("le 20", "on the 20th") is the next such day, today included. "demain"/"tomorrow" is today plus one day. A weekday ("vendredi", "next Friday") is the next such day after today. A date with no year is the next time it comes. One date with no word saying it is the delivery is the pickup. A period with no day ("la semaine prochaine", "in March", "as soon as possible") is null.
+- budgetEuros is only an amount the person states as what they will pay. Never estimate or suggest a price; a weight, a size, a postal code or a date is not a budget.
 - If the text is not about moving something, every field is null.`;
 
 /** What « le 20 » and « demain » are counted from: the day it is in France. */
@@ -268,6 +278,32 @@ const within = (value: number | null, max: number) =>
   value !== null && Number.isFinite(value) && value > 0 && value <= max
     ? value
     : null;
+
+/** Every figure written in the text, « 1 500,50 € » read as 1500.5. */
+function figuresIn(requestText: string): number[] {
+  const written = requestText.match(/\d{1,3}(?:[ \u00a0\u202f.]\d{3})+(?:,\d{1,2})?|\d+(?:[.,]\d{1,2})?/g);
+  return (written ?? []).map((figure) =>
+    Number(figure.replace(/[ \u00a0\u202f]/g, "").replace(/\.(?=\d{3}\b)/g, "").replace(",", "."))
+  );
+}
+
+/**
+ * A budget the person **stated** (N2), in euros to the cent, or null.
+ *
+ * The one price the assistant reads, and it reads it rather than proposes it:
+ * the model's figure is kept only when the same figure is written in what the
+ * person said, so an invented or « typical » price cannot reach the form. It
+ * lands in the Budget step's box, which the person still reads and confirms
+ * before « Publier » — nothing here posts (request_assistant_spec.md §2).
+ */
+function statedBudget(draft: ModelDraft, requestText: string): number | null {
+  const amount = within(draft.budgetEuros, BUDGET_MAX_EUROS);
+  if (amount === null || amount < BUDGET_MIN_EUROS) return null;
+  const cents = Math.round(amount * 100);
+  return figuresIn(requestText).some((figure) => Math.round(figure * 100) === cents)
+    ? cents / 100
+    : null;
+}
 
 function titleOf(draft: ModelDraft): string | null {
   return clean(draft.itemName)?.slice(0, TITLE_MAX) ?? null;
@@ -425,11 +461,17 @@ function missingFrom(draft: Omit<RequestDraft, "missing">): AssistantField[] {
     // The pickup day is the one a request cannot do without; a delivery day
     // alone still leaves the question to ask.
     when: draft.pickupDate !== null,
+    // Asked last (N2): the Budget step cannot be passed without one.
+    budget: draft.budgetEuros !== null,
   };
   return ASSISTANT_FIELDS.filter((field) => !has[field]);
 }
 
-async function toRequestDraft(model: ModelDraft, now: Date): Promise<RequestDraft> {
+async function toRequestDraft(
+  model: ModelDraft,
+  now: Date,
+  requestText: string
+): Promise<RequestDraft> {
   const [pickup, dropoff] = await Promise.all([
     endOf(model.pickupCity, model.pickupPostalCode, model.pickupCountry),
     endOf(model.dropoffCity, model.dropoffPostalCode, model.dropoffCountry),
@@ -442,6 +484,7 @@ async function toRequestDraft(model: ModelDraft, now: Date): Promise<RequestDraf
     pickup,
     dropoff,
     ...statedDates(model, now),
+    budgetEuros: statedBudget(model, requestText),
   };
   return { ...draft, missing: missingFrom(draft) };
 }
@@ -461,7 +504,7 @@ export const requestAssistantService = {
    * whole request and there is no conversation to store.
    */
   async understand(requestText: string, now = new Date()): Promise<RequestDraft> {
-    return toRequestDraft(await readDraft(requestText, now), now);
+    return toRequestDraft(await readDraft(requestText, now), now, requestText);
   },
 
   /** A short recording as the text the person would have typed. */

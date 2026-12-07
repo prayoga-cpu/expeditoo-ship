@@ -43,6 +43,9 @@ export const ASSISTANT_FIELDS = [
   // Asked last, and never in the way of « Remplir le formulaire »: the When
   // step has dates of its own.
   "when",
+  // After the dates (N2): the Budget step cannot be passed without one, and
+  // the assistant only ever reads the figure the person states.
+  "budget",
 ] as const;
 
 export type AssistantField = (typeof ASSISTANT_FIELDS)[number];
@@ -88,6 +91,11 @@ export const requestDraftSchema = z.object({
   pickupDate: assistantDaySchema.nullable(),
   /** The same, and never before `pickupDate`. */
   deliveryDate: assistantDaySchema.nullable(),
+  /**
+   * Euros, to the cent — only an amount the person stated and wrote, never an
+   * estimate (N2). Written into the Budget step's box, which they confirm.
+   */
+  budgetEuros: z.number().positive().nullable(),
   /** What the sentence did not say, in the order the assistant asks for it. */
   missing: z.array(z.enum(ASSISTANT_FIELDS)),
 });

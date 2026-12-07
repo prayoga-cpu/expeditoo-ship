@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { SIZE_PRESET_IDS } from "@/lib/cargo-size";
 import { countryCodeFrom, isValidPostalCode } from "@/lib/countries";
 import { carrierRouteKindEnum } from "@/db/schema/carrier-routes";
 
@@ -71,6 +72,8 @@ const baseRouteSchema = z.object({
   validUntil: z.coerce.date().optional(),
   vehicleId: z.string().min(1).optional(),
   capacityKg: z.number().positive().max(100_000).optional(),
+  /** The free space as a `/create` size preset (T15). */
+  capacitySize: z.enum(SIZE_PRESET_IDS).optional(),
   notifyOnMatch: z.boolean().default(true),
   isActive: z.boolean().default(true),
   /**
@@ -199,6 +202,7 @@ export const updateCarrierRouteSchema = baseRouteSchema.partial().extend({
   label: z.string().max(120).nullable().optional(),
   vehicleId: z.string().min(1).nullable().optional(),
   capacityKg: z.number().positive().max(100_000).nullable().optional(),
+  capacitySize: z.enum(SIZE_PRESET_IDS).nullable().optional(),
   validFrom: z.coerce.date().nullable().optional(),
   validUntil: z.coerce.date().nullable().optional(),
 });

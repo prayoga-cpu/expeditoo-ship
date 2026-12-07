@@ -38,7 +38,8 @@ export function hasFindings(draft: RequestDraft): boolean {
     draft.pickup !== null ||
     draft.dropoff !== null ||
     draft.pickupDate !== null ||
-    draft.deliveryDate !== null
+    draft.deliveryDate !== null ||
+    draft.budgetEuros !== null
   );
 }
 
@@ -155,6 +156,12 @@ export function applyRequestDraft(
 
   if (draft.pickup) applyEnd(setValue, "pickup", draft.pickup);
   if (draft.dropoff) applyEnd(setValue, "dropoff", draft.dropoff);
+
+  // The figure the person stated (N2), as the text the Budget step's box
+  // shows — « 80,5 » in French — never a number (gotcha 15).
+  if (draft.budgetEuros !== null) {
+    setValue("budgetEuros", numberToInput(draft.budgetEuros, 2, locale));
+  }
 
   return { pickup: draft.pickup !== null, dropoff: draft.dropoff !== null };
 }

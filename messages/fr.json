@@ -368,7 +368,8 @@
       "noListingsDesc": "Cet utilisateur n'a aucune demande de transport en cours pour le moment.",
       "loginToMessage": "Connectez-vous pour envoyer un message",
       "selfMessage": "Vous ne pouvez pas vous envoyer de message",
-      "messageError": "Une erreur est survenue"
+      "messageError": "Une erreur est survenue",
+      "carrier": "Transporteur"
     },
     "header": {
       "reviews": "avis",
@@ -1019,7 +1020,8 @@
         "accept": "Accepter",
         "acceptSlot": "Accepter ce créneau",
         "accepting": "Acceptation…",
-        "slotsPassed": "Les créneaux proposés sont passés : ce transporteur doit faire une nouvelle offre."
+        "slotsPassed": "Les créneaux proposés sont passés : ce transporteur doit faire une nouvelle offre.",
+        "seeReviews": "voir les avis"
       },
       "toast": {
         "submitted": "Offre envoyée",
@@ -1117,7 +1119,8 @@
         "weight": "Poids",
         "pickup": "Enlèvement",
         "dropoff": "Livraison",
-        "when": "Dates"
+        "when": "Dates",
+        "budget": "Budget"
       },
       "toSpecify": "À préciser",
       "quantity": "{title} × {count}",
@@ -1129,7 +1132,8 @@
         "weight": "Combien pèse-t-il, à peu près ?",
         "pickup": "Dans quelle ville faut-il l'enlever ?",
         "dropoff": "Dans quelle ville faut-il le livrer ?",
-        "when": "Quel jour faut-il l'enlever, et le livrer ?"
+        "when": "Quel jour faut-il l'enlever, et le livrer ?",
+        "budget": "Quel budget prévoyez-vous pour ce transport ? Vous pourrez le modifier avant de publier."
       },
       "askMore": "Autre chose à préciser ou à corriger ?",
       "fill": "Remplir le formulaire",
@@ -4385,7 +4389,7 @@
         "vehicle": "Véhicule",
         "vehiclePlaceholder": "Choisir un véhicule",
         "noVehicle": "Aucun véhicule précis",
-        "capacity": "Capacité disponible (kg)",
+        "capacity": "Poids maximum (kg), facultatif",
         "capacityPlaceholder": "ex. 800",
         "notify": "M'alerter des courses correspondantes",
         "notifyHint": "Vous recevrez une notification quand une nouvelle course correspond à ce trajet.",
@@ -4393,7 +4397,9 @@
         "discoverableHint": "Les personnes dont la course se fait le long de ce trajet, et les opérateurs de la plateforme, voient que vous passez par là et peuvent vous contacter. Ils ne voient jamais votre adresse : seulement les deux villes et les prochaines dates.",
         "cancel": "Annuler",
         "create": "Ajouter le trajet",
-        "save": "Enregistrer"
+        "save": "Enregistrer",
+        "capacitySize": "Place disponible",
+        "capacitySizeHint": "La plus grande taille que vous pouvez encore prendre sur ce trajet. Facultatif."
       },
       "completed": {
         "searchPlaceholder": "Rechercher par désignation, référence, ville…",
@@ -4477,7 +4483,8 @@
           "title": "Aucune course en cours",
           "description": "Dès qu'une de vos offres est retenue, la course apparaît ici jusqu'à sa livraison."
         }
-      }
+      },
+      "capacitySizeUpTo": "Jusqu'à {size}"
     },
     "planner": {
       "title": "Planificateur de tournée",

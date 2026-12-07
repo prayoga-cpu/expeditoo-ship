@@ -47,6 +47,8 @@ export interface DriverShipmentListing {
   needsHelp: boolean;
   needsProtection: boolean;
   needsPackaging: boolean;
+  /** Which inlet the job came from; decides whether the client is rated (T20). */
+  origin?: "direct" | "expedion";
   /**
    * Public listing columns the driver needs at the door: the floor and the
    * lift, the country, and a move's size (client_feedback_2026_10_31_spec.md

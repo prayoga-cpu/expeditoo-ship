@@ -16,11 +16,25 @@ import { useTranslations } from "next-intl";
 
 import { usePathname, useSearchParams } from "next/navigation";
 import { cn } from "@/lib/utils";
+import type { ReactNode } from "react";
 
-export function Reviews({ userId }: { userId?: string }) {
+/**
+ * `heading` replaces the page title — the carrier page (`/carriers/[id]`, U9)
+ * titles it with the carrier rather than « Avis et évaluations » — and
+ * `shortAuthors` prints each author as « Jean D. » there.
+ */
+export function Reviews({
+  userId,
+  heading,
+  shortAuthors,
+}: {
+  userId?: string;
+  heading?: ReactNode;
+  shortAuthors?: boolean;
+}) {
   const t = useTranslations("profile.reviews");
   const { reviews, stats, activeTab, setActiveTab, allReviews, isLoading, isError, retry } =
-    useReviews(userId);
+    useReviews(userId, { shortAuthors });
   
   const searchParams = useSearchParams();
   const showBackButton = searchParams.get("from") === "profile";
@@ -48,9 +62,11 @@ export function Reviews({ userId }: { userId?: string }) {
             </Button>
           </Link>
         )}
-        <h1 className="text-xl md:text-2xl lg:text-3xl font-bold text-foreground">
-          {t("title")}
-        </h1>
+        {heading ?? (
+          <h1 className="text-xl md:text-2xl lg:text-3xl font-bold text-foreground">
+            {t("title")}
+          </h1>
+        )}
       </div>
 
       {/* Rating Summary */}

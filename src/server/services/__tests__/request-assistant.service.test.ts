@@ -46,6 +46,7 @@ const NOTHING = {
   dropoffCountry: null,
   pickupDate: null,
   deliveryDate: null,
+  budgetEuros: null,
 };
 
 /** The model's next answer. */
@@ -89,9 +90,10 @@ describe("requestAssistantService.understand", () => {
       pickupCity: "Lyon",
       dropoffCity: "Bordeaux",
       pickupDate: "2026-11-24",
+      budgetEuros: 450,
     });
 
-    const draft = await understand();
+    const draft = await understand("un canapé de Lyon à Bordeaux, budget 450 €");
 
     expect(draft).toMatchObject({
       title: "Canapé 3 places",
@@ -104,6 +106,7 @@ describe("requestAssistantService.understand", () => {
       dropoff: { city: "Bordeaux", postalCode: "69002", country: "FR" },
       pickupDate: "2026-11-24",
       deliveryDate: null,
+      budgetEuros: 450,
       missing: [],
     });
     // Whatever the service answers is what the DTO promises the form.
@@ -128,8 +131,59 @@ describe("requestAssistantService.understand", () => {
 
     const draft = await understand("quel temps fait-il ?");
 
-    expect(draft.missing).toEqual(["title", "size", "weight", "pickup", "dropoff", "when"]);
+    expect(draft.missing).toEqual([
+      "title",
+      "size",
+      "weight",
+      "pickup",
+      "dropoff",
+      "when",
+      "budget",
+    ]);
     expect(searchMock).not.toHaveBeenCalled();
+  });
+
+  // N2: the budget is asked for, and only a figure the person wrote is kept.
+  describe("budget", () => {
+    it("keeps an amount the person stated, to the cent", async () => {
+      modelSays({ itemName: "Carton", budgetEuros: 80.5 });
+
+      const draft = await understand("un carton, je peux mettre 80,50 €");
+
+      expect(draft.budgetEuros).toBe(80.5);
+      expect(draft.missing).not.toContain("budget");
+    });
+
+    it("reads a figure written with a thousands space", async () => {
+      modelSays({ itemName: "Piano", budgetEuros: 1500 });
+
+      expect((await understand("un piano, budget 1 500 euros")).budgetEuros).toBe(1500);
+    });
+
+    it("drops a price the person never wrote, and asks for it last", async () => {
+      modelSays({ itemName: "Canapé", pickupCity: "Lyon", budgetEuros: 120 });
+
+      const draft = await understand("un canapé à prendre à Lyon le 20");
+
+      expect(draft.budgetEuros).toBeNull();
+      expect(draft.missing.at(-1)).toBe("budget");
+    });
+
+    it("drops an amount outside what a request may carry", async () => {
+      modelSays({ itemName: "Colis", budgetEuros: 0.5 });
+
+      expect((await understand("un colis pour 0,50 €")).budgetEuros).toBeNull();
+    });
+
+    it("tells the model never to estimate one", async () => {
+      modelSays({});
+
+      await understand("un canapé");
+
+      const { messages, response_format } = create.mock.calls[0][0];
+      expect(messages[0].content).toMatch(/Never estimate or suggest a price/);
+      expect(response_format.json_schema.schema.required).toContain("budgetEuros");
+    });
   });
 
   describe("weight", () => {

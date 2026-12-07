@@ -27,6 +27,23 @@ function inTime<T>(call: Promise<T>, ms: number): Promise<T> {
 }
 
 /**
+ * A name with an extension for a recording: the transcription model reads the
+ * container from it, and a bare Blob has none. Each browser records its own
+ * container — Chrome WebM, Safari MP4, **Firefox Ogg** — and Firefox's was
+ * sent as `request.webm`, an Ogg file under a WebM name (R1).
+ */
+export function audioFileName(type: string): string {
+  const container = type.split(";")[0].trim().toLowerCase();
+  if (container.includes("ogg")) return "request.ogg";
+  if (container.includes("mp4") || container.includes("m4a") || container.includes("aac")) {
+    return "request.mp4";
+  }
+  if (container.includes("mpeg") || container.includes("mp3")) return "request.mp3";
+  if (container.includes("wav")) return "request.wav";
+  return "request.webm";
+}
+
+/**
  * The request assistant's three calls (docs/specs/request_assistant_spec.md
  * §3). None of them creates a request: `understand` answers values for the
  * form, and the form is still what posts.
@@ -43,10 +60,7 @@ export const assistantApi = {
 
   transcribe: (audio: Blob, locale: string) => {
     const body = new FormData();
-    // A name with an extension: the transcription model reads the container
-    // from it, and a bare Blob has none.
-    const extension = audio.type.includes("mp4") ? "mp4" : "webm";
-    body.append("audio", audio, `request.${extension}`);
+    body.append("audio", audio, audioFileName(audio.type));
     body.append("locale", locale === "en" ? "en" : "fr");
     return api.post<{ text: string }>(
       "/api/listings/assist/transcribe",

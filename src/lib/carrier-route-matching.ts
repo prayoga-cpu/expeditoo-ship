@@ -8,6 +8,8 @@
  * construction rather than by copy.
  */
 
+import type { SizePresetId } from "./cargo-size";
+
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** Dates arrive as `Date` from the DAL and as ISO strings from the REST layer. */
@@ -39,6 +41,8 @@ export interface MatchableRoute {
   destinationLng: number;
   radiusKm: number;
   capacityKg: number | null;
+  /** « Jusqu'à M » — a `/create` size preset, or null (T15). */
+  capacitySize?: SizePresetId | null;
 }
 
 /**

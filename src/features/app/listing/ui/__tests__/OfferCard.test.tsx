@@ -142,3 +142,13 @@ describe("OfferCard — who the carrier is", () => {
     expect(screen.queryByText(/@/)).not.toBeInTheDocument();
   });
 });
+
+describe("OfferCard — the carrier's reviews (U9)", () => {
+  it("opens the carrier's page from the rating", () => {
+    cleanup();
+    renderCard(offer([slot("ahead", 30 * HOUR)]));
+
+    const link = screen.getByRole("link", { name: /voir les avis/ });
+    expect(link).toHaveAttribute("href", "/carriers/c1");
+  });
+});

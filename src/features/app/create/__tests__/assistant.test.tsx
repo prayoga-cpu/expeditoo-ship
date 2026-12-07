@@ -47,6 +47,7 @@ const draft = (over: Partial<RequestDraft> = {}): RequestDraft => ({
   dropoff: { city: "Bruxelles", postalCode: "1000", country: "BE" },
   pickupDate: null,
   deliveryDate: null,
+  budgetEuros: null,
   missing: [],
   ...over,
 });
@@ -100,6 +101,19 @@ describe("applyAssistant", () => {
       locationEntry: "address",
     });
     expect(values.dropoff).toMatchObject({ city: "Bruxelles", postalCode: "1000", country: "BE" });
+  });
+
+  // N2: a budget the person stated lands in the Budget step's box as text.
+  it("writes a stated budget as the text the Budget box shows", () => {
+    const values = filled(draft({ budgetEuros: 80.5 })).current.form.getValues();
+
+    expect(values.budgetEuros).toBe("80,5");
+  });
+
+  it("leaves the Budget box alone when no budget was said", () => {
+    const values = filled(draft()).current.form.getValues();
+
+    expect(values.budgetEuros).toBe("");
   });
 
   it("gives a town no pin: a town is not a point", () => {

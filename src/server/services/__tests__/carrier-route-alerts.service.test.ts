@@ -100,6 +100,7 @@ const candidate = (
   destinationLng: PARIS.lng,
   radiusKm: 100,
   capacityKg: 800,
+  capacitySize: null,
   dates: [],
   userPreferences: defaultPreferences,
   ...over,

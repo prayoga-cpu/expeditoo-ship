@@ -6,6 +6,7 @@ import { useFormatter } from "next-intl";
 import { useAuth } from "@/lib/auth-context";
 import { useTabState } from "@/features/app/common/hooks";
 import type { ReviewStats, ReviewTab, ReviewType } from "../types";
+import { shortName } from "@/lib/person-name";
 
 interface ReviewAuthor {
   id: string;
@@ -93,7 +94,10 @@ export function receivedAs(authorRole: "shipper" | "carrier"): ReviewType {
  * Fetches real data from API
  * @param targetUserId - Optional user ID to fetch reviews for. Defaults to current logged-in user.
  */
-export function useReviews(targetUserId?: string) {
+export function useReviews(
+  targetUserId?: string,
+  { shortAuthors = false }: { shortAuthors?: boolean } = {}
+) {
   const { user } = useAuth();
   const { activeTab, setActiveTab } = useTabState<ReviewTab>("all");
   const format = useFormatter();
@@ -123,7 +127,9 @@ export function useReviews(targetUserId?: string) {
 
     return reviewsQuery.data.items.map((review) => ({
       id: review.id,
-      author: review.author.name,
+      // « Jean D. » on a page anyone signed in can open (`/carriers/[id]`,
+      // U9): the clients who wrote these did not post their name to a stranger.
+      author: shortAuthors ? shortName({ name: review.author.name }) : review.author.name,
       authorImage: review.author.image,
       authorVerified: review.author.isVerified,
       rating: review.rating,
@@ -133,7 +139,7 @@ export function useReviews(targetUserId?: string) {
       type: receivedAs(review.role),
       listingId: review.listing?.id,
     }));
-  }, [reviewsQuery.data, format]);
+  }, [reviewsQuery.data, format, shortAuthors]);
 
   // Default stats
   const stats: ReviewStats = useMemo(

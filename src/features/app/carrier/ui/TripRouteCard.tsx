@@ -42,6 +42,7 @@ export function TripRouteCard({
   onToggle,
 }: TripRouteCardProps) {
   const t = useTranslations("carrier.trips");
+  const sizes = useTranslations("create.what");
 
   const title =
     route.label || `${route.originCity} → ${route.destinationCity}`;
@@ -111,12 +112,20 @@ export function TripRouteCard({
           <TripDates dates={route.dates.map((d) => d.date)} />
         )}
 
-        {(route.vehicle || route.capacityKg !== null) && (
+        {(route.vehicle || route.capacityKg !== null || route.capacitySize) && (
           <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground sm:text-sm">
             {route.vehicle && (
               <span className="flex items-center gap-1.5">
                 <Truck className="h-4 w-4" />
                 {route.vehicle.plateNumber}
+              </span>
+            )}
+            {/* The size first: what the client asked to read (T15). */}
+            {route.capacitySize && (
+              <span>
+                {t("capacitySizeUpTo", {
+                  size: sizes(`sizePresets.${route.capacitySize}.label`),
+                })}
               </span>
             )}
             {route.capacityKg !== null && (

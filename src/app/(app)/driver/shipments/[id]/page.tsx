@@ -3,6 +3,7 @@
 import { useParams, useRouter } from "next/navigation";
 import { ShipmentRouteMap } from "@/features/app/driver/ui";
 import { ShipmentActions } from "@/features/app/driver/ui/ShipmentActions";
+import { RateClientLink } from "@/features/app/driver/ui/RateClientLink";
 import { ShipmentIncidentsSection } from "@/features/app/incidents/ui";
 import { ShipmentStatusBadge } from "@/features/app/driver/ui/ShipmentStatusBadge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -119,6 +120,11 @@ export default function ShipmentDetailPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6">
         {/* Left Column - Map and Details */}
         <div className="lg:col-span-2 space-y-4 md:space-y-6">
+          <RateClientLink
+            shipmentId={shipment.id}
+            status={shipment.status}
+            origin={shipment.listing?.origin}
+          />
           <RouteCard shipment={shipment} />
           <CargoCard shipment={shipment} />
           <TimelineCard shipment={shipment} />

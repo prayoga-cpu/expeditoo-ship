@@ -762,8 +762,10 @@ every `dev` and production Vercel build before anything migrates (`AGENTS.md` §
   `/create` step « Quoi » reads a typed or dictated sentence into form values —
   item, size, weight bracket, a town at each end — through
   `requestAssistantService` (OpenAI, `OPENAI_API_KEY`; no key, no box).
-  **It fills the form and never posts**: its answer has no price, pin or
-  `origin`, and the service must not grow a path to `listingsService`. Since
+  **It fills the form and never posts**: its answer has no pin or `origin`,
+  and a budget only when the person wrote the figure (N2, 2.114.0 — checked
+  against the text, never estimated); the service must not grow a path to
+  `listingsService`. Since
   2.91.0 it does read a pickup and a delivery **date** — validated in the
   service against today in Europe/Paris, never clamped, never in
   `jobFormSchema` (gotcha 15). The

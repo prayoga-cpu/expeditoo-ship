@@ -449,6 +449,7 @@ describe("useJobForm — finishing a saved request", () => {
         dropoff: null,
         pickupDate: "2031-03-20",
         deliveryDate: "2031-03-22",
+        budgetEuros: null,
         missing: [],
       })
     );
