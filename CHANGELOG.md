@@ -14,6 +14,12 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.111.4] - 2026-12-07 · infra
+
+Nothing you can see changes. The list that tracks testers' feedback was brought up to date after the last release.
+
+- **The feedback list now matches what is live:** it shows which points are already built, which can be built without waiting on anyone, and which wait on a decision, an answer or a check on a real phone.
+
 ## [2.111.3] - 2026-12-07 · fix
 
 The December review sheet, first batch: nobody can write into a conversation they are not part of, a counter-price now reaches people by e-mail, notifications open what they announce, and the request form is easier to follow.

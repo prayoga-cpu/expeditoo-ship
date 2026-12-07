@@ -1,19 +1,23 @@
 # STATUS.md
 
-## Client feedback portal: every open point, one list (as of 2026-12-07, on 2.111.0)
+## Client feedback portal: every open point, one list (as of 2026-12-07, on 2.111.3)
 
 _Owner: this section is for you, and it is the one place to follow client feedback. It merges every source into one list. **Only open
 points are listed**, except the December spreadsheet, which is here in full. Closed rows of the two WhatsApp batches were cleared on your
-instruction on 2026-12-07; they remain in git history (`git show 3f758d9:STATUS.md`) and in the release entries below. Every state was read
-against `3f758d9` (2.111.0) on 2026-12-07. « Read from code » means not reproduced on a device or in a browser; **†** marks a cause that was
-re-read by hand after the first pass. Production serves 2.111.0; `dev` and `main` are identical. Specs:
-`docs/specs/client_feedback_2026_11_19_spec.md`, `docs/specs/client_feedback_2026_12_01_spec.md`._
+instruction on 2026-12-07; they remain in git history (`git show 3f758d9:STATUS.md`) and in the release entries below._
+
+_**How current it is.** Every cause was first read against `3f758d9` (2.111.0) on 2026-12-07. The rows built by 2.111.2 and 2.111.3 were
+then set to ✅ by those releases. On the same day the list was read again against `333a98d` (2.111.3, the last commit): X7, L2 and T12
+were opened in the code, and the rest of §1 still carries the cause from the first read. « Read from code » means not reproduced on a
+device or in a browser; **†** marks a cause that was re-read by hand after the first pass. **Production serves 2.111.3** (checked on
+`www.expeditop.fr/changelog`); `dev` and `main` are identical. Specs: `docs/specs/client_feedback_2026_11_19_spec.md`,
+`docs/specs/client_feedback_2026_12_01_spec.md`._
 
 | Source | IDs | Points | In this list |
 |---|---|---|---|
 | WhatsApp, 19 November (Nicolas) | `N2` … `N38` (`#n` in its spec) | 38 | 19 rows still open |
 | WhatsApp, late November – 1 December (Nicolas, Evan) | `B`, `C`, `D`, `Q` + number | 36 | 15 open rows and 2 checks (`C15` tail, `D3`) |
-| In-app console (`/admin/feedback`, production) | `#` + the ticket id's last 8 characters | 33 | the 12 not resolved. Production reads OPEN 10 · IN_PROGRESS 2 · RESOLVED 17 · ARCHIVED 4, triaged 2026-12-07 through the console as the prayogadev admin |
+| In-app console (`/admin/feedback`, production) | `#` + the ticket id's last 8 characters | 33 | the 12 that were not resolved on 2026-12-07 (OPEN 10 · IN_PROGRESS 2 · RESOLVED 17 · ARCHIVED 4, triaged through the console as the prayogadev admin). 9 of the 12 are built since 2.111.2; whether their tickets were resolved in the console afterwards was not checked |
 | December spreadsheet (`december-feedbacks.xlsx`, repo root, not committed) | `A` Accueil · `H` home · `U` user · `T` chauffeur · `R` demander un transport · `P` panneau admin · `I` inscription transporteur · `M` comment marche · `S` Connexion | 66 (« page inscription user » is empty) | all 66 |
 | Found in the code while checking the above (2026-12-07) | `X1` … `X8` | 8 | all 8 |
 | Left open by the phone-density work (2.111.0) | `L1`, `L2` | 2 | both |
@@ -25,35 +29,76 @@ started · 📝 needs a spec or a design brief first · 🟠 built or partly bui
 (conflicts with a documented rule or spec) · ❓ waits on the client · 🔍 waits on a device check · ✅ already works (tell the client).
 **Size:** XS under an hour · S under a day · M a few days · L a week or more; « + mig. » needs a migration.
 
-**How to keep it current:** when a release builds a row, set it to ✅ with the release number in the same commit, and resolve its console
-ticket in `/admin/feedback` if it has one. When the client confirms, delete the row; the release entry keeps the history. A new point goes
-into the area table it belongs to, with its source.
+**How to keep it current:** when a release builds a row, set it to ✅ with the release number in the same commit, move it out of §1, and
+resolve its console ticket in `/admin/feedback` if it has one. When the client confirms, delete the row; the release entry keeps the
+history. A new point goes into the area table it belongs to (§4), with its source. The table in « At a glance » is counted from the State
+column of §4: recount it when a state changes.
 
 ### At a glance
 
-**117 rows** (a row may carry two or three IDs of the same point); 33 are built and wait only for the client's eyes, and the rest wait on a decision, on an answer, or on a spec. Most urgent now: two paid runs, 100024 and 100025, still sit at `PENDING` in production and need their driver or an operator (#ZFTICMKE is fixed in 2.111.2); and the timing rule that lets a paid Expedion job expire (P1 = X2; the alert exists since 2.111.3).
+**117 rows** (a row may carry two or three IDs of the same point). **34 are built** and wait only for the client's eyes. **14 entries can be built now** with no decision and no answer (§1a), and 8 more are one word away (§1b). The rest wait on your decision, on the client, on a device or on a spec. Most urgent now: two paid runs, 100024 and 100025, still sit at `PENDING` in production and need their driver or an operator (the fix for #ZFTICMKE is live since 2.111.2); and the timing rule that lets a paid Expedion job expire (P1 = X2; the alert exists since 2.111.3, the rule is your decision).
 
 | Area | Rows | 🐞 | ✏️ | 🆕 | 📝 | 🟠 | ⚖️ | ❓ | 🔍 | ✅ |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 4.1 Public site and home page | 14 | – | – | 1 | 2 | 2 | 2 | 6 | – | 1 |
 | 4.2 Sign-up, sign-in and the driver application | 10 | – | 1 | 1 | – | 2 | 3 | 2 | – | 1 |
 | 4.3 Request form (`/create`) and the assistant | 24 | – | 1 | 2 | 2 | 4 | 1 | 6 | 1 | 7 |
-| 4.4 Requester: « Mes demandes », the job page, offers and payment | 15 | 1 | – | 2 | – | 2 | 4 | 1 | – | 5 |
+| 4.4 Requester: « Mes demandes », the job page, offers and payment | 15 | – | – | 2 | – | 2 | 4 | 1 | – | 6 |
 | 4.5 Messages and notifications | 16 | – | 1 | 1 | – | 3 | 2 | 4 | 1 | 4 |
 | 4.6 Driver: board, dashboard, offers, trips and runs | 26 | – | 1 | 2 | – | 3 | 2 | 3 | 1 | 14 |
 | 4.7 Admin | 5 | – | – | – | – | 2 | 1 | – | 1 | 1 |
 | 4.8 Phone layout and device checks | 7 | 1 | – | – | – | 2 | 1 | – | 3 | – |
-| **Total** | **117** | **2** | **4** | **9** | **4** | **20** | **16** | **22** | **7** | **33** |
+| **Total** | **117** | **1** | **4** | **9** | **4** | **20** | **16** | **22** | **7** | **34** |
 
-### 1. Fix first: bugs with a known cause, no decision needed
+| What a row waits on | Where | Rows |
+|---|---|---|
+| Nothing: it can be built now | §1a | 14 entries (15 rows) |
+| One word from you or the client, then a small change | §1b | 8 |
+| Your decision | §2 | 17 points |
+| The client's answer | §3 | 28 questions |
+| A real device | §5 step 5 | 7 |
+| A spec or a design brief | §5 step 6 | 4 rows marked 📝, plus the larger features |
+| The client's eyes on something already built | ✅ rows in §4 | 34 |
+| A human hand outside the code | §6 | 13 tasks |
 
-Built in 2.111.3 and no longer listed here: X1, X2 (the sweep and the alert; the timing rule is in §2), X3 / T14, R8, U12 (the hint), U5, X5, X6.
+### 1. Ready to build
 
-| Rows | What breaks | Fix | Size |
+#### 1a. Needs no decision and no answer
+
+Built since the first version of this list and no longer here: X1, X2 (the sweep and the alert; the timing rule is in §2), X3 / T14, R8,
+U12 (the hint), U5, X5, X6 (2.111.3), and X7 (2.111.3: `DeliveryDetail` uses `initialsOf` too).
+
+| Rows | What is wrong or missing | What to build | Size |
 |---|---|---|---|
-| **X7** | `DeliveryDetail.tsx:351` shows « JE » for Jean Dupont | `initialsOf(party)` | XS |
-| **L2** | `WithdrawalPanel`'s history is a centred column from `sm` | Align it as a row | XS |
-| **T12** | The job card says « Vous avez proposé X » after the driver accepted the client's price | Add `offers.counter_answer`, write it in `respondToCounter` | S + mig. |
+| **L2** | `WithdrawalPanel`'s history is a centred column from `sm` (`WithdrawalPanel.tsx:198`, seen in the code on 2.111.3) | Align it as a row at every width | XS |
+| **T12** | The job card says « Vous avez proposé X » after the driver accepted the client's price. `offers` has no column that says how the driver answered (seen in `src/db/schema/offers.ts` on 2.111.3) | Add `offers.counter_answer`, write it in `respondToCounter`, switch the card's sentence | S + mig. |
+| **T11** (the known half) | The counter note is missing from its notification text (`offers.service.ts:666-671`) | Put the note in the text. The rest of T11 waits on the client's screenshot | XS |
+| **T14** (tail) | « En attente » card titles on « Mes trajets » are not links | Make them links to the job | XS |
+| **U7** (tail) | Two strings stayed feminine beside « Tous » / « Terminés » | « Aucune conversation dans … » and « Voir toutes les conversations » reworded | XS |
+| **R1** (parts) | « Arrêter » does not analyse; Firefox's `audio/ogg` is sent as `request.webm` (`assistant.api.ts:48`, unconfirmed) | Analyse on « Arrêter »; name the file by its real type | S |
+| **N2** | The assistant asks for missing dates, not for a missing budget | Ask for the budget too. It still never posts | S |
+| **T10 + B4** | A counter-price never reaches the chat, and a revised price makes no new card | Carry the counter fields in the thread join and render `CounterResponse` in the bubble | M |
+| **U10** | Unread exists per conversation and in total, not per request | Count unread conversations by `listing_id` in `/api/listings/me`; a badge on each request | M |
+| **T17** | The trip form's street, postal code and town are free text with no lookup | Hide the street; add a postcode ↔ town lookup | S–M |
+| **T20** (direct jobs) | The 5-star review exists only on `/deliveries/[id]` | A review button on the driver's run page. Escalated jobs stay as they are until T20 is decided (§2) | S |
+| **U9** | An offer shows a rating with no count and no link; `PublicProfile` is mounted only in admin | A `/carriers/[id]` page reusing `Reviews`, linked from the offer card. Short spec in the same release | M |
+| **T15** | `carrier_routes.capacity_kg` only; the board filters on weight | Sizes on a trip's capacity, reusing `SIZE_PRESET_IDS`. Short spec in the same release | M + mig. |
+| **U4** | « Mes demandes » as a button | Done for the requester's home tile by U5 (2.111.3). Left: the phone bar hides it from an account with a driver role | S |
+
+#### 1b. One word away
+
+Each of these is a small change once one question is answered. The question is also in §2 or §3.
+
+| Row | The word needed | From | Size once answered |
+|---|---|---|---|
+| **R2** | May open or scheduled requests be duplicated, or only ended ones? | You (§2) | S |
+| **C15** (tail) | Must an admin who grants the driver role give an address? | You (§2) | XS |
+| **U12** | Accept 0,50 €? It also lowers the floor for bids | You (§2) | XS |
+| **P3** | Contacts per user, or pairs across the platform? | You | M |
+| **S1** | Approval of one CC0 handover photo for the sign-in page | You | S |
+| **U6** | Rename « Planifiée » to « Publication programmée », or delete it? | Client (§3) | XS |
+| **T5** | The exact label for « offres en attente » | Client (§3) | XS |
+| **R13** | The text of « Comment ça marche » and where it goes | Client | S |
 
 ### 2. Decisions waiting on you
 
@@ -75,7 +120,8 @@ Built in 2.111.3 and no longer listed here: X1, X2 (the sweep and the alert; the
 - **P1** — The expiry rule: keep pickup − 6 h? Never expire a job while offers are pending? **B9** (30 minutes of bidding on a same-day
   job) is the same question.
 - **A2** — A map on the home page: town-level points, or rounded pins shown to anonymous visitors (changes `landing_2026_11_spec.md` §4.3)?
-- **L1 / #TFR7X4RW** — Which facts a phone row keeps on « Mes demandes », the job page's offers and « Mes offres ».
+- **L1 / #TFR7X4RW** — Which facts a phone row keeps on « Mes demandes » and on the job page's offers. « Mes offres » was decided as the
+  ticket reads (2.111.2).
 - **R2** — May open or scheduled requests be duplicated, or only ended ones (as today)?
 - **T20** — On an escalated job the carrier would rate the Expedion system account: hide the review, or rate the Expedion client?
 - **B3 (tail)** — Warn before « Retirer et proposer un autre prix » withdraws a bid and its counter?
@@ -101,8 +147,10 @@ Built in 2.111.3 and no longer listed here: X1, X2 (the sweep and the alert; the
 - T11 / T12 / T16 / N30 — Une capture d'écran de chacun : le message non transmis, la notification « proposé », la sélection de trajet impossible, l'erreur de code d'accès.
 - R1 — Mode dictée : y a-t-il eu une erreur, ou est-ce trop d'étapes ?
 - R3 — Les dimensions souhaitées pour chaque taille (XS à XXL) ?
+- R4 — Le champ « Hauteur maximale d'accès au véhicule » : à la fin de quelle étape, et aussi pour un déménagement ?
 - R5 — À quel champ ajouter « à préciser dans la rubrique commentaire », et quelle est la rubrique commentaire ?
 - R12 — Faut-il une question « dates fixes ? » séparée pour la livraison ?
+- R13 — « Comment ça marche » sur le formulaire : quel texte, et à quel endroit ?
 - R15 — Qui importe le fichier (le client lui-même ou l'équipe Expeditop pour lui), et dans quel format ?
 - I1 — Quelles rubriques complémentaires, et lesquelles sont obligatoires ?
 - N21 — 5–30 kg affiché 100 kg : aviez-vous choisi une suggestion de titre ou utilisé l'assistant ?
@@ -188,7 +236,7 @@ Built in 2.111.3 and no longer listed here: X1, X2 (the sweep and the alert; the
 | U9 | Sheet · user | « créer rubrique avis et consulter les avis transporteur » | 🟠 | Reviews are left on `/deliveries/[id]` and read on `/profile/reviews`; an offer shows the rating only, with no count or link (`OfferCard.tsx:134-137`); `PublicProfile` is mounted only in admin. A `/carriers/[id]` page reusing `Reviews` | M | T20 |
 | U10 | Sheet · user | « créer une pastille au niveau de l'annonce pour signifier un message non lu » | 🆕 | Unread exists per conversation and in total, not per request. Count unread conversations by `listing_id` in `/api/listings/me` | M | — |
 | U11 | Sheet · user | « ajouter le prénom du chauffeur - initiales + pseudo dans le détail de l'offre envoyée » | ✅ 2.111.3 | **Built**: « Jean D. · @pseudo » on an offer, from `firstName`, `alias` and the last word of `name` (the last name itself is never sent); avatar initials « JD » | S | N32, X7 |
-| X7 | Code | Avatar initials take the first two letters (« JE » for Jean Dupont) | 🐞 | `OfferCard` fixed in 2.111.3 (`initialsOf`). **Left**: `DeliveryDetail.tsx:351` still takes the first two letters of the name; replace with `initialsOf(party)` from `@/features/app/messages/lib/initials` | XS | U11 |
+| X7 | Code | Avatar initials take the first two letters (« JE » for Jean Dupont) | ✅ 2.111.3 | **Built**: `OfferCard` and `DeliveryDetail` both use `initialsOf` (`@/features/app/messages/lib/initials`); seen in the code at `333a98d`. The portal still listed the second one as open until 2.111.4 | XS | U11 |
 | U12 † | Sheet · user | « problème de blocage sur la contre-proposition à 0,50 € au lieu de 1,00 € » + « passe à 1,00 » | ⚖️ | **Hint built in 2.111.3**: « Minimum 1,00 € » under both price fields, in the error tone when below it. **Left**: whether 0,50 € should be accepted (it would also move the floor for bids) | XS | B1 |
 | U15 | Sheet · user | « changement de l'ordre d'apparition des partenaires financiers PAYPAL / ALL SOFORT / BELG - FRANCE WERO » | ⚖️ | No order is set (`AcceptPaymentDialog.tsx:604-606`); `paymentMethodOrder` would order without restricting, which fits `payment_alternatives_spec.md`. But manual capture (`pay_at_accept_spec.md`) shows only methods that can be held (card, Link, PayPal, wallets): Bancontact and Sofort never appear. Wero's capture and Sofort's retirement not checked against Stripe's docs | S order · L methods | Q3 |
 | U16 | Sheet · user | « PAIEMENT CARTE OK » | ✅ | The live card accept was exercised on 2026-11-26 (2.99.3) | — | — |
@@ -272,22 +320,29 @@ Built in 2.111.3 and no longer listed here: X1, X2 (the sweep and the alert; the
 
 ### 5. Order of work proposed
 
-1. **Built** (2.111.2 and 2.111.3): the first two steps of the earlier plan are done except for the three rows in §1 (X7, L2, T12).
-2. **Left of the small copy-and-layout set, each needing a word from you or the client**: R13 (the text and place of « Comment ça marche »),
-   S1 (a CC0 handover photo), T5 (the exact label), U6 (rename or drop « Planifiée »), R2 (duplicating live requests).
+1. **By hand, today**: runs 100024 and 100025 (§6). They are paid and have not started since 30 Nov.
+2. **Build §1a**, in three releases on `dev`: first the small set (L2, T12, the T11 note, the T14 and U7 tails, U4's phone bar); then the
+   negotiation and message set (T10 + B4, U10); then the driver set (T17, T20 on direct jobs, U9, T15) with R1's parts and N2.
 3. **Send the questions** in §3 in one message, and ask the client to retest B8, N3, N4, N17, N32 and N35 on the current build.
-4. **Take the decisions** in §2.
-5. **Write a spec first, then build**: C16 with C7 and C8 (the home card and the guest request); U1 = C13 + C14 (one migration);
-   R12 + R14 + T6 with #HSNKRU1M and B9 (one timing redesign); U3 + T9 (favourites); U9 (a carrier page with reviews); U10; T15; R15;
-   A3; H2; I1; P3 + C18; and Evan's design tickets of 6 Dec as one design pass (#QUJEPRMT, #5LCO36N_, #FRXVXN6L, #NR2PI5T-,
-   #NCBCGEFJ).
+4. **Take the decisions** in §2, the three of §1b first (R2, C15, U12): each one unlocks a change of under a day.
+5. **Device checks**, none of which can be done from a laptop: N18 (one live read of the assistant's dates), B7 (his device), T16 (a
+   device or a screenshot), N16 (a real database), N29 and N36 (an iPhone on iOS 15, Samsung Internet), D3 (a real iPhone).
+6. **Write a spec first, then build**: C16 with C7 and C8 (the home card and the guest request); U1 = C13 + C14 (one migration);
+   R12 + R14 + T6 with #HSNKRU1M and B9 (one timing redesign); U3 + T9 (favourites); R15; A3; H2; I1; P3 + C18; and #QUJEPRMT, the
+   `/create` redesign, once it has a brief with a target that can be measured.
 
 ### 6. Operator to-do (feedback)
 
-- [ ] **Runs 100024 and 100025** have sat at `PENDING`, no driver, payment captured, since 30 Nov (#ZFTICMKE). Settle them by hand until
-      the fix ships.
+- [ ] **Runs 100024 and 100025** have sat at `PENDING`, payment captured, since 30 Nov (#ZFTICMKE). The fix is live since 2.111.2: their
+      driver opens each run from « Mes trajets → En cours » and starts it, or an operator reassigns. Nothing in a release writes
+      production data.
 - [ ] **Query production for paid escalated jobs that expired** (P1 = X2): `origin = 'expedion' AND status = 'expired'`. Each one is a
-      client who paid in Expedion and has no driver.
+      client who paid in Expedion and has no driver. Since 2.111.3 a new one alerts every admin and operator; older ones do not.
+- [ ] **Resolve the nine console tickets built in 2.111.2** in `/admin/feedback` if that is not done: #ZFTICMKE, #FRXVXN6L, #NR2PI5T-,
+      #TFR7X4RW, #NCBCGEFJ, #RZVALKCR, #5LCO36N_, #M_WZBE34, #NMMU_UU2. Three stay open: #QUJEPRMT, #HSNKRU1M, #DLGSIYBD.
+- [ ] **GitHub → Auth preflight fails on every pull request** (seen on PR #20, run `47773320107`): the repo variable
+      `EXPEDION_APP_ORIGINS` is unset, and `FIREBASE_API_KEY` read as empty in the same run. Set them to what the Vercel project uses.
+      The check does not block a merge, so a launch goes through with it red.
 - [ ] **Read the live client fee** at Admin → Paramètres before answering A4.
 - [ ] **Check Stripe's documentation** for U15: can Wero be held for manual capture, and is Sofort being retired?
 - [ ] **Send the questions in §3** to Nicolas and Evan in one message.
@@ -938,6 +993,23 @@ than leaving it in a chat message.
       after approval (the 2.61.0 entry, "What was wrong" item 4). To restore them, open
       `/admin/users`, then the roles dialog for that account, and add both.
       Until then its application page says driver access is off.
+
+---
+
+## ✅ 2026-12-07 — The feedback portal brought up to the last commit and re-sorted by what each row waits on (2.111.4)
+
+*The owner: « check all of the feedbacks(status.md) and the last commit, what are still blocks, open and you can implement with status in tables », then « rewrite the status.md properly first ».* The portal at the top of this file was read against `333a98d` (2.111.1–2.111.3, launched by PR #20) and rewritten. Only the portal changed (the first ~360 lines); the release log below it is history and was left as written. No application code changed.
+
+- **What was out of date.** The header said « on 2.111.0 » and « Production serves 2.111.0 »; production serves 2.111.3 (`www.expeditop.fr/changelog` lists 2.111.1, .2 and .3). **X7 was listed as an open bug and is built**: `DeliveryDetail.tsx:368` calls `initialsOf(delivery.counterpart)` and the file has no `slice(0` left; the 2.111.3 entry below still says « X7 is half done », which was true of its worktree and not of what was committed. The row is now « ✅ 2.111.3 », so the count is 🐞 1 and ✅ 34. The console line no longer claims a live reading: the 12 tickets were open on the morning of 7 Dec, nine of them are built since 2.111.2, and whether they were resolved in the console afterwards was not checked.
+- **§1 is now « Ready to build », in two parts.** §1a lists what needs neither a decision nor an answer: L2, T12, the known half of T11, the tails of T14 and U7, R1's two parts, N2, T10 + B4, U10, T17, T20 on direct jobs, U9, T15 and U4's phone bar. The earlier §1 held only the three bugs; the others were spread through §4 under 🟠 and 🆕, or sat in §5's « write a spec first » line although nothing in them waits on anyone. U9 and T15 are M-sized and get a short spec in the release that builds them (AGENTS.md §9). §1b lists the eight rows that are one word away, with who gives the word.
+- **Section numbers are unchanged** (§2 decisions, §3 questions, §4 by area, §5 order, §6 operator), because rows and older release entries point at them.
+- **§3 gained two questions that were only in the rows**: where R4's field goes, and R13's text and place. **§2's L1** no longer asks about « Mes offres », decided in 2.111.2.
+- **The « At a glance » table is counted, not typed**: a script read the State cell of every row of §4. A second table says what each group waits on and where it is listed.
+- **§5 and §6.** The order of work starts with the two paid runs, then §1a in three releases, and names the device each 🔍 row needs. The operator list says the #ZFTICMKE fix is live (it said « until the fix ships »), adds the nine console tickets to resolve, and adds a finding from the launch: **the « Auth preflight » workflow failed on PR #20** (run `47773320107`, « No origins to check »): the GitHub repo variable `EXPEDION_APP_ORIGINS` is unset and `FIREBASE_API_KEY` read as empty. It is not a required check, so the launch merged with it red.
+
+**Verification.** Read in the code at `333a98d`: `DeliveryDetail.tsx` (X7 built), `WithdrawalPanel.tsx:198` (L2 open, with a comment saying so), `src/db/schema/offers.ts` (no `counter_answer`, so T12 is open). The other §1a causes are the ones read on 7 Dec at `3f758d9` and were not opened again. `gh run list`: Gates green on `dev` and `main`, « Sync dev after a launch » green, Auth preflight red. `pnpm changelog:check`: ok, 2.111.4 agrees across the four places (184 entries). `changelog.test.ts`: 27 / 27. `tsc`, ESLint and the full suite were not re-run, since the only code change is the version string.
+
+**Known limits.** Nothing was built: every row of §1a is still open. No browser, device or production database was opened. The 2.111.3 entry below keeps its sentence about X7.
 
 ---
 

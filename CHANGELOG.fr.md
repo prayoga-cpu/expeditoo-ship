@@ -18,6 +18,12 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.111.4] - 2026-12-07 · infra
+
+Rien de visible ne change. La liste qui suit les retours des testeurs a été mise à jour après la dernière version.
+
+- **La liste des retours correspond maintenant à ce qui est en ligne :** elle montre quels points sont déjà réalisés, lesquels peuvent l'être sans attendre personne, et lesquels attendent une décision, une réponse ou une vérification sur un vrai téléphone.
+
 ## [2.111.3] - 2026-12-07 · fix
 
 La grille de retours de décembre, première série : personne ne peut écrire dans une conversation dont il ne fait pas partie, une contre-proposition de prix arrive maintenant par e-mail, les notifications ouvrent ce qu'elles annoncent et le formulaire de demande est plus facile à suivre.
