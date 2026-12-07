@@ -25,6 +25,7 @@ import {
   TIMING_MODES,
   defaultHourForSlot,
   hourOptions,
+  switchTimingMode,
   togglePeriods,
   type EndpointTiming,
   type ExactSlot,
@@ -85,7 +86,7 @@ export function TimingField({
           variant="outline"
           value={timing.mode}
           onValueChange={(next) =>
-            next && onChange({ ...timing, mode: next as TimingMode })
+            next && onChange(switchTimingMode(timing, next as TimingMode))
           }
           className="w-full"
         >

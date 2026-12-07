@@ -112,9 +112,18 @@ function useActionError(shipmentId: string) {
   };
 }
 
+/**
+ * A run is read through four screens - the driver's own, the tracking page the
+ * carrier and the client share, « Mes trajets » and the home dashboard - and
+ * the controls are mounted on two of them, so a move has to refresh all four or
+ * the one the driver is not looking at keeps showing the old status.
+ */
 function invalidateShipment(queryClient: QueryClient, shipmentId: string) {
   queryClient.invalidateQueries({ queryKey: ["driver-shipment", shipmentId] });
   queryClient.invalidateQueries({ queryKey: ["driver-shipments"] });
+  queryClient.invalidateQueries({ queryKey: ["deliveries"] });
+  queryClient.invalidateQueries({ queryKey: ["carrier"] });
+  queryClient.invalidateQueries({ queryKey: ["dashboard"] });
 }
 
 /**

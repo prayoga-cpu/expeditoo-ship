@@ -1,5 +1,5 @@
 import { parisDay, statedDay } from "./assistant-dates";
-import { defaultTimingState, type TimingState } from "./timing";
+import { defaultTimingState, oneDayTimingState, type TimingState } from "./timing";
 import { timingFromDraft } from "./assistant";
 
 /**
@@ -93,7 +93,8 @@ export function prefillQuery(prefill: RequestPrefill | null): Record<string, str
  * (`timingFromDraft`). No date, no change from the form's own default.
  */
 export function prefillTiming(prefill: RequestPrefill | undefined): TimingState {
-  const base = defaultTimingState();
-  if (!prefill?.date) return base;
-  return timingFromDraft(base, { pickupDate: prefill.date, deliveryDate: null }) ?? base;
+  if (!prefill?.date) return defaultTimingState();
+  // A landing-page date is one day, not the default's fifteen-day window.
+  const base = oneDayTimingState();
+  return timingFromDraft(base, { pickupDate: prefill.date, deliveryDate: null }) ?? defaultTimingState();
 }

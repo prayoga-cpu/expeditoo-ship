@@ -1,5 +1,5 @@
 import { auth } from "@/lib/auth";
-import { messagesService } from "@/server/services/messages.service";
+import { MessageError, messagesService } from "@/server/services/messages.service";
 import { sendMessageSchema } from "@/server/dto/messages.dto";
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
@@ -45,6 +45,12 @@ export async function POST(req: Request) {
           },
         },
         { status: 400 }
+      );
+    }
+    if (error instanceof MessageError) {
+      return NextResponse.json(
+        { success: false, error: { code: error.code, message: error.message } },
+        { status: error.status }
       );
     }
     return NextResponse.json(

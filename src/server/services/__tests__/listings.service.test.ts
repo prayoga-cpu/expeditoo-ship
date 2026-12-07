@@ -30,6 +30,7 @@ vi.mock("@/server/services/carrier-route-alerts.service", () => ({
   },
 }));
 vi.mock("@/server/dal/users.dal", () => ({
+  getUsersByRole: vi.fn().mockResolvedValue([]),
   getUserById: vi
     .fn()
     .mockResolvedValue({ id: "user-1", name: "Jane", email: "jane@example.com" }),
@@ -57,7 +58,7 @@ import { notificationsService } from "@/server/services/notifications.service";
 import { emailService } from "@/server/services/email.service";
 import { carrierRouteAlertsService } from "@/server/services/carrier-route-alerts.service";
 import { driverAlertsService } from "@/server/services/driver-alerts.service";
-import { getUserById } from "@/server/dal/users.dal";
+import { getUserById, getUsersByRole } from "@/server/dal/users.dal";
 import { hasAnyRole } from "@/server/services/user.service";
 import { carriersDal } from "@/server/dal/carriers.dal";
 
@@ -84,6 +85,7 @@ beforeEach(() => {
     delete: vi.fn(),
     addPhotos: vi.fn(),
     findExpired: vi.fn().mockResolvedValue([]),
+    markExpired: vi.fn(async (id) => ({ ...job(), id, status: "expired" })),
     browse: vi.fn().mockResolvedValue({ items: [], total: 0 }),
     getByShipperId: vi.fn().mockResolvedValue([]),
     incrementViews: vi.fn(),
@@ -674,26 +676,90 @@ describe("listingsService.getListing", () => {
 // ========================================
 
 describe("listingsService.expireDueListings", () => {
-  it("expires each due job, settles its offers and tells the shipper", async () => {
+  /** The sweep reads these, and the conditional write returns each as expired. */
+  const due = (...rows: ReturnType<typeof job>[]) =>
     Object.assign(listingsDal, {
-      findExpired: vi
-        .fn()
-        .mockResolvedValue([job({ id: "a" }), job({ id: "b" })]),
+      findExpired: vi.fn().mockResolvedValue(rows),
+      markExpired: vi.fn(async (id: string) => {
+        const row = rows.find((r) => r.id === id);
+        return row && { ...row, status: "expired" };
+      }),
     });
+
+  it("expires each due job, settles its offers and tells the shipper", async () => {
+    due(job({ id: "a" }), job({ id: "b" }));
 
     const count = await listingsService.expireDueListings();
 
     expect(count).toBe(2);
     expect(offersService.expirePendingOffers).toHaveBeenCalledTimes(2);
-    expect(listingsDal.update).toHaveBeenCalledWith("a", { status: "expired" });
-    expect(listingsDal.update).toHaveBeenCalledWith("b", { status: "expired" });
+    expect(listingsDal.markExpired).toHaveBeenCalledWith("a");
+    expect(listingsDal.markExpired).toHaveBeenCalledWith("b");
+    expect(listingsDal.update).not.toHaveBeenCalled();
   });
 
   it("does nothing when no job is due", async () => {
     const count = await listingsService.expireDueListings();
 
     expect(count).toBe(0);
-    expect(listingsDal.update).not.toHaveBeenCalled();
+    expect(listingsDal.markExpired).not.toHaveBeenCalled();
+  });
+
+  it("leaves a job awarded since the read alone: no offers settled, nobody told", async () => {
+    due(job({ id: "a" }));
+    vi.mocked(listingsDal.markExpired).mockResolvedValue(undefined);
+
+    const count = await listingsService.expireDueListings();
+
+    expect(count).toBe(0);
+    expect(offersService.expirePendingOffers).not.toHaveBeenCalled();
+    expect(notificationsService.createNotification).not.toHaveBeenCalled();
+  });
+
+  it("tells only the owner when a direct request expires", async () => {
+    due(job({ id: "a", origin: "direct" }));
+
+    await listingsService.expireDueListings();
+
+    expect(getUsersByRole).not.toHaveBeenCalled();
+    expect(notificationsService.createNotification).toHaveBeenCalledTimes(1);
+    expect(notificationsService.createNotification).toHaveBeenCalledWith(
+      expect.objectContaining({ userId: "shipper-1", type: "listing_expired" })
+    );
+  });
+
+  it("also tells every operator and admin, once, when an escalated job expires", async () => {
+    due(job({ id: "a", origin: "expedion", shipperId: "system-account" }));
+    vi.mocked(getUsersByRole).mockImplementation(async (role: string) =>
+      role === "admin"
+        ? ([{ id: "adm-1" }, { id: "both" }] as never)
+        : ([{ id: "op-1" }, { id: "both" }] as never)
+    );
+
+    const count = await listingsService.expireDueListings();
+
+    expect(count).toBe(1);
+    const staff = vi
+      .mocked(notificationsService.createNotification)
+      .mock.calls.map(([n]) => n)
+      .filter((n) => n.linkUrl === "/admin/expedion");
+    expect(staff.map((n) => n.userId).sort()).toEqual(["adm-1", "both", "op-1"]);
+    expect(staff[0]).toMatchObject({
+      type: "listing_expired",
+      title: "Mission Expedion expirée sans transporteur",
+    });
+    expect(staff[0].message).toContain("déjà payé");
+  });
+
+  it("does not stop the sweep when the operator lookup fails", async () => {
+    due(job({ id: "a", origin: "expedion" }), job({ id: "b", origin: "expedion" }));
+    vi.mocked(getUsersByRole).mockRejectedValue(new Error("db down"));
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    const count = await listingsService.expireDueListings();
+
+    expect(count).toBe(2);
+    spy.mockRestore();
   });
 });
 

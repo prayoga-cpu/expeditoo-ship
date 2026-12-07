@@ -15,7 +15,9 @@ import { addDays } from "@/lib/offer-slots";
 import { parseDayString } from "@/lib/availability-window";
 import { formatCurrency } from "@/lib/currency";
 import { useFormatRating } from "@/lib/hooks/useFormatRating";
+import { shortName } from "@/lib/person-name";
 import { cn } from "@/lib/utils";
+import { initialsOf } from "@/features/app/messages/lib/initials";
 import { useVehicleLabel } from "@/features/app/carrier/hooks/useVehicleLabel";
 import type { Offer, OfferSlot } from "../types";
 import { OfferNegotiation } from "./OfferNegotiation";
@@ -107,13 +109,20 @@ export function OfferCard({
           <Avatar className="h-10 w-10 shrink-0">
             <AvatarImage src={offer.carrier.image ?? undefined} alt="" />
             <AvatarFallback>
-              {offer.carrier.name.slice(0, 2).toUpperCase()}
+              {initialsOf(offer.carrier)}
             </AvatarFallback>
           </Avatar>
 
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <p className="font-semibold truncate">{offer.carrier.name}</p>
+              <p className="font-semibold truncate">
+                {shortName(offer.carrier) || offer.carrier.name}
+                {offer.carrier.alias && (
+                  <span className="font-normal text-muted-foreground">
+                    {" · "}@{offer.carrier.alias}
+                  </span>
+                )}
+              </p>
               {offer.status === "accepted" && (
                 <Badge className="tone-success">
                   <BadgeCheck className="mr-1 h-3 w-3" />

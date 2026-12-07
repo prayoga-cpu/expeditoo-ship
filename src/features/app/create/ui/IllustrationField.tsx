@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import {
-  ILLUSTRATION_KINDS,
+  PICKABLE_ILLUSTRATIONS,
   guessIllustration,
   illustrationSrc,
   type IllustrationKind,
@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 import type { JobFormApi } from "../hooks/useJobForm";
 
 /**
- * With no photo, offer one of four generic illustrations — and use it only if
+ * With no photo, offer one of three generic illustrations — and use it only if
  * the requester ticks the box (client feedback 2026-11-06, A07). It is a picture
  * of the kind of thing, not of their object, and says so wherever it appears.
  * Adding a real photo withdraws it.
@@ -51,7 +51,7 @@ export function IllustrationField({
       </div>
 
       <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t("choose")}>
-        {ILLUSTRATION_KINDS.map((option) => (
+        {PICKABLE_ILLUSTRATIONS.map((option) => (
           <button
             key={option}
             type="button"

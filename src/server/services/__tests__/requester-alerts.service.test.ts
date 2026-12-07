@@ -11,6 +11,8 @@ const m = vi.hoisted(() => ({
   lastMessageAtBefore: vi.fn(),
   getUserById: vi.fn(),
   sendRequesterMessageEmail: vi.fn(),
+  sendRequesterOfferEmail: vi.fn(),
+  listByListing: vi.fn(),
 }));
 vi.mock("@/server/dal/carriers.dal", () => ({ carriersDal: { getByUserId: m.getByUserId } }));
 vi.mock("@/server/dal/messages.dal", () => ({
@@ -21,7 +23,14 @@ vi.mock("@/server/dal/messages.dal", () => ({
 }));
 vi.mock("@/server/dal/users.dal", () => ({ getUserById: m.getUserById }));
 vi.mock("@/server/services/email.service", () => ({
-  emailService: { sendRequesterMessageEmail: m.sendRequesterMessageEmail },
+  emailService: {
+    sendRequesterMessageEmail: m.sendRequesterMessageEmail,
+    sendRequesterOfferEmail: m.sendRequesterOfferEmail,
+  },
+}));
+vi.mock("@/server/dal/offers.dal", () => ({ offersDal: { listByListing: m.listByListing } }));
+vi.mock("@/server/services/account-policy", () => ({
+  isSystemAccount: (id: string) => id === "system-account",
 }));
 // The alert imports the quiet window from here; the rest is not under test.
 vi.mock("@/server/services/driver-alerts.service", () => ({
@@ -49,6 +58,8 @@ beforeEach(() => {
   m.lastMessageAtBefore.mockResolvedValue(null);
   m.getUserById.mockResolvedValue({ id: "requester-1", name: "Nicolas", email: "n@example.com" });
   m.sendRequesterMessageEmail.mockResolvedValue(true);
+  m.sendRequesterOfferEmail.mockResolvedValue(true);
+  m.listByListing.mockResolvedValue([]);
 });
 
 describe("requesterAlertsService.onDriverMessage", () => {
@@ -120,5 +131,76 @@ describe("requesterAlertsService.onDriverMessage", () => {
     m.getUserById.mockResolvedValue({ id: "requester-1", name: "Nicolas", email: null });
 
     expect((await requesterAlertsService.onDriverMessage(message())).skippedReason).toBe("NO_EMAIL");
+  });
+});
+
+describe("requesterAlertsService.onOfferEvent", () => {
+  const listing = { id: "job-1", title: "Canapé", shipperId: "requester-1", origin: "direct" };
+  const event = (over: Record<string, unknown> = {}) => ({
+    kind: "received" as const,
+    offerId: "o2",
+    listing,
+    detail: "propose 180,00 €",
+    at: NOW,
+    ...over,
+  });
+
+  it("emails the requester with the job, the outcome and a link to the job page", async () => {
+    const result = await requesterAlertsService.onOfferEvent(event({ kind: "counter_answered" }));
+
+    expect(result).toEqual({ email: true });
+    expect(m.sendRequesterOfferEmail).toHaveBeenCalledWith("n@example.com", {
+      kind: "counter_answered",
+      recipientName: "Nicolas",
+      jobTitle: "Canapé",
+      url: expect.stringMatching(/\/listing\/job-1$/),
+      detail: "propose 180,00 €",
+    });
+  });
+
+  it("stays silent on an escalated job and on the system account's job", async () => {
+    expect(
+      (await requesterAlertsService.onOfferEvent(event({ listing: { ...listing, origin: "expedion" } })))
+        .skippedReason
+    ).toBe("NOT_A_DIRECT_REQUEST");
+    expect(
+      (await requesterAlertsService.onOfferEvent(event({ listing: { ...listing, shipperId: "system-account" } })))
+        .skippedReason
+    ).toBe("SYSTEM_ACCOUNT");
+    expect(m.sendRequesterOfferEmail).not.toHaveBeenCalled();
+    expect(m.getUserById).not.toHaveBeenCalled();
+  });
+
+  it("turns a burst of new offers into one email", async () => {
+    m.listByListing.mockResolvedValue([
+      { id: "o2", createdAt: NOW },
+      { id: "o1", createdAt: new Date(NOW.getTime() - QUIET + 1000) },
+    ]);
+
+    expect((await requesterAlertsService.onOfferEvent(event())).skippedReason).toBe("RECENTLY_ALERTED");
+    expect(m.sendRequesterOfferEmail).not.toHaveBeenCalled();
+  });
+
+  it("emails again once the quiet window has passed, or when a rival offer is newer", async () => {
+    m.listByListing.mockResolvedValue([
+      { id: "o3", createdAt: new Date(NOW.getTime() + 1000) },
+      { id: "o2", createdAt: NOW },
+      { id: "o1", createdAt: new Date(NOW.getTime() - QUIET - 1000) },
+    ]);
+
+    expect((await requesterAlertsService.onOfferEvent(event())).email).toBe(true);
+  });
+
+  it("never holds back a recommendation or an answer, however recent the last offer", async () => {
+    m.listByListing.mockResolvedValue([{ id: "o1", createdAt: new Date(NOW.getTime() - 1000) }]);
+
+    expect((await requesterAlertsService.onOfferEvent(event({ kind: "proposed" }))).email).toBe(true);
+    expect(m.listByListing).not.toHaveBeenCalled();
+  });
+
+  it("says so when the requester has no email on file", async () => {
+    m.getUserById.mockResolvedValue({ id: "requester-1", name: "Nicolas", email: null });
+
+    expect((await requesterAlertsService.onOfferEvent(event())).skippedReason).toBe("NO_EMAIL");
   });
 });

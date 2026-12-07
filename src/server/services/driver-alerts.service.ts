@@ -7,6 +7,8 @@ import type { Listing } from "@/db/schema/listings";
 import { emailService } from "@/server/services/email.service";
 import { expedionSmsService } from "@/server/services/expedion-sms.service";
 import type { DriverAlertEmailProps } from "@/server/emails/DriverAlertEmail";
+import { formatCurrency } from "@/lib/currency";
+import { plainSpaces } from "@/lib/plain-spaces";
 
 /**
  * Alerts to the driver (client_feedback_2026_10_29_spec.md §N7): when the
@@ -105,6 +107,29 @@ export const driverAlertsService = {
       carrier.contactPhone,
       `Expeditop : votre offre pour « ${params.jobTitle} » a été acceptée. Détails : ${url}`,
       { kind: "accepted", jobTitle: params.jobTitle, url }
+    );
+  },
+
+  /**
+   * The requester sent this driver a counter-price on their offer
+   * (client feedback of December, item U13): an email, and a text once Twilio
+   * exists. The amount and the job, never the requester's note.
+   */
+  async onCounterOffer(params: {
+    carrierUserId: string;
+    jobTitle: string;
+    listingId: string;
+    priceCents: number;
+  }): Promise<AlertResult> {
+    const carrier = await carriersDal.getByUserId(params.carrierUserId);
+    if (!carrier) return skipped("NOT_A_DRIVER");
+    const url = `${appUrl()}/listing/${params.listingId}`;
+    const amountLabel = plainSpaces(formatCurrency(params.priceCents));
+    return await alert(
+      params.carrierUserId,
+      carrier.contactPhone,
+      `Expeditop : le client vous propose ${amountLabel} pour « ${params.jobTitle} ». Répondez ici : ${url}`,
+      { kind: "counter", jobTitle: params.jobTitle, url, amountLabel }
     );
   },
 

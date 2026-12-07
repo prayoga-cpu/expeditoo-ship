@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { POSTAL_CODE_PATTERN } from "@/lib/french-identifiers";
+import { countryCodeFrom, isValidPostalCode } from "@/lib/countries";
 import { carrierRouteKindEnum } from "@/db/schema/carrier-routes";
 
 // ========================================
@@ -24,10 +24,30 @@ export const MAX_ROUTE_DATES = 60;
 const endpointSchema = z.object({
   address: z.string().max(300).default(""),
   city: z.string().min(1).max(120),
-  postalCode: z.string().regex(POSTAL_CODE_PATTERN, "INVALID_POSTAL_CODE"),
+  // The shape depends on the country, which lives beside the endpoint, so the
+  // check is `refineEndpointPostalCodes` below, not a pattern here.
+  postalCode: z.string().trim().max(12, "INVALID_POSTAL_CODE"),
   lat: z.number().min(-90).max(90).optional(),
   lng: z.number().min(-180).max(180).optional(),
 });
+
+/**
+ * A trip's country is an ISO code. The form sends one; a name (« Belgique »)
+ * or a row stored before the picker existed (« France ») is read into one, so
+ * the stored text and the postal rule below never disagree about the country.
+ */
+const countrySchema = z
+  .string()
+  .min(1)
+  .max(100)
+  .transform((text, ctx) => {
+    const code = countryCodeFrom(text);
+    if (!code) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "INVALID_COUNTRY" });
+      return z.NEVER;
+    }
+    return code;
+  });
 
 const dayOfWeekSchema = z.number().int().min(1).max(7);
 
@@ -37,11 +57,11 @@ const baseRouteSchema = z.object({
   label: z.string().max(120).optional(),
   kind: carrierRouteKindSchema,
   origin: endpointSchema,
-  // Free text, like `addresses.country` — independent of the map, which
-  // still only drops a pin inside France (ROADMAP.md §9).
-  originCountry: z.string().min(1).max(100).default("France"),
+  // The map is held to this country and the postal code is read in its format
+  // (trips_abroad_spec.md).
+  originCountry: countrySchema.default("FR"),
   destination: endpointSchema,
-  destinationCountry: z.string().min(1).max(100).default("France"),
+  destinationCountry: countrySchema.default("FR"),
   radiusKm: z.number().int().min(1).max(500).default(50),
   /** ISO weekdays; recurring trips only. */
   daysOfWeek: z.array(dayOfWeekSchema).max(7).optional(),
@@ -140,8 +160,34 @@ function refineKindConsistency(
   }
 }
 
-export const createCarrierRouteSchema =
-  baseRouteSchema.superRefine(refineKindConsistency);
+/** Each end's postal code in its own country's format; blank where none is known. */
+function refineEndpointPostalCodes(
+  value: {
+    origin: { postalCode: string };
+    originCountry: string;
+    destination: { postalCode: string };
+    destinationCountry: string;
+  },
+  ctx: z.RefinementCtx
+) {
+  const ends = [
+    ["origin", value.origin, value.originCountry],
+    ["destination", value.destination, value.destinationCountry],
+  ] as const;
+  for (const [key, end, country] of ends) {
+    if (!isValidPostalCode(country, end.postalCode)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: [key, "postalCode"],
+        message: "INVALID_POSTAL_CODE",
+      });
+    }
+  }
+}
+
+export const createCarrierRouteSchema = baseRouteSchema
+  .superRefine(refineKindConsistency)
+  .superRefine(refineEndpointPostalCodes);
 
 /**
  * Every field optional, but the merged row still has to satisfy the kind rules.

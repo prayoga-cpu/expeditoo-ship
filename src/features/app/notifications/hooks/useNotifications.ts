@@ -20,6 +20,7 @@ import {
   deleteNotification as deleteNotificationApi,
 } from "../api";
 import type { NotificationDto } from "@/server/dto/notifications.dto";
+import { notificationLink } from "../notification-link";
 
 // Type for query data cache
 interface NotificationsQueryData {
@@ -88,8 +89,10 @@ export function useNotifications() {
           timestamp: getRelativeTime(n.createdAt, tTime),
           read: n.isRead,
           icon: getIcon(n.type),
-          // Use explicit linkUrl if available (legacy support), otherwise construct from resourceId
-          link: data?.linkUrl || getLink(n.type, resourceId),
+          // The row's own link first (what services write), then the one
+          // carried in `data`, then a guess from the resource. Only a path
+          // inside the app is followed.
+          link: notificationLink(n.linkUrl, data, getLink(n.type, resourceId)),
           action: resourceId
             ? getAction(n.type, resourceId, tActions("reply"))
             : undefined,

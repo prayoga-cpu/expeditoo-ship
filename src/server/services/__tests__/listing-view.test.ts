@@ -48,6 +48,9 @@ function fixture(): Record<string, unknown> & { shipperId: string } {
     shipper: {
       id: "requester-1",
       name: "Mat",
+      firstName: "Mat",
+      lastName: "Leroy",
+      alias: "matl",
       image: null,
       rating: 4.5,
       email: "mat@example.com",
@@ -110,7 +113,7 @@ describe("toListingView", () => {
         "name",
         "rating",
       ]);
-      expect(JSON.stringify(view)).not.toMatch(/mat@example\.com|cus_123|acct_123/);
+      expect(JSON.stringify(view)).not.toMatch(/mat@example\.com|cus_123|acct_123|Leroy|matl/);
     }
   );
 

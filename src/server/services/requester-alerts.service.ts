@@ -1,7 +1,9 @@
 import { appUrl } from "@/lib/app-url";
 import { carriersDal } from "@/server/dal/carriers.dal";
 import { messagesDAL } from "@/server/dal/messages.dal";
+import { offersDal } from "@/server/dal/offers.dal";
 import { getUserById } from "@/server/dal/users.dal";
+import { isSystemAccount } from "@/server/services/account-policy";
 import { emailService } from "@/server/services/email.service";
 import { MESSAGE_ALERT_QUIET_MS } from "@/server/services/driver-alerts.service";
 
@@ -16,6 +18,9 @@ import { MESSAGE_ALERT_QUIET_MS } from "@/server/services/driver-alerts.service"
  * never fails the message that triggered it.
  */
 
+
+/** What happened to an offer on the requester's request. */
+export type OfferAlertKind = "received" | "proposed" | "counter_answered";
 
 export interface RequesterAlertResult {
   email: boolean;
@@ -64,6 +69,53 @@ export const requesterAlertsService = {
       recipientName: requester.name,
       jobTitle: listing.title,
       url: `${appUrl()}/messages/${params.conversationId}`,
+    });
+    return { email: true };
+  },
+
+  /**
+   * Something happened to an offer on a direct request: a new offer arrived,
+   * Expeditop recommends one, or the driver answered the requester's price
+   * (client feedback of December, items U13, U14 and X8). Email only, like the message
+   * alert, and only to the person who posted the request: never the system
+   * account that owns an escalated job, never an escalated job at all.
+   *
+   * A burst of new offers is one email — none within the quiet window of
+   * another offer on the same job. A recommendation or an answer is a single
+   * deliberate act and is never held back.
+   */
+  async onOfferEvent(params: {
+    kind: OfferAlertKind;
+    offerId: string;
+    listing: { id: string; title: string; shipperId: string; origin: string };
+    /** A sentence completing « Le transporteur … », e.g. « propose 120,00 € ». */
+    detail?: string;
+    at?: Date;
+  }): Promise<RequesterAlertResult> {
+    const { listing } = params;
+    if (listing.origin !== "direct") return skipped("NOT_A_DIRECT_REQUEST");
+    if (isSystemAccount(listing.shipperId)) return skipped("SYSTEM_ACCOUNT");
+
+    if (params.kind === "received") {
+      const at = params.at ?? new Date();
+      const others = await offersDal.listByListing(listing.id, "created_desc");
+      // Only an offer posted *before* this one counts, so two that land together
+      // cannot silence each other and leave the requester with no email at all.
+      const last = others.find((o) => o.id !== params.offerId && o.createdAt < at);
+      if (last && at.getTime() - last.createdAt.getTime() < MESSAGE_ALERT_QUIET_MS) {
+        return skipped("RECENTLY_ALERTED");
+      }
+    }
+
+    const requester = await getUserById(listing.shipperId);
+    if (!requester?.email) return skipped("NO_EMAIL");
+
+    await emailService.sendRequesterOfferEmail(requester.email, {
+      kind: params.kind,
+      recipientName: requester.name,
+      jobTitle: listing.title,
+      url: `${appUrl()}/listing/${listing.id}`,
+      detail: params.detail,
     });
     return { email: true };
   },

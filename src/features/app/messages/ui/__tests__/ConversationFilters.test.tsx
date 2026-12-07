@@ -27,10 +27,10 @@ const catalogue = {
     ...fr.messages,
     tabs: {
       label: "Filtrer les conversations par état de l'annonce",
-      all: "Toutes",
+      all: "Tous",
       waiting: "En attente de transporteur",
       active: "En cours",
-      done: "Terminées",
+      done: "Terminés",
       none: "Sans annonce",
       emptyTitle: "Aucune conversation dans « {filter} »",
       emptyDescription: "Vos autres conversations sont toujours là, sous un autre filtre.",
@@ -55,10 +55,10 @@ describe("ConversationFilters", () => {
   it("offers the five filters, each with its count", () => {
     render(wrap(<ConversationFilters value="all" onChange={() => {}} counts={COUNTS} />));
 
-    expect(screen.getByRole("button", { name: /^Toutes\s*16$/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Tous\s*16$/ })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /^En attente de transporteur\s*4$/ })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /^En cours\s*2$/ })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /^Terminées\s*5$/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Terminés\s*5$/ })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /^Sans annonce\s*5$/ })).toBeInTheDocument();
   });
 
@@ -76,14 +76,14 @@ describe("ConversationFilters", () => {
     const onChange = vi.fn();
     render(wrap(<ConversationFilters value="all" onChange={onChange} counts={COUNTS} />));
 
-    fireEvent.click(screen.getByRole("button", { name: /Terminées/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Terminés/ }));
     expect(onChange).toHaveBeenLastCalledWith("done");
   });
 
   it("still filters while the counts are unknown, with no numbers", () => {
     render(wrap(<ConversationFilters value="all" onChange={() => {}} />));
 
-    expect(screen.getByRole("button", { name: "Terminées" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Terminés" })).toBeInTheDocument();
   });
 });
 
@@ -104,7 +104,7 @@ describe("Messages with a state filter in the URL", () => {
     renderInbox();
 
     expect(
-      screen.getByText(tr("messages.tabs.emptyTitle", { filter: "Terminées" }))
+      screen.getByText(tr("messages.tabs.emptyTitle", { filter: "Terminés" }))
     ).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Voir toutes les conversations" }));
@@ -126,7 +126,7 @@ describe("Messages with a state filter in the URL", () => {
     window.history.replaceState(null, "", "/messages?filter=bogus");
     renderInbox();
 
-    expect(screen.getByRole("button", { name: /Toutes/ })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: /Tous/ })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByText(tr("messages.empty.title"))).toBeInTheDocument();
   });
 });

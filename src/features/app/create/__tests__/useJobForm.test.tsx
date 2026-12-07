@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { NextIntlClientProvider, createTranslator, type Messages } from "next-intl";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ApiError } from "@/lib/fetcher";
 import fr from "../../../../../messages/fr.json";
@@ -237,6 +237,93 @@ describe("useJobForm — never twice, never the long way round", () => {
 
     // Straight to « Budget », the first step not yet reached.
     await waitFor(() => expect(result.current.currentStep).toBe(3));
+  });
+});
+
+// The shells scroll inside <main> (gotcha 14): a step must open at the top of
+// the form itself, never wherever the previous step was left.
+describe("useJobForm — a step opens at the top of the form", () => {
+  function mountWithTop() {
+    const hook = renderHook(() => useJobForm(), { wrapper });
+    const top = document.createElement("div");
+    const scrollIntoView = vi.fn();
+    top.scrollIntoView = scrollIntoView;
+    hook.result.current.formTopRef.current = top;
+    return { ...hook, scrollIntoView };
+  }
+
+  it("scrolls the form header into view on « Suivant » and on « Précédent »", async () => {
+    const { result, scrollIntoView } = mountWithTop();
+    act(() => {
+      result.current.form.setValue("title", "Canapé deux places");
+      result.current.form.setValue("description", "Un canapé, rez-de-chaussée des deux côtés.");
+      result.current.form.setValue("weightBracket", "upTo100");
+    });
+    expect(scrollIntoView).not.toHaveBeenCalled();
+
+    await act(() => result.current.handleNext());
+    expect(result.current.currentStep).toBe(1);
+    expect(scrollIntoView).toHaveBeenCalledTimes(1);
+    expect(scrollIntoView).toHaveBeenLastCalledWith({ block: "start" });
+
+    act(() => result.current.handlePrev());
+    expect(result.current.currentStep).toBe(0);
+    expect(scrollIntoView).toHaveBeenCalledTimes(2);
+  });
+
+  it("leaves the scroll to the first error when « Suivant » is refused", async () => {
+    // The error scroll runs on the next animation frame and falls back to the
+    // form's top when it finds no error element (jsdom has none): hold the
+    // frame back so this test reads the step change alone, not that race.
+    const frames: Array<(time: number) => void> = [];
+    vi.stubGlobal("requestAnimationFrame", (cb: (time: number) => void) => frames.push(cb));
+    const { result, scrollIntoView } = mountWithTop();
+
+    // Nothing filled in: « Quoi » refuses, and no step changes.
+    await act(() => result.current.handleNext());
+
+    expect(result.current.currentStep).toBe(0);
+    expect(scrollIntoView).not.toHaveBeenCalled();
+    expect(frames.length).toBeGreaterThan(0);
+    vi.unstubAllGlobals();
+  });
+
+  it("does not use window.scrollTo", async () => {
+    const scrollTo = vi.fn();
+    vi.stubGlobal("scrollTo", scrollTo);
+    const { result } = mountWithTop();
+    act(() => {
+      result.current.form.setValue("title", "Canapé deux places");
+      result.current.form.setValue("description", "Un canapé, rez-de-chaussée des deux côtés.");
+      result.current.form.setValue("weightBracket", "upTo100");
+    });
+    await act(() => result.current.handleNext());
+
+    expect(scrollTo).not.toHaveBeenCalled();
+    vi.unstubAllGlobals();
+  });
+});
+
+// Client feedback of December: « Du » is today by default, and the form moves
+// that to the first usable slot — which nobody chose, so nothing is said.
+describe("useJobForm — the « créneaux passés » hint", () => {
+  afterEach(() => vi.useRealTimers());
+
+  it("stays quiet on a form nobody has touched, and speaks once the dates change", () => {
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date(2030, 0, 2, 14, 0) });
+    const { result } = renderHook(() => useJobForm(), { wrapper });
+
+    expect(result.current.timing.pickup.date).toBe("2030-01-02");
+    expect(result.current.pickupClampedFrom).toBeNull();
+
+    act(() =>
+      result.current.handleTimingChange({
+        ...result.current.timing,
+        pickup: { ...result.current.timing.pickup, dateUntil: "2030-01-20" },
+      })
+    );
+
+    expect(result.current.pickupClampedFrom).not.toBeNull();
   });
 });
 

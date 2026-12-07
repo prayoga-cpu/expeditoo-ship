@@ -79,11 +79,11 @@ const PUBLICATION_ERROR = "[data-publication-error]";
  * blocks nothing but « Publier », and must not take the scroll from the error
  * that actually stopped « Suivant ».
  */
-function scrollToFirstError(selector: string) {
+function scrollToFirstError(selector: string): boolean {
   const firstError =
     document.querySelector<HTMLElement>(selector) ??
     document.querySelector<HTMLElement>(FIELD_ERROR);
-  if (!firstError) return;
+  if (!firstError) return false;
 
   const group = firstError.parentElement ?? firstError;
   group.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -92,6 +92,18 @@ function scrollToFirstError(selector: string) {
     "input, textarea, select, button, [role='radio'], [tabindex]"
   );
   focusable?.focus({ preventScroll: true });
+  return true;
+}
+
+/**
+ * A new step opens at the top of the form. The app shells scroll inside
+ * `<main>`, not the window (CLAUDE.md gotcha 14), so `window.scrollTo` would
+ * move nothing: the form's own header is scrolled into view instead, and that
+ * climbs whichever ancestor is the scroller. Instant, not smooth: the step
+ * has already swapped, and a long glide over it is motion nobody asked for.
+ */
+function scrollToFormTop(top: HTMLElement | null) {
+  top?.scrollIntoView({ block: "start" });
 }
 
 /**
@@ -201,6 +213,10 @@ export function useJobForm(seed: JobFormSeed = {}) {
   // The furthest step reached with « Suivant ». A failed submit may send the
   // requester back to any of these, never forward past one they have not seen.
   // A saved request passed the whole schema once: every step is reached.
+  // False until the requester (or the assistant) changes the When step: the
+  // « créneaux déjà passés » hint explains a start the form moved, and on a
+  // pristine form that move is the default's own, which nobody chose.
+  const [timingEdited, setTimingEdited] = useState(Boolean(resumed || prefill));
   const [furthestStep, setFurthestStep] = useState(resumed ? JOB_STEPS.length - 1 : 0);
   // Bumped to scroll to the first error once the step holding it has mounted.
   const [scrollRequest, setScrollRequest] = useState({ n: 0, selector: FIELD_ERROR });
@@ -208,6 +224,13 @@ export function useJobForm(seed: JobFormSeed = {}) {
   // the click and `isPending` lie an async validation and a re-render, and a
   // second click in that gap would post the request twice.
   const inFlight = useRef(false);
+  // The form's header, which `JobForm` attaches: where a new step is scrolled to.
+  const formTopRef = useRef<HTMLDivElement | null>(null);
+  // The step on screen on the last render, to tell a change from a first paint.
+  const shownStep = useRef(currentStep);
+  // Set when a failed validation asked to scroll to its first error: that
+  // request, not the top of the form, owns the scroll for this render.
+  const errorScrollPending = useRef(false);
   // Saved addresses fill a fresh request once, when the list first arrives
   // (saved_addresses_spec.md §3.2) — here rather than on « Où », which
   // unmounts on every step change and would fill again an end the requester
@@ -267,14 +290,29 @@ export function useJobForm(seed: JobFormSeed = {}) {
     },
   });
 
+  // Declared before the error effect: on a render that changes the step and
+  // asks for an error, this one sees the pending flag before that one clears it.
   useEffect(() => {
-    if (scrollRequest.n > 0) {
-      requestAnimationFrame(() => scrollToFirstError(scrollRequest.selector));
-    }
+    if (shownStep.current === currentStep) return;
+    shownStep.current = currentStep;
+    if (!errorScrollPending.current) scrollToFormTop(formTopRef.current);
+  }, [currentStep]);
+
+  useEffect(() => {
+    if (scrollRequest.n === 0) return;
+    requestAnimationFrame(() => {
+      // « Modifier les dates » moves to a step with nothing wrong on it: with
+      // no error to show, the step's top is where the requester belongs.
+      if (!scrollToFirstError(scrollRequest.selector)) {
+        scrollToFormTop(formTopRef.current);
+      }
+    });
+    errorScrollPending.current = false;
   }, [scrollRequest]);
 
   /** Move to a step and bring its first error into view once it renders. */
   const showStep = useCallback((step: number, selector = FIELD_ERROR) => {
+    errorScrollPending.current = true;
     setCurrentStep(step);
     setScrollRequest(({ n }) => ({ n: n + 1, selector }));
   }, []);
@@ -320,6 +358,7 @@ export function useJobForm(seed: JobFormSeed = {}) {
   const handleTimingChange = useCallback(
     (next: TimingState) => {
       setTiming(next);
+      setTimingEdited(true);
       syncTiming(next, new Date(), true);
     },
     [syncTiming]
@@ -433,6 +472,7 @@ export function useJobForm(seed: JobFormSeed = {}) {
       const dated = resumed ? null : timingFromDraft(timing, draft);
       if (dated) {
         setTiming(dated);
+        setTimingEdited(true);
         syncTiming(dated, new Date(), false);
       }
       form.clearErrors();
@@ -686,6 +726,7 @@ export function useJobForm(seed: JobFormSeed = {}) {
 
   return {
     form,
+    formTopRef,
     photos,
     isResuming: Boolean(draftId),
     snappedTimes,
@@ -698,7 +739,7 @@ export function useJobForm(seed: JobFormSeed = {}) {
     isSubmitting:
       form.formState.isSubmitting || createJob.isPending || createJob.isSuccess,
     timing,
-    pickupClampedFrom: live.pickupClampedFrom,
+    pickupClampedFrom: timingEdited ? live.pickupClampedFrom : null,
     publication,
     handleTimingChange,
     handlePhotosChange,

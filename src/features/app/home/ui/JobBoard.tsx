@@ -32,7 +32,12 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { cn } from "@/lib/utils";
 import { CenteredEmptyState } from "@/components/ui/centered-empty-state";
-import { JobCard } from "./JobCard";
+import { JobCard, JobRow } from "./JobCard";
+import {
+  RequestViewSwitcher,
+  useRequestView,
+  type RequestView,
+} from "@/features/app/listing/ui/RequestViews";
 import { RouteSearchBar } from "./RouteSearchBar";
 import { BoardMap } from "./BoardMap";
 import { useTranslations } from "next-intl";
@@ -43,6 +48,9 @@ import { hasDriverAccess } from "@/lib/active-access";
 import Link from "next/link";
 import { EMPTY_SEARCH, type SearchDraft } from "../hooks/useSearchDraft";
 import type { BoardJob, BoardPane, JobSort } from "../types";
+
+/** The board offers two ways to read the jobs, cards first (ticket #FRXVXN6L). */
+const BOARD_VIEWS: readonly RequestView[] = ["cards", "list"];
 
 const SORTS: { value: JobSort; labelKey: string }[] = [
   { value: "created_desc", labelKey: "newest" },
@@ -76,6 +84,10 @@ export function JobBoard({ origin }: { origin?: "direct" | "expedion" } = {}) {
   } = useJobBoard({ origin });
 
   const router = useRouter();
+  const { view, setView } = useRequestView("cards", {
+    storageKey: "expeditoo.board.view",
+    allowed: BOARD_VIEWS,
+  });
   const { user } = useAuth();
   const { mode: accessMode, qualifiedModes, setMode: setAccessMode } = useActiveAccessMode();
   const roles = user?.roles ?? [];
@@ -357,6 +369,9 @@ export function JobBoard({ origin }: { origin?: "direct" | "expedion" } = {}) {
         </CenteredEmptyState>
       ) : (
         <>
+          <div className="flex justify-end">
+            <RequestViewSwitcher view={view} onChange={setView} options={BOARD_VIEWS} />
+          </div>
           {/* Rows edge to edge on a phone, cards from `sm` (RowList). */}
           <RowList className="space-y-2 sm:space-y-3">
             {jobs.map((job) => (
@@ -366,11 +381,15 @@ export function JobBoard({ origin }: { origin?: "direct" | "expedion" } = {}) {
                 onMouseEnter={() => setHighlightedId(job.id)}
                 onMouseLeave={() => setHighlightedId(null)}
               >
-                <JobCard
-                  job={job}
-                  isHighlighted={job.id === highlightedId}
-                  offerAction={!(job as BoardJob).hasBid && job.shipperId !== user?.id}
-                />
+                {view === "list" ? (
+                  <JobRow job={job} isHighlighted={job.id === highlightedId} />
+                ) : (
+                  <JobCard
+                    job={job}
+                    isHighlighted={job.id === highlightedId}
+                    offerAction={!(job as BoardJob).hasBid && job.shipperId !== user?.id}
+                  />
+                )}
               </div>
             ))}
           </RowList>

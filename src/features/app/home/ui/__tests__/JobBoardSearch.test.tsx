@@ -37,6 +37,7 @@ vi.mock("@/lib/use-active-access-mode", () => ({
 vi.mock("../BoardMap", () => ({ BoardMap: () => null }));
 vi.mock("../JobCard", () => ({
   JobCard: ({ job }: { job: { title: string } }) => <article>{job.title}</article>,
+  JobRow: ({ job }: { job: { title: string } }) => <li>{job.title}</li>,
 }));
 vi.mock("@/components/ui/city-field", () => ({
   CityField: ({

@@ -2,6 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
+import {
+  DEFAULT_COUNTRY,
+  countryCodeFrom,
+  isPostalCodeRequired,
+  postalCodeExample,
+  type JobCountry,
+} from "@/lib/countries";
+import { CountrySelect } from "@/features/app/create/ui/CountrySelect";
 import { Plus, X } from "lucide-react";
 
 import {
@@ -52,9 +60,9 @@ export interface FormState {
   label: string;
   kind: CarrierRouteKind;
   origin: LocationPickerValue;
-  originCountry: string;
+  originCountry: JobCountry;
   destination: LocationPickerValue;
-  destinationCountry: string;
+  destinationCountry: JobCountry;
   radiusKm: number;
   daysOfWeek: number[];
   /** `yyyy-mm-dd`, the value a native date input produces. */
@@ -70,9 +78,9 @@ export const blankForm = (): FormState => ({
   label: "",
   kind: "recurring",
   origin: EMPTY_POINT,
-  originCountry: "France",
+  originCountry: DEFAULT_COUNTRY,
   destination: EMPTY_POINT,
-  destinationCountry: "France",
+  destinationCountry: DEFAULT_COUNTRY,
   radiusKm: 50,
   daysOfWeek: [],
   dates: [],
@@ -94,7 +102,7 @@ function formFromRoute(route: CarrierRoute): FormState {
       lat: route.originLat,
       lng: route.originLng,
     },
-    originCountry: route.originCountry,
+    originCountry: countryCodeFrom(route.originCountry) ?? DEFAULT_COUNTRY,
     destination: {
       address: route.destinationAddress,
       city: route.destinationCity,
@@ -102,7 +110,7 @@ function formFromRoute(route: CarrierRoute): FormState {
       lat: route.destinationLat,
       lng: route.destinationLng,
     },
-    destinationCountry: route.destinationCountry,
+    destinationCountry: countryCodeFrom(route.destinationCountry) ?? DEFAULT_COUNTRY,
     radiusKm: route.radiusKm,
     daysOfWeek: route.daysOfWeek,
     dates: route.dates.map((d) => d.date.slice(0, 10)),
@@ -121,9 +129,11 @@ function formFromRoute(route: CarrierRoute): FormState {
  * reason reads as broken (client feedback 2026-11-06, B03).
  */
 export function missingFor(form: FormState): "origin" | "destination" | "days" | "dates" | null {
-  const placed = (point: LocationPickerValue) => Boolean(point.city && point.postalCode);
-  if (!placed(form.origin)) return "origin";
-  if (!placed(form.destination)) return "destination";
+  // A country whose postal format is unknown asks for none (postal_codes_abroad_spec.md §5).
+  const placed = (point: LocationPickerValue, country: JobCountry) =>
+    Boolean(point.city && (point.postalCode || !isPostalCodeRequired(country)));
+  if (!placed(form.origin, form.originCountry)) return "origin";
+  if (!placed(form.destination, form.destinationCountry)) return "destination";
   if (form.kind === "recurring") return form.daysOfWeek.length > 0 ? null : "days";
   return form.dates.length > 0 ? null : "dates";
 }
@@ -143,9 +153,9 @@ function toInput(form: FormState): CarrierRouteInput {
     label: form.label.trim() || undefined,
     kind: form.kind,
     origin: point(form.origin),
-    originCountry: form.originCountry.trim() || "France",
+    originCountry: form.originCountry,
     destination: point(form.destination),
-    destinationCountry: form.destinationCountry.trim() || "France",
+    destinationCountry: form.destinationCountry,
     radiusKm: form.radiusKm,
     // Only the field the kind allows travels; the server rejects the other.
     daysOfWeek: form.kind === "recurring" ? form.daysOfWeek : undefined,
@@ -173,8 +183,9 @@ interface TripRouteFormDialogProps {
 /**
  * Declaring a trip. The two endpoints go through the shared
  * `LocationPickerField` — it already searches Nominatim, drags a pin,
- * reverse-geocodes and refuses anywhere outside France, in both languages and
- * both themes.
+ * reverse-geocodes and refuses anywhere outside the end's country, in both
+ * languages and both themes. Each end has its own country, so a trip may start
+ * or finish abroad.
  */
 export function TripRouteFormDialog({
   open,
@@ -185,9 +196,14 @@ export function TripRouteFormDialog({
   onSubmit,
 }: TripRouteFormDialogProps) {
   const t = useTranslations("carrier.trips.form");
+  const where = useTranslations("create.where");
   const [form, setForm] = useState<FormState>(blankForm);
   const [pendingDate, setPendingDate] = useState("");
   const missing = missingFor(form);
+  const postalHint = (country: JobCountry) => {
+    const example = postalCodeExample(country);
+    return example ? where("postalCodeExample", { example }) : where("postalCodeOptional");
+  };
 
   // Reopening for a different trip must not show the previous one's answers.
   useEffect(() => {
@@ -247,30 +263,37 @@ export function TripRouteFormDialog({
           <div className="grid gap-4 md:grid-cols-2">
             <div className="space-y-2">
               <Label>{t("origin")}</Label>
+              <CountrySelect
+                id="trip-origin-country"
+                value={form.originCountry}
+                onChange={(originCountry) => patch({ originCountry, origin: EMPTY_POINT })}
+              />
               <LocationPickerField
+                // Remounted per country: the map opens on, and is held to, it.
+                key={form.originCountry}
                 id="trip-origin"
+                countryCode={form.originCountry}
+                postalCodePlaceholder={postalHint(form.originCountry)}
                 value={form.origin}
                 onChange={(origin) => patch({ origin })}
-              />
-              <Input
-                aria-label={t("country")}
-                value={form.originCountry}
-                onChange={(e) => patch({ originCountry: e.target.value })}
-                placeholder={t("countryPlaceholder")}
               />
             </div>
             <div className="space-y-2">
               <Label>{t("destination")}</Label>
+              <CountrySelect
+                id="trip-destination-country"
+                value={form.destinationCountry}
+                onChange={(destinationCountry) =>
+                  patch({ destinationCountry, destination: EMPTY_POINT })
+                }
+              />
               <LocationPickerField
+                key={form.destinationCountry}
                 id="trip-destination"
+                countryCode={form.destinationCountry}
+                postalCodePlaceholder={postalHint(form.destinationCountry)}
                 value={form.destination}
                 onChange={(destination) => patch({ destination })}
-              />
-              <Input
-                aria-label={t("country")}
-                value={form.destinationCountry}
-                onChange={(e) => patch({ destinationCountry: e.target.value })}
-                placeholder={t("countryPlaceholder")}
               />
             </div>
           </div>

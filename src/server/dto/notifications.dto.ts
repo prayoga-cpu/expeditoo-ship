@@ -17,6 +17,8 @@ export const NotificationSchema = z.object({
   type: NotificationTypeEnum,
   title: z.string(),
   message: z.string(), // Changed from description to match DB schema
+  // Where a tap goes. The row has always stored it; the client did not read it.
+  linkUrl: z.string().nullable().optional(),
   data: z.unknown().optional().nullable(),
   isRead: z.boolean(),
   createdAt: z.date(),

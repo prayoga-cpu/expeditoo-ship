@@ -603,6 +603,9 @@ export function UsersTable({
             </div>
               <OriginBadge origin={row.original.origin} />
             </div>
+            {row.original.phone?.trim() ? (
+              <p className="text-xs text-muted-foreground">{row.original.phone}</p>
+            ) : null}
             <p className="text-sm text-muted-foreground">
               {row.original.email}
             </p>

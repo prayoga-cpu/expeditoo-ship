@@ -101,7 +101,7 @@ export function RouteSearchBar({
     <section
       aria-label={t("cardLabel")}
       data-testid="board-search-card"
-      className="bg-card text-card-foreground space-y-3 rounded-xl border p-3 shadow-sm sm:space-y-4 sm:p-5"
+      className="bg-foreground/[0.07] dark:bg-black/30 text-card-foreground border-foreground/15 space-y-3 rounded-xl border-2 p-3 shadow-md sm:space-y-4 sm:p-5"
     >
       <div className="grid gap-2.5 sm:grid-cols-2 sm:gap-3">
         <DepartureField draft={draft} patch={patch} />

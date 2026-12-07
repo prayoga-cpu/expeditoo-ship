@@ -50,6 +50,8 @@ export interface User {
   lastLoginAt: string | null;
   /** The nickname, when the person gave one. */
   alias?: string | null;
+  /** The person's phone (profile, else a driver's application), when known. */
+  phone?: string | null;
   /** Which app the account was created in. */
   origin: "expeditoo" | "expedion";
   /**

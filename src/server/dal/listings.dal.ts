@@ -622,6 +622,20 @@ export const listingsDal = {
   },
 
   /**
+   * `open` → `expired` in one conditional statement. Returns the row only when
+   * this call made the move, so an award that landed between the sweep's read
+   * and its write is never overwritten (and the caller skips its side effects).
+   */
+  async markExpired(id: string, tx: Executor = db): Promise<Listing | undefined> {
+    const [result] = await tx
+      .update(listings)
+      .set({ status: "expired", updatedAt: new Date() })
+      .where(and(eq(listings.id, id), eq(listings.status, "open")))
+      .returning();
+    return result;
+  },
+
+  /**
    * Overwrites a request that has not gone live — a draft or a scheduled one —
    * in one conditional statement, so two tabs, a double click or a delete in
    * between cannot both win: whoever finds the row in that state writes it,

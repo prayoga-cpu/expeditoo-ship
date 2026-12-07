@@ -16,6 +16,24 @@ import { threadOffersService } from "./thread-offers.service";
 import { driverAlertsService } from "./driver-alerts.service";
 import { requesterAlertsService } from "./requester-alerts.service";
 
+export class MessageError extends Error {
+  constructor(
+    readonly code: string,
+    message: string,
+    readonly status: number
+  ) {
+    super(message);
+    this.name = "MessageError";
+  }
+}
+
+async function isSupportStaff(userId: string): Promise<boolean> {
+  return (
+    (await userService.hasRole(userId, "admin")) ||
+    (await userService.hasRole(userId, "support"))
+  );
+}
+
 export const messagesService = {
   /**
    * Send a message (and create conversation if needed)
@@ -60,22 +78,27 @@ export const messagesService = {
         conversationId = newConv.id;
       }
     } else {
-      // Get recipient from existing conversation
+      // Posting into a thread needs a seat in it. Holding the id is not a seat:
+      // ids travel in links, notifications and the realtime channel names.
       const conv = await messagesDAL.getConversationById(conversationId);
-      if (conv) {
-        const otherParticipant = conv.participants.find(p => p.user.id !== senderId);
-        recipientId = otherParticipant?.user.id || null;
+      if (!conv) {
+        throw new MessageError("CONVERSATION_NOT_FOUND", "Conversation not found", 404);
+      }
+      const otherParticipant = conv.participants.find((p) => p.user.id !== senderId);
+      recipientId = otherParticipant?.user.id || null;
 
-        // Auto-join if Admin replying to Support chat
-        const isParticipant = conv.participants.some(p => p.user.id === senderId);
-        if (!isParticipant && conv.type === 'SUPPORT') {
-          const isStaff =
-            (await userService.hasRole(senderId, 'admin')) ||
-            (await userService.hasRole(senderId, 'support'));
-          if (isStaff) {
-            await messagesDAL.addParticipant(conversationId, senderId);
-          }
+      const isParticipant = conv.participants.some((p) => p.user.id === senderId);
+      if (!isParticipant) {
+        // Staff may answer a SUPPORT thread and are seated in it; nobody else
+        // may write into a thread they are not part of.
+        if (conv.type !== "SUPPORT" || !(await isSupportStaff(senderId))) {
+          throw new MessageError(
+            "FORBIDDEN",
+            "Not authorized to post in this conversation",
+            403
+          );
         }
+        await messagesDAL.addParticipant(conversationId, senderId);
       }
     }
 

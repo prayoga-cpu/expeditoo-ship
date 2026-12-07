@@ -15,6 +15,7 @@ export interface ApiUser {
   createdAt?: string;
   lastLoginAt?: string | null;
   alias?: string | null;
+  phone?: string | null;
   origin?: "expeditoo" | "expedion";
   driverApplication?: User["driverApplication"];
   impersonateBlocked?: string | null;
@@ -56,6 +57,7 @@ export function mapApiUser(user: ApiUser): User {
       : new Date().toISOString().split("T")[0],
     lastLoginAt: user.lastLoginAt ?? null,
     alias: user.alias ?? null,
+    phone: user.phone ?? null,
     origin: user.origin ?? "expeditoo",
     driverApplication: user.driverApplication ?? null,
     // Undefined means an endpoint that does not send these yet, which is not

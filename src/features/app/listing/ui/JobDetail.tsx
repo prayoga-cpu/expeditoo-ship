@@ -2,6 +2,7 @@
 
 import { IllustrationImage } from "@/components/ui/illustration-image";
 import { JobPhotos } from "./JobPhotos";
+import dynamic from "next/dynamic";
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -29,6 +30,7 @@ import { Card } from "@/components/ui/card";
 import { RowList } from "@/components/ui/row-list";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { cn } from "@/lib/utils";
 import { formatCurrency } from "@/lib/currency";
 import { hasNoPackaging } from "@/lib/cargo-packaging";
 import { ApiError } from "@/lib/fetcher";
@@ -57,6 +59,29 @@ import { RequestActions } from "./RequestActions";
 import { STATUS_TONE, displayStatus } from "../statusTone";
 import { UrgencyBadge } from "./UrgencyBadge";
 import type { Job } from "../types";
+import type { RoutePins } from "./JobRouteMap";
+
+// MapLibre is heavy and browser-only: it loads after the page, never on the server.
+const JobRouteMap = dynamic(() => import("./JobRouteMap").then((m) => m.JobRouteMap), {
+  ssr: false,
+  loading: () => <div className="bg-muted h-full w-full animate-pulse" />,
+});
+
+/** The two pins a map needs, or null when the job was typed in with no pin. */
+export function routePinsOf(job: Job): RoutePins | null {
+  const { pickupLat, pickupLng, dropoffLat, dropoffLng } = job;
+  if (pickupLat === null || pickupLng === null || dropoffLat === null || dropoffLng === null) {
+    return null;
+  }
+  return {
+    pickupLat,
+    pickupLng,
+    dropoffLat,
+    dropoffLng,
+    pickupCity: job.pickupCity,
+    dropoffCity: job.dropoffCity,
+  };
+}
 
 interface JobDetailProps {
   listingId: string;
@@ -143,19 +168,45 @@ export function JobDetail({
     />
   );
 
+  const pins = routePinsOf(job);
+
   return (
-    <div className="mx-auto w-full max-w-3xl p-0 sm:p-6">
+    <div
+      className={cn(
+        "mx-auto w-full p-0 sm:p-6",
+        // The mission on the left, its route on the right (ticket #NCBCGEFJ);
+        // a job with no pin keeps the single column it always had.
+        pins ? "max-w-3xl lg:max-w-6xl" : "max-w-3xl"
+      )}
+    >
       {/* A direct child of the page, not of a tab: a sticky element only
           sticks while its parent is on screen. */}
       <JobIdentityBar job={job} />
-      <div className="pt-4">
-        {canAct ? (
-          <JobTabs listingId={listingId} total={carriers?.total ?? 0}>
-            {details}
-          </JobTabs>
-        ) : (
-          details
+      <div
+        className={cn(
+          "pt-4",
+          pins && "lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start lg:gap-6"
         )}
+      >
+        {/* One map, placed above the details on a phone and beside them from
+            `lg`: ordering moves it, so it is never rendered twice. */}
+        {pins && (
+          <div
+            data-testid="job-route-map"
+            className="mb-3 h-44 sm:h-56 lg:sticky lg:top-24 lg:order-last lg:mb-0 lg:h-[calc(100vh-10rem)] lg:min-h-96"
+          >
+            <JobRouteMap pins={pins} className="h-full w-full" />
+          </div>
+        )}
+        <div className="min-w-0">
+          {canAct ? (
+            <JobTabs listingId={listingId} total={carriers?.total ?? 0}>
+              {details}
+            </JobTabs>
+          ) : (
+            details
+          )}
+        </div>
       </div>
     </div>
   );

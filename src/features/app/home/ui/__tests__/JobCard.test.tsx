@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import fr from "../../../../../../messages/fr.json";
 import type { BoardJob } from "../../types";
-import { JobCard } from "../JobCard";
+import { JobCard, JobRow } from "../JobCard";
 
 /**
  * The card reads its own labels now, so it needs the provider. Real messages
@@ -350,5 +350,24 @@ describe("JobCard — data-accent", () => {
       </NextIntlClientProvider>
     );
     expect(cardOf(container)).not.toHaveAttribute("data-accent");
+  });
+});
+
+/** The board's « Liste » view (ticket #FRXVXN6L): one line, one link, the price. */
+describe("JobRow", () => {
+  it("names the job, both towns and the price on one link into the job", () => {
+    render(<JobRow job={JOB} />);
+
+    const link = screen.getByRole("link");
+    expect(link).toHaveAttribute("href", "/listing/job_1");
+    expect(link).toHaveTextContent("Chaise");
+    expect(link).toHaveTextContent("Voisins-le-Bretonneux → Landres");
+    expect(link).toHaveTextContent("60");
+  });
+
+  it("carries no « Faire une offre » button: the row is only a way in", () => {
+    render(<JobRow job={JOB} />);
+
+    expect(screen.getAllByRole("link")).toHaveLength(1);
   });
 });

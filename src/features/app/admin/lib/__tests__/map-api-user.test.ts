@@ -24,4 +24,9 @@ describe("mapApiUser", () => {
     expect(user.roles).toEqual([]);
     expect(user.role).toBe("user");
   });
+
+  it("carries the phone, and null when the API sends none", () => {
+    expect(mapApiUser({ ...base, phone: "+33612345678" }).phone).toBe("+33612345678");
+    expect(mapApiUser(base).phone).toBeNull();
+  });
 });

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { publicationProblem } from "@/lib/listing-window";
 import { offerablePeriods } from "@/lib/offer-slots";
 import {
   ANY_PERIOD,
@@ -9,7 +10,9 @@ import {
   defaultTimingState,
   firstUsablePickup,
   forInput,
+  oneDayTimingState,
   resolveTimingWindows,
+  switchTimingMode,
   togglePeriods,
   type EndpointTiming,
   type TimeSlot,
@@ -437,5 +440,102 @@ describe("the When step's modes", () => {
 
   it("starts a new request in Flexible", () => {
     expect(defaultTimingState().mode).toBe("flexible");
+  });
+});
+
+// Client feedback of December (R9, R10): a pickup from today to fifteen days on.
+describe("the When step's defaults", () => {
+  const NOON = new Date(2030, 0, 2, 12, 0);
+  const LATE = new Date(2030, 0, 2, 23, 50);
+
+  it("starts the pickup today and ends it fifteen days later", () => {
+    const { pickup } = defaultTimingState(NOON);
+
+    expect(pickup).toMatchObject({ date: "2030-01-02", dateUntil: "2030-01-17" });
+  });
+
+  it("never lets the delivery end before the pickup does", () => {
+    const { dropoff } = defaultTimingState(NOON);
+
+    expect(dropoff).toMatchObject({ date: "2030-01-03", dateUntil: "2030-01-18" });
+  });
+
+  it("crosses a month's end", () => {
+    const { pickup, dropoff } = defaultTimingState(new Date(2030, 0, 25, 12, 0));
+
+    expect(pickup.dateUntil).toBe("2030-02-09");
+    expect(dropoff).toMatchObject({ date: "2030-01-26", dateUntil: "2030-02-10" });
+  });
+
+  it("keeps every weekday and time of day, in Flexible", () => {
+    const state = defaultTimingState(NOON);
+
+    expect(state.mode).toBe("flexible");
+    expect(state.pickup.periods).toEqual([...TIME_SLOTS]);
+    expect(state.pickup.days).toEqual([...ISO_WEEKDAYS]);
+  });
+
+  it("starts the window at the first usable slot of today, and publishes", () => {
+    const resolved = resolveTimingWindows(defaultTimingState(NOON), NOON);
+
+    expect(resolved.pickupFrom).toBe(local(2, 13));
+    expect(resolved.pickupUntil).toBe(local(17, 22));
+    expect(publicationProblem(new Date(resolved.pickupFrom), NOON, NOON)).toBeNull();
+  });
+
+  it("does not turn today into a past date late in the evening", () => {
+    const resolved = resolveTimingWindows(defaultTimingState(LATE), LATE);
+
+    // 23:50 + 35 min is past the day's last slot: the window opens next morning.
+    expect(resolved.pickupFrom).toBe(local(3, 6));
+    expect(new Date(resolved.pickupFrom).getTime()).toBeGreaterThan(LATE.getTime());
+    expect(publicationProblem(new Date(resolved.pickupFrom), LATE, LATE)).toBeNull();
+    expect(resolved.dropoffFrom >= resolved.pickupFrom).toBe(true);
+    expect(resolved.dropoffUntil > resolved.pickupUntil).toBe(true);
+  });
+
+  it("keeps the landing page's date as one day", () => {
+    const state = oneDayTimingState(NOON);
+
+    expect(state.pickup).toMatchObject({ date: "2030-01-02", dateUntil: "2030-01-02" });
+    expect(state.dropoff).toMatchObject({ date: "2030-01-03", dateUntil: "2030-01-03" });
+  });
+});
+
+describe("switching to « Date précise »", () => {
+  const NOON = new Date(2030, 0, 2, 12, 0);
+
+  it("moves a morning already gone to the first usable half hour today", () => {
+    const next = switchTimingMode(defaultTimingState(NOON), "exact", NOON);
+    const resolved = resolveTimingWindows(next, NOON);
+
+    expect(next.mode).toBe("exact");
+    expect(next.pickup).toMatchObject({ date: "2030-01-02", slot: "afternoon", hour: "13:00" });
+    expect(publicationProblem(new Date(resolved.pickupFrom), NOON, NOON)).toBeNull();
+    expect(resolved.dropoffFrom >= resolved.pickupFrom).toBe(true);
+  });
+
+  it("goes to the next morning when no slot is left today", () => {
+    const late = new Date(2030, 0, 2, 23, 50);
+    const next = switchTimingMode(defaultTimingState(late), "exact", late);
+
+    expect(next.pickup).toMatchObject({ date: "2030-01-03", slot: "morning", hour: "06:00" });
+    const resolved = resolveTimingWindows(next, late);
+    expect(publicationProblem(new Date(resolved.pickupFrom), late, late)).toBeNull();
+  });
+
+  it("keeps the morning when it is still ahead", () => {
+    const early = new Date(2030, 0, 2, 4, 0);
+    const state = defaultTimingState(early);
+
+    expect(switchTimingMode(state, "exact", early).pickup).toEqual(state.pickup);
+  });
+
+  it("leaves a day the requester set in the future alone, and goes back untouched", () => {
+    const state = flexible({ date: "2030-01-10", dateUntil: "2030-01-12" });
+    const exact = switchTimingMode(state, "exact", NOON);
+
+    expect(exact.pickup).toEqual(state.pickup);
+    expect(switchTimingMode(exact, "flexible", NOON)).toEqual({ ...exact, mode: "flexible" });
   });
 });

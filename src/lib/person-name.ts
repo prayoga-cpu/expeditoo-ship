@@ -43,3 +43,25 @@ export function splitName(name: string | null | undefined): {
   if (words.length === 0) return { firstName: "", lastName: "" };
   return { firstName: words[0], lastName: words.slice(1).join(" ") };
 }
+
+/**
+ * « Jean D. »: a person's first name and the initial of their surname, for a
+ * place that should not print the whole name (an offer card, client feedback
+ * of December U11). The first name is the stored `firstName`, else the first
+ * word of `name`; the initial is the first letter of the **last** word of
+ * `name`, so only `name` is needed and no separate surname has to travel.
+ * One word gives the first name alone.
+ */
+export function shortName({
+  firstName,
+  name,
+}: {
+  firstName?: string | null;
+  name?: string | null;
+}): string {
+  const words = (name ?? "").trim().split(/\s+/).filter(Boolean);
+  const first = firstName?.trim() || words[0] || "";
+  if (words.length < 2) return first;
+  const last = Array.from(words[words.length - 1]).find((c) => /[\p{L}\p{N}]/u.test(c));
+  return last ? `${first} ${last.toLocaleUpperCase()}.` : first;
+}

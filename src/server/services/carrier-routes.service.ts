@@ -1,6 +1,7 @@
 import { carrierRoutesDal, type CarrierRouteRow } from "@/server/dal/carrier-routes.dal";
 import { carrierService } from "@/server/services/carrier.service";
 import { locate } from "@/server/services/listing-pins.service";
+import { DEFAULT_COUNTRY, countryCodeFrom } from "@/lib/countries";
 import {
   createCarrierRouteSchema,
   MAX_ROUTES_PER_CARRIER,
@@ -64,7 +65,7 @@ async function withPins(input: CreateCarrierRouteInput): Promise<PinnedRouteInpu
       endpoint.address,
       endpoint.postalCode,
       endpoint.city,
-      /^france$/i.test(country.trim()) ? "fr" : null
+      country
     );
     if (!hit) throw err("ROUTE_LOCATION_NOT_FOUND", 422);
     return { ...endpoint, lat: hit.lat, lng: hit.lng };
@@ -105,6 +106,14 @@ function toColumns(input: PinnedRouteInput, carrierId: string) {
   };
 }
 
+/**
+ * A trip declared before the country was a picker holds whatever was typed
+ * (« France » by default). Read into its code; text nobody can place counts as
+ * France, so switching an old trip off is never refused over a country nobody
+ * asked to change.
+ */
+const storedCountry = (text: string) => countryCodeFrom(text) ?? DEFAULT_COUNTRY;
+
 /** The stored row read back in the shape the create schema validates. */
 function toInput(route: CarrierRouteRow): CreateCarrierRouteInput {
   return {
@@ -117,7 +126,7 @@ function toInput(route: CarrierRouteRow): CreateCarrierRouteInput {
       lat: route.originLat,
       lng: route.originLng,
     },
-    originCountry: route.originCountry,
+    originCountry: storedCountry(route.originCountry),
     destination: {
       address: route.destinationAddress,
       city: route.destinationCity,
@@ -125,7 +134,7 @@ function toInput(route: CarrierRouteRow): CreateCarrierRouteInput {
       lat: route.destinationLat,
       lng: route.destinationLng,
     },
-    destinationCountry: route.destinationCountry,
+    destinationCountry: storedCountry(route.destinationCountry),
     radiusKm: route.radiusKm,
     daysOfWeek: route.daysOfWeek,
     dates: route.dates.map((d) => d.date),

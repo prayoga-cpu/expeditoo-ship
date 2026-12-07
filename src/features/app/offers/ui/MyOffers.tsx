@@ -11,22 +11,41 @@ import { isRefusal } from "@/lib/fetcher";
 import { PageLoader } from "@/components/ui/page-loader";
 import { RowList } from "@/components/ui/row-list";
 import Link from "next/link";
+import {
+  RequestViewSwitcher,
+  useRequestView,
+  type RequestView,
+} from "@/features/app/listing/ui/RequestViews";
 import { useMyOffers, useWithdrawOffer } from "../hooks/useCarrierOffers";
 import { ListingReference } from "@/features/app/listing/ui/ListingReference";
 import { CounterResponse } from "@/features/app/carrier/ui/CounterResponse";
 import type { Offer, OfferListing, OfferStatus } from "@/features/app/listing/types";
 import { DEFAULT_COUNTRY, countryName } from "@/lib/countries";
 import { formatCurrency } from "@/lib/currency";
+import { cn } from "@/lib/utils";
 
 const euros = formatCurrency;
 
+/** A status picks a tone, never a colour (gotcha 26): a spent bid is neutral. */
 const STATUS_TONE: Record<OfferStatus, string> = {
-  pending: "bg-primary/10 text-primary border-primary/30",
+  pending: "tone-info",
   accepted: "tone-success",
-  rejected: "bg-muted text-muted-foreground border-border",
-  withdrawn: "bg-muted text-muted-foreground border-border",
+  rejected: "tone-neutral",
+  withdrawn: "tone-neutral",
   expired: "tone-warning",
 };
+
+/** « Mes offres » reads as cards or as one line each (ticket #NR2PI5T-). */
+const OFFER_VIEWS: readonly RequestView[] = ["cards", "list"];
+
+/**
+ * Whether the job behind a bid can still be opened. A draft, a scheduled
+ * request or a cancelled one is not shown to a carrier, so « Voir la mission »
+ * would land on a dead page; there the board is the way on.
+ */
+const OPENABLE = new Set(["open", "awarded", "in_progress", "completed", "expired"]);
+const canOpenJob = (offer: Offer) =>
+  Boolean(offer.listing && OPENABLE.has(offer.listing.status));
 
 /**
  * The carrier's own bids across every job.
@@ -39,6 +58,10 @@ const STATUS_TONE: Record<OfferStatus, string> = {
 export function MyOffers() {
   const t = useTranslations("listing.bid.myOffers");
   const { data: offers, isLoading, isError, error, refetch } = useMyOffers();
+  const { view, setView } = useRequestView("cards", {
+    storageKey: "expeditoo.myOffers.view",
+    allowed: OFFER_VIEWS,
+  });
 
   if (isLoading) return <PageLoader />;
 
@@ -83,16 +106,23 @@ export function MyOffers() {
     <div className="mx-auto w-full max-w-3xl space-y-2 p-0 sm:space-y-3 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">{t("title")}</h1>
-        <Button asChild variant="outline" size="sm">
-          <Link href="/expedion">{t("browse")}</Link>
-        </Button>
+        <div className="flex items-center gap-2">
+          <RequestViewSwitcher view={view} onChange={setView} options={OFFER_VIEWS} />
+          <Button asChild variant="outline" size="sm">
+            <Link href="/expedion">{t("browse")}</Link>
+          </Button>
+        </div>
       </div>
 
       {/* Rows edge to edge on a phone, cards from `sm` (RowList). */}
       <RowList className="space-y-2 sm:space-y-3">
-        {offers.map((offer) => (
-          <OfferRow key={offer.id} offer={offer} />
-        ))}
+        {offers.map((offer) =>
+          view === "list" ? (
+            <OfferLine key={offer.id} offer={offer} />
+          ) : (
+            <OfferRow key={offer.id} offer={offer} />
+          )
+        )}
       </RowList>
     </div>
   );
@@ -121,7 +151,7 @@ function OfferJob({ listing }: { listing: OfferListing }) {
 
   return (
     <div className="space-y-1">
-      <p className="line-clamp-2 text-sm font-semibold break-words">{listing.title}</p>
+      <p className="line-clamp-1 text-sm font-semibold break-words sm:line-clamp-2">{listing.title}</p>
       <p className="flex items-start gap-1.5 text-xs text-muted-foreground">
         <MapPin className="mt-0.5 size-3.5 shrink-0" aria-hidden />
         <span className="min-w-0 break-words">
@@ -174,7 +204,14 @@ function OfferRow({ offer }: { offer: Offer }) {
           // so it stays — and says why it names nothing.
           <p className="text-xs text-muted-foreground">{t("jobUnavailable")}</p>
         )}
-        <p className="flex items-start gap-1.5 text-xs text-muted-foreground">
+        {/* On a phone a bid keeps its towns and dates (ticket #TFR7X4RW); the
+            driver's own slot comes back once it is the booked one. */}
+        <p
+          className={cn(
+            "items-start gap-1.5 text-xs text-muted-foreground",
+            offer.status === "accepted" ? "flex" : "hidden sm:flex"
+          )}
+        >
           <Truck className="mt-0.5 size-3.5 shrink-0" aria-hidden />
           <span className="min-w-0">
             {t("yourSlot")} {t("slotPickup", { date: pickup })}
@@ -188,7 +225,7 @@ function OfferRow({ offer }: { offer: Offer }) {
       </div>
 
       <div className="flex flex-wrap gap-2">
-        {offer.status === "pending" || offer.status === "accepted" ? (
+        {canOpenJob(offer) ? (
           <Button variant="outline" size="sm" asChild>
             <Link href={`/listing/${offer.listingId}`}>{t("viewJob")}</Link>
           </Button>
@@ -215,5 +252,47 @@ function OfferRow({ offer }: { offer: Offer }) {
           recommendation. */}
       {offer.status === "pending" && <CounterResponse offer={offer} />}
     </Card>
+  );
+}
+
+/**
+ * The same bid on one line: status, job, towns, price. Opening it is the
+ * whole interaction — withdrawing and answering a counter-offer live on the
+ * card view and on the job page, so a list never hides a button that moves
+ * money.
+ */
+function OfferLine({ offer }: { offer: Offer }) {
+  const t = useTranslations("listing.bid.myOffers");
+  const locale = useLocale();
+  const listing = offer.listing;
+  const href = canOpenJob(offer) ? `/listing/${offer.listingId}` : "/expedion";
+
+  return (
+    <Link
+      href={href}
+      data-testid="my-offer-line"
+      className="flex items-center gap-2.5 rounded-lg border bg-card px-3 py-2 transition-colors hover:border-primary/40"
+    >
+      <div className="min-w-0 flex-1 space-y-0.5">
+        <div className="flex items-center gap-2">
+          <Badge className={STATUS_TONE[offer.status]}>{t(`status.${offer.status}`)}</Badge>
+          {listing && <ListingReference reference={listing.reference} />}
+        </div>
+        {listing ? (
+          <>
+            <p className="truncate text-sm font-semibold">{listing.title}</p>
+            <p className="truncate text-xs text-muted-foreground">
+              {town(listing.pickupCity, listing.pickupCountry, locale)} →{" "}
+              {town(listing.dropoffCity, listing.dropoffCountry, locale)}
+            </p>
+          </>
+        ) : (
+          <p className="text-xs text-muted-foreground">{t("jobUnavailable")}</p>
+        )}
+      </div>
+      <span className="shrink-0 font-mono text-sm font-semibold tabular-nums">
+        {euros(offer.priceCents)}
+      </span>
+    </Link>
   );
 }

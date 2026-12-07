@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { aliasSchema, composeName, namePartSchema, splitName } from "../person-name";
+import { aliasSchema, composeName, namePartSchema, shortName, splitName } from "../person-name";
 
 /** client_feedback_2026_10_spec.md §1 — one definition of a name in parts. */
 
@@ -25,5 +25,13 @@ describe("person-name", () => {
     expect(namePartSchema.safeParse("x".repeat(81)).success).toBe(false);
     expect(aliasSchema.safeParse("").success).toBe(true);
     expect(aliasSchema.safeParse("x".repeat(41)).success).toBe(false);
+  });
+
+  it("shortens a name to the first name and the surname's initial", () => {
+    expect(shortName({ firstName: "Jean", name: "Jean Dupont" })).toBe("Jean D.");
+    expect(shortName({ name: "Jean Pierre dupont" })).toBe("Jean D.");
+    expect(shortName({ firstName: "Élodie", name: "Élodie Étienne" })).toBe("Élodie É.");
+    expect(shortName({ firstName: "Cher", name: "Cher" })).toBe("Cher");
+    expect(shortName({ name: null })).toBe("");
   });
 });

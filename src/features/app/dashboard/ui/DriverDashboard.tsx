@@ -4,7 +4,8 @@ import { BackButton } from "@/components/ui/back-button";
 import { LoadErrorState } from "@/components/ui/load-error-state";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { ArrowRight, FileText, HandCoins, Megaphone, Package, Repeat, Truck } from "lucide-react";
+import { ArrowRight, Ban, BadgeCheck, FileText, HandCoins, Megaphone, Package, Repeat, Truck } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useActiveAccessMode } from "@/lib/use-active-access-mode";
 import { Card } from "@/components/ui/card";
@@ -31,16 +32,21 @@ function StatTile({
   value,
   icon: Icon,
   isLoading,
+  alert = false,
 }: {
   href: string;
   label: string;
   value: number;
   icon: typeof Package;
   isLoading: boolean;
+  /** A count that wants attention, drawn in the danger tone (never a raw colour). */
+  alert?: boolean;
 }) {
   return (
     <Link href={href} className="block">
-      <Card className="h-full p-3 sm:p-4 transition-colors hover:bg-muted/50">
+      <Card
+        className={`h-full p-3 sm:p-4 transition-colors hover:bg-muted/50 ${alert ? "tone-danger" : ""}`}
+      >
         <div className="flex items-start justify-between gap-2">
           <Icon className="h-5 w-5 text-primary" aria-hidden />
           <ArrowRight className="h-4 w-4 text-muted-foreground" aria-hidden />
@@ -104,6 +110,8 @@ export function DriverDashboard() {
     liveOfferCount,
     isOffersLoading,
     activeRuns,
+    carriedRunCount,
+    runEndingCount,
     currentRun,
     isRunsLoading,
     needsCardNudge,
@@ -114,16 +122,29 @@ export function DriverDashboard() {
   const { active: activeRequests } = useMyRequestStatus();
   const { mode, qualifiedModes, setMode } = useActiveAccessMode();
   // Approved to drive but browsing as a requester: the driver view is one tap.
-  const canSwitchToDriver = mode === "user" && qualifiedModes.includes("carrier");
+  const canDrive = qualifiedModes.includes("carrier");
+  const canSwitchToDriver = mode === "user" && canDrive;
+  // Approved and able to drive: said once, as a badge in the header, instead of
+  // a card between the numbers and the work. An approved account that has lost
+  // its driver access keeps the banner, which is where that is explained.
+  const showApprovedBadge = application?.status === "approved" && canDrive;
 
   if (isApplicationLoading) return <PageLoader />;
 
   return (
     <div className="mx-auto w-full max-w-3xl space-y-5 p-0 sm:p-6">
       <BackButton fallbackHref="/profile" className="-mb-2" />
-      <header className="space-y-1">
-        <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">{t("title")}</h1>
-        <p className="text-base text-muted-foreground">{t("subtitle")}</p>
+      <header className="flex items-start justify-between gap-3">
+        <div className="min-w-0 space-y-1">
+          <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">{t("title")}</h1>
+          <p className="text-base text-muted-foreground">{t("subtitle")}</p>
+        </div>
+        {showApprovedBadge && (
+          <Badge className="tone-success shrink-0 gap-1.5 px-3 py-1.5 text-sm font-semibold">
+            <BadgeCheck className="h-4 w-4" aria-hidden />
+            {t("approvedBadge")}
+          </Badge>
+        )}
       </header>
 
       {loadFailed && <LoadErrorState variant="inline" onRetry={retry} />}
@@ -140,6 +161,68 @@ export function DriverDashboard() {
         </Card>
       )}
 
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        {/* One screen serves a requester and a driver. A requester's first number
+            is their own requests; the board total is the driver's. */}
+        {mode === "user" ? (
+          <StatTile
+            href="/listings/me"
+            label={t("stats.myRequests")}
+            value={activeRequests.length}
+            icon={Package}
+            isLoading={false}
+          />
+        ) : (
+          <StatTile
+            href="/expedion"
+            label={t("stats.openJobs")}
+            value={openJobCount}
+            icon={Package}
+            isLoading={isOpenJobsLoading}
+          />
+        )}
+        {mode === "user" ? (
+          <StatTile
+            href="/deliveries"
+            label={t("stats.activeRuns")}
+            value={activeRuns.length}
+            icon={Truck}
+            isLoading={isRunsLoading}
+          />
+        ) : (
+          <StatTile
+            href="/carrier/trips?tab=active"
+            label={t("stats.assignedRuns")}
+            value={carriedRunCount}
+            icon={Truck}
+            isLoading={isRunsLoading}
+          />
+        )}
+        {/* Only meaningful once approved — before that the query is disabled
+            and the tile would sit permanently at zero. */}
+        {isApproved && (
+          <StatTile
+            href="/carrier/offers"
+            label={t("stats.liveOffers")}
+            value={liveOfferCount}
+            icon={HandCoins}
+            isLoading={isOffersLoading}
+          />
+        )}
+        {/* Only when there is something new: a red count, as the client asked,
+            and nothing on a day without one. */}
+        {mode === "carrier" && runEndingCount > 0 && (
+          <StatTile
+            href="/carrier/trips?tab=completed"
+            label={t("stats.endedRuns")}
+            value={runEndingCount}
+            icon={Ban}
+            isLoading={false}
+            alert
+          />
+        )}
+      </div>
+
       {newJobCount > 0 && (
         <Card className="flex flex-wrap items-center justify-between gap-3 p-3 sm:p-4">
           <p className="flex items-center gap-2 text-base font-medium">
@@ -154,7 +237,9 @@ export function DriverDashboard() {
 
       {needsCardNudge && <CardConnectBanner />}
 
-      {application && <ApplicationStatusBanner application={application} />}
+      {application && !showApprovedBadge && (
+        <ApplicationStatusBanner application={application} />
+      )}
 
       {/* No application, and not here as a requester either: the only thing
           worth offering is the way in. Someone who has posted a request came
@@ -179,34 +264,6 @@ export function DriverDashboard() {
       <RequestsDigest jobs={activeRequests} />
 
       {currentRun && <CurrentRunCard run={currentRun} />}
-
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        <StatTile
-          href="/expedion"
-          label={t("stats.openJobs")}
-          value={openJobCount}
-          icon={Package}
-          isLoading={isOpenJobsLoading}
-        />
-        <StatTile
-          href="/deliveries"
-          label={t("stats.activeRuns")}
-          value={activeRuns.length}
-          icon={Truck}
-          isLoading={isRunsLoading}
-        />
-        {/* Only meaningful once approved — before that the query is disabled
-            and the tile would sit permanently at zero. */}
-        {isApproved && (
-          <StatTile
-            href="/carrier/offers"
-            label={t("stats.liveOffers")}
-            value={liveOfferCount}
-            icon={HandCoins}
-            isLoading={isOffersLoading}
-          />
-        )}
-      </div>
     </div>
   );
 }

@@ -23,6 +23,7 @@ export const notificationsService = {
       message: notification.message,
       createdAt: notification.createdAt.toISOString(),
       isRead: false,
+      linkUrl: notification.linkUrl,
       data: notification.data as Record<string, unknown> | undefined,
     };
     await ablyServer.publishNotification(notification.userId, notificationEvent);

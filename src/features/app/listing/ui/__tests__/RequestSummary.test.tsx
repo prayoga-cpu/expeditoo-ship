@@ -153,7 +153,7 @@ describe("RequestSummary", () => {
     renderSummary(job({ quantity: 3, needsHelp: true }));
 
     expect(screen.getByText("Marchandise").nextElementSibling?.textContent).toBe(
-      "50 kg · 3 objets · Aide au chargement"
+      "50 kg · 3 objets · Aide au chargement et/ou déchargement"
     );
   });
 

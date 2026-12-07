@@ -39,29 +39,42 @@ export const REQUEST_VIEWS: readonly RequestView[] = ["list", "cards", "detailed
 
 const STORAGE_KEY = "expeditoo.myRequests.view";
 
-const isRequestView = (value: unknown): value is RequestView =>
-  typeof value === "string" && (REQUEST_VIEWS as readonly string[]).includes(value);
+const isRequestView = (
+  value: unknown,
+  allowed: readonly RequestView[] = REQUEST_VIEWS
+): value is RequestView => typeof value === "string" && (allowed as readonly string[]).includes(value);
+
+/** Where a screen other than « Mes demandes » keeps its own choice, and which views it offers. */
+export interface RequestViewOptions {
+  storageKey?: string;
+  allowed?: readonly RequestView[];
+}
 
 /**
  * The viewer's chosen view, remembered in this browser. A convenience only:
  * storage can be blocked or empty, and the page renders the default then.
  */
-export function useRequestView(fallback: RequestView = "detailed") {
+export function useRequestView(
+  fallback: RequestView = "detailed",
+  { storageKey = STORAGE_KEY, allowed = REQUEST_VIEWS }: RequestViewOptions = {}
+) {
   const [view, setView] = useState<RequestView>(fallback);
 
   useEffect(() => {
     try {
-      const stored = window.localStorage.getItem(STORAGE_KEY);
-      if (isRequestView(stored)) setView(stored);
+      const stored = window.localStorage.getItem(storageKey);
+      if (isRequestView(stored, allowed)) setView(stored);
     } catch {
       // Private window or blocked storage: keep the default.
     }
-  }, []);
+    // `allowed` is a constant list at every call site.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [storageKey]);
 
   const choose = (next: RequestView) => {
     setView(next);
     try {
-      window.localStorage.setItem(STORAGE_KEY, next);
+      window.localStorage.setItem(storageKey, next);
     } catch {
       // Not remembered; the choice still applies to this visit.
     }
@@ -81,9 +94,12 @@ const VIEW_ICON = {
 export function RequestViewSwitcher({
   view,
   onChange,
+  options = REQUEST_VIEWS,
 }: {
   view: RequestView;
   onChange: (view: RequestView) => void;
+  /** The views this screen offers, in the order shown. */
+  options?: readonly RequestView[];
 }) {
   const t = useTranslations("myJobs.views");
 
@@ -93,7 +109,7 @@ export function RequestViewSwitcher({
       aria-label={t("label")}
       className="inline-flex items-center rounded-lg border bg-muted p-0.5"
     >
-      {REQUEST_VIEWS.map((option) => {
+      {options.map((option) => {
         const Icon = VIEW_ICON[option];
         const active = view === option;
         return (

@@ -19,4 +19,22 @@ describe("« Créer » on the trip form never stays grey without a reason", () =
       missingFor({ ...blankForm(), origin: place, destination: place, daysOfWeek: [2] })
     ).toBeNull();
   });
+
+  // #RZVALKCR: a country whose postcode shape is not known asks for none.
+  it("does not demand a postcode where the country's format is unknown", () => {
+    const hongKong = { ...place, city: "Hong Kong", postalCode: "" };
+    expect(
+      missingFor({
+        ...blankForm(),
+        origin: place,
+        destination: hongKong,
+        destinationCountry: "HK",
+        daysOfWeek: [2],
+      })
+    ).toBeNull();
+    // France knows its shape, so a blank code there still blocks.
+    expect(
+      missingFor({ ...blankForm(), origin: place, destination: hongKong, daysOfWeek: [2] })
+    ).toBe("destination");
+  });
 });

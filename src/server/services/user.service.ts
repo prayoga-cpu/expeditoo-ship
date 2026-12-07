@@ -280,9 +280,11 @@ export async function getUsers(query: unknown, adminId: string): Promise<UserLis
 
   // Where each account stands with its driver application, so the admin sees
   // « candidature à examiner » beside an account that holds no role yet.
-  const applications = await carriersDal.statusesByUserIds(
-    result.users.map((user) => user.id)
-  );
+  const ids = result.users.map((user) => user.id);
+  const applications = await carriersDal.statusesByUserIds(ids);
+  // Admin only, like the whole list (checked above): a phone is read from the
+  // contact table here and in no non-admin projection.
+  const phones = await usersDAL.getPhonesByUserIds(ids);
 
   // Transform to DTO format
   return {
@@ -300,6 +302,7 @@ export async function getUsers(query: unknown, adminId: string): Promise<UserLis
       createdAt: user.createdAt,
       lastLoginAt: user.lastLoginAt,
       alias: user.alias ?? null,
+      phone: phones.get(user.id) ?? null,
       origin: user.origin,
       driverApplication: applications.get(user.id) ?? null,
       impersonateBlocked: impersonationRefusal(adminId, user)?.code ?? null,

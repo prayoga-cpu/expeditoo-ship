@@ -18,6 +18,40 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.111.3] - 2026-12-07 · fix
+
+La grille de retours de décembre, première série : personne ne peut écrire dans une conversation dont il ne fait pas partie, une contre-proposition de prix arrive maintenant par e-mail, les notifications ouvrent ce qu'elles annoncent et le formulaire de demande est plus facile à suivre.
+
+- **Seules les personnes d'une conversation peuvent y écrire.** Jusqu'ici, toute personne connectée qui possédait le lien d'une conversation pouvait y publier un message.
+- **Une contre-proposition de prix vous parvient par e-mail.** Le chauffeur reçoit un e-mail quand le client propose un autre prix, et le client quand le chauffeur répond. Le client reçoit aussi un e-mail pour chaque nouvelle offre sur une demande et pour l'offre recommandée par Expeditop.
+- **Une notification ouvre ce dont elle parle.** Une contre-proposition, une acceptation, une course annulée ou retirée vous mènent maintenant à la bonne page au lieu de la liste des notifications.
+- **L'écran d'accueil suit qui vous êtes.** Un client voit « Mes demandes » avec le nombre de demandes en cours, un chauffeur voit « Missions attribuées » (seulement les courses qu'il transporte), et un chauffeur reçoit un compteur rouge « Courses annulées ou retirées » quand une course a pris fin.
+- **Quand une mission Expedion payée se clôture sans chauffeur, l'équipe est prévenue.** Les administrateurs et les opérateurs reçoivent une notification qui mène à la page Expedion, et une mission attribuée à la dernière minute ne peut plus être clôturée par-dessus.
+- **Les champs de prix indiquent le minimum.** Sous les champs de contre-proposition, « Minimum 1,00 € » s'affiche, en rouge quand le montant est en dessous.
+- **Une offre montre le prénom et le pseudo du chauffeur** (« Jean D. · @pseudo »), et la pastille ronde affiche les deux initiales.
+- **Le formulaire de demande ouvre chaque étape en haut.** Après « Suivant » ou « Retour », l'étape suivante ne commence plus à mi-page.
+- **Les dates commencent là où on les attend.** L'enlèvement commence aujourd'hui et dure 15 jours, la livraison suit un jour plus tard, et l'avis sur les « créneaux déjà passés » n'apparaît plus sur un formulaire que personne n'a touché.
+- **Libellés :** « Hauteur maximale d'accès au véhicule », « Aide au chargement et/ou déchargement », « Ajoutez des photos pour aider le transporteur », « S'inscrire gratuitement », et « Tous » / « Terminés » dans le filtre des conversations. L'image du camion qui se lisait comme le camion du transporteur n'est plus proposée.
+- **Listes :** « Mes trajets » classe les courses par date de retrait et ne liste plus vos propres demandes parmi les courses terminées, « Mes demandes » ne propose plus un filtre « En cours » toujours vide, et la liste des utilisateurs de l'administrateur affiche le téléphone de chacun au-dessus de son e-mail.
+
+## [2.111.2] - 2026-12-07 · fix
+
+Un chauffeur peut de nouveau terminer une course, le tableau des missions et « Mes offres » se lisent en cartes ou en liste, la page d'une mission montre son trajet sur une carte, et un trajet peut partir ou arriver à l'étranger.
+
+- **Un chauffeur peut démarrer, photographier et livrer une course depuis la page qu'ouvre « Mes trajets ».** « Mes trajets → En cours » et le bouton « Ouvrir la course » de l'accueil menaient à la page de suivi que voit le client, qui n'avait aucun bouton : deux courses payées ne pouvaient pas être terminées. La page de suivi porte désormais les mêmes commandes que la page du chauffeur — confirmer l'enlèvement, confirmer la livraison, jusqu'à six photos par étape — pour le chauffeur de la course, et pour personne d'autre. Après un changement d'étape, la course, « Mes trajets » et l'accueil se mettent à jour ensemble.
+- **Le tableau des missions se lit en cartes ou en liste.** Les cartes viennent en premier, comme demandé ; la liste tient en une ligne par mission (titre, les deux villes, le jour, le prix) et en montre sept ou huit sur un téléphone. Le choix est mémorisé. La carte de recherche est plus sombre, avec une bordure nette, pour se détacher des missions en clair comme en sombre.
+- **« Mes offres » a les mêmes deux affichages,** et sur un téléphone chaque offre ne garde que l'essentiel : statut, référence, prix, titre, les deux villes et les dates demandées. Votre créneau revient sur une tablette ou un ordinateur, et sur une offre retenue. Les couleurs de statut sont celles du reste de l'application : une offre refusée ou retirée se lit en mode sombre. **« Voir la mission »** s'affiche sur toute offre dont la mission peut encore s'ouvrir ; « Trouver une autre mission » n'apparaît que si la mission n'existe plus.
+- **La page d'une mission montre son trajet.** Sur ordinateur, la mission est à gauche et une carte à droite, avec les deux villes et la ligne qui les relie ; sur téléphone, la carte est une bande courte au-dessus du détail. Une mission sans position sur la carte n'en a pas.
+- **Un trajet peut partir ou arriver dans un autre pays.** Chaque extrémité d'un trajet a son pays ; la carte et le format du code postal le suivent, et un trajet à l'étranger ne refuse plus un code qui n'a pas cinq chiffres.
+- **L'accueil du chauffeur place les trois compteurs en premier.** Un badge « chauffeur approuvé » est en haut à droite, et « Course en cours » vient en dernier.
+- **Deux libellés sont revenus, avec un test pour qu'ils restent :** le tableau s'intitule « Voir les demandes », et le champ taille du formulaire de demande s'appelle « Taille », sans « facultatif » ni « passez cette étape ».
+
+## [2.111.1] - 2026-12-07 · infra
+
+Rien de visible ne change. Les retours sur l'application sont désormais suivis en un seul endroit.
+
+- **Chaque point soulevé par les testeurs est suivi dans une seule liste :** la grille de retours de décembre, les messages de novembre et le bouton de retour dans l'application, chacun avec son état et ce qu'il reste à faire, pour qu'aucun ne se perde d'un canal à l'autre.
+
 ## [2.111.0] - 2026-12-04 · ux
 
 Sur un téléphone, les listes vont maintenant d'un bord de l'écran à l'autre, le formulaire de demande est bien plus court, les cartes ne doublent plus leurs marges, la barre du bas tient sur une ligne, et l'espace réservé à la barre lui correspond.
