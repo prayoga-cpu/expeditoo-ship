@@ -1222,7 +1222,8 @@
       "post": "Post request",
       "posting": "Posting…",
       "next": "Next",
-      "schedule": "Schedule request"
+      "schedule": "Schedule request",
+      "saveDraftShort": "Draft"
     },
     "toast": {
       "draftSaved": "Draft saved",
@@ -1395,7 +1396,8 @@
       },
       "sizeUpTo": "Up to {lengthCm} × {widthCm} × {heightCm} cm",
       "photosHint": "You can add several at once.",
-      "photosGuest": "You can add photos once your account is created, before posting."
+      "photosGuest": "You can add photos once your account is created, before posting.",
+      "detailsHint": "Description, fragility, loading help, packaging"
     },
     "where": {
       "pickup": "Pickup",
@@ -1454,7 +1456,8 @@
       "floorHint": "0 = ground floor",
       "liftYes": "Yes",
       "liftNo": "No",
-      "postalCodeOptional": "Optional"
+      "postalCodeOptional": "Optional",
+      "detailsHint": "Another country, floor, access notes, on-site contact, clearance height"
     },
     "locationTypes": {
       "house": "House",
@@ -1511,7 +1514,8 @@
         "6": "Sat",
         "7": "Sun"
       },
-      "clampedFrom": "Times that have already passed don't count: pickup starts {from} at the earliest."
+      "clampedFrom": "Times that have already passed don't count: pickup starts {from} at the earliest.",
+      "detailsHint": "Exact hours at pickup and at delivery"
     },
     "publication": {
       "pickupInPast": "This pickup window has already passed. Choose dates still to come.",
@@ -1682,6 +1686,11 @@
       "restoredHint": "Add photos if you wish, then post it.",
       "home": "Back to the Expeditop home page",
       "signIn": "Already have an account? Log in"
+    },
+    "progress": "Step {current} of {total} — {name}",
+    "details": {
+      "more": "More details",
+      "less": "Fewer details"
     }
   },
   "myJobs": {

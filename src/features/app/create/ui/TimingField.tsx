@@ -16,6 +16,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { toDayString, weekdaysBetween } from "@/lib/availability-window";
 import { cn } from "@/lib/utils";
 import { FieldError } from "./FieldError";
+import { DetailsToggle, folded, useDetails, type Details } from "./MoreDetails";
 import { MOMENT_FORMAT, PickupPublicationNotice } from "./PublicationNotice";
 import type { PublicationIssues } from "../publication";
 import {
@@ -76,6 +77,18 @@ export function TimingField({
   const t = useTranslations("create.when");
   const format = useFormatter();
   const today = toDayString(new Date());
+  // The exact hours are the step's fold on a phone: optional at both ends,
+  // and open the moment one is set or refused (create_redesign_spec.md §3.2).
+  const details = useDetails(
+    Boolean(
+      hours?.pickup.from ||
+        hours?.pickup.to ||
+        hours?.dropoff.from ||
+        hours?.dropoff.to ||
+        hoursError?.pickup ||
+        hoursError?.dropoff
+    )
+  );
 
   return (
     <div className="space-y-3 sm:space-y-5">
@@ -113,6 +126,7 @@ export function TimingField({
         hours={hours?.pickup}
         onHoursChange={onHoursChange && ((next) => onHoursChange("pickup", next))}
         hoursError={hoursError?.pickup}
+        details={details}
       >
         {pickupClampedFrom && !publication.pickup && (
           <p className="text-xs text-muted-foreground">
@@ -135,7 +149,9 @@ export function TimingField({
         hours={hours?.dropoff}
         onHoursChange={onHoursChange && ((next) => onHoursChange("dropoff", next))}
         hoursError={hoursError?.dropoff}
+        details={details}
       />
+      {hours && onHoursChange && <DetailsToggle details={details} hint={t("detailsHint")} />}
     </div>
   );
 }
@@ -167,8 +183,10 @@ function EndpointTimingFields({
   hours,
   onHoursChange,
   hoursError,
+  details,
   children,
 }: {
+  details: Details;
   side: "pickup" | "dropoff";
   title: string;
   mode: TimingMode;
@@ -195,6 +213,7 @@ function EndpointTimingFields({
             <Input
               id={`${side}-date`}
               type="date"
+              aria-required="true"
               min={minDate}
               value={value.date}
               onChange={(e) => onChange({ ...value, date: e.target.value })}
@@ -263,6 +282,7 @@ function EndpointTimingFields({
               <Input
                 id={`${side}-from`}
                 type="date"
+                aria-required="true"
                 min={minDate}
                 value={value.date}
                 onChange={(e) =>
@@ -275,6 +295,7 @@ function EndpointTimingFields({
               <Input
                 id={`${side}-until`}
                 type="date"
+                aria-required="true"
                 min={value.date || minDate}
                 value={value.dateUntil}
                 onChange={(e) =>
@@ -299,7 +320,7 @@ function EndpointTimingFields({
       )}
 
       {hours && onHoursChange && (
-        <div>
+        <div className={folded(details)}>
           <Label>{t("hoursLabel")}</Label>
           <div className="mt-1 grid grid-cols-2 gap-2 sm:gap-3">
             <div>
@@ -367,7 +388,8 @@ function WeekdayField({
     );
 
   return (
-    <div role="group" aria-labelledby={labelId}>
+    // At least one day is an answer the schema asks for; all seven are given.
+    <div role="group" aria-labelledby={labelId} data-required>
       <Label id={labelId}>{t("daysLabel")}</Label>
       {/* Seven columns on a phone, each day's box over its name; from `sm`
           the row of boxes and names it always was. */}

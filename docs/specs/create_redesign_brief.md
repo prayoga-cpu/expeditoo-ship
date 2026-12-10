@@ -54,3 +54,10 @@ the targets, not a decision of this brief.
    and record today's numbers in this file as the baseline.
 2. Write `create_redesign_spec.md` from the targets and the baseline.
 3. Build per step, re-measuring; a step ships when its row of §2 passes.
+
+## 6. Baseline (2026-12-10, before the build)
+
+`scripts/measure-create.mjs`, 390 × 844, demo seed: Quoi 1 600 px with 5
+optional fields at rest, Quand 970 px with 10, Où 1 286 px with 11 (1 380 px
+for a guest), Budget 291 px with none; « Suivant » off-screen on the first
+three. The build and its results are in `create_redesign_spec.md`.

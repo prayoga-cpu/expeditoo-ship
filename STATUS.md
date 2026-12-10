@@ -1,6 +1,6 @@
 # STATUS.md
 
-## Client feedback portal: every open point, one list (as of 2026-12-10, on 2.120.1)
+## Client feedback portal: every open point, one list (as of 2026-12-10, on 2.121.0)
 
 _Owner: this section is for you, and it is the one place to follow client feedback. It merges every source into one list. **Only open
 points are listed**, except the December spreadsheet, which is here in full. Closed rows of the two WhatsApp batches were cleared on your
@@ -38,19 +38,19 @@ column of §4: recount it when a state changes.
 
 ### At a glance
 
-**119 rows** (a row may carry two or three IDs of the same point). **85 are built** and wait only for the client's eyes. **One row can be built without a decision or an answer**: W2, saved messages in a conversation (§1a, added in 2.114.3, on a proposed default); 8 rows are one word away (§1b). The rest wait on your decision, on the client, on a device or on a spec. Most urgent now: **every OpenAI feature is down in production** — the `/create` assistant, typed or dictated, and the AI price suggestion — because the OpenAI account has no credit (§6; it is R1's error); two paid runs, 100024 and 100025, still sit at `PENDING` in production and need their driver or an operator (the fix for #ZFTICMKE is live since 2.111.2); and the timing rule that lets a paid Expedion job expire (P1 = X2; the alert exists since 2.111.3, the rule is your decision).
+**119 rows** (a row may carry two or three IDs of the same point). **87 are built** and wait only for the client's eyes. **One row can be built without a decision or an answer**: W2, saved messages in a conversation (§1a, added in 2.114.3, on a proposed default); 8 rows are one word away (§1b). The rest wait on your decision, on the client, on a device or on a spec. Most urgent now: **every OpenAI feature is down in production** — the `/create` assistant, typed or dictated, and the AI price suggestion — because the OpenAI account has no credit (§6; it is R1's error); two paid runs, 100024 and 100025, still sit at `PENDING` in production and need their driver or an operator (the fix for #ZFTICMKE is live since 2.111.2); and the timing rule that lets a paid Expedion job expire (P1 = X2; the alert exists since 2.111.3, the rule is your decision).
 
 | Area | Rows | 🐞 | ✏️ | 🆕 | 📝 | 🟠 | ⚖️ | ❓ | 🔍 | ✅ |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 4.1 Public site and home page | 14 | – | – | – | – | 1 | – | 2 | – | 11 |
 | 4.2 Sign-up, sign-in and the driver application | 10 | – | 1 | – | – | 2 | – | 2 | – | 5 |
-| 4.3 Request form (`/create`) and the assistant | 24 | – | – | 2 | 1 | 3 | – | 3 | 1 | 14 |
+| 4.3 Request form (`/create`) and the assistant | 24 | – | – | 2 | – | 3 | – | 3 | 1 | 15 |
 | 4.4 Requester: « Mes demandes », the job page, offers and payment | 15 | – | – | – | – | – | – | – | – | 15 |
 | 4.5 Messages and notifications | 18 | – | – | 1 | – | 1 | – | 2 | 1 | 13 |
 | 4.6 Driver: board, dashboard, offers, trips and runs | 26 | – | – | – | – | 1 | 1 | 2 | 1 | 21 |
 | 4.7 Admin | 5 | – | – | – | – | – | – | – | – | 5 |
-| 4.8 Phone layout and device checks | 7 | – | – | – | – | 2 | 1 | – | 3 | 1 |
-| **Total** | **119** | **0** | **1** | **3** | **1** | **10** | **2** | **11** | **6** | **85** |
+| 4.8 Phone layout and device checks | 7 | – | – | – | – | 2 | – | – | 3 | 2 |
+| **Total** | **119** | **0** | **1** | **3** | **0** | **10** | **1** | **11** | **6** | **87** |
 
 | What a row waits on | Where | Rows |
 |---|---|---|
@@ -60,7 +60,7 @@ column of §4: recount it when a state changes.
 | The client's answer | §3 | 28 questions |
 | A real device | §5 step 5 | 7 |
 | A spec or a design brief | §5 step 6 | 4 rows marked 📝, plus the larger features |
-| The client's eyes on something already built | ✅ rows in §4 | 85 |
+| The client's eyes on something already built | ✅ rows in §4 | 87 |
 | A human hand outside the code | §6 | 14 tasks |
 
 ### 1. Ready to build
@@ -207,7 +207,7 @@ of T11 / N30, and every « confirm on the current build » row.
 | C14 | 1 Dec | Person to contact: a second phone | ✅ 2.118.0 | **Built in 2.118.0**: `user_contact_details.relative_phone_2` (`0053`), « Autre téléphone du proche » on « Coordonnées personnelles ». Owner and staff only | S + mig. | U1 |
 | N8 | 19 Nov | Sign-up says nothing about the role | 🟠 | A note, not a role field. Enough? | — | — |
 | N30 | 19 Nov | « Error of access code » at login | ❓ | The 6-digit code is built (2.96.0). Ask for the screenshot | — | — |
-| S1 | Sheet · Connexion | « modifier l'image de l'étiquette avec ficelle » → « image de user remettant un colis à un chauffeur » | ✏️ | `public/images/landing/hero.webp` (CC0, `CREDITS.md`) is used by `AuthShell.tsx:27,53` **and** the home « Nos engagements »: give AuthShell its own key. Shown from 1024 px only. Needs a CC0 handover photo (hands, no faces, ≤ 250 KB, FR + EN alt text, a credits row) | S | Q5 |
+| S1 | Sheet · Connexion | « modifier l'image de l'étiquette avec ficelle » → « image de user remettant un colis à un chauffeur » | ✏️ | **Searched on 2026-12-10, nothing usable found**: about 25 Openverse queries over CC0 and public-domain sources (StockSnap, rawpixel, Flickr, Wikimedia) returned no photo of a parcel changing hands without a face; the nearest are ribboned gift boxes. The image stays. Unblocked by a photo from the client, or by the owner allowing a free non-CC0 licence (Unsplash, Pexels). Then: give `AuthShell.tsx:27,53` its own key (it shares `hero.webp` with « Nos engagements »), ≤ 250 KB, FR + EN alt text, a credits row | S | Q5 |
 | S2 | Sheet · Connexion | « msg s'inscrire » → « rajouter gratuitement » (+ « rn.cosococolissimo ») | ✅ 2.111.3 | **Built**: « S'inscrire gratuitement » on the sign-in page; the header button is unchanged | XS | — |
 | I1 | Sheet · inscription transporteur | « créer les rubriques complémentaires » | ❓ | Today: type, company (professionals), phone and address, documents, bank (IBAN last 4), availability once approved; vehicle and trips sit outside the form. Nowhere: services offered, areas served, photo and bio, languages, insurance amount, emergency contact | S–M each, mostly + mig. | C15 |
 | N38 | 19 Nov | « Cancel format of field » on professional registration | 🟠 | Foreign formats accepted (2.94.0); a 13-digit SIRET typo now passes. Confirm | — | — |
@@ -241,7 +241,7 @@ of T11 / N30, and every « confirm on the current build » row.
 | N21 | 19 Nov | 5–30 kg shown as 100 kg | ❓ | Did he pick a title suggestion or use the assistant? | — | — |
 | N22 | 19 Nov | No « whenever » on a precise date | ❓ | Confirm « that day, any time » | — | — |
 | C16 | 1 Dec | Registration at the end of the transport request | ✅ 2.120.0 | **Built in 2.120.0**: `/create` opens without a session; « Créer mon compte et publier » keeps the request on the device (`guest-request.ts`), sign-up carries `callbackUrl=/create` through verification, and the form restores it once on the next signed-in visit. Nothing is written server-side before the account exists. `guest_request_spec.md`. **To walk in a browser.** | L | C7, C8 |
-| #QUJEPRMT | Console · OPEN | `/create`: redo the design, minimal, organised, clear (Evan, 6 Dec) | 📝 | **The brief is written** (`create_redesign_brief.md`, 2.118.0): measurable targets for « minimal, organised, clear ». The redesign itself is not started; it should follow the guest form (2.120.0) once that is walked. 2.111.0 already made step 1 about 40 % shorter. Not started in 2.111.2 | L | R4–R13 |
+| #QUJEPRMT | Console · OPEN | `/create`: redo the design, minimal, organised, clear (Evan, 6 Dec) | ✅ 2.121.0 | **Built in 2.121.0**: built to the brief's ten targets (`create_redesign_spec.md`, `scripts/measure-create.mjs`): one « Plus de détails » per step, « Suivant » pinned above the bottom bar, « Étape 2 sur 4 — Quand », circles that go back. Quoi 1 600 → 912 px, Où 1 286 → 620 px (1 076 as a guest), 8 taps to « Publier » with an address book and 12 without. Desktop unchanged. Check on a real phone | L | R4–R13 |
 
 #### 4.4 Requester: « Mes demandes », the job page, offers and payment
 
@@ -336,7 +336,7 @@ of T11 / N30, and every « confirm on the current build » row.
 | N29 | 19 Nov | Unreadable coloured messages | 🔍 | Samsung Internet and an iPhone on iOS 15 unverified (no device) | — | — |
 | N36 | 19 Nov | 3–4 taps on the bottom bar | 🔍 | Fixed in dev measurements (2.96.0). Needs a production look | — | — |
 | D3 | 1 Dec | Bars hide when scrolling down | 🔍 | Built in 2.102.0. Check once on a real iPhone: iOS Safari's own URL bar is not emulated | — | — |
-| L1 | 2.111.0 | Some rows are still taller than the phone standard | ⚖️ | « Mes demandes » detailed view (~280–340 px), the job page's offers, « Mes offres » with a counter-offer. Which facts a row keeps is a product call | S | #TFR7X4RW |
+| L1 | 2.111.0 | Some rows are still taller than the phone standard | ✅ 2.121.0 | **Built in 2.121.0**: decided as #TFR7X4RW was: towns and dates. On a phone « Mes demandes » opens on cards (165 px, four to a screen) until the viewer picks a view; the detailed row keeps status, reference, price, title on one line, both towns and the two windows (199–239 px, from 277–367), and how it is packed, its weight and the unread badge return from `sm`. The job page's offer card and a bid with a counter-offer are decision surfaces, not list rows: tightened, not cut. Check at 390 px | S | #TFR7X4RW |
 | L2 | 2.111.0 | `WithdrawalPanel` history rows | ✅ 2.112.0 | **Built**: a row at every width (`flex-row` replaces the primitive's `flex-col`; it was `max-sm:` only). Not looked at in a browser | XS | — |
 
 ### 5. Order of work proposed
@@ -1026,6 +1026,44 @@ than leaving it in a chat message.
       Until then its application page says driver access is off.
 
 ---
+
+## ✅ 2026-12-10 — Phone rows on « Mes demandes »; `/create` rebuilt to its brief (2.121.0)
+
+**Why.** The owner's « go ahead with all 4 decisions, take your suggestion » of 10 December: the sign-in photo (S1), which
+facts a phone row keeps (L1), the `/create` redesign (#QUJEPRMT) and the timing redesign (R12, R14, T6 — its own release).
+
+**Decided.**
+- **S1: no change.** No CC0 photo of a parcel changing hands without a face was found (≈ 25 Openverse queries). The row
+  says what unblocks it; a ribboned gift box is not this product.
+- **L1: towns and dates, as #TFR7X4RW.** A phone opens « Mes demandes » on **cards** until the viewer chooses a view
+  (`useRequestView(…, { phoneFallback })` — a stored choice always wins). The detailed row drops, below `sm` only, how the
+  item is packed, its weight, the « flexible » line and the unread badge (the link under the row says the same); label and
+  value share a line. The offer card on the job page and a bid carrying a counter-offer are **not** list rows — they are
+  where someone chooses and pays or answers a price — so they were tightened and left whole.
+- **#QUJEPRMT: built to the ten targets**, nothing removed. Spec: `create_redesign_spec.md`.
+
+**What changed.**
+- `MoreDetails.tsx` (`useDetails`, `folded`, `Folded`, `DetailsToggle`): a folded field keeps its place and gets
+  `max-sm:hidden`; **`held` opens the fold over any answer or error**, so a resumed draft or a refusal is never out of sight.
+  A new folded field must join its step's `held` expression.
+- `JobForm.tsx`: the action row is `max-sm:sticky` at `--bottom-bar-reserve` (one line: an arrow, « Brouillon », the primary
+  action with `data-primary-action`); `GuestRequestFrame` sets the reserve to the safe-area inset. Progress line
+  `create.progress`; `Stepper` gets `onStepClick={goToStep}`. `data-step` on the card.
+- `TimingField.tsx`: the exact hours are the step's fold; dates say `aria-required`, the weekdays `data-required`.
+- `location-picker-field.tsx`: `requiredTown` / `requiredPostalCode` (marks only), `data-helper` on the search box, the
+  credit folded on load, hint pills 11 → 12 px (every caller).
+- `RequestSummary.tsx`, `MyRequestsPanel.tsx`, `RequestViews.tsx`, `OfferCard.tsx`, `CounterResponse.tsx`: the phone rows.
+- `scripts/measure-create.mjs`: the targets as a script; `GUEST=1` walks `/demande`.
+
+**Measured** (Chromium 390 × 844, production build over the demo seed). « Mes demandes »: cards 165–185 px, detailed
+199–239 px (was 277–367), no overflow at 360 / 430 / 1280. `/create`: Quoi 1 600 → 912 px, Quand 970 → 840, Où 1 286 → 620
+(guest 1 380 → 1 076), Budget 291; optional fields at rest 5 / 10 / 11 / 0 → 1 / 0 / 2 / 0; « Suivant » in view on all four
+steps; 8 taps to « Publier » with an address book, 12 as a guest; nothing under 12 px, no input under 16. Light and dark
+looked at; the desktop form compared and unchanged.
+
+**Checks.** `tsc` 0 errors; 91 suites / 1,148 tests across create, listing, offers, components and the repo-wide checks,
+plus the two new ones (`MoreDetails`, `RequestViews.phone`). Not checked: a real phone — the sticky bar under iOS Safari's
+collapsing toolbar and with the keyboard open is the thing to look at first.
 
 ## ✅ 2026-12-10 — The 2.120.0 record corrected; N16 checked (2.120.1)
 

@@ -117,7 +117,12 @@ export function RequestSummary({
       {/* Title and route on one line, as the client asked; wraps only when the
           width runs out. */}
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <Title className={cn("min-w-0 font-medium wrap-break-word", titleClassName)}>
+        <Title
+          className={cn(
+            "min-w-0 font-medium wrap-break-word line-clamp-1 sm:line-clamp-none",
+            titleClassName
+          )}
+        >
           {job.title}
         </Title>
         <p className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground sm:text-sm">
@@ -129,7 +134,7 @@ export function RequestSummary({
         </p>
       </div>
 
-      <dl className="grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs sm:gap-x-6 sm:gap-y-2 sm:text-sm">
+      <dl className="grid grid-cols-1 gap-x-3 gap-y-0.5 text-xs sm:grid-cols-2 sm:gap-x-6 sm:gap-y-2 sm:text-sm">
         <SummaryItem icon={CalendarClock} label={t("pickup")}>
           {range(job.pickupFrom, job.pickupUntil)}
           <AvailabilityLine
@@ -146,16 +151,18 @@ export function RequestSummary({
               hours={{ from: job.dropoffTimeFrom, to: job.dropoffTimeTo }}
             />
         </SummaryItem>
-        <SummaryItem icon={ShieldCheck} label={t("protection")}>
+        {/* On a phone a row keeps the towns and the dates; how it is packed
+            and what it weighs are one tap away (mobile_density_spec.md, L1). */}
+        <SummaryItem icon={ShieldCheck} label={t("protection")} className="hidden sm:flex">
           {protection}
         </SummaryItem>
-        <SummaryItem icon={Package} label={t("load")}>
+        <SummaryItem icon={Package} label={t("load")} className="hidden sm:flex">
           {load}
         </SummaryItem>
       </dl>
 
       {job.isFlexible && (
-        <p className="text-xs text-muted-foreground">{t("flexible")}</p>
+        <p className="hidden text-xs text-muted-foreground sm:block">{t("flexible")}</p>
       )}
     </div>
   );
@@ -164,20 +171,23 @@ export function RequestSummary({
 function SummaryItem({
   icon: Icon,
   label,
+  className,
   children,
 }: {
   icon: typeof MapPin;
   label: string;
+  className?: string;
   children: ReactNode;
 }) {
   return (
-    <div className="flex min-w-0 items-start gap-2">
+    <div className={cn("flex min-w-0 items-start gap-2", className)}>
       <Icon
         className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground sm:h-4 sm:w-4"
         aria-hidden
       />
-      <div className="min-w-0">
-        <dt className="text-[11px] text-muted-foreground sm:text-xs">{label}</dt>
+      {/* Label and value share the line on a phone; stacked from `sm`. */}
+      <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5 sm:block">
+        <dt className="text-xs text-muted-foreground">{label}</dt>
         <dd className="wrap-break-word">{children}</dd>
       </div>
     </div>

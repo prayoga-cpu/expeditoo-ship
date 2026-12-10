@@ -18,6 +18,19 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.121.0] - 2026-12-10 · ux
+
+Le formulaire de demande est plus court et plus simple sur téléphone, et « Mes demandes » affiche plus de demandes par écran.
+
+- **Un formulaire de demande plus court sur téléphone :** chaque étape montre l'essentiel et garde le reste derrière un seul bouton « Plus de détails ». La première étape tient en un peu plus d'un écran au lieu de deux.
+- **« Suivant » toujours à portée :** le bouton reste en bas de l'écran sur téléphone, avec le retour et « Brouillon » à côté. Plus besoin de faire défiler jusqu'au bout d'une étape pour continuer.
+- **Vous savez où vous en êtes :** une ligne sous les quatre étapes indique « Étape 2 sur 4 — Quand », et toucher une étape précédente vous y ramène.
+- **Rien n'a été retiré :** description, fragilité, emballage, horaires précis, consignes d'accès et contacts sont toujours là. Ce que vous avez déjà rempli s'ouvre tout seul, y compris sur un brouillon enregistré.
+- **« Mes demandes » s'ouvre en cartes sur téléphone :** quatre demandes tiennent sur un écran au lieu de deux. Les autres vues sont à un geste et votre choix est mémorisé.
+- **Une vue détaillée allégée sur téléphone :** chaque demande garde son statut, sa référence, son prix, ses villes et ses dates. L'emballage et le poids sont sur la page de la demande.
+- **Correction : le crédit de la carte ne recouvre plus la carte** quand vous choisissez une adresse sur téléphone.
+- **Sur ordinateur,** le formulaire et les listes ne changent pas.
+
 ## [2.120.1] - 2026-12-10 · infra
 
 Rien de visible ne change. Le compte rendu de la dernière version a été corrigé, et une vérification a été validée.

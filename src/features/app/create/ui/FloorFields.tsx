@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import { Label } from "@/components/ui/label";
 import { NumericInput, useNumericText } from "@/components/ui/numeric-input";
@@ -22,7 +23,16 @@ import { FieldError } from "./FieldError";
  * `sm` the kind of place takes a row and the floor and the lift share the next,
  * as before (mobile_density_spec.md §9).
  */
-export function FloorFields({ form, side }: { form: JobFormApi["form"]; side: Side }) {
+export function FloorFields({
+  form,
+  side,
+  optionalClassName,
+}: {
+  form: JobFormApi["form"];
+  side: Side;
+  /** Applied while the floor is not asked for: `/create` folds it on a phone. */
+  optionalClassName?: string;
+}) {
   const t = useTranslations("create.where");
   const { setValue, watch, formState } = form;
   const endpoint = watch(side);
@@ -36,7 +46,7 @@ export function FloorFields({ form, side }: { form: JobFormApi["form"]; side: Si
 
   return (
     <>
-      <div className="min-w-0">
+      <div className={cn("min-w-0", !floorRequired(type, isMoving) && optionalClassName)}>
         <Label htmlFor={`${side}-floor`} required={floorRequired(type, isMoving)}>
           {t("floor")}
         </Label>

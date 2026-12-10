@@ -14,6 +14,19 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.121.0] - 2026-12-10 · ux
+
+The request form is shorter and easier on a phone, and « Mes demandes » shows more requests per screen.
+
+- **A shorter request form on a phone:** each step now shows what it needs and keeps the rest behind one « Plus de détails » button. The first step is a little over one screen instead of two.
+- **« Suivant » always in reach:** the button stays at the bottom of the screen on a phone, with the way back and « Brouillon » beside it. You no longer scroll to the end of a step to continue.
+- **You see where you are:** a line under the four steps reads « Étape 2 sur 4 — Quand », and tapping an earlier step takes you back to it.
+- **Nothing was removed:** description, fragility, packaging, exact hours, access notes and contacts are all still there. Anything you already filled in opens by itself, on a saved draft too.
+- **« Mes demandes » on a phone opens as cards:** four requests fit on a screen instead of two. The other views are one tap away and your choice is remembered.
+- **A lighter detailed view on a phone:** each request keeps its status, reference, price, towns and dates. Packaging and weight are on the request's page.
+- **Fix: the map's credit no longer covers the map** when you choose an address on a phone.
+- **On a computer** the form and the lists are unchanged.
+
 ## [2.120.1] - 2026-12-10 · infra
 
 Nothing you can see changes. The record of the last release was corrected, and one check was ticked off.

@@ -1222,7 +1222,8 @@
       "post": "Publier la demande",
       "posting": "Publication…",
       "next": "Suivant",
-      "schedule": "Planifier la demande"
+      "schedule": "Planifier la demande",
+      "saveDraftShort": "Brouillon"
     },
     "toast": {
       "draftSaved": "Brouillon enregistré",
@@ -1395,7 +1396,8 @@
       },
       "sizeUpTo": "Jusqu'à {lengthCm} × {widthCm} × {heightCm} cm",
       "photosHint": "Vous pouvez en ajouter plusieurs à la fois.",
-      "photosGuest": "Vous pourrez ajouter des photos une fois votre compte créé, avant de publier."
+      "photosGuest": "Vous pourrez ajouter des photos une fois votre compte créé, avant de publier.",
+      "detailsHint": "Description, fragilité, aide au chargement, emballage"
     },
     "where": {
       "pickup": "Retrait",
@@ -1454,7 +1456,8 @@
       "floorHint": "0 = rez-de-chaussée",
       "liftYes": "Oui",
       "liftNo": "Non",
-      "postalCodeOptional": "Facultatif"
+      "postalCodeOptional": "Facultatif",
+      "detailsHint": "Autre pays, étage, consignes d'accès, contact sur place, hauteur de passage"
     },
     "locationTypes": {
       "house": "Maison",
@@ -1511,7 +1514,8 @@
         "6": "Sam",
         "7": "Dim"
       },
-      "clampedFrom": "Les créneaux déjà passés ne comptent pas : l'enlèvement commencera au plus tôt le {from}."
+      "clampedFrom": "Les créneaux déjà passés ne comptent pas : l'enlèvement commencera au plus tôt le {from}.",
+      "detailsHint": "Plage horaire précise au retrait et à la livraison"
     },
     "publication": {
       "pickupInPast": "Ce créneau d'enlèvement est déjà passé. Choisissez des dates à venir.",
@@ -1682,6 +1686,11 @@
       "restoredHint": "Ajoutez des photos si vous le souhaitez, puis publiez-la.",
       "home": "Retour à l'accueil d'Expeditop",
       "signIn": "Déjà un compte ? Se connecter"
+    },
+    "progress": "Étape {current} sur {total} — {name}",
+    "details": {
+      "more": "Plus de détails",
+      "less": "Moins de détails"
     }
   },
   "myJobs": {

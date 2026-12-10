@@ -15,8 +15,10 @@ import { GUEST_SIGNIN_PATH } from "../guest-request";
 export function GuestRequestFrame({ children }: { children: ReactNode }) {
   const t = useTranslations("create.guest");
 
+  // No bottom navigation here: the form's pinned bar sits on the screen's own
+  // edge (create_redesign_spec.md §3.3).
   return (
-    <div className="min-h-dvh bg-background text-foreground">
+    <div className="min-h-dvh bg-background text-foreground [--bottom-bar-reserve:env(safe-area-inset-bottom,0px)]">
       <header className="border-b border-border">
         <div className="mx-auto flex h-14 w-full max-w-4xl items-center justify-between gap-3 px-3 sm:px-6">
           <Link href="/" aria-label={t("home")} className="flex min-h-11 items-center">

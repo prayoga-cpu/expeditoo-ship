@@ -102,6 +102,13 @@ export interface LocationPickerFieldProps {
    * value carries one, is left as it is and not shown.
    */
   townOnly?: boolean;
+  /**
+   * Marks the town, and the postal code where the country has a format, as
+   * answers the caller's form refuses to go without (`/create`,
+   * create_redesign_spec.md §3.5). A mark only: the caller's schema decides.
+   */
+  requiredTown?: boolean;
+  requiredPostalCode?: boolean;
 }
 
 export function LocationPickerField({
@@ -117,6 +124,8 @@ export function LocationPickerField({
   searchPlaceholder,
   postalCodePlaceholder,
   townOnly = false,
+  requiredTown = false,
+  requiredPostalCode = false,
 }: LocationPickerFieldProps) {
   const t = useTranslations("common.locationPicker");
   const locale = useLocale();
@@ -424,6 +433,8 @@ export function LocationPickerField({
             ) : null}
             <Input
               value={searchQuery}
+              // A way to fill the address below, not an answer of its own.
+              data-helper
               placeholder={searchPlaceholder ?? t("searchPlaceholder")}
               // 16px on a phone, where iOS zooms the page on focus under it.
               className="bg-background/90 h-8 pl-8 pr-8 text-xs shadow-sm backdrop-blur max-sm:text-base"
@@ -461,6 +472,13 @@ export function LocationPickerField({
           onClick={(e) => void setPin(e.lngLat.lng, e.lngLat.lat)}
           cursor="crosshair"
           maxBounds={mapBounds}
+          attributionControl={{ compact: true }}
+          // Folded at rest: opened, the credit covers a phone's whole map.
+          onLoad={(event) => {
+            const credit = event.target.getContainer().querySelector(".maplibregl-ctrl-attrib");
+            credit?.classList.remove("maplibregl-compact-show");
+            credit?.removeAttribute("open");
+          }}
         >
           <NavigationControl position="bottom-right" showCompass={false} />
           {hasPin ? (
@@ -478,18 +496,18 @@ export function LocationPickerField({
         </div>
 
         {!hasPin && !isGeocoding && !locationError ? (
-          <div className="bg-background/90 pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full border px-3 py-1 text-[11px] font-medium shadow">
+          <div className="bg-background/90 pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full border px-3 py-1 text-xs font-medium shadow">
             {t("clickToPin")}
           </div>
         ) : null}
         {isGeocoding ? (
-          <div className="bg-background/90 absolute bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-medium shadow">
+          <div className="bg-background/90 absolute bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium shadow">
             <LottieLoader width={14} height={14} />
             {t("gettingAddress")}
           </div>
         ) : null}
         {locationError ? (
-          <div className="bg-destructive/90 text-destructive-foreground absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full px-3 py-1 text-[11px] font-medium shadow">
+          <div className="bg-destructive/90 text-destructive-foreground absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full px-3 py-1 text-xs font-medium shadow">
             {locationError}
           </div>
         ) : null}
@@ -603,6 +621,7 @@ export function LocationPickerField({
           size="sm"
           // Wraps: `/create`'s sentence is longer than a phone is wide.
           className="h-auto gap-1 p-0 has-[>svg]:px-0 text-xs whitespace-normal text-left"
+          data-enter-manually={id}
           onClick={allowManualOnly ? switchToManual : () => setShowLinkInput(true)}
         >
           <Link2 className="h-3 w-3" />
@@ -638,7 +657,7 @@ export function LocationPickerField({
         </div>
         )}
         <div className="space-y-1">
-          <Label htmlFor={`${id}-postal`}>
+          <Label htmlFor={`${id}-postal`} required={requiredPostalCode}>
             {t("postalCode")}
           </Label>
           <Input
@@ -655,7 +674,7 @@ export function LocationPickerField({
           />
         </div>
         <div className="col-span-2 space-y-1">
-          <Label htmlFor={`${id}-city`}>
+          <Label htmlFor={`${id}-city`} required={requiredTown}>
             {t("city")}
           </Label>
           <Input

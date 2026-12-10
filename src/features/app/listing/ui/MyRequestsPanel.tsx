@@ -70,7 +70,7 @@ export function MyRequestsPanel() {
     isError,
     refetch,
   } = useMyRequests(status === "all" ? undefined : status);
-  const { view, setView } = useRequestView();
+  const { view, setView } = useRequestView("detailed", { phoneFallback: "cards" });
 
   return (
     <div className="space-y-3 sm:space-y-4">
@@ -171,7 +171,10 @@ function JobRow({ job }: { job: Job }) {
               {awaitsChoice(job) && (
                 <Badge className="tone-warning">{t("awaitsChoice")}</Badge>
               )}
-              <UnreadBadge count={job.unreadMessages} />
+              {/* The link under the row says the same on a phone (L1). */}
+              <span className="hidden sm:contents">
+                <UnreadBadge count={job.unreadMessages} />
+              </span>
             </div>
             <div className="mt-1.5 sm:mt-2">
               <RequestSummary
@@ -235,7 +238,7 @@ function RowDate({ job }: { job: Job }) {
           : t("created", { date: day(job.createdAt) });
 
   return (
-    <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border pt-2 text-xs sm:mt-3 sm:pt-3 text-muted-foreground">
+    <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground sm:mt-3 sm:border-t sm:border-border sm:pt-3">
       <span>{label}</span>
       {datesPassed && (
         // Amber on the icon only: amber text on the card is under 4.5:1.
