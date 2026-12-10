@@ -167,7 +167,12 @@
       "home": "Back to home"
     },
     "close": "Close",
-    "unnamedUser": "User"
+    "unnamedUser": "User",
+    "visitor": {
+      "home": "Back to the Expeditop home page",
+      "signIn": "Log in",
+      "signUp": "Sign up"
+    }
   },
   "auth": {
     "login": {
@@ -2934,6 +2939,22 @@
       },
       "cta": "Submit my file",
       "ctaSecondary": "Read the occasional carrier's guide"
+    },
+    "helpCentre": {
+      "eyebrow": "Help centre",
+      "title": "Help and frequent questions",
+      "intro": "Answers to common questions about requests, offers, payment and tracking.",
+      "questions": "Frequently asked questions",
+      "contact": {
+        "title": "Another question?",
+        "body": "Write to us: someone on the team replies, usually within 24 hours.",
+        "cta": "Contact us"
+      },
+      "account": {
+        "title": "Have an account?",
+        "body": "From your account, send the team a request or open a chat with support.",
+        "cta": "Open help in my account"
+      }
     }
   },
   "help": {

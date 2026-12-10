@@ -52,6 +52,29 @@ describe("proxy", () => {
     expect(response.headers.get("location")).toContain("/signin");
   });
 
+  // public_help_spec.md §3: these drew the app's shell for a visitor.
+  it.each(["/listings/me", "/driver/help", "/profile/help"])(
+    "sends a visitor on %s to signin, and back to it afterwards",
+    async (path) => {
+      getSession.mockResolvedValue(null as never);
+
+      const location = new URL((await proxy(request(path))).headers.get("location") ?? "");
+
+      expect(location.pathname).toBe("/signin");
+      expect(location.searchParams.get("callbackUrl")).toBe(path);
+    }
+  );
+
+  it.each(["/help", "/contact", "/demande", "/listing/abc", "/"])(
+    "leaves the public page %s alone, without reading a session",
+    async (path) => {
+      const response = await proxy(request(path));
+
+      expect(response.headers.get("location")).toBeNull();
+      expect(getSession).not.toHaveBeenCalled();
+    }
+  );
+
   it("walls an unverified user off the app", async () => {
     getSession.mockResolvedValue(session({ emailVerified: false }) as never);
 

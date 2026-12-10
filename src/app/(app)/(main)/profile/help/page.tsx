@@ -17,14 +17,13 @@ import { toast } from "sonner";
 import { messagesApi } from "@/features/app/messages/api/messages.api";
 import { FeedbackRequestCard } from "@/features/app/feedback/ui/FeedbackRequestCard";
 import { mailbox } from "@/lib/app-url";
-import { JsonLd } from "@/components/seo/JsonLd";
-import { faqPageLd } from "@/lib/seo/structured-data";
 
 const SUPPORT_EMAIL = mailbox("support");
 
-/** The questions the page prints, in order. The markup below reads the same keys. */
-const FAQ_KEYS = ["q1", "q2", "q3", "q4", "q5"] as const;
-
+/**
+ * Help for someone signed in: the request card and the chat need a session.
+ * The public help centre is `/help`, on the site (public_help_spec.md).
+ */
 export default function HelpPage() {
   const t = useTranslations("help");
   const router = useRouter();
@@ -46,12 +45,6 @@ export default function HelpPage() {
 
   return (
     <div className="w-full mx-auto p-0 md:p-6 space-y-8 pb-16 md:pb-6">
-      {/* The same five questions the accordion prints, for answer engines. */}
-      <JsonLd
-        data={faqPageLd(
-          FAQ_KEYS.map((key) => ({ question: t(`faq.${key}.question`), answer: t(`faq.${key}.answer`) }))
-        )}
-      />
       <div className="flex flex-col items-start gap-3">
         <div className="flex items-center gap-3">
           <Link href="/profile">

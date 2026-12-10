@@ -14,6 +14,15 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.122.1] - 2026-12-10 · fix
+
+The help centre is a public page of the site again, and a visitor is no longer shown the app's menus.
+
+- **Help centre:** « Centre d'aide » on the home page, in the menu and in the footer opens a public page with the frequent questions and how to write to us. It no longer opens inside the app, signed in or not.
+- **Help in your account:** the page with « J'ai une demande » and the support chat is still in your profile, under « Contact & Aide ».
+- **A request seen from the home page:** a visitor who opens a request now sees it with two buttons, « Se connecter » and « Créer un compte », and comes back to that request afterwards. Before, they saw the app's sidebar, bell and messages, none of which they could open.
+- **« Mes demandes » and the driver area without an account:** both now send you to sign in and bring you back, instead of showing an empty app.
+
 ## [2.122.0] - 2026-12-10 · feat
 
 The pickup and the delivery each say whether their dates are fixed, and a pickup can name several possible dates.

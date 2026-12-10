@@ -167,7 +167,12 @@
       "home": "Retour à l'accueil"
     },
     "close": "Fermer",
-    "unnamedUser": "Utilisateur"
+    "unnamedUser": "Utilisateur",
+    "visitor": {
+      "home": "Retour à l'accueil d'Expeditop",
+      "signIn": "Se connecter",
+      "signUp": "Créer un compte"
+    }
   },
   "auth": {
     "login": {
@@ -2988,6 +2993,22 @@
       },
       "cta": "Déposer mon dossier",
       "ctaSecondary": "Lire le guide du transporteur occasionnel"
+    },
+    "helpCentre": {
+      "eyebrow": "Centre d'aide",
+      "title": "Aide et questions fréquentes",
+      "intro": "Les réponses aux questions courantes sur les demandes, les offres, le paiement et le suivi.",
+      "questions": "Questions fréquentes",
+      "contact": {
+        "title": "Une autre question ?",
+        "body": "Écrivez-nous : une personne de l'équipe vous répond, en général sous 24 heures.",
+        "cta": "Nous écrire"
+      },
+      "account": {
+        "title": "Vous avez un compte ?",
+        "body": "Depuis votre compte, envoyez une demande à l'équipe ou ouvrez une discussion avec le support.",
+        "cta": "Ouvrir l'aide de mon compte"
+      }
     }
   },
   "help": {

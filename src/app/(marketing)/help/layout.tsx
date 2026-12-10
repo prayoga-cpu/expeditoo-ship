@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 
 // The page is a client component and cannot export `metadata` itself. Without
 // this it served the home page's title and no canonical — an indexable page
-// that looked like a duplicate of `/` (2.106.0).
+// that looked like a duplicate of `/` (2.106.0). Public since 2.122.1: it sat
+// inside the app's shell (public_help_spec.md).
 export const metadata: Metadata = {
   title: "Aide et questions fréquentes",
   description:

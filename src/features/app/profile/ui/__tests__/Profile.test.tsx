@@ -134,7 +134,7 @@ describe("Profile", () => {
 });
 
 // client_feedback_2026_10_spec.md §6 — « J'ai une demande » moved under
-// « Contact & Aide », i.e. onto /help; the quick links keep the way there.
+// « Contact & Aide », i.e. onto /profile/help; the quick links keep the way there.
 describe("Profile — « J'ai une demande » lives on the help page", () => {
   it("is no longer a quick link of its own", async () => {
     renderProfile();
@@ -145,7 +145,7 @@ describe("Profile — « J'ai une demande » lives on the help page", () => {
     ).not.toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: en.profile.quickLinks.contactHelp })
-    ).toHaveAttribute("href", "/help?from=profile");
+    ).toHaveAttribute("href", "/profile/help?from=profile");
   });
 });
 
@@ -274,7 +274,7 @@ describe("quickLinkGroups", () => {
     expect(groups.driver).toEqual([]);
     expect(hrefs(groups.account)).toContain("/carrier/application");
     expect(hrefs(groups.account)).toEqual(
-      expect.arrayContaining(["/profile/reviews", "/profile/payment-methods", "/profile/invoices", "/help"])
+      expect.arrayContaining(["/profile/reviews", "/profile/payment-methods", "/profile/invoices", "/profile/help"])
     );
   });
 

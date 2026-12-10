@@ -18,6 +18,15 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.122.1] - 2026-12-10 · fix
+
+Le centre d'aide est de nouveau une page publique du site, et un visiteur ne voit plus les menus de l'application.
+
+- **Centre d'aide :** « Centre d'aide » sur la page d'accueil, dans le menu et en pied de page ouvre une page publique avec les questions fréquentes et le moyen de nous écrire. Elle ne s'ouvre plus dans l'application, que vous soyez connecté ou non.
+- **L'aide dans votre compte :** la page avec « J'ai une demande » et la discussion avec le support reste dans votre profil, sous « Contact & Aide ».
+- **Une demande vue depuis la page d'accueil :** un visiteur qui ouvre une demande la voit maintenant avec deux boutons, « Se connecter » et « Créer un compte », et revient sur cette demande ensuite. Avant, il voyait le menu latéral, la cloche et les messages de l'application, sans pouvoir en ouvrir aucun.
+- **« Mes demandes » et l'espace chauffeur sans compte :** les deux renvoient maintenant vers la connexion puis vous ramènent, au lieu d'afficher une application vide.
+
 ## [2.122.0] - 2026-12-10 · feat
 
 Le retrait et la livraison indiquent chacun si leurs dates sont fixes, et un retrait peut proposer plusieurs dates.
