@@ -392,7 +392,8 @@
       "driverDashboard": "Driver dashboard",
       "driverApplication": "My driver application",
       "becomeDriver": "Become a driver",
-      "myInvoices": "Transaction history"
+      "myInvoices": "Transaction history",
+      "myFavourites": "My favourites"
     },
     "address": {
       "title": "Addresses",
@@ -616,7 +617,7 @@
     "contact": {
       "title": "Personal contact details",
       "staffTitle": "Personal contact details (visible to staff)",
-      "privacy": "Your phone and your emergency contact are seen only by you and the Expeditop team — never by a carrier or a requester. Your alias is different: it is the name people see in your messages.",
+      "privacy": "Your phone and your contact person are seen only by you and the Expeditop team. Your phone is also shown to the other party of a job once it is awarded and paid, never before; your contact person's never is. Your alias is the name shown to the people you message.",
       "fullName": "Full name",
       "firstName": "First name",
       "lastName": "Last name",
@@ -642,7 +643,8 @@
         "nameTooLong": "80 characters at most",
         "aliasTooLong": "40 characters at most",
         "invalidPhone": "This phone number is not valid"
-      }
+      },
+      "relativePhone2": "Their other phone"
     },
     "activity": {
       "posted": "Requests published",
@@ -953,7 +955,12 @@
       "notYours": "The carrier records this step; only the client confirms it.",
       "failed": "The confirmation could not be saved. Please try again in a moment."
     },
-    "backToList": "All my deliveries"
+    "backToList": "All my deliveries",
+    "phone": {
+      "afterPayment": "Their phone appears here once the job is paid.",
+      "carrier": "The carrier's phone",
+      "requester": "The requester's phone"
+    }
   },
   "listing": {
     "reviewsTitle": "Reviews",
@@ -1230,7 +1237,8 @@
       "finishSteps": "Complete the next steps to save your request.",
       "addressSaveFailed": "Could not save that address to your profile. Your request itself is unaffected.",
       "sameAddress": "Pickup and delivery are the same address. Choose a different delivery address to continue.",
-      "tooClose": "Pickup and delivery are too close together. Check both addresses to continue."
+      "tooClose": "Pickup and delivery are too close together. Check both addresses to continue.",
+      "phoneRequired": "Add your phone to publish the request."
     },
     "what": {
       "titleLabel": "What are you moving?",
@@ -1535,6 +1543,14 @@
         "offers": "Carriers send you their offers and can write to you in your messages.",
         "choose": "You choose the one that suits you and pay when you accept it, by secure payment.",
         "payout": "The carrier is paid once the delivery is done."
+      },
+      "phone": {
+        "label": "Your phone",
+        "placeholder": "06 12 34 56 78",
+        "hint": "Asked once. It is shown to the carrier you choose only once the job is paid, never before.",
+        "required": "Add your phone to publish.",
+        "invalid": "This phone number is not valid.",
+        "saveFailed": "Your phone could not be saved. Try again."
       }
     },
     "dropzone": {
@@ -2687,7 +2703,11 @@
         "description": "Describe what you need moved: your request will be the first on the list.",
         "cta": "Post a request"
       },
-      "eyebrow": "Open to offers"
+      "eyebrow": "Open to offers",
+      "map": {
+        "label": "Map of the routes of recent requests, town to town",
+        "caption": "The routes asked for right now, town to town. Addresses are never shown."
+      }
     },
     "howItWorks": {
       "eyebrow": "Simple and quick",
@@ -2824,6 +2844,60 @@
           "desc": "Every carrier file is reviewed before a first offer. The team follows transports and handles incidents."
         }
       }
+    },
+    "driverPage": {
+      "eyebrow": "Carriers and drivers",
+      "title": "Jobs on the road you already drive",
+      "intro": "An independent driver or a transport professional: you offer your price on open requests, and you choose the ones that suit you.",
+      "advantages": {
+        "title": "What the app does for you",
+        "items": [
+          {
+            "title": "You set your price",
+            "desc": "Every request is open to offers. You propose your price, your pickup slots and the vehicle; the requester chooses."
+          },
+          {
+            "title": "Requests on your trips",
+            "desc": "Declare the trips you make, regular or one-off: the job board can show only the jobs that lie on your road."
+          },
+          {
+            "title": "A verified network",
+            "desc": "Every file is checked by a person before the first offer. Requesters know who they hand their goods to."
+          },
+          {
+            "title": "Your earnings, in view",
+            "desc": "Once the delivery is recorded, the job's earnings join your balance, commission deducted. You ask for a withdrawal, paid by bank transfer."
+          }
+        ]
+      },
+      "steps": {
+        "title": "How to start",
+        "items": [
+          {
+            "title": "Create your account",
+            "desc": "An email address is enough to start. The same account posts a request and carries one."
+          },
+          {
+            "title": "Fill in your file",
+            "desc": "Your details, your SIRET, a vehicle and your documents. You can save and come back later."
+          },
+          {
+            "title": "We check it",
+            "desc": "An operator checks the documents and tells you the decision."
+          },
+          {
+            "title": "Make your offers",
+            "desc": "Once approved, you answer open requests and follow your jobs from pickup to delivery, with photos."
+          }
+        ]
+      },
+      "file": {
+        "title": "What to prepare",
+        "body": "A SIRET, an identity document, an insurance certificate and the vehicle's papers. Your documents are kept in private storage and are never shown to a requester.",
+        "link": "See how verification works"
+      },
+      "cta": "Submit my file",
+      "ctaSecondary": "Read the occasional carrier's guide"
     }
   },
   "help": {
@@ -3910,7 +3984,8 @@
       "tabs": {
         "requests": "Requests posted ({count})",
         "offers": "Offers made ({count})",
-        "conversations": "Conversations ({count})"
+        "conversations": "Conversations ({count})",
+        "contacts": "Contacts ({count})"
       },
       "requests": {
         "emptyTitle": "No requests posted",
@@ -3958,6 +4033,14 @@
         "declined": "Declined",
         "withdrawn": "Withdrawn",
         "expired": "Expired"
+      },
+      "outcomes": "{requests, plural, =0 {No request posted} one {# request posted} other {# requests posted}}, {awarded} awarded · {offers, plural, =0 {no offer made} one {# offer made} other {# offers made}}, {accepted} accepted",
+      "contacts": {
+        "emptyTitle": "No contact",
+        "emptyDescription": "This account has not talked with anyone yet.",
+        "loadError": "The contacts could not be loaded.",
+        "backToUsers": "Back to users",
+        "line": "{conversations, plural, one {# conversation} other {# conversations}} · {jobs, plural, =0 {no linked request} one {# linked request} other {# linked requests}} · {messages, plural, =0 {no message} one {# message} other {# messages}}"
       }
     }
   },
@@ -5374,5 +5457,36 @@
     "delivery": "Delivery:",
     "yourAvailability": "Your delivery availability: {availability}. Check that it matches before paying.",
     "noAvailability": "You did not limit the delivery days or times."
+  },
+  "favourites": {
+    "title": "My favourites",
+    "intro": "People you have already done a job with and want to find again. Only you see this list.",
+    "sections": {
+      "carrier": "Carriers",
+      "requester": "Requesters"
+    },
+    "add": "Add to favourites",
+    "remove": "Remove from favourites",
+    "added": "Added to your favourites",
+    "removed": "Removed from your favourites",
+    "failed": "Your favourites could not be changed. Try again.",
+    "contact": "Contact",
+    "contactFailed": "The conversation could not be opened. Try again.",
+    "jobsTogether": "{count, plural, =0 {No job delivered together} one {# job delivered together} other {# jobs delivered together}}",
+    "rating": "rated {rating}/5",
+    "loadError": "Your favourites could not be loaded.",
+    "backToProfile": "Back to profile",
+    "empty": {
+      "carrier": {
+        "title": "No favourite carrier",
+        "description": "From a delivery's page, add the carrier to your favourites to find them here and write to them.",
+        "cta": "See my deliveries"
+      },
+      "requester": {
+        "title": "No favourite requester",
+        "description": "From a job's page, add the requester to your favourites to find them here and write to them.",
+        "cta": "See my jobs"
+      }
+    }
   }
 }

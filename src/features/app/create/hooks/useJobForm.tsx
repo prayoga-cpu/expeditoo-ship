@@ -18,6 +18,7 @@ import { addressBookKeys } from "./useAddressBook";
 import { applySavedAddress, autoPickAddresses } from "../address-book";
 import { applyRequestDraft, timingFromDraft } from "../assistant";
 import { useCargoChoices } from "./useCargoChoices";
+import { useRequesterPhone } from "./useRequesterPhone";
 import type { RequestDraft } from "@/server/dto/request-assistant.dto";
 import { draftRefusal } from "@/features/app/listing/hooks/useDraftActions";
 import { jobKeys } from "@/features/app/listing/hooks/useJobDetail";
@@ -364,6 +365,8 @@ export function useJobForm(seed: JobFormSeed = {}) {
     [syncTiming]
   );
 
+  const requesterPhone = useRequesterPhone();
+
   const createJob = useMutation({
     mutationFn: ({
       values,
@@ -409,6 +412,12 @@ export function useJobForm(seed: JobFormSeed = {}) {
             t(error.code === "PICKUP_IN_PAST" ? "toast.pickupInPast" : "toast.pickupTooSoon")
           );
           showStep(WHEN_STEP, PUBLICATION_ERROR);
+          return;
+        }
+        if (error.code === "PHONE_REQUIRED") {
+          toast.error(t("toast.phoneRequired"));
+          requesterPhone.refresh();
+          showStep(BUDGET_STEP);
           return;
         }
         if (error.code === "SCHEDULED_PUBLISH_IN_PAST") {
@@ -635,7 +644,7 @@ export function useJobForm(seed: JobFormSeed = {}) {
       nameMove();
       return form
         .handleSubmit(
-          (values) => {
+          async (values) => {
             if (publish) {
               const issues = publicationIssues(values);
               if (issues.pickup) {
@@ -645,6 +654,13 @@ export function useJobForm(seed: JobFormSeed = {}) {
               if (issues.schedule) {
                 release();
                 return sendToStep(BUDGET_STEP);
+              }
+              // A first publication asks for the requester's phone, on the
+              // step that is on screen; a draft never does (phones_spec.md §1).
+              if (!(await requesterPhone.ensure())) {
+                release();
+                toast.error(t("toast.phoneRequired"));
+                return showStep(BUDGET_STEP);
               }
             }
             // An address ticked « Enregistrer » is saved when the Where step is
@@ -687,6 +703,7 @@ export function useJobForm(seed: JobFormSeed = {}) {
       currentStep,
       furthestStep,
       nameMove,
+      requesterPhone,
       saveRequestedAddresses,
       sendToStep,
       showStep,
@@ -749,6 +766,7 @@ export function useJobForm(seed: JobFormSeed = {}) {
     applyAssistant,
     assistantFills,
     cargoChoices,
+    requesterPhone,
     setJobKind,
     goToStep: showStep,
     publish: () => submit(true),

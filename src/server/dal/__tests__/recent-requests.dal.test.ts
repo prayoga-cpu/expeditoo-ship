@@ -79,17 +79,15 @@ describe("recentRequestsDal.latestOpen", () => {
     expect(captured.limit).toBe(6);
   });
 
-  it("selects no street, pin, contact, note, budget or requester", async () => {
+  // The pins are read since the home map (A2): the service rounds them to
+  // the town before anything leaves, and its own test pins that.
+  it("selects no street, postal code, contact, note, budget or requester", async () => {
     await recentRequestsDal.latestOpen(6, NOW);
 
     const selected = Object.keys(captured.fields ?? {});
     for (const column of [
       "pickupAddress",
       "dropoffAddress",
-      "pickupLat",
-      "pickupLng",
-      "dropoffLat",
-      "dropoffLng",
       "pickupPostalCode",
       "dropoffPostalCode",
       "pickupContactName",

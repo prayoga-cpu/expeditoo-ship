@@ -148,7 +148,7 @@ describe("the full-screen menu", () => {
     );
     expect(grouped).toEqual([
       "/create", "/transport", "/auction-houses",
-      "/carrier/application", "/verification", "/blog/devenir-transporteur-occasionnel",
+      "/carrier/application", "/devenir-transporteur", "/verification", "/blog/devenir-transporteur-occasionnel",
       "/blog", "/help", "/changelog", "/contact",
     ]);
   });

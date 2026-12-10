@@ -14,6 +14,23 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.119.0] - 2026-12-10 · feat
+
+Four more points of the open feedback: a map on the home page, a page for carriers, favourites, and who each account talks with.
+
+- **A map on the home page:** under the latest requests, a small map now draws each one as a line between its two towns. It places a town, never a street: the points are rounded to about ten kilometres before they leave the server.
+- **A page for carriers:** « Devenir transporteur » in the site's menu and footer now opens its own page, which says what a carrier does on Expeditop, what the application asks for and how it is checked, with one button to start.
+- **Favourites:** on a delivery's page, a heart keeps the carrier (or, for a carrier, the requester) you worked with. « Mes favoris », from your profile, lists them with their rating, how many jobs you did together and the towns of those jobs. Only someone you already shared a job with can be kept.
+- **For the team, who talks with whom:** an account's activity page has a « Contacts » tab: each person the account talked with, with the conversations, linked requests and messages between them. The top of the page also says how many requests were awarded and how many offers were accepted.
+
+## [2.118.0] - 2026-12-10 · feat
+
+Phones: asked once when you publish your first request, and shown to the other side only once a job is paid.
+
+- **Your phone, asked once:** the first time you publish a request, the last step asks for your phone number. It is saved to your profile and not asked again. Saving a draft never asks for it.
+- **The other side's phone, after payment:** on a delivery's page, the requester now sees the carrier's phone and the carrier sees the requester's, as soon as the job is awarded and paid. Before payment the page says the number will appear there; after a cancellation it is hidden again. Messages stay open the whole time.
+- **A second number for your contact person:** « Coordonnées personnelles » on your profile takes a second phone for the person to contact. Their numbers are seen only by you and the Expeditop team, never by a carrier or a requester.
+
 ## [2.117.0] - 2026-12-10 · feat
 
 Two rules changed for people in the middle of a job: offers are no longer lost when bidding closes, and a delivery photo no longer needs your phone's position.

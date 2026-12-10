@@ -35,6 +35,8 @@ import { ListingReference } from "@/features/app/listing/ui/ListingReference";
 import { initialsOf } from "@/features/app/messages/lib/initials";
 import { ShipmentActions } from "@/features/app/driver/ui/ShipmentActions";
 import type { CancellationCategory } from "@/lib/cancellation-policy";
+import { CounterpartPhone } from "./CounterpartPhone";
+import { FavouriteToggle } from "@/features/app/favourites/ui/FavouriteToggle";
 import { ShipmentStatusBadge } from "./ShipmentStatusBadge";
 import { Timeline } from "./Timeline";
 import type { DeliveryDetailView, OnSiteDetails } from "../types";
@@ -407,6 +409,14 @@ function CounterpartCard({
           )}
         </div>
       </div>
+
+      <CounterpartPhone shipmentId={delivery.id} />
+
+      {/* Keep the person on the other side of this run (favourites_spec.md). */}
+      <FavouriteToggle
+        kind={isShipperView ? "carrier" : "requester"}
+        userId={delivery.counterpart.id}
+      />
 
       <Button
         variant="outline"

@@ -30,6 +30,7 @@ export const PUBLIC_PAGES = [
   { path: "/", changeFrequency: "weekly", priority: 1 },
   { path: "/blog", changeFrequency: "weekly", priority: 0.8 },
   { path: "/transport", changeFrequency: "daily", priority: 0.8 },
+  { path: "/devenir-transporteur", changeFrequency: "monthly", priority: 0.7 },
   { path: "/verification", changeFrequency: "monthly", priority: 0.7 },
   { path: "/auction-houses", changeFrequency: "monthly", priority: 0.6 },
   { path: "/help", changeFrequency: "monthly", priority: 0.5 },

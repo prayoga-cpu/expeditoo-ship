@@ -16,6 +16,7 @@ import { isRefusal } from "@/lib/fetcher";
 import { useUserActivitySummary } from "../../hooks/useUserActivity";
 import type { ActivitySummaryView } from "../../api/user-activity.api";
 import {
+  ContactsSection,
   ConversationsSection,
   OffersSection,
   RequestsSection,
@@ -23,7 +24,7 @@ import {
 } from "./ActivitySections";
 import { ConversationThread } from "./ConversationThread";
 
-export const ACTIVITY_TABS = ["requests", "offers", "conversations"] as const;
+export const ACTIVITY_TABS = ["requests", "offers", "conversations", "contacts"] as const;
 export type ActivityTab = (typeof ACTIVITY_TABS)[number];
 
 export const isActivityTab = (value: string | null): value is ActivityTab =>
@@ -49,6 +50,15 @@ function Header({ summary, onBack }: { summary: ActivitySummaryView; onBack: () 
         <h1 className="text-xl sm:text-2xl font-bold text-foreground md:text-3xl">{t("title")}</h1>
         <p className="break-words text-muted-foreground">
           {summary.user.name} · {summary.user.email}
+        </p>
+        {/* Asked and accepted, on one line (C18). */}
+        <p className="mt-1 text-sm text-muted-foreground">
+          {t("outcomes", {
+            requests: summary.counts.requests,
+            awarded: summary.outcomes.requestsAwarded,
+            offers: summary.counts.offers,
+            accepted: summary.outcomes.offersAccepted,
+          })}
         </p>
       </div>
       <p className="flex items-start gap-2 rounded-md border bg-muted/40 p-3 text-sm text-muted-foreground">
@@ -94,6 +104,9 @@ function ActivityTabs({
       </TabsContent>
       <TabsContent value="conversations">
         <ConversationsSection userId={userId} />
+      </TabsContent>
+      <TabsContent value="contacts">
+        <ContactsSection userId={userId} />
       </TabsContent>
     </Tabs>
   );

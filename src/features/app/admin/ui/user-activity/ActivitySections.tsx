@@ -3,12 +3,16 @@
 import { usersHrefFor } from "@/lib/admin-access";
 import { useAuth } from "@/lib/auth-context";
 import Link from "next/link";
-import { FileText, HandCoins, MessagesSquare } from "lucide-react";
+import { FileText, HandCoins, MessagesSquare, Users } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { formatCurrency } from "@/lib/currency";
+import { CenteredEmptyState } from "@/components/ui/centered-empty-state";
+import { LoadErrorState } from "@/components/ui/load-error-state";
+import { InlineLoader } from "@/components/ui/page-loader";
 import {
+  useUserContacts,
   useUserConversations,
   useUserOffers,
   useUserRequests,
@@ -161,5 +165,63 @@ export function ConversationsSection({ userId }: { userId: string }) {
       emptyHref={usersHref}
       testId="activity-conversations"
     />
+  );
+}
+
+/**
+ * (4) The people this account talked with, busiest first (P3): per person,
+ * the conversations they share, the requests those are about and the messages
+ * in them. Each name opens that person's own activity. Read-only.
+ */
+export function ContactsSection({ userId }: { userId: string }) {
+  const { user } = useAuth();
+  const usersHref = usersHrefFor(user?.roles ?? []);
+  const t = useTranslations("admin.userActivity.contacts");
+  const { data, isPending, isError, refetch } = useUserContacts(userId);
+
+  if (isPending) return <InlineLoader size="md" className="h-16" />;
+  if (isError) {
+    return (
+      <LoadErrorState
+        variant="inline"
+        onRetry={() => void refetch()}
+        title={t("loadError")}
+        back={{ href: usersHref, label: t("backToUsers") }}
+      />
+    );
+  }
+  if (data.length === 0) {
+    return (
+      <CenteredEmptyState icon={Users} title={t("emptyTitle")} description={t("emptyDescription")}>
+        <Button asChild variant="outline">
+          <Link href={usersHref}>{t("backToUsers")}</Link>
+        </Button>
+      </CenteredEmptyState>
+    );
+  }
+
+  return (
+    <ul className="space-y-2" data-testid="activity-contacts">
+      {data.map((contact) => (
+        <li
+          key={contact.id}
+          className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-md border p-3"
+        >
+          <Link
+            href={activityHref(contact.id)}
+            className="min-w-0 truncate text-sm font-semibold text-foreground hover:underline"
+          >
+            {contact.name}
+          </Link>
+          <p className="text-xs text-muted-foreground">
+            {t("line", {
+              conversations: contact.conversations,
+              jobs: contact.jobs,
+              messages: contact.messages,
+            })}
+          </p>
+        </li>
+      ))}
+    </ul>
   );
 }

@@ -6,6 +6,7 @@ import {
   type RecentRequestList,
 } from "@/server/dto/recent-requests.dto";
 import { toListingView } from "@/server/services/listing-view";
+import { toTownPoint } from "@/lib/listing-coordinates";
 
 /**
  * « Demandes récentes » on the public landing page
@@ -26,7 +27,14 @@ export const recentRequestsService = {
     const items = rows
       .filter((row) => row.status === "open")
       .slice(0, RECENT_REQUESTS_LIMIT)
-      .map((row) => recentRequestSchema.parse(toListingView({ ...row }, "public")));
+      .map((row) => {
+        const view = toListingView({ ...row }, "public") as Record<string, unknown>;
+        return recentRequestSchema.parse({
+          ...view,
+          pickupPoint: toTownPoint(view.pickupLat, view.pickupLng),
+          dropoffPoint: toTownPoint(view.dropoffLat, view.dropoffLng),
+        });
+      });
 
     return recentRequestListSchema.parse({ items });
   },

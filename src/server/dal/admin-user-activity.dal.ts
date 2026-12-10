@@ -1,4 +1,4 @@
-import { and, count, desc, eq, inArray, ne, sql } from "drizzle-orm";
+import { and, count, countDistinct, desc, eq, inArray, isNotNull, ne, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { user } from "@/db/schema/users";
 import { listings } from "@/db/schema/listings";
@@ -101,6 +101,56 @@ export const adminUserActivityDal = {
       .orderBy(desc(offers.createdAt), desc(offers.id))
       .limit(limit)
       .offset(offset);
+  },
+
+  /** Of the requests this account posted, how many found a carrier. */
+  countRequestsAwarded(userId: string) {
+    return total(
+      db
+        .select({ value: count() })
+        .from(listings)
+        .where(and(eq(listings.shipperId, userId), isNotNull(listings.acceptedOfferId)))
+    );
+  },
+
+  /** Of the offers this account made, how many were accepted. */
+  countOffersAccepted(userId: string) {
+    return total(
+      db
+        .select({ value: count() })
+        .from(offers)
+        .where(and(eq(offers.carrierId, userId), eq(offers.status, "accepted")))
+    );
+  },
+
+  /**
+   * The people this account talked with: per person, the conversations they
+   * share, the requests those are about and the messages in them (both
+   * sides'). Busiest first, capped — a view by contact, not an export.
+   */
+  listContacts(userId: string, limit: number) {
+    const messageTotal = count(messages.id);
+    return db
+      .select({
+        id: user.id,
+        name: user.name,
+        conversations: countDistinct(conversationParticipants.conversationId),
+        jobs: countDistinct(conversations.listingId),
+        messages: messageTotal,
+      })
+      .from(conversationParticipants)
+      .innerJoin(user, eq(user.id, conversationParticipants.userId))
+      .innerJoin(conversations, eq(conversations.id, conversationParticipants.conversationId))
+      .leftJoin(messages, eq(messages.conversationId, conversationParticipants.conversationId))
+      .where(
+        and(
+          inArray(conversationParticipants.conversationId, conversationIdsOf(userId)),
+          ne(conversationParticipants.userId, userId)
+        )
+      )
+      .groupBy(user.id, user.name)
+      .orderBy(desc(messageTotal), user.name)
+      .limit(limit);
   },
 
   countConversations(userId: string) {

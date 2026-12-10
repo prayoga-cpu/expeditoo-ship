@@ -18,6 +18,23 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.119.0] - 2026-12-10 · feat
+
+Quatre points de plus parmi les retours ouverts : une carte sur la page d'accueil, une page pour les transporteurs, les favoris, et qui échange avec qui.
+
+- **Une carte sur la page d'accueil :** sous les dernières demandes, une petite carte trace chacune d'elles par une ligne entre ses deux villes. Elle situe une ville, jamais une rue : les points sont arrondis à une dizaine de kilomètres avant de quitter le serveur.
+- **Une page pour les transporteurs :** « Devenir transporteur », dans le menu et le pied de page du site, ouvre désormais sa propre page, qui dit ce que fait un transporteur sur Expeditop, ce que le dossier demande et comment il est vérifié, avec un bouton pour commencer.
+- **Les favoris :** sur la page d'une livraison, un cœur garde le transporteur (ou, pour un transporteur, le demandeur) avec qui vous avez travaillé. « Mes favoris », depuis votre profil, les liste avec leur note, le nombre de courses faites ensemble et les villes de ces courses. Seule une personne avec qui vous avez déjà partagé une course peut être gardée.
+- **Pour l'équipe, qui échange avec qui :** la page d'activité d'un compte a un onglet « Contacts » : chaque personne avec qui le compte a échangé, avec les conversations, les demandes liées et les messages entre eux. Le haut de la page indique aussi combien de demandes ont été attribuées et combien d'offres ont été acceptées.
+
+## [2.118.0] - 2026-12-10 · feat
+
+Téléphones : demandé une seule fois à la publication de votre première demande, et montré à l'autre partie seulement quand la course est payée.
+
+- **Votre téléphone, demandé une fois :** la première fois que vous publiez une demande, la dernière étape demande votre numéro de téléphone. Il est enregistré dans votre profil et n'est plus redemandé. L'enregistrement d'un brouillon ne le demande jamais.
+- **Le téléphone de l'autre partie, après le paiement :** sur la page d'une livraison, le demandeur voit désormais le téléphone du transporteur et le transporteur celui du demandeur, dès que la course est attribuée et payée. Avant le paiement, la page indique que le numéro s'y affichera ; après une annulation, il est de nouveau masqué. Les messages restent ouverts tout du long.
+- **Un second numéro pour votre personne à contacter :** « Coordonnées personnelles », dans votre profil, accepte un second téléphone pour la personne à contacter. Ses numéros ne sont vus que par vous et par l'équipe Expeditop, jamais par un transporteur ni par un demandeur.
+
 ## [2.117.0] - 2026-12-10 · feat
 
 Deux règles changent pour les personnes au milieu d'une course : les offres ne sont plus perdues à la clôture, et une photo de livraison n'exige plus la position du téléphone.

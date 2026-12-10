@@ -93,6 +93,7 @@ export function JobForm(props: JobFormApi) {
     applyAssistant,
     assistantFills,
     cargoChoices,
+    requesterPhone,
     setJobKind,
     publish,
     saveDraft,
@@ -157,6 +158,7 @@ export function JobForm(props: JobFormApi) {
           <BudgetStep
             form={form}
             publication={publication}
+            requesterPhone={requesterPhone}
             onEditDates={() => goToStep(1)}
           />
         )}
@@ -723,9 +725,11 @@ function BudgetStep({
   form,
   publication,
   onEditDates,
+  requesterPhone,
 }: StepProps & {
   publication: JobFormApi["publication"];
   onEditDates: () => void;
+  requesterPhone: JobFormApi["requesterPhone"];
 }) {
   const t = useTranslations("create.budget");
   const { register, formState } = form;
@@ -759,6 +763,28 @@ function BudgetStep({
       </div>
 
       <PublishTimingField form={form} scheduleIssue={publication.schedule} />
+
+      {/* Asked once, at the first publication: the carrier who is chosen and
+          paid must be able to reach the requester (phones_spec.md §1). */}
+      {requesterPhone.needed && (
+        <div>
+          <Label htmlFor="requesterPhone" required>
+            {t("phone.label")}
+          </Label>
+          <PhoneInput
+            id="requesterPhone"
+            className="mt-1"
+            value={requesterPhone.phone}
+            onChange={requesterPhone.change}
+            placeholder={t("phone.placeholder")}
+            aria-invalid={Boolean(requesterPhone.error)}
+          />
+          <FieldError
+            message={requesterPhone.error ? t(`phone.${requesterPhone.error}`) : undefined}
+          />
+          <p className="mt-1.5 text-xs text-muted-foreground">{t("phone.hint")}</p>
+        </div>
+      )}
 
       {/* The pickup was chosen on the step before, but publication is decided
           here — so is the warning the client asked for, and a way back to the

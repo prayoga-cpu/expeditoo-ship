@@ -22,7 +22,7 @@ export const NAV_GROUPS = [
   {
     key: "groupCarry",
     links: [
-      { key: "carriers", href: "/#carriers" },
+      { key: "carriers", href: "/devenir-transporteur" },
       { key: "verification", href: "/verification" },
       { key: "carrierGuide", href: "/blog/devenir-transporteur-occasionnel" },
     ],

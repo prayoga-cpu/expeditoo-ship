@@ -36,6 +36,12 @@ export const recentRequestsDal = {
         weightKg: listings.weightKg,
         movingSurfaceM2: listings.movingSurfaceM2,
         movingVolumeM3: listings.movingVolumeM3,
+        // For the map's town-level points only; the service rounds them to
+        // one decimal and the schema drops the columns themselves.
+        pickupLat: listings.pickupLat,
+        pickupLng: listings.pickupLng,
+        dropoffLat: listings.dropoffLat,
+        dropoffLng: listings.dropoffLng,
       })
       .from(listings)
       // A typed operator, never a `Date` inside a raw `sql` template

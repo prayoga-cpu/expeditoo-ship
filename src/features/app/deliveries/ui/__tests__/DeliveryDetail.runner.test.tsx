@@ -23,6 +23,8 @@ vi.mock("@/features/app/driver/ui/ShipmentActions", () => ({
   ),
 }));
 vi.mock("@/features/app/incidents/ui", () => ({ ShipmentIncidentsSection: () => null }));
+vi.mock("../CounterpartPhone", () => ({ CounterpartPhone: () => null }));
+vi.mock("@/features/app/favourites/ui/FavouriteToggle", () => ({ FavouriteToggle: () => null }));
 vi.mock("@/features/app/common/ui/StopTransportDialog", () => ({
   StopTransportDialog: () => null,
 }));

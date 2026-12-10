@@ -33,6 +33,8 @@ const ITEM = {
   weightKg: 45,
   movingSurfaceM2: null,
   movingVolumeM3: null,
+  pickupPoint: { lat: 48.86, lng: 2.35 },
+  dropoffPoint: { lat: 45.76, lng: 4.84 },
 };
 
 beforeEach(() => {

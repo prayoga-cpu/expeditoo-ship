@@ -500,6 +500,11 @@ answer `{ items, page, pageSize: 50, total, hasMore }`.
 The conversation endpoint answers 404, never 403, for a thread the account is
 not in: it reads *a user's* threads and is not a way to open any thread by id.
 
+`GET /api/admin/users/:id/contacts` (2.119.0, P3) answers at most 50 rows, busiest first:
+`{ id, name, conversations, jobs, messages }` — the people this account shares a conversation with, the number of those
+conversations, the distinct requests they are about, and the messages in them. Same authorisation as the other reads, selects
+only. The summary also carries `counts.contacts` and `outcomes { requestsAwarded, offersAccepted }` (C18).
+
 ### 7.7 States
 
 Every read has all three (CLAUDE.md gotchas 9 and 24):

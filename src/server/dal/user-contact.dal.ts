@@ -18,6 +18,7 @@ export const userContactDal = {
         phone: userContactDetails.phone,
         relativeName: userContactDetails.relativeName,
         relativePhone: userContactDetails.relativePhone,
+        relativePhone2: userContactDetails.relativePhone2,
       })
       .from(user)
       .leftJoin(userContactDetails, eq(userContactDetails.userId, user.id))
@@ -33,10 +34,20 @@ export const userContactDal = {
     await tx.update(user).set(data).where(eq(user.id, userId));
   },
 
+  /** The account's own phone, or null: all `PHONE_REQUIRED` asks. */
+  async phoneOf(userId: string, tx: Executor = db): Promise<string | null> {
+    const [row] = await tx
+      .select({ phone: userContactDetails.phone })
+      .from(userContactDetails)
+      .where(eq(userContactDetails.userId, userId));
+    return row?.phone ?? null;
+  },
+
   /** One row per account, created on the first save. */
   async upsertDetails(
     userId: string,
-    data: Partial<Pick<typeof userContactDetails.$inferInsert, "phone" | "relativeName" | "relativePhone">>,
+    data: Partial<Pick<typeof userContactDetails.$inferInsert, "phone" | "relativeName" | "relativePhone" | "relativePhone2">
+    >,
     tx: Executor = db
   ) {
     await tx

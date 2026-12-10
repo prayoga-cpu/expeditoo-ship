@@ -67,7 +67,7 @@ describe("ContactDetailsCard", () => {
 
     expect(await screen.findByText("Jean Dupont")).toBeInTheDocument();
     expect(screen.getAllByText("Non renseigné").length).toBeGreaterThan(0);
-    expect(screen.getByText(/jamais par un transporteur/)).toBeInTheDocument();
+    expect(screen.getByText(/celui de votre proche ne l'est jamais/)).toBeInTheDocument();
   });
 
   it("saves the parts, the phones and the relative, then refreshes the session", async () => {
@@ -94,6 +94,7 @@ describe("ContactDetailsCard", () => {
       phone: "",
       relativeName: "Marie Dupont",
       relativePhone: "",
+      relativePhone2: "",
     });
     await waitFor(() =>
       expect(session.refetch).toHaveBeenCalledWith({ query: { disableCookieCache: true } })

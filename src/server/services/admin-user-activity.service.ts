@@ -2,6 +2,7 @@ import { adminUserActivityDal } from "@/server/dal/admin-user-activity.dal";
 import { AdminError } from "@/server/services/admin.service";
 import { hasAnyRole } from "@/server/services/user.service";
 import {
+  ACTIVITY_CONTACTS_LIMIT,
   ACTIVITY_PAGE_SIZE,
   activityPageQuerySchema,
   toConversationView,
@@ -9,6 +10,7 @@ import {
   toOfferView,
   toPage,
   toRequestView,
+  type ActivityContactView,
   type ActivityConversationRow,
   type ActivityPage,
   type ActivityConversationView,
@@ -81,15 +83,33 @@ export const adminUserActivityService = {
   /** Who this is, and how much there is to read. */
   async summary(viewerId: string, userId: string): Promise<ActivitySummaryView> {
     const target = await authorise(viewerId, userId);
-    const [requests, offers, conversations] = await Promise.all([
-      adminUserActivityDal.countRequests(userId),
-      adminUserActivityDal.countOffers(userId),
-      adminUserActivityDal.countConversations(userId),
-    ]);
+    const [requests, offers, conversations, requestsAwarded, offersAccepted, contacts] =
+      await Promise.all([
+        adminUserActivityDal.countRequests(userId),
+        adminUserActivityDal.countOffers(userId),
+        adminUserActivityDal.countConversations(userId),
+        adminUserActivityDal.countRequestsAwarded(userId),
+        adminUserActivityDal.countOffersAccepted(userId),
+        adminUserActivityDal.listContacts(userId, ACTIVITY_CONTACTS_LIMIT),
+      ]);
     return {
       user: { id: target.id, name: target.name, email: target.email },
-      counts: { requests, offers, conversations },
+      counts: { requests, offers, conversations, contacts: contacts.length },
+      outcomes: { requestsAwarded, offersAccepted },
     };
+  },
+
+  /** The people this account talked with, busiest first (P3). Read-only. */
+  async contacts(viewerId: string, userId: string): Promise<ActivityContactView[]> {
+    await authorise(viewerId, userId);
+    const rows = await adminUserActivityDal.listContacts(userId, ACTIVITY_CONTACTS_LIMIT);
+    return rows.map((row) => ({
+      id: row.id,
+      name: row.name,
+      conversations: Number(row.conversations),
+      jobs: Number(row.jobs),
+      messages: Number(row.messages),
+    }));
   },
 
   /** The requests this account posted, drafts included, newest first. */

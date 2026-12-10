@@ -392,7 +392,8 @@
       "driverDashboard": "Tableau de bord chauffeur",
       "driverApplication": "Mon dossier chauffeur",
       "becomeDriver": "Devenir chauffeur",
-      "myInvoices": "Historique des transactions"
+      "myInvoices": "Historique des transactions",
+      "myFavourites": "Mes favoris"
     },
     "address": {
       "title": "Adresses",
@@ -616,7 +617,7 @@
     "contact": {
       "title": "Coordonnées personnelles",
       "staffTitle": "Coordonnées personnelles (visibles par l'équipe)",
-      "privacy": "Votre téléphone et la personne à contacter ne sont visibles que par vous et par l'équipe Expeditop — jamais par un transporteur ni par un demandeur. Votre pseudo, lui, est le nom affiché à vos interlocuteurs dans les messages.",
+      "privacy": "Votre téléphone et la personne à contacter ne sont visibles que par vous et par l'équipe Expeditop. Votre téléphone est aussi montré à l'autre partie d'une course une fois celle-ci attribuée et payée, jamais avant ; celui de votre proche ne l'est jamais. Votre pseudo est le nom affiché à vos interlocuteurs dans les messages.",
       "fullName": "Nom et prénom",
       "firstName": "Prénom",
       "lastName": "Nom",
@@ -642,7 +643,8 @@
         "nameTooLong": "80 caractères au maximum",
         "aliasTooLong": "40 caractères au maximum",
         "invalidPhone": "Ce numéro de téléphone n'est pas valide"
-      }
+      },
+      "relativePhone2": "Autre téléphone du proche"
     },
     "activity": {
       "posted": "Demandes publiées",
@@ -953,7 +955,12 @@
       "notYours": "Le transporteur enregistre cette étape ; seul le client la confirme.",
       "failed": "La confirmation n'a pas pu être enregistrée. Réessayez dans un instant."
     },
-    "backToList": "Toutes mes livraisons"
+    "backToList": "Toutes mes livraisons",
+    "phone": {
+      "afterPayment": "Son téléphone s'affiche ici une fois la course payée.",
+      "carrier": "Téléphone du transporteur",
+      "requester": "Téléphone du demandeur"
+    }
   },
   "listing": {
     "reviewsTitle": "Avis",
@@ -1230,7 +1237,8 @@
       "finishSteps": "Complétez les étapes suivantes pour enregistrer votre demande.",
       "addressSaveFailed": "Impossible d'enregistrer cette adresse dans votre profil. Votre demande n'est pas affectée.",
       "sameAddress": "Le retrait et la livraison sont à la même adresse. Choisissez une autre adresse de livraison pour continuer.",
-      "tooClose": "Le retrait et la livraison sont trop proches l'un de l'autre. Vérifiez les deux adresses pour continuer."
+      "tooClose": "Le retrait et la livraison sont trop proches l'un de l'autre. Vérifiez les deux adresses pour continuer.",
+      "phoneRequired": "Ajoutez votre téléphone pour publier la demande."
     },
     "what": {
       "titleLabel": "Que transportez-vous ?",
@@ -1535,6 +1543,14 @@
         "offers": "Les transporteurs vous font leurs offres et peuvent vous écrire dans la messagerie.",
         "choose": "Vous choisissez celle qui vous convient et payez au moment de l'accepter, par paiement sécurisé.",
         "payout": "Le transporteur est payé une fois la livraison effectuée."
+      },
+      "phone": {
+        "label": "Votre téléphone",
+        "placeholder": "06 12 34 56 78",
+        "hint": "Demandé une seule fois. Il n'est montré au transporteur que vous choisissez qu'une fois la course payée, jamais avant.",
+        "required": "Indiquez votre téléphone pour publier.",
+        "invalid": "Ce numéro de téléphone n'est pas valide.",
+        "saveFailed": "Votre téléphone n'a pas pu être enregistré. Réessayez."
       }
     },
     "dropzone": {
@@ -2741,7 +2757,11 @@
         "description": "Décrivez ce que vous voulez transporter : votre demande sera la première de la liste.",
         "cta": "Publier une demande"
       },
-      "eyebrow": "Ouvertes aux offres"
+      "eyebrow": "Ouvertes aux offres",
+      "map": {
+        "label": "Carte des trajets des demandes récentes, de ville à ville",
+        "caption": "Les trajets demandés en ce moment, de ville à ville. Les adresses ne sont jamais affichées."
+      }
     },
     "howItWorks": {
       "eyebrow": "Simple et rapide",
@@ -2878,6 +2898,60 @@
           "desc": "Chaque dossier de transporteur est examiné avant sa première offre. L'équipe suit les transports et traite les incidents."
         }
       }
+    },
+    "driverPage": {
+      "eyebrow": "Transporteurs et chauffeurs",
+      "title": "Des courses sur la route que vous faites déjà",
+      "intro": "Chauffeur indépendant ou professionnel du transport : vous proposez votre prix sur des demandes ouvertes, et vous choisissez celles qui vous conviennent.",
+      "advantages": {
+        "title": "Ce que l'application fait pour vous",
+        "items": [
+          {
+            "title": "Vous fixez votre prix",
+            "desc": "Chaque demande est ouverte aux offres. Vous proposez votre prix, vos créneaux de retrait et le véhicule ; le demandeur choisit."
+          },
+          {
+            "title": "Des demandes sur vos trajets",
+            "desc": "Déclarez les trajets que vous faites, réguliers ou ponctuels : le tableau des missions peut n'afficher que celles qui se trouvent sur votre route."
+          },
+          {
+            "title": "Un réseau vérifié",
+            "desc": "Chaque dossier est contrôlé par une personne avant la première offre. Les demandeurs savent à qui ils confient leur envoi."
+          },
+          {
+            "title": "Vos gains, visibles",
+            "desc": "Une fois la livraison enregistrée, le gain de la course rejoint votre solde, commission déduite. Vous demandez un retrait, versé par virement."
+          }
+        ]
+      },
+      "steps": {
+        "title": "Comment commencer",
+        "items": [
+          {
+            "title": "Créez votre compte",
+            "desc": "Une adresse e-mail suffit pour commencer. Le même compte sert à publier une demande et à transporter."
+          },
+          {
+            "title": "Remplissez votre dossier",
+            "desc": "Vos coordonnées, votre SIRET, un véhicule et vos documents. Vous pouvez enregistrer et revenir plus tard."
+          },
+          {
+            "title": "Nous le vérifions",
+            "desc": "Un opérateur contrôle les documents et vous prévient de la décision."
+          },
+          {
+            "title": "Faites vos offres",
+            "desc": "Une fois validé, vous répondez aux demandes ouvertes et suivez vos courses, du retrait à la livraison, photos à l'appui."
+          }
+        ]
+      },
+      "file": {
+        "title": "Ce qu'il faut préparer",
+        "body": "Un SIRET, une pièce d'identité, une attestation d'assurance et les papiers du véhicule. Vos documents sont conservés dans un stockage privé et ne sont jamais montrés à un demandeur.",
+        "link": "Voir le détail de la vérification"
+      },
+      "cta": "Déposer mon dossier",
+      "ctaSecondary": "Lire le guide du transporteur occasionnel"
     }
   },
   "help": {
@@ -3910,7 +3984,8 @@
       "tabs": {
         "requests": "Demandes publiées ({count})",
         "offers": "Offres faites ({count})",
-        "conversations": "Conversations ({count})"
+        "conversations": "Conversations ({count})",
+        "contacts": "Contacts ({count})"
       },
       "requests": {
         "emptyTitle": "Aucune demande publiée",
@@ -3958,6 +4033,14 @@
         "declined": "Refusée",
         "withdrawn": "Retirée",
         "expired": "Expirée"
+      },
+      "outcomes": "{requests, plural, =0 {Aucune demande publiée} one {# demande publiée} other {# demandes publiées}}, dont {awarded} attribuée(s) · {offers, plural, =0 {aucune offre faite} one {# offre faite} other {# offres faites}}, dont {accepted} acceptée(s)",
+      "contacts": {
+        "emptyTitle": "Aucun contact",
+        "emptyDescription": "Ce compte n'a encore échangé avec personne.",
+        "loadError": "Impossible de charger les contacts.",
+        "backToUsers": "Retour aux utilisateurs",
+        "line": "{conversations, plural, one {# conversation} other {# conversations}} · {jobs, plural, =0 {aucune demande liée} one {# demande liée} other {# demandes liées}} · {messages, plural, =0 {aucun message} one {# message} other {# messages}}"
       }
     }
   },
@@ -5374,5 +5457,36 @@
     "delivery": "Livraison :",
     "yourAvailability": "Vos disponibilités à la livraison : {availability}. Vérifiez qu'elles correspondent avant de payer.",
     "noAvailability": "Vous n'avez pas limité les jours ni les horaires de livraison."
+  },
+  "favourites": {
+    "title": "Mes favoris",
+    "intro": "Les personnes avec qui vous avez déjà fait une course et que vous souhaitez retrouver. Vous seul voyez cette liste.",
+    "sections": {
+      "carrier": "Transporteurs",
+      "requester": "Demandeurs"
+    },
+    "add": "Ajouter aux favoris",
+    "remove": "Retirer des favoris",
+    "added": "Ajouté à vos favoris",
+    "removed": "Retiré de vos favoris",
+    "failed": "Impossible de modifier vos favoris. Réessayez.",
+    "contact": "Contacter",
+    "contactFailed": "Impossible d'ouvrir la conversation. Réessayez.",
+    "jobsTogether": "{count, plural, =0 {Aucune course livrée ensemble} one {# course livrée ensemble} other {# courses livrées ensemble}}",
+    "rating": "note {rating}/5",
+    "loadError": "Impossible de charger vos favoris.",
+    "backToProfile": "Retour au profil",
+    "empty": {
+      "carrier": {
+        "title": "Aucun transporteur en favori",
+        "description": "Depuis la page d'une livraison, ajoutez le transporteur à vos favoris pour le retrouver ici et lui écrire.",
+        "cta": "Voir mes livraisons"
+      },
+      "requester": {
+        "title": "Aucun demandeur en favori",
+        "description": "Depuis la page d'une course, ajoutez le demandeur à vos favoris pour le retrouver ici et lui écrire.",
+        "cta": "Voir mes courses"
+      }
+    }
   }
 }

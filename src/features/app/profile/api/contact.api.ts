@@ -13,6 +13,7 @@ export interface ContactDetails {
   phone: string | null;
   relativeName: string | null;
   relativePhone: string | null;
+  relativePhone2: string | null;
 }
 
 /** What the card sends: every field it shows, `""` clearing one. */
@@ -23,6 +24,7 @@ export interface ContactDetailsInput {
   phone: string;
   relativeName: string;
   relativePhone: string;
+  relativePhone2: string;
 }
 
 export const contactApi = {

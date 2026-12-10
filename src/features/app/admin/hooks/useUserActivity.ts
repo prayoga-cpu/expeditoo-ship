@@ -53,6 +53,15 @@ export function useUserConversations(userId: string) {
   });
 }
 
+/** The people this account talked with (P3). One page: the list is capped. */
+export function useUserContacts(userId: string) {
+  return useQuery({
+    queryKey: key(userId, "contacts"),
+    queryFn: () => userActivityApi.contacts(userId),
+    retry,
+  });
+}
+
 /** Pages run newest first; the view turns them round to read as a thread. */
 export function useUserThread(userId: string, conversationId: string) {
   return useInfiniteQuery({

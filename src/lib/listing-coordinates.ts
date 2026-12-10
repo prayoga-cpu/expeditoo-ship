@@ -20,3 +20,21 @@ export const COORDINATE_SCALE = 100;
 export function roundCoordinate(value: number): number {
   return Math.floor(value * COORDINATE_SCALE + 0.5) / COORDINATE_SCALE;
 }
+
+/**
+ * A town on the anonymous home-page map: one decimal, about ten kilometres
+ * (landing_2026_11_spec.md §4.5). Coarser than the public pin on purpose —
+ * that page is read by everyone and kept by a CDN, and all it draws is which
+ * towns a request joins, which its card already names.
+ */
+export const TOWN_SCALE = 10;
+
+export function toTownPoint(
+  lat: unknown,
+  lng: unknown
+): { lat: number; lng: number } | null {
+  if (typeof lat !== "number" || typeof lng !== "number") return null;
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+  const round = (value: number) => Math.floor(value * TOWN_SCALE + 0.5) / TOWN_SCALE;
+  return { lat: round(lat), lng: round(lng) };
+}

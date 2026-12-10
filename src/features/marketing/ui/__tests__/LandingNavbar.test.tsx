@@ -93,7 +93,7 @@ describe("LandingNavbar, signed out", () => {
     expect(cta.className).not.toMatch(/(^|\s)bg-/);
     fireEvent.click(screen.getByRole("button", { name: "Carry" }));
     expect(screen.getAllByRole("link", { name: "Become a carrier" })).toHaveLength(1);
-    expect(screen.getByRole("link", { name: "Carriers" })).toHaveAttribute("href", "/#carriers");
+    expect(screen.getByRole("link", { name: "Carriers" })).toHaveAttribute("href", "/devenir-transporteur");
   });
 
   it("says it in French", () => {
@@ -142,7 +142,7 @@ describe("LandingNavbar, grouped (2.105.0)", () => {
       fireEvent.click(group(name));
     }
     expect(hrefs.Send).toEqual(["/create", "/#how", "/#recent", "/transport", "/auction-houses"]);
-    expect(hrefs.Carry).toEqual(["/#carriers", "/verification", "/blog/devenir-transporteur-occasionnel"]);
+    expect(hrefs.Carry).toEqual(["/devenir-transporteur", "/verification", "/blog/devenir-transporteur-occasionnel"]);
     expect(hrefs.Resources).toEqual(["/blog", "/help", "/changelog", "/contact"]);
   });
 

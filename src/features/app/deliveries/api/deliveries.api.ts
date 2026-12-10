@@ -155,7 +155,14 @@ export interface ListShipmentsParams {
   limit?: number;
 }
 
+/** The other party's phone, or why it is not shown (phones_spec.md §3). */
+export type ShipmentContact =
+  | { available: true; counterpart: "carrier" | "requester"; name: string; phone: string }
+  | { available: false; reason: "not_paid" | "cancelled" | "not_applicable" | "not_on_file" };
+
 export const deliveriesApi = {
+  contact: (id: string) => api.get<ShipmentContact>(`/api/shipments/${id}/contact`),
+
   list: (params: ListShipmentsParams = {}) =>
     api.get<ShipmentsPage>(`/api/shipments${toQuery(params)}`),
 

@@ -19,6 +19,8 @@ export const userContactDetails = pgTable("user_contact_details", {
   phone: text("phone"),
   relativeName: text("relative_name"),
   relativePhone: text("relative_phone"),
+  /** A second number for the same person (phones_spec.md §2). */
+  relativePhone2: text("relative_phone_2"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at")
     .defaultNow()

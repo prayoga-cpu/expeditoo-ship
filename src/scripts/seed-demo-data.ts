@@ -1417,6 +1417,11 @@ async function postJob(
   firstDay: number,
   options: { publish: boolean; scheduledPublishAt?: Date } = { publish: true }
 ): Promise<ListingRow> {
+  // A request goes live only from an account with a phone (phones_spec.md
+  // §1); a fictional one is written for a requester the cast gave none.
+  if (!(await app.userContactDal.phoneOf(shipperId))) {
+    await app.userContactDal.upsertDetails(shipperId, { phone: "+33100000000" });
+  }
   const listing = await app.listingsService.createListing(
     shipperId,
     listingInput(job, firstDay, options)

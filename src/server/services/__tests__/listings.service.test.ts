@@ -12,6 +12,9 @@ vi.mock("@/db", () => ({
 }));
 vi.mock("@/server/dal/listings.dal", () => ({ listingsDal: {} }));
 vi.mock("@/server/dal/shipments.dal", () => ({ shipmentsDal: {} }));
+vi.mock("@/server/dal/user-contact.dal", () => ({
+  userContactDal: { phoneOf: vi.fn().mockResolvedValue("+33612345678") },
+}));
 vi.mock("@/server/dal/messages.dal", () => ({
   messagesDAL: { countUnreadByListing: vi.fn().mockResolvedValue(new Map()) },
 }));
@@ -66,6 +69,7 @@ import { shipmentsDal } from "@/server/dal/shipments.dal";
 import { messagesDAL } from "@/server/dal/messages.dal";
 import { offersService } from "@/server/services/offers.service";
 import { notificationsService } from "@/server/services/notifications.service";
+import { userContactDal } from "@/server/dal/user-contact.dal";
 import { emailService } from "@/server/services/email.service";
 import { carrierRouteAlertsService } from "@/server/services/carrier-route-alerts.service";
 import { driverAlertsService } from "@/server/services/driver-alerts.service";
@@ -166,6 +170,26 @@ describe("resolveExpiresAt", () => {
 describe("listingsService — finishing a saved request", () => {
   const draftInput = (over: Record<string, unknown> = {}) =>
     createInput({ publish: false, photos: ["https://x/a.jpg", "https://x/b.jpg"], ...over });
+
+  /** phones_spec.md §1 */
+  it("refuses to publish from an account with no phone, and never refuses a draft for it", async () => {
+    vi.mocked(userContactDal.phoneOf).mockResolvedValue(null);
+
+    expect(
+      await codeFrom(() =>
+        listingsService.saveDraft("shipper-1", "job-1", draftInput({ publish: true }))
+      )
+    ).toBe("PHONE_REQUIRED");
+    expect(
+      await codeFrom(() => listingsService.createListing("shipper-1", createInput({ publish: true })))
+    ).toBe("PHONE_REQUIRED");
+    expect(listingsDal.create).not.toHaveBeenCalled();
+
+    await expect(
+      listingsService.saveDraft("shipper-1", "job-1", draftInput())
+    ).resolves.toBeDefined();
+    vi.mocked(userContactDal.phoneOf).mockResolvedValue("+33612345678");
+  });
 
   it("saves it again as a draft, with its photos, and announces nothing", async () => {
     const view = await listingsService.saveDraft("shipper-1", "job-1", draftInput());

@@ -14,6 +14,7 @@ import { carrierRouteAlertsService } from "@/server/services/carrier-route-alert
 import { driverAlertsService } from "@/server/services/driver-alerts.service";
 import { emailService } from "@/server/services/email.service";
 import { isSystemAccount } from "@/server/services/account-policy";
+import { userContactDal } from "@/server/dal/user-contact.dal";
 import {
   resolveListingViewer,
   searchesExactLocation,
@@ -117,6 +118,18 @@ export class ListingError extends Error {
 }
 
 const err = (code: string, status: number) => new ListingError(code, status);
+
+/**
+ * A request goes live only from an account with a phone on file: the carrier
+ * who is chosen and paid must be able to reach the requester
+ * (phones_spec.md §1). Asked here, at the first publication, rather than at
+ * sign-up — a Google sign-up never sees that form. A draft is never refused,
+ * and the system account that owns escalated jobs has no phone to give.
+ */
+async function assertReachable(shipperId: string, publishing: boolean) {
+  if (!publishing || isSystemAccount(shipperId)) return;
+  if (!(await userContactDal.phoneOf(shipperId))) throw err("PHONE_REQUIRED", 409);
+}
 
 /**
  * A job posted well ahead closes to bids 6 h before pickup. One posted at
@@ -466,6 +479,7 @@ export const listingsService = {
     const expiresAt = data.publish
       ? assertPublishable(data, now, runsUntil)
       : draftExpiresAt(data.pickupFrom, now);
+    await assertReachable(shipperId, data.publish);
     // A requester describes an object, not a taxonomy node, so the category is
     // resolved here when the caller did not name one.
     const categoryId =
@@ -509,6 +523,7 @@ export const listingsService = {
     const expiresAt = data.publish
       ? assertPublishable(data, now, runsUntil)
       : draftExpiresAt(data.pickupFrom, now);
+    await assertReachable(shipperId, data.publish);
 
     const listing = await db.transaction(async (tx) => {
       const updated = await listingsDal.updateUnpublished(

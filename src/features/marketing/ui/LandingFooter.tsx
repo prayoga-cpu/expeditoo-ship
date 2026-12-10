@@ -39,7 +39,7 @@ const COLUMNS = [
   {
     title: "carriers",
     links: [
-      { key: "becomeCarrier", href: "/#carriers" },
+      { key: "becomeCarrier", href: "/devenir-transporteur" },
       { key: "verification", href: "/verification" },
       { key: "carrierGuide", href: "/blog/devenir-transporteur-occasionnel" },
     ],
