@@ -18,6 +18,12 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.122.2] - 2026-12-10 · infra
+
+Le suivi des retours est mis à jour après la mise en production. Rien ne change dans l'application.
+
+- **Portail des retours:** STATUS.md indique maintenant ce qui est en ligne (2.122.1 en production depuis le 10 décembre), ce qui reste ouvert (29 lignes sur 119, dont aucune ne peut être construite sans réponse) et ce qui reste à faire à la main.
+
 ## [2.122.1] - 2026-12-10 · fix
 
 Le centre d'aide est de nouveau une page publique du site, et un visiteur ne voit plus les menus de l'application.

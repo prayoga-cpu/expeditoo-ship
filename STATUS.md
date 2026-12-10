@@ -1,6 +1,6 @@
 # STATUS.md
 
-## Client feedback portal: every open point, one list (as of 2026-12-10, on 2.122.1)
+## Client feedback portal: every open point, one list (as of 2026-12-10, on 2.122.2)
 
 _Owner: this section is for you, and it is the one place to follow client feedback. It merges every source into one list. **Only open
 points are listed**, except the December spreadsheet, which is here in full. Closed rows of the two WhatsApp batches were cleared on your
@@ -10,8 +10,9 @@ _**How current it is.** Every cause was first read against `3f758d9` (2.111.0) o
 then set to ✅ by those releases. On the same day the list was read again against `333a98d` (2.111.3, the last commit): X7, L2 and T12
 were opened in the code, and the rest of §1 still carries the cause from the first read. « Read from code » means not reproduced on a
 device or in a browser; **†** marks a cause that was re-read by hand after the first pass. W1 and W2 were added on 2026-12-10 (2.114.3)
-and read against `61a5363` (2.114.2); no other row was re-read that day. **Production serves 2.114.1** (launched by PR #21 on
-2026-12-07, checked on `www.expeditop.fr/changelog`); `dev` is three releases ahead (2.114.2, 2.114.3, and 2.114.4, which moves the assistant to Groq). Specs: `docs/specs/client_feedback_2026_11_19_spec.md`,
+and read against `61a5363` (2.114.2); no other row was re-read that day. The rows built by 2.115.0 to 2.122.0 were set to ✅ by
+those releases. **Production serves 2.122.1** (launched by PR #22 and PR #23 on 2026-12-10, checked on `www.expeditop.fr/changelog`
+and by route on the live site); `dev` holds nothing production does not, apart from record-only releases. Specs: `docs/specs/client_feedback_2026_11_19_spec.md`,
 `docs/specs/client_feedback_2026_12_01_spec.md`._
 
 | Source | IDs | Points | In this list |
@@ -38,7 +39,7 @@ column of §4: recount it when a state changes.
 
 ### At a glance
 
-**119 rows** (a row may carry two or three IDs of the same point). **90 are built** and wait only for the client's eyes. **One row can be built without a decision or an answer**: W2, saved messages in a conversation (§1a, added in 2.114.3, on a proposed default); 8 rows are one word away (§1b). The rest wait on your decision, on the client, on a device or on a spec. Most urgent now: **every OpenAI feature is down in production** — the `/create` assistant, typed or dictated, and the AI price suggestion — because the OpenAI account has no credit (§6; it is R1's error); two paid runs, 100024 and 100025, still sit at `PENDING` in production and need their driver or an operator (the fix for #ZFTICMKE is live since 2.111.2); and the timing rule that lets a paid Expedion job expire (P1 = X2; the alert exists since 2.111.3, the rule is your decision).
+**119 rows** (a row may carry two or three IDs of the same point). **90 are built or closed by decision, and live in production since 2026-12-10**; they wait only for the client's eyes. **Nothing is left that can be built without an answer.** Of the 29 open rows, 21 wait on the client (11 questions ❓, 8 built rows he should look at 🟠, and two features whose shape is his to give: R15 file import, U7 status categories), 7 on a real device or one check by hand (6 🔍, and R1: a dictation on production), and one on a photo (S1: no usable public-domain picture exists; a photo from the client, or your OK for a free non-CC0 licence). Most urgent now, all by hand (§6): two paid runs, 100024 and 100025, still sit at `PENDING` in production; the questions of §3 have not been sent; and one dictation on www.expeditop.fr would confirm the assistant now answers through Groq.
 
 | Area | Rows | 🐞 | ✏️ | 🆕 | 📝 | 🟠 | ⚖️ | ❓ | 🔍 | ✅ |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -54,14 +55,14 @@ column of §4: recount it when a state changes.
 
 | What a row waits on | Where | Rows |
 |---|---|---|
-| Nothing: it can be built now | §1a | 1 (W2) |
-| One word from you or the client, then a small change | §1b | 8 |
-| Your decision | §2 | 18 points |
+| Nothing: it can be built now | §1a | 0 |
+| One word from you or the client, then a small change | §1b | 1 (S1) |
+| Your decision | §2 | 0: all taken on 2026-12-10, except what only the client knows |
 | The client's answer | §3 | 28 questions |
-| A real device | §5 step 5 | 7 |
-| A spec or a design brief | §5 step 6 | 4 rows marked 📝, plus the larger features |
+| A real device | §5 step 2 | 6 |
+| A spec or a design brief | §5 step 3 | 0 rows marked 📝; R15, A3, I1 and U7 need one once the client answers |
 | The client's eyes on something already built | ✅ rows in §4 | 90 |
-| A human hand outside the code | §6 | 14 tasks |
+| A human hand outside the code | §6 | 12 open tasks |
 
 ### 1. Ready to build
 
@@ -341,21 +342,22 @@ of T11 / N30, and every « confirm on the current build » row.
 
 ### 5. Order of work proposed
 
-1. **By hand, today**: runs 100024 and 100025 (§6). They are paid and have not started since 30 Nov.
-2. **Build §1a**, in three releases on `dev`: first the small set (L2, T12, the T11 note, the T14 and U7 tails: **done in 2.112.0**); then the
-   negotiation and message set (T10 + B4, U10: **done in 2.113.0**); then the driver set (T17, T20 on direct jobs, U9, T15) with R1's parts
-   and N2: **done in 2.114.0**. W2 (saved messages) joined §1a in 2.114.3: write its spec, then build it.
-3. **Send the questions** in §3 in one message, and ask the client to retest B8, N3, N4, N17, N32 and N35 on the current build.
-4. **Take the decisions** in §2, the three of §1b first (R2, C15, U12): each one unlocks a change of under a day.
-5. **Device checks**, none of which can be done from a laptop: N18 (one live read of the assistant's dates), B7 (his device), T16 (a
-   device or a screenshot), N16 (a real database), N29 and N36 (an iPhone on iOS 15, Samsung Internet), D3 (a real iPhone).
-6. **Write a spec first, then build**: C16 with C7 and C8 (the home card and the guest request); U1 = C13 + C14 (one migration);
-   R12 + R14 + T6 with #HSNKRU1M and B9 (one timing redesign); U3 + T9 (favourites); R15; A3; H2; I1; P3 + C18; and #QUJEPRMT, the
-   `/create` redesign, once it has a brief with a target that can be measured.
+Everything that needed no outside answer is built and launched (2.115.0 to 2.122.1). What is left is not code first.
+
+1. **By hand, today** (§6): runs 100024 and 100025, paid and not started since 30 Nov; one dictation on production; the nine console
+   tickets.
+2. **Send the questions** of §3 in one message, and ask the client to look at the built rows marked 🟠 (N3, N8, N38, N19, N32, N35, N4,
+   N17) on the current build, with the new screens of 10 December: `/demande`, the rebuilt `/create`, several pickup dates, the home
+   map, `/devenir-transporteur`, favourites, saved messages, the public `/help`.
+3. **Device checks**, none of which can be done from a laptop: N18 (one live read of the assistant's dates), B7 (his device), T16 (a
+   device or a screenshot), N29 and N36 (an iPhone on iOS 15, Samsung Internet), D3 (a real iPhone).
+4. **Once the client answers, a spec then a build**: R15 (file import), A3 (trips with stops), I1 (driver application sections), U7 with
+   C9 (where status filters live), R3 (sizes), C18's history of changes, and T6 if he wants delivery dates on an offer.
+5. **S1** when a photo exists.
 
 ### 6. Operator to-do (feedback)
 
-- [ ] **Create a Groq key and set `GROQ_API_KEY`** (2.114.4, `ai_provider_spec.md` §3): console.groq.com → API Keys → Create, turn on
+- [x] **Create a Groq key and set `GROQ_API_KEY`** — set by the owner on 2026-12-10 in Vercel and `.env.local`; one typed reading and one dictation went through the local key. **Left**: one sentence and one dictation on www.expeditop.fr/create, which nobody has tried since the launch. (2.114.4, `ai_provider_spec.md` §3): console.groq.com → API Keys → Create, turn on
       Zero Data Retention in Data Controls, then add the key in Vercel for Production and for Preview (branch `dev`), redeploy, and put
       it in `.env.local`. It is free. Then type one sentence on `/create` → « Analyser » and dictate one. This restores the assistant
       without OpenAI credit; slip reading and the AI price suggestion still need the item below.
@@ -373,9 +375,9 @@ of T11 / N30, and every « confirm on the current build » row.
       #TFR7X4RW, #NCBCGEFJ, #RZVALKCR, #5LCO36N_, #M_WZBE34, #NMMU_UU2. Three stay open: #QUJEPRMT, #HSNKRU1M, #DLGSIYBD.
 - [ ] **GitHub → Auth preflight fails on every pull request** (seen on PR #20, run `47773320107`): the repo variable
       `EXPEDION_APP_ORIGINS` is unset, and `FIREBASE_API_KEY` read as empty in the same run. Set them to what the Vercel project uses.
-      The check does not block a merge, so a launch goes through with it red.
-- [ ] **Read the live client fee** at Admin → Paramètres before answering A4.
-- [ ] **Check Stripe's documentation** for U15: can Wero be held for manual capture, and is Sofort being retired?
+      The check does not block a merge, so a launch goes through with it red: PR #22 and PR #23 were both merged with it red on 2026-12-10, and the nightly run has failed since at least 5 Dec.
+- [x] **Read the live client fee** before answering A4 — no longer needed: A4 was closed by decision in 2.117.0 with no fee claim.
+- [x] **Check Stripe's documentation** for U15 — done on 2026-12-10: Sofort ended on 31 Mar 2025; Bancontact and Wero cannot be held for capture (built as an order in 2.115.0).
 - [ ] **Send the questions in §3** to Nicolas and Evan in one message.
 - [ ] **Search Console and Bing**: paste the tokens into Vercel Production (`GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`), submit
       `https://www.expeditop.fr/sitemap.xml`, and request indexing of `/` (`seo_aeo_geo_spec.md` §6).
@@ -1026,6 +1028,23 @@ than leaving it in a chat message.
       Until then its application page says driver access is off.
 
 ---
+
+## ✅ 2026-12-10 — The portal after the launch (2.122.2)
+
+**Why.** The owner asked for the funnel page and this file to follow the latest releases. The portal's rows were current (each release
+set its own to ✅), but the prose around them still described 7 December: « Production serves 2.114.1 », W2 as buildable, eight rows one
+word away, eighteen decisions waiting, OpenAI as the most urgent point.
+
+**What changed.** Record only, no code. The « How current » note, « At a glance », the waiting table, §5 (order of work) and §6 were
+rewritten from the State column: 90 rows built or closed and live, 29 open — 21 on the client, 7 on a device or one check by hand, S1 on
+a photo. Three operator tasks are ticked (Groq key, the fee read A4 no longer needs, Stripe's documentation for U15). The funnel page
+(the « Feedback funnel » artifact) was republished from the same states: 46 of its 75 points built, each with its release.
+
+**Launches of the day.** PR #22 (2.115.0–2.122.0, migrations `0051`–`0055`) and PR #23 (2.122.1) are merged; production was read at
+2.122.1 on `www.expeditop.fr/changelog`, with `/help` public and `/profile/help`, `/listings/me`, `/driver/help` redirecting to sign-in.
+
+**Not checked.** No dictation was made on production since the assistant moved to Groq. This release is on `dev` only; it changes
+nothing a visitor sees except the version number, and rides with the next launch.
 
 ## ✅ 2026-12-10 — The help centre is public; a visitor never sees the app's shell (2.122.1)
 

@@ -14,6 +14,12 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.122.2] - 2026-12-10 · infra
+
+The feedback record is brought up to date after the launch. Nothing changes in the app.
+
+- **Feedback portal:** STATUS.md now says what is live (2.122.1 in production since 10 December), what is still open (29 of 119 rows, none of which can be built without an answer) and what is left to do by hand.
+
 ## [2.122.1] - 2026-12-10 · fix
 
 The help centre is a public page of the site again, and a visitor is no longer shown the app's menus.
