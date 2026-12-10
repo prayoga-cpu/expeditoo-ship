@@ -1,6 +1,6 @@
 # STATUS.md
 
-## Client feedback portal: every open point, one list (as of 2026-12-10, on 2.120.0)
+## Client feedback portal: every open point, one list (as of 2026-12-10, on 2.120.1)
 
 _Owner: this section is for you, and it is the one place to follow client feedback. It merges every source into one list. **Only open
 points are listed**, except the December spreadsheet, which is here in full. Closed rows of the two WhatsApp batches were cleared on your
@@ -38,7 +38,7 @@ column of §4: recount it when a state changes.
 
 ### At a glance
 
-**119 rows** (a row may carry two or three IDs of the same point). **84 are built** and wait only for the client's eyes. **One row can be built without a decision or an answer**: W2, saved messages in a conversation (§1a, added in 2.114.3, on a proposed default); 8 rows are one word away (§1b). The rest wait on your decision, on the client, on a device or on a spec. Most urgent now: **every OpenAI feature is down in production** — the `/create` assistant, typed or dictated, and the AI price suggestion — because the OpenAI account has no credit (§6; it is R1's error); two paid runs, 100024 and 100025, still sit at `PENDING` in production and need their driver or an operator (the fix for #ZFTICMKE is live since 2.111.2); and the timing rule that lets a paid Expedion job expire (P1 = X2; the alert exists since 2.111.3, the rule is your decision).
+**119 rows** (a row may carry two or three IDs of the same point). **85 are built** and wait only for the client's eyes. **One row can be built without a decision or an answer**: W2, saved messages in a conversation (§1a, added in 2.114.3, on a proposed default); 8 rows are one word away (§1b). The rest wait on your decision, on the client, on a device or on a spec. Most urgent now: **every OpenAI feature is down in production** — the `/create` assistant, typed or dictated, and the AI price suggestion — because the OpenAI account has no credit (§6; it is R1's error); two paid runs, 100024 and 100025, still sit at `PENDING` in production and need their driver or an operator (the fix for #ZFTICMKE is live since 2.111.2); and the timing rule that lets a paid Expedion job expire (P1 = X2; the alert exists since 2.111.3, the rule is your decision).
 
 | Area | Rows | 🐞 | ✏️ | 🆕 | 📝 | 🟠 | ⚖️ | ❓ | 🔍 | ✅ |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -48,9 +48,9 @@ column of §4: recount it when a state changes.
 | 4.4 Requester: « Mes demandes », the job page, offers and payment | 15 | – | – | – | – | – | – | – | – | 15 |
 | 4.5 Messages and notifications | 18 | – | – | 1 | – | 1 | – | 2 | 1 | 13 |
 | 4.6 Driver: board, dashboard, offers, trips and runs | 26 | – | – | – | – | 1 | 1 | 2 | 1 | 21 |
-| 4.7 Admin | 5 | – | – | – | – | – | – | – | 1 | 4 |
+| 4.7 Admin | 5 | – | – | – | – | – | – | – | – | 5 |
 | 4.8 Phone layout and device checks | 7 | – | – | – | – | 2 | 1 | – | 3 | 1 |
-| **Total** | **119** | **0** | **1** | **3** | **1** | **10** | **2** | **11** | **7** | **84** |
+| **Total** | **119** | **0** | **1** | **3** | **1** | **10** | **2** | **11** | **6** | **85** |
 
 | What a row waits on | Where | Rows |
 |---|---|---|
@@ -60,7 +60,7 @@ column of §4: recount it when a state changes.
 | The client's answer | §3 | 28 questions |
 | A real device | §5 step 5 | 7 |
 | A spec or a design brief | §5 step 6 | 4 rows marked 📝, plus the larger features |
-| The client's eyes on something already built | ✅ rows in §4 | 84 |
+| The client's eyes on something already built | ✅ rows in §4 | 85 |
 | A human hand outside the code | §6 | 14 tasks |
 
 ### 1. Ready to build
@@ -325,7 +325,7 @@ of T11 / N30, and every « confirm on the current build » row.
 | P2 | Sheet · panneau admin | « page utilisateurs : ajouter le téléphone au-dessus du mail » | ✅ 2.111.3 | **Built**: the phone (profile phone, else the driver's `contact_phone`) above the e-mail in `/admin/users`, read inside the admin-only list; no other projection carries it | S | U1 |
 | P3 | Sheet · panneau admin | « ajouter une rubrique pour lier les utilisateurs en contact avec le nombre d'annonces liées ainsi que les messages liés » | ✅ 2.119.0 | **Built in 2.119.0**: Read per account, the default taken on 10 Dec: a « Contacts » tab on `/admin/users/[id]/activity` lists each person the account talked with — conversations, linked requests, messages — and links to that person's own page. Read-only (`GET …/contacts`). A platform-wide list of pairs is not built. | M | C18 |
 | C18 | 1 Dec | Admin users: asked / accepted counts, and what changed between inscription and agreement | ✅ 2.119.0 | **Built in 2.119.0**: The counts: the activity page's header reads requests posted / awarded and offers made / accepted. **Not built**: the history of what changed between inscription and agreement — it needs a new table and a word on which fields to record. | M + mig. | P3 |
-| N16 | 19 Nov | Admin: a user's requests, answers and messages | 🔍 | Open `/admin/users/<id>/activity` once on a real database | — | P3 |
+| N16 | 19 Nov | Admin: a user's requests, answers and messages | ✅ 2.120.1 | **Checked in 2.120.1**: opened on the demo seed (four months of history) in a production build, 390 and 1280 px: 20 requests, 42 conversations, 5 contacts for one requester; 20 offers for one carrier. No failed request, no overflow. | — | P3 |
 
 #### 4.8 Phone layout and device checks
 
@@ -1027,6 +1027,16 @@ than leaving it in a chat message.
 
 ---
 
+## ✅ 2026-12-10 — The 2.120.0 record corrected; N16 checked (2.120.1)
+
+**Why.** The 2.120.0 entry said the corridor `ZodError` had been live on `dev`. Vercel's deployment list says otherwise:
+`91ab16d` (2.118.0 + 2.119.0) is `ERROR` — the build gate ran the full suite and refused it — and `65cb33b` (2.120.0) is
+`READY`. So `dev` went from 2.117.0 straight to 2.120.0, and **the dev database took `0052`–`0054` in that one build**.
+
+**What changed.** The sentence in the 2.120.0 entry; N16 marked checked from the browser walk of that release. No code.
+
+**Checks.** `pnpm changelog:check`. Nothing else ran: no code changed since the gates of 2.120.0.
+
 ## ✅ 2026-12-10 — A request before an account; weight and size on the home card (2.120.0)
 
 **Why.** Decision 4 of 10 December on C16, with C8 and C7 (1 Dec). Spec: `guest_request_spec.md`. It reverses 2.95.0, which
@@ -1048,8 +1058,8 @@ one never calls the server as a guest.
 - **C7** — closed without a file box on the card; see the spec §5.
 
 **Found by the full suite, fixed here.** 2.119.0 put `pickupPoint` / `dropoffPoint` on `recentRequestSchema`, and
-`corridorRequestSchema` is that schema less two fields — so every `/transport/<slug>` page with an open request threw a
-`ZodError` on `dev` between the two releases. The corridor shape now omits the points (it draws no map). The suites run for
+`corridorRequestSchema` is that schema less two fields — so every `/transport/<slug>` page with an open request would have thrown a
+`ZodError`. **It never went online**: the `dev` build of 2.119.0 failed its gate on exactly that test (corrected in 2.120.1). The corridor shape now omits the points (it draws no map). The suites run for
 2.119.0 did not include `corridors.service.test.ts`: **a change to a shared DTO needs the whole suite, not the touched files.**
 
 **Checks.** `tsc` 0 errors; eslint clean on every changed and new file; the full unit suite: 409 files, 5,511 tests — 5,502

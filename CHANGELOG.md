@@ -14,6 +14,13 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.120.1] - 2026-12-10 · infra
+
+Nothing you can see changes. The record of the last release was corrected, and one check was ticked off.
+
+- **The corridor fault never reached the test site:** the note on yesterday's fix said public route pages had failed on the test site. They had not: the build check refused that version before it went online.
+- **The admin activity page was opened on full data:** an account's requests, offers, conversations and contacts were read on a database with four months of history, on a phone and on a desktop screen.
+
 ## [2.120.0] - 2026-12-10 · feat
 
 Start a request without an account: you fill the form first, and create your account when you publish.

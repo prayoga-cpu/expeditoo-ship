@@ -18,6 +18,13 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.120.1] - 2026-12-10 · infra
+
+Rien de visible ne change. Le compte rendu de la dernière version a été corrigé, et une vérification a été validée.
+
+- **Le défaut des pages de trajets n'a jamais atteint le site de test :** la note sur le correctif d'hier disait que les pages publiques de trajets avaient échoué sur le site de test. Ce n'était pas le cas : le contrôle de construction a refusé cette version avant sa mise en ligne.
+- **La page d'activité de l'administration a été ouverte sur des données complètes :** les demandes, offres, conversations et contacts d'un compte ont été lus sur une base de quatre mois d'historique, sur téléphone et sur écran d'ordinateur.
+
 ## [2.120.0] - 2026-12-10 · feat
 
 Commencez une demande sans compte : vous remplissez d'abord le formulaire, et vous créez votre compte au moment de publier.
