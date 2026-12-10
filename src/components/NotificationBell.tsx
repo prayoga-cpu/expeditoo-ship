@@ -30,8 +30,9 @@ export function NotificationBell({ className }: NotificationBellProps) {
   } = useNotifications();
   const { unreadCount: messageUnreadCount } = useUnreadMessages();
 
-  // Combine notification and message unread counts
-  const totalUnreadCount = notificationUnreadCount + messageUnreadCount;
+  // Notifications only: unread messages have their own count — the envelope
+  // beside this bell from `md`, the bottom bar on a phone (U2).
+  const totalUnreadCount = notificationUnreadCount;
 
   return (
     <Popover open={open} onOpenChange={setOpen}>

@@ -351,6 +351,13 @@
       "when": 1789124400000,
       "tag": "0050_carrier_route_capacity_size",
       "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1789210800000,
+      "tag": "0051_saved_messages_app_rating",
+      "breakpoints": true
     }
   ]
 }

@@ -86,6 +86,7 @@ export function useJobBoard(options: { origin?: "direct" | "expedion" } = {}) {
       // server's — production runs TZ=UTC.
       tzOffset:
         filters.days.length > 0 ? new Date().getTimezoneOffset() : undefined,
+      mine: filters.mine ? ("1" as const) : undefined,
       sort: filters.sort,
       page,
       limit: 20,
@@ -135,11 +136,14 @@ export function useJobBoard(options: { origin?: "direct" | "expedion" } = {}) {
     filters.maxWeightKg,
     filters.from,
     filters.days.length > 0 ? filters.days : null,
+    filters.mine ? true : null,
   ].filter((value) => value !== null).length;
 
   return {
     jobs: query.data?.items ?? [],
     total: query.data?.total ?? 0,
+    /** Trips the « Sur mes trajets » answer was read against; undefined when off. */
+    routeCount: query.data?.routeCount,
     isLoading: query.isLoading,
     isFetching: query.isFetching,
     isError: query.isError,
@@ -239,6 +243,7 @@ export function filtersFromParams(params: URLSearchParams): JobFilters {
       .filter((slot): slot is TimeSlot =>
         TIME_SLOTS.includes(slot as TimeSlot)
       ),
+    mine: params.get("mine") === "1",
     sort: SORTS.includes(sort as JobSort) ? (sort as JobSort) : "created_desc",
   };
 }
@@ -283,6 +288,7 @@ export function paramsFromFilters(filters: JobFilters): URLSearchParams {
     if (filters.slots.length > 0) set("slots", filters.slots.join(","));
   }
 
+  if (filters.mine) set("mine", "1");
   if (filters.sort !== "created_desc") set("sort", filters.sort);
 
   return params;

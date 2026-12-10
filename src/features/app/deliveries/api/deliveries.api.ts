@@ -90,9 +90,16 @@ export interface Shipment {
   pickupLat: number;
   pickupLng: number;
   pickupAddress: string;
+  /** What the requester wrote for the person on site: access, and who to ask for. */
+  pickupNote?: string | null;
+  pickupContactName?: string | null;
+  pickupContactPhone?: string | null;
   dropoffLat: number;
   dropoffLng: number;
   dropoffAddress: string;
+  dropoffNote?: string | null;
+  dropoffContactName?: string | null;
+  dropoffContactPhone?: string | null;
   /** Stripped by the service when the viewer is the driver. */
   priceCents?: number;
   scheduledPickup: string | null;

@@ -835,7 +835,30 @@
       "openListing": "Ouvrir l'annonce"
     },
     "deleted": "Conversation supprimée",
-    "deleteFailed": "Impossible de supprimer la conversation. Réessayez."
+    "deleteFailed": "Impossible de supprimer la conversation. Réessayez.",
+    "saved": {
+      "button": "Messages enregistrés",
+      "title": "Messages enregistrés",
+      "hint": "Touchez un message pour le placer dans la zone de saisie. Rien n'est envoyé tant que vous n'appuyez pas sur Envoyer.",
+      "loading": "Chargement…",
+      "empty": "Aucun message enregistré pour l'instant. Ajoutez-en un pour le réutiliser dans vos conversations.",
+      "add": "Nouveau message",
+      "saveDraft": "Enregistrer le message en cours",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "field": "Texte du message",
+      "placeholder": "Écrivez le message à réutiliser",
+      "cancel": "Annuler",
+      "save": "Enregistrer",
+      "saved": "Message enregistré",
+      "limit": "Vous avez atteint 30 messages enregistrés. Supprimez-en un pour en ajouter un autre.",
+      "failed": "Le message n'a pas pu être enregistré. Réessayez."
+    },
+    "menu": {
+      "label": "Messages",
+      "all": "Tous les messages",
+      "unread": "{count, plural, one {# message non lu} other {# messages non lus}}"
+    }
   },
   "deliveries": {
     "title": "Expéditions",
@@ -861,7 +884,9 @@
       "dropoff": "Livraison",
       "carrier": "Transporteur",
       "shipper": "Client",
-      "cancellationReason": "Motif d'annulation"
+      "cancellationReason": "Motif d'annulation",
+      "accessNote": "Conditions d'accès",
+      "onSiteContact": "Contact sur place"
     },
     "buttons": {
       "reviewed": "Noté",
@@ -2669,7 +2694,8 @@
       "submit": "Obtenir des offres",
       "examples": "Exemples :",
       "exampleRoute": "{from} → {to}",
-      "exampleFill": "Remplir le trajet {from} → {to}"
+      "exampleFill": "Remplir le trajet {from} → {to}",
+      "dictate": "Ou dictez votre demande"
     },
     "trust": {
       "payment": {
@@ -4560,7 +4586,8 @@
       "liveOffers": "Missions – offres en attente",
       "myRequests": "Mes demandes",
       "assignedRuns": "Missions attribuées",
-      "endedRuns": "Courses annulées ou retirées"
+      "endedRuns": "Courses annulées ou retirées",
+      "tripJobs": "Missions sur mes trajets"
     },
     "myRequests": {
       "title": "{count, plural, one {Votre demande en cours} other {Vos # demandes en cours}}",
@@ -4679,7 +4706,16 @@
     "pendingNoticeAction": "Voir mon dossier",
     "newJobToastAction": "Voir la mission",
     "modeNotice": "Vous parcourez en tant que demandeur. Passez en mode Chauffeur pour faire des offres et suivre vos courses.",
-    "modeNoticeAction": "Passer en mode Chauffeur"
+    "modeNoticeAction": "Passer en mode Chauffeur",
+    "mine": {
+      "toggle": "Sur mes trajets",
+      "emptyTitle": "Aucune mission sur vos trajets pour l'instant",
+      "emptyDescription": "Dès qu'une demande passera par l'un de vos trajets, elle apparaîtra ici. En attendant, toutes les missions restent ouvertes aux offres.",
+      "noTripsTitle": "Vous n'avez pas encore déclaré de trajet",
+      "noTripsDescription": "Déclarez les trajets que vous faites : ce filtre vous montrera les missions qui se trouvent sur votre route.",
+      "declare": "Déclarer un trajet",
+      "showAll": "Voir toutes les missions"
+    }
   },
   "impersonation": {
     "viewingAs": "Connecté en tant que",
@@ -5086,7 +5122,7 @@
     "types": {
       "bug": "Un bug",
       "idea": "Une idée",
-      "general": "Un commentaire"
+      "general": "Un avis sur l'application"
     },
     "roles": {
       "user": "Utilisateur",
@@ -5136,7 +5172,10 @@
       "screenshots": "Captures d'écran (facultatif)",
       "screenshotsHint": "Jusqu'à {max} images.",
       "removeScreenshot": "Retirer la capture",
-      "addScreenshot": "Ajouter une capture"
+      "addScreenshot": "Ajouter une capture",
+      "rating": "Votre note",
+      "ratingValue": "{value} sur 5",
+      "ratingHint": "Facultatif. Votre avis reste entre vous et l'équipe : il n'est pas publié."
     },
     "actions": {
       "submit": "Envoyer",
@@ -5196,12 +5235,17 @@
       "error": "Les retours n'ont pas pu être chargés. Actualisez pour réessayer.",
       "previous": "Précédent",
       "next": "Suivant",
-      "showing": "{shown} sur {total} retours"
+      "showing": "{shown} sur {total} retours",
+      "rating": "Note de l'application",
+      "ratingValue": "{average} sur 5 ({count, plural, one {# avis} other {# avis}})",
+      "noRating": "Aucune note pour l'instant",
+      "rated": "Note : {value} sur 5"
     },
     "helpCard": {
       "title": "J'ai une demande",
       "description": "Une question, une idée, un problème dans l'application : écrivez-nous, votre message arrive directement à l'équipe.",
-      "button": "Envoyer une demande"
+      "button": "Envoyer une demande",
+      "rate": "Donner mon avis sur l'application"
     }
   },
   "acceptPayment": {

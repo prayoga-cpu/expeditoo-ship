@@ -27,6 +27,7 @@ export interface FeedbackQueueResponse {
     limit: number;
     offset: number;
     counts: Record<string, number>;
+    rating: { average: number | null; count: number };
   };
 }
 

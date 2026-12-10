@@ -1,6 +1,6 @@
 # STATUS.md
 
-## Client feedback portal: every open point, one list (as of 2026-12-10, on 2.115.0)
+## Client feedback portal: every open point, one list (as of 2026-12-10, on 2.116.0)
 
 _Owner: this section is for you, and it is the one place to follow client feedback. It merges every source into one list. **Only open
 points are listed**, except the December spreadsheet, which is here in full. Closed rows of the two WhatsApp batches were cleared on your
@@ -38,19 +38,19 @@ column of §4: recount it when a state changes.
 
 ### At a glance
 
-**119 rows** (a row may carry two or three IDs of the same point). **59 are built** and wait only for the client's eyes. **One row can be built without a decision or an answer**: W2, saved messages in a conversation (§1a, added in 2.114.3, on a proposed default); 8 rows are one word away (§1b). The rest wait on your decision, on the client, on a device or on a spec. Most urgent now: **every OpenAI feature is down in production** — the `/create` assistant, typed or dictated, and the AI price suggestion — because the OpenAI account has no credit (§6; it is R1's error); two paid runs, 100024 and 100025, still sit at `PENDING` in production and need their driver or an operator (the fix for #ZFTICMKE is live since 2.111.2); and the timing rule that lets a paid Expedion job expire (P1 = X2; the alert exists since 2.111.3, the rule is your decision).
+**119 rows** (a row may carry two or three IDs of the same point). **66 are built** and wait only for the client's eyes. **One row can be built without a decision or an answer**: W2, saved messages in a conversation (§1a, added in 2.114.3, on a proposed default); 8 rows are one word away (§1b). The rest wait on your decision, on the client, on a device or on a spec. Most urgent now: **every OpenAI feature is down in production** — the `/create` assistant, typed or dictated, and the AI price suggestion — because the OpenAI account has no credit (§6; it is R1's error); two paid runs, 100024 and 100025, still sit at `PENDING` in production and need their driver or an operator (the fix for #ZFTICMKE is live since 2.111.2); and the timing rule that lets a paid Expedion job expire (P1 = X2; the alert exists since 2.111.3, the rule is your decision).
 
 | Area | Rows | 🐞 | ✏️ | 🆕 | 📝 | 🟠 | ⚖️ | ❓ | 🔍 | ✅ |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 4.1 Public site and home page | 14 | – | – | 1 | 2 | 2 | 2 | 2 | – | 5 |
 | 4.2 Sign-up, sign-in and the driver application | 10 | – | 1 | 1 | – | 2 | 2 | 2 | – | 2 |
-| 4.3 Request form (`/create`) and the assistant | 24 | – | – | 2 | 2 | 3 | 1 | 3 | 1 | 12 |
+| 4.3 Request form (`/create`) and the assistant | 24 | – | – | 2 | 2 | 3 | – | 3 | 1 | 13 |
 | 4.4 Requester: « Mes demandes », the job page, offers and payment | 15 | – | – | 1 | – | – | 2 | – | – | 12 |
-| 4.5 Messages and notifications | 18 | – | – | 2 | – | 1 | 1 | 5 | 1 | 8 |
-| 4.6 Driver: board, dashboard, offers, trips and runs | 26 | – | – | 1 | – | 1 | 2 | 3 | 1 | 18 |
+| 4.5 Messages and notifications | 18 | – | – | 1 | – | 1 | 1 | 2 | 1 | 12 |
+| 4.6 Driver: board, dashboard, offers, trips and runs | 26 | – | – | 1 | – | 1 | 1 | 2 | 1 | 20 |
 | 4.7 Admin | 5 | – | – | – | – | 2 | 1 | – | 1 | 1 |
 | 4.8 Phone layout and device checks | 7 | – | – | – | – | 2 | 1 | – | 3 | 1 |
-| **Total** | **119** | **0** | **1** | **8** | **4** | **13** | **12** | **15** | **7** | **59** |
+| **Total** | **119** | **0** | **1** | **7** | **4** | **13** | **10** | **11** | **7** | **66** |
 
 | What a row waits on | Where | Rows |
 |---|---|---|
@@ -60,7 +60,7 @@ column of §4: recount it when a state changes.
 | The client's answer | §3 | 28 questions |
 | A real device | §5 step 5 | 7 |
 | A spec or a design brief | §5 step 6 | 4 rows marked 📝, plus the larger features |
-| The client's eyes on something already built | ✅ rows in §4 | 59 |
+| The client's eyes on something already built | ✅ rows in §4 | 66 |
 | A human hand outside the code | §6 | 14 tasks |
 
 ### 1. Ready to build
@@ -72,7 +72,7 @@ U12 (the hint), U5, X5, X6 (2.111.3), X7 (2.111.3: `DeliveryDetail` uses `initia
 titles of T14 and the two strings of U7 (2.112.0); T10 + B4 and U10 (2.113.0); T17, T20 on direct jobs, U9, T15, R1's two parts and N2
 (2.114.0), with T16's likely cause. U4 left this list: what is left of it is a decision (§2).
 
-**W2 is the one row here** (added in 2.114.3): saved messages to reuse in a conversation (§4.5). It needs no answer **if the proposed
+**W2 was the one row here and is built in 2.116.0** (added in 2.114.3): saved messages to reuse in a conversation (§4.5). It needs no answer **if the proposed
 default is kept**: each person's own messages, private to them; a tap puts the text in the box and never sends it; a few starters per
 mode that they can edit or delete. Messages written by Expeditop for everyone, managed by an admin, would be an addition on top of that,
 not a different design. Spec first (`docs/specs/saved_messages_spec.md`, not written yet), then M + mig. Every other row that needed
@@ -220,7 +220,7 @@ of T11 / N30, and every « confirm on the current build » row.
 
 | ID | From | The point | State | Cause / what is left (at `3f758d9`) | Size | Linked |
 |---|---|---|---|---|---|---|
-| H1 | Sheet · home | « créer un bouton pour dicter et poster ma demande » (« je souhaite faire retirer mon "objet" à partir de "ville de départ (pays)" vers "ville de destination (pays)" à partir du "date" ») | ⚖️ | The assistant, dictation included, is only on `/create` step « Quoi », and its routes answer 401 signed out. « Dicter **et poster** » conflicts with `request_assistant_spec.md` §2 (it fills, never posts), and a budget is required. Within the rule: a home button that opens `/create` with the assistant open, after sign-in. The sentence template is already what the assistant reads | S–M | R1 |
+| H1 | Sheet · home | « créer un bouton pour dicter et poster ma demande » (« je souhaite faire retirer mon "objet" à partir de "ville de départ (pays)" vers "ville de destination (pays)" à partir du "date" ») | ✅ 2.116.0 | **Built in 2.116.0**: « Ou dictez votre demande » under the home search card opens `/create?assistant=1` (after sign-in, the flag survives the redirect); the assistant box opens focused. It still only fills the form: nothing is posted before « Publier » (`request_assistant_spec.md` §2) | S–M | R1 |
 | R1 | Sheet · demander | « revoir le dépôt d'annonce en mode dictée » | 🟠 | **The error is real** (production's logs, read in 2.114.2): three dictations on www.expeditop.fr on 5 Dec — 17:28, 17:29 and 23:15 UTC — failed with OpenAI's `429 insufficient_quota` (`credit_balance_exhausted`). The OpenAI account has no credit, so the assistant fails for everyone, typed or dictated (§6). **2.114.0 built the two known parts**: « Arrêter » now analyses (one press fewer: unfold, « Dicter », « Arrêter », « Remplir le formulaire », then the 4 steps), and Firefox's Ogg recording goes up as `request.ogg` rather than `request.webm` (`audioFileName`). Fills the object, quantity, weight, size, towns, postal codes, countries, one date per end and a budget the person states; never the street, pin, hour, fragile, help, floors or place type. Hidden without `OPENAI_API_KEY`; never tried on a real phone. Left: credit on the account, then one dictation on a phone; whether the steps are too many is worth asking once it works. | S | H1, N2, N18 |
 | N2 | 19 Nov | Assistant should keep asking for what is missing | ✅ 2.114.0 | **Built**: « budget » is asked last, after the dates, and a figure the person states is read into the Budget step's box. Only a figure written in what they said is kept, never an estimate (`statedBudget`); it still never posts (`request_assistant_spec.md` §2) | S | R1 |
 | N18 | 19 Nov | Assistant ignored the dates | 🔍 | One live read of the model's date arithmetic | — | R1 |
@@ -273,31 +273,31 @@ of T11 / N30, and every « confirm on the current build » row.
 | T14 = X3 † | Sheet · chauffeur; Code | « AJOUTER UN BOUTON ou rendre cliquable pour avoir le detail de l'offre concernée » | ✅ 2.111.3 | **Built**: the row's `link_url` now reaches the client (DTO, realtime event) and wins over the guess; only a single-slash path is followed (`notification-link.ts`). Since 2.112.0 the « En attente » card titles on « Mes trajets » open the job too (the title only: the card also holds the counter form and the withdraw button) | S | T2, T10 |
 | U13 = U14 † | Sheet · user | « la contre-proposition ne déclenche pas d'envoi de mail » / « pas de notif par mail de la contre-proposition » | ✅ 2.111.3 | **Built**: an e-mail (and the SMS lane) to the driver for a counter-price, an e-mail to the requester for the driver's answer, in `driver-alerts` / `requester-alerts`; e-mail not yet looked at in a real inbox (render tests only) | S–M | X8 |
 | X8 | Code | No e-mail to the requester for a new offer or for Expeditop's pick | ✅ 2.111.3 | **Built**: the requester is e-mailed for a new offer (a burst is one mail) and for Expeditop's pick, on direct requests only | S | U13 |
-| U2 | Sheet · user | « ajouter une icône message avec menu déroulant des types » | ❓ | No message icon in the header (`MainLayout.tsx:403-408`); the « types » are the `/messages` chips, already held in the URL. An envelope with a menu like `NotificationBell`: S | S | C9, U7 |
+| U2 | Sheet · user | « ajouter une icône message avec menu déroulant des types » | ✅ 2.116.0 | **Built in 2.116.0**: an envelope with the unread count beside the bell, from 768 px (`MessagesMenu`); its menu opens the inbox on one of the five filters the Messages chips already hold in the URL. The bell now counts notifications only. On a phone the bottom bar keeps the count, so the header gains no ninth target | S | C9, U7 |
 | U7 | Sheet · user | « dans page mes messages remplacer "Toutes" par "Tous" » + « ajouter catégorie validation - retrait fait - livraison faite » | 🆕 | **Rename built in 2.111.3**: « Tous » and « Terminés ». **Left**: the « validation / retrait fait / livraison faite » categories (join `shipments` in `messages.dal.ts:248`; X6 showed the listing status cannot say « retrait fait »). The two strings beside the chips were reworded in 2.112.0: « Aucune conversation pour le filtre « {filter} » » and « Revenir à « Tous » », which reads the chip's own label | M | C9, U2, X6 |
 | C9 = N26 | 1 Dec; 19 Nov | Status filters « concern the adds, not the messages » | ❓ | The four chips (2.92.0) are on Messages; « Mes demandes » has two tabs. Move them, or keep both? Answer with U2 and U7 | S | U2, U7 |
 | U8 | Sheet · user | « faire afficher les téléphones dans la rubrique de confirmation et donner la possibilité de continuer à échanger les messages » | ⚖️ | Messaging never closes (no status check; the composer always renders). The requester never sees the carrier's phone (projection id/name/image, `shipment.service.ts:151`); the carrier sees on-site contacts only on the driver page (#ZFTICMKE). A privacy call (`user-contact-details.ts`) | S–M | U1, B8 |
 | T10 | Sheet · chauffeur | « créer un bouton dans le message reçu par chauffeur pour pouvoir accepter la proposition directement plutot que de devoir retourner dans l'annonce » | ✅ 2.113.0 | **Built**: the thread's join carries the bid's counter-price, note and Expeditop's pick (`messages.dal.ts`), and the carrier's own card renders `CounterResponse`: accept the client's price, keep theirs or send another, in the thread. The requester's card reads « Prix proposé au transporteur : X · en attente de sa réponse ». Answering refreshes the thread. The other side's open thread is not pushed the change (no realtime event); it shows on its next fetch | M | B1, B4, T14 |
-| T11 | Sheet · chauffeur | « le message transmis dans la rubrique n'est pas transmis au chauffeur » | ❓ | **Built in 2.112.0**: the client's note on a counter-price is in the driver's notification (« Message du client : « … » »); the e-mail and SMS still never quote the client, by design (`DriverAlertEmail.tsx`). **Left**: the access note and on-site contacts reach the shipment but show only on `/driver/shipments/[id]`, which carrier links never open. Which field did he mean? | S | #ZFTICMKE |
+| T11 | Sheet · chauffeur | « le message transmis dans la rubrique n'est pas transmis au chauffeur » | ✅ 2.116.0 | **Built in 2.116.0**: the access note and the on-site contact of each end are shown on `/deliveries/[id]`, the run page a carrier's links open, with the phone as a `tel:` link. The counter-price note was built in 2.112.0 | S | #ZFTICMKE |
 | T12 | Sheet · chauffeur | « changer le terme "proposé" par "accepté" dans le message de notification de l'acceptation de la contre-proposition » | ✅ 2.112.0 | **Built**: `offers.counter_answer` (migration 0049: `accepted` / `declined` / `revised`), written by `respondToCounter` and cleared by a new counter-price. The driver's card on the job page reads « Vous avez accepté le prix du client : X » after taking it, « Vous avez proposé X » otherwise. The requester's notification already said « a accepté votre prix » | S + mig. | — |
 | B4 | 1 Dec | A driver's price does not appear in Messages (Nicolas) | ✅ 2.113.0 | **Built**: a card whose bid's price moved (a counter-price taken, a revised bid) shows the new price and, under it, « Prix initial : X ». No new card is posted for a revision. A dropped realtime message (`publishNewMessage` is fire-and-forget on Vercel) is still not confirmed either way | S | T10 |
 | B3 (tail) | 1 Dec | Refused chat card (Evan) | ✅ 2.115.0 | **Built in 2.115.0**: the button now asks first: « Votre offre sera retirée de l'annonce, avec la contre-proposition du demandeur… » with « Garder mon offre » / « Retirer mon offre » | XS | — |
 | B7 | 1 Dec | Clicking a driver's message does nothing (Nicolas) | 🔍 | Not reproduced; needs his device. If it recurs: make the row a `<Link>` | XS | — |
 | B8 | 1 Dec | « Should appear a field to fill for answer » (Nicolas) | ❓ | The bar covering the composer, or the counter answer (B1)? The bar and its reserve changed in 2.108.0–2.111.0: ask him to retest | — | U8 |
 | N32 | 19 Nov | Initials and pseudo instead of the full name | 🟠 | Pseudo in the list, name in the thread header. Confirm | — | U11 |
-| W1 | WhatsApp, 10 Dec | « Il faudra proposer une rubrique pour que les utilisateurs laissent un avis sur l'appli » | ❓ | Read at `61a5363`. **A channel exists, a review does not.** « Envoyer un retour » in the header (`FeedbackLauncher`; in the toolbox menu below `md`) and the « J'ai une demande » card on `/help` and `/driver/help` (`FeedbackRequestCard`) open one dialog: un bug / une idée / un commentaire, up to 4 screenshots, the person's own history, triaged at `/admin/feedback` (`feedback_tickets`, `feedback_spec.md`). No rating, nothing called « avis », nothing shown publicly. Delivery reviews (U9, T20) rate a carrier or a client, never the app. Ask (§3): a private star rating, or reviews shown on the site? Private: a rating on the ticket, a « Donner mon avis » entry in the profile and on `/help`, an average in the console. Public: consent per review, moderation, and real reviews only (`blog_guides_spec.md`: no invented ratings) | S + mig. private · M + mig. public | U9, T20 |
-| W2 | WhatsApp, 10 Dec | « Donner la possibilité d'enregistrer des messages écrits utilisables dans les échanges de message » (e.g. « votre annonce m'intéresse, pouvez-vous me donner des informations plus précises svp ? ») | 🆕 | Read at `61a5363`. **Nothing exists**: no table, nothing beside the composer but the price offer (`ThreadOfferAction` in `MessageDetail.tsx`). The one canned text in the app is the fixed opening line « Contacter » posts from « Transporteurs disponibles » (`openingMessage`, `carrier-discovery.service.ts`). Proposed (§1a): a `saved_messages` table (owner, text, position), private to its owner and capped; a button beside the composer opens the list (a bottom sheet on a phone); a tap **puts the text in the box and never sends it**; add, edit and delete from the list; a few starters per mode. The composer stays 16 px (iOS zooms under 16). His example is a carrier's first line on a job | M + mig. | — |
+| W1 | WhatsApp, 10 Dec | « Il faudra proposer une rubrique pour que les utilisateurs laissent un avis sur l'appli » | ✅ 2.116.0 | **Built in 2.116.0**: private, as decided: five optional stars on a feedback ticket of type « Un avis sur l'application » (`feedback_tickets.rating`, `0051`), a « Donner mon avis sur l'application » button on `/help` and `/driver/help`, and in `/admin/feedback` each ticket's stars plus the average and count. Nothing is published (`app_rating_spec.md`) | S + mig. private · M + mig. public | U9, T20 |
+| W2 | WhatsApp, 10 Dec | « Donner la possibilité d'enregistrer des messages écrits utilisables dans les échanges de message » (e.g. « votre annonce m'intéresse, pouvez-vous me donner des informations plus précises svp ? ») | ✅ 2.116.0 | **Built in 2.116.0**: `saved_messages` (`0051`), `/api/saved-messages`, and a button beside the message box (`SavedMessagesButton`): each account's own list, a tap fills the box and never sends, add / save the box's text / edit / delete, 30 at most. Starters are written once per account, two for everyone and three more for a carrier or driver (`saved_messages_spec.md`) | M + mig. | — |
 
 #### 4.6 Driver: board, dashboard, offers, trips and runs
 
 | ID | From | The point | State | Cause / what is left (at `3f758d9`) | Size | Linked |
 |---|---|---|---|---|---|---|
 | #ZFTICMKE = X4 = T19 | Console · OPEN · **urgent**; Code; Sheet · chauffeur | **A driver cannot move a run to « Terminé »**, so never reaches their earnings (Evan, 6 Dec) · « créer un bouton pour valider le retrait et la livraison avec la prise des 6 PHOTOS MAX » | ✅ 2.111.2 | **Built.** `DeliveryDetail` mounts `ShipmentActions` for the run's own carrier or driver while the run is live (`isRunner`), so « Mes trajets → En cours » and the home « Ouvrir la course » land on the controls; a move now refreshes the run, « Mes trajets » and the home. Resolve in the console. **Left, by hand: runs 100024 and 100025 are still `PENDING` in production**, since 30 Nov; their driver opens each and starts it, or an operator reassigns | S | T11, U17 |
-| T1 | Sheet · chauffeur | « page Missions ouvertes : revoir l'objectif pour un chauffeur ? » | ❓ | `/expedion` lists every open job from both inlets, with corridor, date and radius search, a map and filters. It does not start from the driver's trips, and it shows a carrier's own requests. All jobs, or a feed from my trips? | — | T3, #NMMU_UU2 |
+| T1 | Sheet · chauffeur | « page Missions ouvertes : revoir l'objectif pour un chauffeur ? » | ✅ 2.116.0 | **Built in 2.116.0**: a « Sur mes trajets » toggle on the board (`?mine=1`): only the jobs along one of the driver's active declared trips, in its direction and inside its radius, the driver's own requests left out. The trips are read on the server from the session. With no trip declared, the empty state leads to « Déclarer un trajet ». The whole board stays the default | — | T3, #NMMU_UU2 |
 | #NMMU_UU2 | Console · OPEN | `/expedion` title « Voir les demandes » (Nicolas, Sept) | ✅ 2.111.2 | **Built**: `jobBoard.title` « Voir les demandes »; pinned by `client-requested-copy.test.ts` | XS | T1 |
 | #FRXVXN6L | Console · OPEN | `/expedion`: a darker search card set apart from the jobs; jobs as a list or as cards, cards first (Evan, 6 Dec) | ✅ 2.111.2 | **Built**: « Cartes » (default) and « Liste » on the board, `JobRow` for one line per job, remembered under `expeditoo.board.view`; the search card is darker and bordered in light and dark. `RequestViewSwitcher` / `useRequestView` take `options` and `storageKey` | M | #NR2PI5T- |
 | T2 | Sheet · chauffeur | « page tableau de bord : faire figurer mes courses annulées (avec mention d'un nouvel évènement - chiffre en rouge) » | ✅ 2.111.3 | **Built**: a red « Courses annulées ou retirées » tile in driver mode, counting unread cancelled / withdrawn notices; shown only when there is one, and it opens the ended runs | S | T14, #5LCO36N_ |
-| T3 | Sheet · chauffeur | « remplacer "missions ouvertes aux offres" par "missions sélectionnées" » | ⚖️ | Same key and component as U5; the number is the whole board, not a selection. Tiles by mode; « sélectionnées » only if filtered by the driver's trips | S | U5, T1 |
+| T3 | Sheet · chauffeur | « remplacer "missions ouvertes aux offres" par "missions sélectionnées" » | ✅ 2.116.0 | **Built in 2.116.0**: a driver with declared trips reads « Missions sur mes trajets » on the dashboard tile, counted by the same filter and opening the board on it; without trips the tile is unchanged | S | U5, T1 |
 | T4 | Sheet · chauffeur | « remplacer "courses en cours" par "missions attribuées" » | ✅ 2.111.3 | **Built**: in driver mode the tile reads « Missions attribuées », counts only the runs the user carries and opens « Mes trajets » `?tab=active`; the requester's tile keeps « Courses en cours » | S | — |
 | T5 | Sheet · chauffeur | « rajouter missions à "offres en attente" » | ✅ 2.115.0 | **Built in 2.115.0**: `dashboard.stats.liveOffers` reads « Missions – offres en attente » | XS | — |
 | #5LCO36N_ | Console · OPEN | Driver home: the three tiles first, a stronger « chauffeur approuvé » badge top right, « Course en cours » last (Evan, 6 Dec) | ✅ 2.111.2 | **Built**: the three tiles first, a « chauffeur approuvé » badge top right, « Course en cours » last (`DriverDashboard.tsx`). T2–T5 are separate rows | S | T2–T5 |
@@ -1028,6 +1028,36 @@ than leaving it in a chat message.
       Until then its application page says driver access is off.
 
 ---
+
+## ✅ 2026-12-10 — Batch B, part one: saved messages, an app rating, the envelope, trips on the board (2.116.0)
+
+**Why.** Second batch of the feedback portal after the decisions of 10 December: the rows that are a feature rather than a wording.
+Plan: `docs/plans/plan_feedback_batch_b.md`. Specs: `saved_messages_spec.md`, `app_rating_spec.md`.
+
+**What changed, by portal row.**
+- **W2** — `saved_messages` + `savedMessagesService` (list seeds the starters by role, once per `starter_key`; soft delete so a
+  removed starter never returns; every method scoped to the viewer, a foreign id answers 404). **The service has no path to
+  `messagesService` and must not grow one.** `SavedMessagesButton` in the composer of all three shells (`MessageDetail`).
+- **W1** — `feedback_tickets.rating` (1–5, `general` tickets only: `RATING_ONLY_ON_REVIEW`); `description` may be empty only beside a
+  rating. `feedbackDal.ratingSummary` rides on the queue's `meta`. `FeedbackDialog` takes `initialType`.
+- **U2** — `MessagesMenu` in `MainLayout`, `DriverLayout`, `AdminLayout` (a plain link there: the support inbox has no filters).
+  `NotificationBell`'s badge dropped the message count it used to add.
+- **T11** — `DeliveryDetailView.pickupStop` / `dropoffStop`; the API already returned the six columns and nothing rendered them outside
+  `/driver/shipments/[id]`.
+- **T1 / T3** — `browseListingsQuerySchema.mine`; `listingsService.browse` reads the session's active `carrier_routes` and hands the DAL
+  `routes` (an OR of the corridor's three predicates per trip; `sql\`false\`` for none, because `and()` drops an undefined `or()`)
+  and `excludeShipperId`. `routeCount` travels back so the empty state can tell « no trip » from « no job ».
+- **H1** — `RequestAssistant` opens on `?assistant=1`; `/create`'s signed-out redirect keeps the flag.
+
+**Migration `0051_saved_messages_app_rating`** — additive (a table, a nullable column, a check). Applied with all 51 on a scratch
+database; the new raw queries (`ratingSummary`, the `routes` predicate, the saved-messages DAL) were run once on it (gotcha 23).
+
+**Verification.** Full suite green, `tsc` 0 errors, eslint 0 errors on the changed files. **Not opened in a browser yet** — owed for
+this release and 2.115.0 together.
+
+**Known limits.** « Sur mes trajets » reads a trip's line and radius, not its days: a job outside the trip's run days still shows.
+A trip has no étapes in the schema, so the corridor is the straight line. S1 (the sign-in photo) needs a CC0 picture the owner
+approves and is not built. A2, H2 and L1 follow in the next release.
 
 ## ✅ 2026-12-10 — Batch A of the open feedback: fourteen small points built (2.115.0)
 

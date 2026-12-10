@@ -523,6 +523,17 @@ export const browseListingsQuerySchema = z.object({
   radiusKm: z.coerce.number().positive().max(1000).optional(),
 
   /**
+   * « Sur mes trajets » (portal rows T1 / T3): only the jobs that lie along a
+   * trip the viewer declared, in its direction, inside its own radius. The
+   * trips are read on the server from the session — nothing here names them,
+   * so the flag cannot be used to read someone else's.
+   */
+  mine: z
+    .enum(["1"])
+    .optional()
+    .transform((value) => value === "1"),
+
+  /**
    * The days the driver can drive, and the times of day within them. A job
    * matches when its pickup window overlaps any one of them — overlap, not
    * containment, because a fortnight-wide window is exactly what the driver is

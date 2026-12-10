@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { CheckCircle2, Loader2, MessageSquarePlus, Plus, X } from "lucide-react";
+import { CheckCircle2, Loader2, MessageSquarePlus, Plus, Star, X } from "lucide-react";
 import { toast } from "sonner";
 
 import {
@@ -86,16 +86,20 @@ export function surfaceForPath(pathname: string | null): FeedbackSurface {
 interface FeedbackDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  /** Which kind the dialog opens on; « general » is the review of the app. */
+  initialType?: FeedbackTypeValue;
 }
 
-export function FeedbackDialog({ open, onOpenChange }: FeedbackDialogProps) {
+export function FeedbackDialog({ open, onOpenChange, initialType = "bug" }: FeedbackDialogProps) {
   const t = useTranslations("feedback");
   const pathname = usePathname();
   const { locale } = useLocale();
   const submit = useSubmitFeedback();
 
   const [tab, setTab] = useState("new");
-  const [type, setType] = useState<FeedbackTypeValue>("bug");
+  const [type, setType] = useState<FeedbackTypeValue>(initialType);
+  // The person's rating of the app, on a review only (app_rating_spec.md).
+  const [rating, setRating] = useState<number | null>(null);
   const [surface, setSurface] = useState<FeedbackSurface>("other");
   const [description, setDescription] = useState("");
   const [screenshots, setScreenshots] = useState<string[]>([]);
@@ -112,16 +116,20 @@ export function FeedbackDialog({ open, onOpenChange }: FeedbackDialogProps) {
   useEffect(() => {
     if (open) return;
     setTab("new");
-    setType("bug");
+    setType(initialType);
+    setRating(null);
     setDescription("");
     setScreenshots([]);
     setSentRef(null);
     setIsUploading(false);
-  }, [open]);
+  }, [open, initialType]);
 
   const isSubmitting = isUploading || submit.isPending;
+  const isReview = type === "general";
+  // A rating may stand without words; anything typed still has to say something.
+  const ratedOnly = isReview && rating !== null && description.trim() === "";
   const canSubmit =
-    description.trim().length >= MIN_FEEDBACK_DESCRIPTION && !isSubmitting;
+    (description.trim().length >= MIN_FEEDBACK_DESCRIPTION || ratedOnly) && !isSubmitting;
 
   /** Refuses to close mid-flight — otherwise the reset races the mutation. */
   function handleOpenChange(next: boolean) {
@@ -158,6 +166,7 @@ export function FeedbackDialog({ open, onOpenChange }: FeedbackDialogProps) {
       surface,
       pathname: pathname ?? undefined,
       description: description.trim(),
+      rating: isReview && rating !== null ? rating : undefined,
       screenshotUrls: screenshots,
       locale,
     });
@@ -201,6 +210,40 @@ export function FeedbackDialog({ open, onOpenChange }: FeedbackDialogProps) {
                   </SelectContent>
                 </Select>
               </div>
+
+              {isReview && (
+                <div className="space-y-2">
+                  <Label id="feedback-rating-label">{t("fields.rating")}</Label>
+                  <div
+                    role="radiogroup"
+                    aria-labelledby="feedback-rating-label"
+                    className="flex gap-1"
+                  >
+                    {[1, 2, 3, 4, 5].map((value) => (
+                      <button
+                        key={value}
+                        type="button"
+                        role="radio"
+                        aria-checked={rating === value}
+                        aria-label={t("fields.ratingValue", { value })}
+                        disabled={isSubmitting}
+                        onClick={() => setRating(rating === value ? null : value)}
+                        className="flex h-10 w-10 items-center justify-center rounded-md hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                      >
+                        <Star
+                          className={cn(
+                            "h-6 w-6",
+                            rating !== null && value <= rating
+                              ? "fill-warning text-warning"
+                              : "text-muted-foreground"
+                          )}
+                        />
+                      </button>
+                    ))}
+                  </div>
+                  <p className="text-xs text-muted-foreground">{t("fields.ratingHint")}</p>
+                </div>
+              )}
 
               <div className="space-y-2">
                 <Label>{t("fields.surface")}</Label>

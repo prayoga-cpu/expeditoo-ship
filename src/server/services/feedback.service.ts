@@ -78,6 +78,7 @@ export const feedbackService = {
       surface: input.surface,
       pathname: input.pathname ?? null,
       description: input.description,
+      rating: input.rating ?? null,
       screenshotUrls: input.screenshotUrls,
       appVersion: APP_VERSION,
       locale: input.locale,
@@ -149,13 +150,16 @@ export const feedbackService = {
       limit: number;
       offset: number;
       counts: Record<FeedbackStatusValue, number>;
+      /** The app's rating so far: average of 1–5, and how many gave one. */
+      rating: { average: number | null; count: number };
     };
   }> {
     if (!isStaff(viewer)) throw err("FORBIDDEN", 403);
 
-    const [{ items, total }, rawCounts] = await Promise.all([
+    const [{ items, total }, rawCounts, rating] = await Promise.all([
       feedbackDal.listQueue(query),
       feedbackDal.countsByStatus(query),
+      feedbackDal.ratingSummary(),
     ]);
 
     // Zero-filled, so a status the query returned no rows for still renders a
@@ -166,7 +170,7 @@ export const feedbackService = {
 
     return {
       items: items.map((r) => toAdminFeedbackView(r.ticket, r.account)),
-      meta: { total, limit: query.limit, offset: query.offset, counts },
+      meta: { total, limit: query.limit, offset: query.offset, counts, rating },
     };
   },
 

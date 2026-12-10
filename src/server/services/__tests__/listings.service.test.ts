@@ -45,10 +45,14 @@ vi.mock("@/server/services/account-policy", () => ({
 vi.mock("@/server/services/user.service", () => ({
   hasAnyRole: vi.fn().mockResolvedValue(false),
 }));
+vi.mock("@/server/dal/carrier-routes.dal", () => ({
+  carrierRoutesDal: { listByCarrier: vi.fn().mockResolvedValue([]) },
+}));
 vi.mock("@/server/dal/carriers.dal", () => ({
   carriersDal: { getByUserId: vi.fn().mockResolvedValue(undefined) },
 }));
 
+import { carrierRoutesDal } from "@/server/dal/carrier-routes.dal";
 import {
   listingsService,
   resolveExpiresAt,
@@ -1510,6 +1514,59 @@ describe("listingsService — what each viewer reads", () => {
     expect(listingsDal.browse).toHaveBeenCalledWith(expect.anything(), {
       exactLocation: false,
     });
+  });
+
+  // T1 / T3: « Sur mes trajets ».
+  it("reads « Sur mes trajets » against the session's own active trips", async () => {
+    // Asked twice: once for what the viewer may read, once for their trips.
+    asApprovedCarrier();
+    vi.mocked(carriersDal.getByUserId).mockResolvedValueOnce({ id: "c9", status: "approved" } as never);
+    const trip = (over: object) => ({
+      isActive: true,
+      originLat: 50.63,
+      originLng: 3.06,
+      destinationLat: 43.3,
+      destinationLng: 5.37,
+      radiusKm: 40,
+      ...over,
+    });
+    vi.mocked(carrierRoutesDal.listByCarrier).mockResolvedValueOnce([
+      trip({}),
+      trip({ isActive: false, radiusKm: 99 }),
+    ] as never);
+
+    const result = await listingsService.browse(
+      { page: 1, limit: 20, mine: true } as never,
+      "carrier-9"
+    );
+
+    const [filters] = vi.mocked(listingsDal.browse).mock.calls.at(-1)!;
+    expect(filters).not.toHaveProperty("mine");
+    expect(filters.routes).toHaveLength(1);
+    expect(filters.routes![0].radiusKm).toBe(40);
+    // Nobody carries their own request.
+    expect(filters.excludeShipperId).toBe("carrier-9");
+    expect(result.routeCount).toBe(1);
+  });
+
+  it("matches nothing, and says so, for someone with no trip", async () => {
+    const result = await listingsService.browse(
+      { page: 1, limit: 20, mine: true } as never,
+      "visitor-9"
+    );
+
+    const [filters] = vi.mocked(listingsDal.browse).mock.calls.at(-1)!;
+    expect(filters.routes).toEqual([]);
+    expect(result.routeCount).toBe(0);
+  });
+
+  it("leaves the whole board alone when the filter is off", async () => {
+    const result = await listingsService.browse({ page: 1, limit: 20 } as never, "visitor-9");
+
+    const [filters] = vi.mocked(listingsDal.browse).mock.calls.at(-1)!;
+    expect(filters.routes).toBeUndefined();
+    expect(filters.excludeShipperId).toBeUndefined();
+    expect(result).not.toHaveProperty("routeCount");
   });
 
   it("gives an approved carrier the board with streets and exact pins, searched exactly", async () => {

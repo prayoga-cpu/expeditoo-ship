@@ -300,4 +300,6 @@ export type OffersResponse =
 export interface BrowseResult {
   items: Job[];
   total: number;
+  /** Present on a « Sur mes trajets » answer: how many trips it was read against. */
+  routeCount?: number;
 }

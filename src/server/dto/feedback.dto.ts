@@ -68,17 +68,26 @@ export const submitFeedbackSchema = z.object({
     .max(MAX_FEEDBACK_PATHNAME)
     .regex(/^\/\S*$/, "PATHNAME_INVALID")
     .optional(),
-  description: z
-    .string()
-    .trim()
-    .min(MIN_FEEDBACK_DESCRIPTION)
-    .max(MAX_FEEDBACK_DESCRIPTION),
+  // Bounded below in the refinement: a rating may stand without words.
+  description: z.string().trim().max(MAX_FEEDBACK_DESCRIPTION).default(""),
+  // The person's rating of the app, on a « general » ticket only
+  // (docs/specs/app_rating_spec.md). Private to the team.
+  rating: z.number().int().min(1).max(5).optional(),
   screenshotUrls: z
     .array(z.string().url())
     .max(MAX_FEEDBACK_SCREENSHOTS)
     .default([]),
   locale: z.enum(locales),
-});
+})
+  .superRefine((value, ctx) => {
+    if (value.rating !== undefined && value.type !== "general") {
+      ctx.addIssue({ code: "custom", path: ["rating"], message: "RATING_ONLY_ON_REVIEW" });
+    }
+    const rated = value.rating !== undefined && value.type === "general";
+    if (value.description.length < MIN_FEEDBACK_DESCRIPTION && !(rated && value.description === "")) {
+      ctx.addIssue({ code: "custom", path: ["description"], message: "DESCRIPTION_TOO_SHORT" });
+    }
+  });
 export type SubmitFeedbackInput = z.infer<typeof submitFeedbackSchema>;
 
 /**
@@ -142,6 +151,8 @@ export interface FeedbackView {
   type: (typeof feedbackTypeEnum.enumValues)[number];
   surface: string;
   description: string;
+  /** 1–5 when the person rated the app, otherwise null. */
+  rating: number | null;
   screenshotUrls: string[];
   status: (typeof feedbackStatusEnum.enumValues)[number];
   createdAt: string;
@@ -171,6 +182,7 @@ export function toFeedbackView(row: FeedbackTicket): FeedbackView {
     type: row.type,
     surface: row.surface,
     description: row.description,
+    rating: row.rating ?? null,
     screenshotUrls: row.screenshotUrls ?? [],
     status: row.status,
     createdAt: row.createdAt.toISOString(),

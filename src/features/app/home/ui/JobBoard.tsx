@@ -7,6 +7,7 @@ import {
   Map as MapIcon,
   PackageSearch,
   SlidersHorizontal,
+  Route,
 } from "lucide-react";
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -72,6 +73,7 @@ export function JobBoard({ origin }: { origin?: "direct" | "expedion" } = {}) {
   const {
     jobs,
     total,
+    routeCount,
     isLoading,
     isError,
     refetch,
@@ -216,7 +218,24 @@ export function JobBoard({ origin }: { origin?: "direct" | "expedion" } = {}) {
 
       {/* What narrows the answer rather than asks the question: budget,
           weight and the order. They apply as they change. */}
-      <div className="flex justify-end">
+      <div className="flex items-center justify-between gap-2">
+        {/* Only the jobs along a trip the driver declared (T1 / T3). Shown to
+            whoever may bid; someone with no trip is led to declare one. */}
+        {canBid ? (
+          <Button
+            type="button"
+            size="sm"
+            variant={filters.mine ? "default" : "outline"}
+            aria-pressed={filters.mine}
+            className="gap-1.5"
+            onClick={() => updateFilters({ mine: !filters.mine })}
+          >
+            <Route className="h-4 w-4" />
+            {t("mine.toggle")}
+          </Button>
+        ) : (
+          <span />
+        )}
         <div className="flex gap-2">
           <Sheet>
             <SheetTrigger asChild>
@@ -347,6 +366,23 @@ export function JobBoard({ origin }: { origin?: "direct" | "expedion" } = {}) {
             <Skeleton key={i} className="h-36 w-full rounded-lg" />
           ))}
         </div>
+      ) : jobs.length === 0 && filters.mine ? (
+        <CenteredEmptyState
+          icon={Route}
+          title={t(routeCount === 0 ? "mine.noTripsTitle" : "mine.emptyTitle")}
+          description={t(routeCount === 0 ? "mine.noTripsDescription" : "mine.emptyDescription")}
+        >
+          <div className="flex flex-wrap justify-center gap-2">
+            {routeCount === 0 && (
+              <Button asChild>
+                <Link href="/carrier/trips">{t("mine.declare")}</Link>
+              </Button>
+            )}
+            <Button variant="outline" onClick={() => updateFilters({ mine: false })}>
+              {t("mine.showAll")}
+            </Button>
+          </div>
+        </CenteredEmptyState>
       ) : jobs.length === 0 ? (
         <CenteredEmptyState
           icon={PackageSearch}

@@ -83,6 +83,22 @@ export function RequestAssistant({ onApply }: RequestAssistantProps) {
   }, []);
   const voice = useVoiceInput(addSpoken);
 
+  // « Dicter ma demande » on the home page lands here with `?assistant=1`
+  // (H1): the box opens and takes the focus, ready for a sentence or the
+  // microphone. It still only fills the form — posting stays « Publier ».
+  const { available } = assistant;
+  useEffect(() => {
+    if (!available) return;
+    if (new URLSearchParams(window.location.search).get("assistant") !== "1") return;
+    setOpen(true);
+    const frame = requestAnimationFrame(() => {
+      const box = document.getElementById("assistant-text");
+      box?.scrollIntoView({ block: "center" });
+      box?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [available]);
+
   if (!assistant.available) return null;
 
   const { draft } = assistant;

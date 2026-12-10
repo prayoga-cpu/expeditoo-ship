@@ -27,6 +27,7 @@ import { StripeStatusError } from "@/server/services/stripe-status.service";
 import { CronHealthError } from "@/server/services/cron-health.service";
 import { RoutePlanError } from "@/server/services/route-planner.service";
 import { RequestAssistantError } from "@/server/services/request-assistant.service";
+import { SavedMessageError } from "@/server/services/saved-messages.service";
 
 /**
  * Shared response shape for the REST layer.
@@ -84,7 +85,8 @@ export function handleError(error: unknown, context: string) {
     error instanceof StripeStatusError ||
     error instanceof CronHealthError ||
     error instanceof RoutePlanError ||
-    error instanceof RequestAssistantError
+    error instanceof RequestAssistantError ||
+    error instanceof SavedMessageError
   ) {
     return fail(error.code, error.message, error.status);
   }

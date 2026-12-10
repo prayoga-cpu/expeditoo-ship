@@ -10,6 +10,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import type { ChatMessage, Conversation } from "../types";
+import { SavedMessagesButton } from "./SavedMessagesButton";
 import { ThreadOfferAction, ThreadOfferNotice } from "./ThreadOfferAction";
 import { ThreadOfferBubble } from "./ThreadOfferBubble";
 import { ListingReference } from "@/features/app/listing/ui/ListingReference";
@@ -295,6 +296,13 @@ export function MessageDetail({
             context={offerContext}
             open={offering}
             onOpenChange={setOffering}
+          />
+          {/* Fills the box and never sends (saved_messages_spec.md §1). */}
+          <SavedMessagesButton
+            draft={inputValue}
+            onPick={(text) =>
+              onInputChange(inputValue.trim() ? `${inputValue.trimEnd()} ${text}` : text)
+            }
           />
           <Input
             type="text"

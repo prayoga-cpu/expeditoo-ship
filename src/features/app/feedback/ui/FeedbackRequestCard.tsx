@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { MessageSquarePlus } from "lucide-react";
+import { MessageSquarePlus, Star } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -18,7 +18,8 @@ import { FeedbackDialog } from "./FeedbackDialog";
  */
 export function FeedbackRequestCard() {
   const t = useTranslations("feedback.helpCard");
-  const [open, setOpen] = useState(false);
+  // Which kind the dialog opens on: a request, or a review of the app (W1).
+  const [open, setOpen] = useState<"bug" | "general" | null>(null);
 
   return (
     <Card>
@@ -30,11 +31,21 @@ export function FeedbackRequestCard() {
       </CardHeader>
       <CardContent>
         <p className="mb-4 text-sm text-muted-foreground">{t("description")}</p>
-        <Button variant="outline" className="w-full" onClick={() => setOpen(true)}>
-          {t("button")}
-        </Button>
+        <div className="space-y-2">
+          <Button variant="outline" className="w-full" onClick={() => setOpen("bug")}>
+            {t("button")}
+          </Button>
+          <Button variant="ghost" className="w-full gap-2" onClick={() => setOpen("general")}>
+            <Star className="h-4 w-4" />
+            {t("rate")}
+          </Button>
+        </div>
       </CardContent>
-      <FeedbackDialog open={open} onOpenChange={setOpen} />
+      <FeedbackDialog
+        open={open !== null}
+        onOpenChange={(next) => !next && setOpen(null)}
+        initialType={open ?? "bug"}
+      />
     </Card>
   );
 }

@@ -192,6 +192,22 @@ export async function countsByStatus(
   >;
 }
 
+/**
+ * Every rating of the app ever given, whatever the queue is filtered on: the
+ * figure answers « what do people think of the app », not « of this page ».
+ */
+export async function ratingSummary(
+  tx: Executor = db
+): Promise<{ average: number | null; count: number }> {
+  const [row] = await tx
+    .select({
+      average: sql<number | null>`round(avg(${feedbackTickets.rating})::numeric, 1)::float`,
+      count: sql<number>`count(${feedbackTickets.rating})::int`,
+    })
+    .from(feedbackTickets);
+  return { average: row?.average ?? null, count: row?.count ?? 0 };
+}
+
 export async function update(
   id: string,
   patch: Partial<InsertFeedbackTicket>,

@@ -13,6 +13,7 @@ interface PageProps {
     step?: string;
     publish?: string;
     type?: string;
+    assistant?: string;
     title?: QueryValue;
     from?: QueryValue;
     to?: QueryValue;
@@ -41,7 +42,7 @@ const BUDGET_STEP = 3;
  */
 export default async function CreateJobPage({ searchParams }: PageProps) {
   const query = await searchParams;
-  const { draft, step, publish, type } = query;
+  const { draft, step, publish, type, assistant } = query;
   // Read per request, on the server: which days are still ahead is a question
   // for the clock, and this page is never prerendered (it reads the session).
   const prefill = draft ? null : parseRequestPrefill(query, new Date());
@@ -59,6 +60,9 @@ export default async function CreateJobPage({ searchParams }: PageProps) {
       ...(step && { step }),
       ...(publish && { publish }),
       ...(type && { type }),
+      // « Ou dictez votre demande » on the home page (H1): the box opens once
+      // the visitor is back from signing in.
+      ...(assistant === "1" && { assistant: "1" }),
       ...prefillQuery(prefill),
     }).toString();
     const target = back ? `/create?${back}` : "/create";

@@ -3,6 +3,9 @@ import { nanoid } from "nanoid";
 import { listingPinsService } from "@/server/services/listing-pins.service";
 import { db } from "@/db";
 import { listingsDal, type BrowseFilters } from "@/server/dal/listings.dal";
+import { carriersDal } from "@/server/dal/carriers.dal";
+import { carrierRoutesDal } from "@/server/dal/carrier-routes.dal";
+import { corridorPath } from "@/lib/route-corridor";
 import { shipmentsDal } from "@/server/dal/shipments.dal";
 import { messagesDAL } from "@/server/dal/messages.dal";
 import { offersService } from "@/server/services/offers.service";
@@ -393,6 +396,25 @@ async function withPins<T extends Parameters<typeof listingPinsService.ensurePin
   }
 }
 
+/**
+ * The active trips this account declared, as corridors the board query can
+ * read. Empty for someone with no carrier file or no trips.
+ */
+async function declaredRoutes(userId: string) {
+  const carrier = await carriersDal.getByUserId(userId);
+  if (!carrier) return [];
+  const routes = await carrierRoutesDal.listByCarrier(carrier.id);
+  return routes
+    .filter((route) => route.isActive)
+    .map((route) => ({
+      path: corridorPath([
+        { lat: route.originLat, lng: route.originLng },
+        { lat: route.destinationLat, lng: route.destinationLng },
+      ]),
+      radiusKm: route.radiusKm,
+    }));
+}
+
 export const listingsService = {
   /**
    * `options.notifyRouteMatches` defaults true and is not part of the
@@ -637,14 +659,22 @@ export const listingsService = {
    * exact pins for someone shown rounded ones, a radius search gives the pin
    * back one question at a time.
    */
-  async browse(filters: BrowseFilters, viewerId: string) {
+  async browse(filters: BrowseFilters & { mine?: boolean }, viewerId: string) {
     const viewer = await resolveListingViewer(viewerId);
-    const result = await listingsDal.browse(filters, {
-      exactLocation: searchesExactLocation(viewer),
-    });
+    const { mine, ...rest } = filters;
+    // « Sur mes trajets »: the trips are the session's own, read here, so the
+    // flag can never be pointed at somebody else's (T1 / T3).
+    const routes = mine ? await declaredRoutes(viewerId) : undefined;
+    const result = await listingsDal.browse(
+      { ...rest, routes, excludeShipperId: mine ? viewerId : undefined },
+      { exactLocation: searchesExactLocation(viewer) }
+    );
     return {
       ...result,
       items: result.items.map((listing) => viewFor(listing, viewer)),
+      // How many trips the answer was read against, so an empty board can say
+      // « déclarez un trajet » rather than « rien pour l'instant ».
+      ...(routes ? { routeCount: routes.length } : {}),
     };
   },
 

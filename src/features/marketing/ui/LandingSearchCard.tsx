@@ -11,7 +11,7 @@ import {
 } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { ArrowRight, CalendarDays, MapPin, Navigation, Package } from "lucide-react";
+import { ArrowRight, CalendarDays, MapPin, Navigation, Package, Mic } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   buildCreateUrl,
@@ -176,6 +176,16 @@ export function LandingSearchCard() {
         {t("submit")}
         <ArrowRight className="h-[18px] w-[18px]" aria-hidden />
       </button>
+
+      {/* H1: say it instead of typing it. The assistant fills the form on
+          `/create`; nothing is posted until « Publier » there. */}
+      <a
+        href="/create?assistant=1"
+        className="mt-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-5 text-[0.9rem] font-semibold text-[#0b4fb0] transition-colors hover:bg-[#eef4fe] focus-visible:ring-[3px] focus-visible:ring-[rgb(7_107_227/0.3)] focus-visible:outline-none dark:text-[#8fb8ff] dark:hover:bg-[#12284f]"
+      >
+        <Mic className="h-[18px] w-[18px]" aria-hidden />
+        {t("dictate")}
+      </a>
 
       <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-2 px-1 pb-0.5">
         <span className="text-[0.8rem] text-[#5b6675] dark:text-[#9fb0c8]">{t("examples")}</span>

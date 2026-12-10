@@ -835,7 +835,30 @@
       "openListing": "Open the listing"
     },
     "deleted": "Conversation deleted",
-    "deleteFailed": "Could not delete the conversation. Try again."
+    "deleteFailed": "Could not delete the conversation. Try again.",
+    "saved": {
+      "button": "Saved messages",
+      "title": "Saved messages",
+      "hint": "Tap a message to put it in the message box. Nothing is sent until you press Send.",
+      "loading": "Loading…",
+      "empty": "No saved messages yet. Add one to reuse it in your conversations.",
+      "add": "New message",
+      "saveDraft": "Save the current message",
+      "edit": "Edit",
+      "delete": "Delete",
+      "field": "Message text",
+      "placeholder": "Write the message to reuse",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saved": "Message saved",
+      "limit": "You have reached 30 saved messages. Delete one to add another.",
+      "failed": "The message could not be saved. Try again."
+    },
+    "menu": {
+      "label": "Messages",
+      "all": "All messages",
+      "unread": "{count, plural, one {# unread message} other {# unread messages}}"
+    }
   },
   "deliveries": {
     "title": "Shipments",
@@ -861,7 +884,9 @@
       "dropoff": "Dropoff",
       "carrier": "Carrier",
       "shipper": "Client",
-      "cancellationReason": "Cancellation reason"
+      "cancellationReason": "Cancellation reason",
+      "accessNote": "Access conditions",
+      "onSiteContact": "Contact on site"
     },
     "buttons": {
       "reviewed": "Reviewed",
@@ -2615,7 +2640,8 @@
       "submit": "Get offers",
       "examples": "Examples:",
       "exampleRoute": "{from} → {to}",
-      "exampleFill": "Fill in the trip {from} → {to}"
+      "exampleFill": "Fill in the trip {from} → {to}",
+      "dictate": "Or say your request aloud"
     },
     "trust": {
       "payment": {
@@ -4560,7 +4586,8 @@
       "liveOffers": "Jobs – offers pending",
       "myRequests": "My requests",
       "assignedRuns": "Assigned missions",
-      "endedRuns": "Cancelled or withdrawn runs"
+      "endedRuns": "Cancelled or withdrawn runs",
+      "tripJobs": "Jobs on my trips"
     },
     "myRequests": {
       "title": "{count, plural, one {Your live request} other {Your # live requests}}",
@@ -4679,7 +4706,16 @@
     "pendingNoticeAction": "View my application",
     "newJobToastAction": "View the job",
     "modeNotice": "You're browsing as a requester. Switch to Driver mode to make offers and follow your runs.",
-    "modeNoticeAction": "Switch to Driver mode"
+    "modeNoticeAction": "Switch to Driver mode",
+    "mine": {
+      "toggle": "On my trips",
+      "emptyTitle": "No job on your trips for now",
+      "emptyDescription": "As soon as a request lies along one of your trips, it will show here. Meanwhile every job is still open to offers.",
+      "noTripsTitle": "You have not declared a trip yet",
+      "noTripsDescription": "Declare the trips you make: this filter will show you the jobs that lie on your way.",
+      "declare": "Declare a trip",
+      "showAll": "See every job"
+    }
   },
   "impersonation": {
     "viewingAs": "Viewing as",
@@ -5086,7 +5122,7 @@
     "types": {
       "bug": "A bug",
       "idea": "An idea",
-      "general": "A comment"
+      "general": "A review of the app"
     },
     "roles": {
       "user": "User",
@@ -5136,7 +5172,10 @@
       "screenshots": "Screenshots (optional)",
       "screenshotsHint": "Up to {max} images.",
       "removeScreenshot": "Remove screenshot",
-      "addScreenshot": "Add a screenshot"
+      "addScreenshot": "Add a screenshot",
+      "rating": "Your rating",
+      "ratingValue": "{value} out of 5",
+      "ratingHint": "Optional. Your review stays between you and the team: it is not published."
     },
     "actions": {
       "submit": "Send",
@@ -5196,12 +5235,17 @@
       "error": "Feedback could not be loaded. Refresh to try again.",
       "previous": "Previous",
       "next": "Next",
-      "showing": "{shown} of {total} feedback items"
+      "showing": "{shown} of {total} feedback items",
+      "rating": "App rating",
+      "ratingValue": "{average} out of 5 ({count, plural, one {# review} other {# reviews}})",
+      "noRating": "No rating yet",
+      "rated": "Rating: {value} out of 5"
     },
     "helpCard": {
       "title": "I have a request",
       "description": "A question, an idea, a problem in the app: write to us and your message goes straight to the team.",
-      "button": "Send a request"
+      "button": "Send a request",
+      "rate": "Review the app"
     }
   },
   "acceptPayment": {

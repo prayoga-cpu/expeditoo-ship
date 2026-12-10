@@ -21,3 +21,4 @@ export * from "./platform-settings";
 export * from "./company-identity";
 export * from "./stripe-webhook-heartbeat";
 export * from "./cron-heartbeat";
+export * from "./saved-messages";

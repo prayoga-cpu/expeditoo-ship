@@ -14,6 +14,17 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.116.0] - 2026-12-10 · feat
+
+Six changes asked for by testers: messages you can reuse, a way to rate the app, a message icon beside the bell, and a job board that can show only what lies on your trips.
+
+- **Saved messages:** a new button beside the message box opens your own list of messages. Tap one and it is placed in the box for you to change and send; nothing is sent for you. You can add messages, save the one you are writing, edit and delete them. A few ready-made ones are there to start with.
+- **Rate the app:** in « Envoyer un retour » and on the Help page you can now give the app one to five stars, with or without a comment. Your rating goes to the team only and is not published.
+- **A message icon beside the bell:** on a computer or a tablet, an envelope shows how many messages you have not read, and its menu opens your messages on the filter you pick. The bell now counts notifications only.
+- **Drivers, « Sur mes trajets »:** a new button on the job board shows only the jobs that lie along a trip you declared, in the right direction. Your dashboard shows that number too. If you have not declared a trip yet, the board tells you where to do it.
+- **Carriers, the client's note where you look:** the access conditions and the contact on site that the client wrote now appear on the delivery page you open from your runs, with the phone number ready to call.
+- **Say your request aloud:** « Ou dictez votre demande » under the search card on the home page takes you to the request form with the assistant open. It fills the form for you; you still check it and press « Publier » yourself.
+
 ## [2.115.0] - 2026-12-10 · ux
 
 Fourteen small points from testers' feedback, built in one go: clearer labels, a field in a better place, and a few rules that protect you from a mistake.

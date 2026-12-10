@@ -69,6 +69,14 @@ export function useDriverDashboard() {
     queryFn: () => listingsApi.browse({ limit: 1 }),
   });
 
+  // The same count read against the driver's declared trips (T3). A failure
+  // here costs the tile its narrower reading, never the dashboard: it is left
+  // out of `loadFailed` on purpose.
+  const jobsOnMyTrips = useQuery({
+    queryKey: ["dashboard", "jobs-on-my-trips"],
+    queryFn: () => listingsApi.browse({ limit: 1, mine: "1" }),
+  });
+
   // « N new jobs » — the newest page of the board, counted by the day each went
   // live. The board has no "since" filter, and a page of 50 is plenty to say
   // « 50+ » when a day brought more than that.
@@ -147,6 +155,9 @@ export function useDriverDashboard() {
     newJobsCapped: newJobs.capped,
     openJobCount: openJobs.data?.total ?? 0,
     isOpenJobsLoading: openJobs.isLoading,
+    /** Jobs along a declared trip; null for someone who has declared none. */
+    tripJobCount:
+      (jobsOnMyTrips.data?.routeCount ?? 0) > 0 ? (jobsOnMyTrips.data?.total ?? 0) : null,
 
     liveOfferCount: liveOffers.data?.length ?? 0,
     isOffersLoading: liveOffers.isLoading,

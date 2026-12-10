@@ -18,6 +18,17 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.116.0] - 2026-12-10 · feat
+
+Six changements demandés par les testeurs : des messages à réutiliser, une façon de noter l'application, une icône de messages à côté de la cloche, et un tableau des missions qui peut n'afficher que ce qui se trouve sur vos trajets.
+
+- **Messages enregistrés :** un nouveau bouton à côté de la zone de saisie ouvre votre propre liste de messages. Touchez-en un et il est placé dans la zone pour que vous le modifiiez et l'envoyiez ; rien n'est envoyé à votre place. Vous pouvez ajouter des messages, enregistrer celui que vous écrivez, les modifier et les supprimer. Quelques messages tout prêts sont là pour commencer.
+- **Noter l'application :** dans « Envoyer un retour » et sur la page d'aide, vous pouvez maintenant donner une à cinq étoiles à l'application, avec ou sans commentaire. Votre note ne va qu'à l'équipe et n'est pas publiée.
+- **Une icône de messages à côté de la cloche :** sur ordinateur ou tablette, une enveloppe indique combien de messages vous n'avez pas lus, et son menu ouvre vos messages sur le filtre choisi. La cloche ne compte plus que les notifications.
+- **Chauffeurs, « Sur mes trajets » :** un nouveau bouton sur le tableau des missions n'affiche que les missions situées le long d'un trajet que vous avez déclaré, dans le bon sens. Votre tableau de bord affiche aussi ce chiffre. Si vous n'avez pas encore déclaré de trajet, le tableau vous indique où le faire.
+- **Transporteurs, la note du client là où vous regardez :** les conditions d'accès et le contact sur place indiqués par le client apparaissent maintenant sur la page de livraison que vous ouvrez depuis vos courses, avec le numéro de téléphone prêt à être appelé.
+- **Dictez votre demande :** « Ou dictez votre demande », sous la carte de recherche de la page d'accueil, vous amène au formulaire de demande avec l'assistant ouvert. Il remplit le formulaire pour vous ; vous le vérifiez et appuyez vous-même sur « Publier ».
+
 ## [2.115.0] - 2026-12-10 · ux
 
 Quatorze petits points issus des retours des testeurs, réalisés d'un coup : des libellés plus clairs, un champ mieux placé et quelques règles qui vous évitent une erreur.

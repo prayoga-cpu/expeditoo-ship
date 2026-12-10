@@ -105,6 +105,7 @@ export function DriverDashboard() {
     isApproved,
     openJobCount,
     isOpenJobsLoading,
+    tripJobCount,
     newJobCount,
     newJobsCapped,
     liveOfferCount,
@@ -169,6 +170,17 @@ export function DriverDashboard() {
             href="/listings/me"
             label={t("stats.myRequests")}
             value={activeRequests.length}
+            icon={Package}
+            isLoading={false}
+          />
+        ) : tripJobCount !== null ? (
+          // A driver with declared trips reads the jobs that lie on them — the
+          // « missions sélectionnées » the client asked for (T3); the whole
+          // board is one tap further, behind the same filter.
+          <StatTile
+            href="/expedion?mine=1"
+            label={t("stats.tripJobs")}
+            value={tripJobCount}
             icon={Package}
             isLoading={false}
           />

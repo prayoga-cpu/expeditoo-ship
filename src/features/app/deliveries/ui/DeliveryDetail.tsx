@@ -37,7 +37,7 @@ import { ShipmentActions } from "@/features/app/driver/ui/ShipmentActions";
 import type { CancellationCategory } from "@/lib/cancellation-policy";
 import { ShipmentStatusBadge } from "./ShipmentStatusBadge";
 import { Timeline } from "./Timeline";
-import type { DeliveryDetailView } from "../types";
+import type { DeliveryDetailView, OnSiteDetails } from "../types";
 
 interface DeliveryDetailProps {
   delivery: DeliveryDetailView;
@@ -303,11 +303,13 @@ function RouteCard({ delivery }: { delivery: DeliveryDetailView }) {
           label={t("pickup")}
           address={delivery.pickupAddress}
           date={delivery.scheduledPickup}
+          onSite={delivery.pickupStop}
         />
         <Endpoint
           label={t("dropoff")}
           address={delivery.dropoffAddress}
           date={delivery.scheduledDelivery}
+          onSite={delivery.dropoffStop}
         />
       </div>
     </Card>
@@ -318,12 +320,15 @@ function Endpoint({
   label,
   address,
   date,
+  onSite,
 }: {
   label: string;
   address: string;
   date: string | null;
+  onSite: OnSiteDetails;
 }) {
   const locale = useDateLocale();
+  const t = useTranslations("deliveries.details");
 
   return (
     <div className="space-y-1">
@@ -335,6 +340,31 @@ function Endpoint({
         <p className="flex items-center gap-1.5 pt-1 text-sm text-muted-foreground">
           <CalendarClock className="h-3.5 w-3.5" />
           {format(new Date(date), "d MMM HH:mm", { locale })}
+        </p>
+      )}
+      {/* What the requester wrote for whoever turns up: it reached the run
+          and was shown only on the in-house driver's page (T11). */}
+      {onSite.note && (
+        <p className="pt-1 text-sm">
+          <span className="text-xs text-muted-foreground">{t("accessNote")}</span>
+          <br />
+          <span className="whitespace-pre-wrap">{onSite.note}</span>
+        </p>
+      )}
+      {(onSite.contactName || onSite.contactPhone) && (
+        <p className="pt-1 text-sm">
+          <span className="text-xs text-muted-foreground">{t("onSiteContact")}</span>
+          <br />
+          {onSite.contactName}
+          {onSite.contactName && onSite.contactPhone && " · "}
+          {onSite.contactPhone && (
+            <a
+              href={`tel:${onSite.contactPhone.replace(/\s+/g, "")}`}
+              className="text-primary underline-offset-2 hover:underline"
+            >
+              {onSite.contactPhone}
+            </a>
+          )}
         </p>
       )}
     </div>

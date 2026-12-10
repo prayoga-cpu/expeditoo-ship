@@ -24,6 +24,7 @@ import {
   inArray,
   lte,
   lt,
+  ne,
   notInArray,
   or,
   sql,
@@ -65,6 +66,14 @@ export interface BrowseFilters {
   via?: LatLng[];
   /** Radius around the departure, or half-width of the corridor. */
   radiusKm?: number;
+  /**
+   * « Sur mes trajets »: the viewer's declared trips, each with its own
+   * half-width. A job passes when it lies along **any** of them. An empty
+   * array matches nothing — someone with no trips has no jobs on them.
+   */
+  routes?: { path: CorridorPath; radiusKm: number }[];
+  /** Leaves out this person's own requests: nobody carries their own job. */
+  excludeShipperId?: string;
   minBudget?: number;
   maxBudget?: number;
   pickupFrom?: Date;
@@ -534,6 +543,31 @@ export const listingsDal = {
       );
     } else if (proximityKm) {
       conditions.push(lte(proximityKm, filters.radiusKm!));
+    }
+
+    // The same three questions as the corridor above, asked once per declared
+    // trip and joined by OR. `false` for no trips: `or()` of nothing is
+    // undefined, which `and()` would drop — and show the whole board.
+    if (filters.routes) {
+      conditions.push(
+        filters.routes.length === 0
+          ? sql`false`
+          : or(
+              ...filters.routes.map((route) =>
+                and(
+                  lte(pathDetourKmSql(route.path, at.pickupLat, at.pickupLng), route.radiusKm),
+                  lte(pathDetourKmSql(route.path, at.dropoffLat, at.dropoffLng), route.radiusKm),
+                  lte(
+                    pathProgressKmSql(route.path, at.pickupLat, at.pickupLng),
+                    pathProgressKmSql(route.path, at.dropoffLat, at.dropoffLng)
+                  )
+                )
+              )
+            )
+      );
+    }
+    if (filters.excludeShipperId) {
+      conditions.push(ne(listings.shipperId, filters.excludeShipperId));
     }
 
     const where = and(...conditions);
