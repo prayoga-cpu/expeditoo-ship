@@ -14,6 +14,13 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.114.3] - 2026-12-10 · infra
+
+Nothing you can see changes. Two new requests from testers were added to the list that tracks their feedback.
+
+- **A review of the app:** you can already send us a bug, an idea or a comment from the top of the screen and from Help, but you cannot rate the app. The feedback list now asks the client whether a rating should stay with the team or appear on the site.
+- **Saved messages:** you still have to type the same first message again in every conversation. The feedback list now carries a proposal: save your own messages and drop one into a conversation in one tap, then change it before you send.
+
 ## [2.114.2] - 2026-12-07 · infra
 
 Nothing you can see changes. The list that tracks testers' feedback was updated after a check of the request assistant on the live site.

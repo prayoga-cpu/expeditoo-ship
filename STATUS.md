@@ -1,6 +1,6 @@
 # STATUS.md
 
-## Client feedback portal: every open point, one list (as of 2026-12-07, on 2.114.2)
+## Client feedback portal: every open point, one list (as of 2026-12-10, on 2.114.3)
 
 _Owner: this section is for you, and it is the one place to follow client feedback. It merges every source into one list. **Only open
 points are listed**, except the December spreadsheet, which is here in full. Closed rows of the two WhatsApp batches were cleared on your
@@ -9,18 +9,20 @@ instruction on 2026-12-07; they remain in git history (`git show 3f758d9:STATUS.
 _**How current it is.** Every cause was first read against `3f758d9` (2.111.0) on 2026-12-07. The rows built by 2.111.2 and 2.111.3 were
 then set to ✅ by those releases. On the same day the list was read again against `333a98d` (2.111.3, the last commit): X7, L2 and T12
 were opened in the code, and the rest of §1 still carries the cause from the first read. « Read from code » means not reproduced on a
-device or in a browser; **†** marks a cause that was re-read by hand after the first pass. **Production serves 2.114.1** (launched by PR #21 on
-2026-12-07, checked on `www.expeditop.fr/changelog`); `dev` is one documentation release ahead (2.114.2). Specs: `docs/specs/client_feedback_2026_11_19_spec.md`,
+device or in a browser; **†** marks a cause that was re-read by hand after the first pass. W1 and W2 were added on 2026-12-10 (2.114.3)
+and read against `61a5363` (2.114.2); no other row was re-read that day. **Production serves 2.114.1** (launched by PR #21 on
+2026-12-07, checked on `www.expeditop.fr/changelog`); `dev` is two documentation releases ahead (2.114.2, 2.114.3). Specs: `docs/specs/client_feedback_2026_11_19_spec.md`,
 `docs/specs/client_feedback_2026_12_01_spec.md`._
 
 | Source | IDs | Points | In this list |
 |---|---|---|---|
-| WhatsApp, 19 November (Nicolas) | `N2` … `N38` (`#n` in its spec) | 38 | 19 rows still open |
-| WhatsApp, late November – 1 December (Nicolas, Evan) | `B`, `C`, `D`, `Q` + number | 36 | 15 open rows and 2 checks (`C15` tail, `D3`) |
+| WhatsApp, 19 November (Nicolas) | `N2` … `N38` (`#n` in its spec) | 38 | 18 rows still open, and N2 built in 2.114.0 |
+| WhatsApp, late November – 1 December (Nicolas, Evan) | `B`, `C`, `D`, `Q` + number | 36 | 14 open rows and 2 checks (`C15` tail, `D3`), and B4 built in 2.113.0 |
 | In-app console (`/admin/feedback`, production) | `#` + the ticket id's last 8 characters | 33 | the 12 that were not resolved on 2026-12-07 (OPEN 10 · IN_PROGRESS 2 · RESOLVED 17 · ARCHIVED 4, triaged through the console as the prayogadev admin). 9 of the 12 are built since 2.111.2; whether their tickets were resolved in the console afterwards was not checked |
 | December spreadsheet (`december-feedbacks.xlsx`, repo root, not committed) | `A` Accueil · `H` home · `U` user · `T` chauffeur · `R` demander un transport · `P` panneau admin · `I` inscription transporteur · `M` comment marche · `S` Connexion | 66 (« page inscription user » is empty) | all 66 |
 | Found in the code while checking the above (2026-12-07) | `X1` … `X8` | 8 | all 8 |
 | Left open by the phone-density work (2.111.0) | `L1`, `L2` | 2 | both |
+| WhatsApp, passed on 10 December (Nicolas; the screenshot shows times, not a date) | `W1`, `W2` | 2 | both |
 
 Two IDs joined by « = » are one point raised twice; they share a row. « Linked » names a related row that is not the same point.
 
@@ -36,7 +38,7 @@ column of §4: recount it when a state changes.
 
 ### At a glance
 
-**117 rows** (a row may carry two or three IDs of the same point). **44 are built** and wait only for the client's eyes. **Nothing is left to build without a decision or an answer** (§1a is empty since 2.114.0), and 8 rows are one word away (§1b). The rest wait on your decision, on the client, on a device or on a spec. Most urgent now: **every OpenAI feature is down in production** — the `/create` assistant, typed or dictated, and the AI price suggestion — because the OpenAI account has no credit (§6; it is R1's error); two paid runs, 100024 and 100025, still sit at `PENDING` in production and need their driver or an operator (the fix for #ZFTICMKE is live since 2.111.2); and the timing rule that lets a paid Expedion job expire (P1 = X2; the alert exists since 2.111.3, the rule is your decision).
+**119 rows** (a row may carry two or three IDs of the same point). **44 are built** and wait only for the client's eyes. **One row can be built without a decision or an answer**: W2, saved messages in a conversation (§1a, added in 2.114.3, on a proposed default); 8 rows are one word away (§1b). The rest wait on your decision, on the client, on a device or on a spec. Most urgent now: **every OpenAI feature is down in production** — the `/create` assistant, typed or dictated, and the AI price suggestion — because the OpenAI account has no credit (§6; it is R1's error); two paid runs, 100024 and 100025, still sit at `PENDING` in production and need their driver or an operator (the fix for #ZFTICMKE is live since 2.111.2); and the timing rule that lets a paid Expedion job expire (P1 = X2; the alert exists since 2.111.3, the rule is your decision).
 
 | Area | Rows | 🐞 | ✏️ | 🆕 | 📝 | 🟠 | ⚖️ | ❓ | 🔍 | ✅ |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -44,18 +46,18 @@ column of §4: recount it when a state changes.
 | 4.2 Sign-up, sign-in and the driver application | 10 | – | 1 | 1 | – | 2 | 3 | 2 | – | 1 |
 | 4.3 Request form (`/create`) and the assistant | 24 | – | 1 | 2 | 2 | 4 | 1 | 5 | 1 | 8 |
 | 4.4 Requester: « Mes demandes », the job page, offers and payment | 15 | – | – | 1 | – | – | 4 | 1 | – | 9 |
-| 4.5 Messages and notifications | 16 | – | – | 1 | – | 1 | 2 | 4 | 1 | 7 |
+| 4.5 Messages and notifications | 18 | – | – | 2 | – | 1 | 2 | 5 | 1 | 7 |
 | 4.6 Driver: board, dashboard, offers, trips and runs | 26 | – | 1 | 1 | – | 1 | 3 | 3 | 1 | 16 |
 | 4.7 Admin | 5 | – | – | – | – | 2 | 1 | – | 1 | 1 |
 | 4.8 Phone layout and device checks | 7 | – | – | – | – | 2 | 1 | – | 3 | 1 |
-| **Total** | **117** | **0** | **3** | **7** | **4** | **14** | **17** | **21** | **7** | **44** |
+| **Total** | **119** | **0** | **3** | **8** | **4** | **14** | **17** | **22** | **7** | **44** |
 
 | What a row waits on | Where | Rows |
 |---|---|---|
-| Nothing: it can be built now | §1a | none left |
+| Nothing: it can be built now | §1a | 1 (W2) |
 | One word from you or the client, then a small change | §1b | 8 |
 | Your decision | §2 | 18 points |
-| The client's answer | §3 | 27 questions |
+| The client's answer | §3 | 28 questions |
 | A real device | §5 step 5 | 7 |
 | A spec or a design brief | §5 step 6 | 4 rows marked 📝, plus the larger features |
 | The client's eyes on something already built | ✅ rows in §4 | 44 |
@@ -70,8 +72,12 @@ U12 (the hint), U5, X5, X6 (2.111.3), X7 (2.111.3: `DeliveryDetail` uses `initia
 titles of T14 and the two strings of U7 (2.112.0); T10 + B4 and U10 (2.113.0); T17, T20 on direct jobs, U9, T15, R1's two parts and N2
 (2.114.0), with T16's likely cause. U4 left this list: what is left of it is a decision (§2).
 
-**Nothing is left here.** Every row that needed neither a decision nor an answer is built. The next work comes from §1b once its word is
-given, from §2 and §3, and from the specs of §5 step 6.
+**W2 is the one row here** (added in 2.114.3): saved messages to reuse in a conversation (§4.5). It needs no answer **if the proposed
+default is kept**: each person's own messages, private to them; a tap puts the text in the box and never sends it; a few starters per
+mode that they can edit or delete. Messages written by Expeditop for everyone, managed by an admin, would be an addition on top of that,
+not a different design. Spec first (`docs/specs/saved_messages_spec.md`, not written yet), then M + mig. Every other row that needed
+neither a decision nor an answer is built. The rest of the work comes from §1b once its word is given, from §2 and §3, and from the specs
+of §5 step 6.
 
 #### 1b. One word away
 
@@ -147,6 +153,7 @@ Each of these is a small change once one question is answered. The question is a
 - N22 — « N'importe quand » sur une date précise veut dire « ce jour-là, à toute heure » : est-ce bien cela ?
 - B8 — Sur la version actuelle, le champ de réponse dans une conversation est-il encore caché ?
 - R11 / T13 — Ces deux points existent déjà : « Plage horaire précise » sur le formulaire et « Voir les courses correspondantes » sur chaque trajet. Les avez-vous vus ?
+- W1 — L'avis sur l'appli : une note sur 5 étoiles avec un commentaire que seule l'équipe lit, ou des avis affichés sur le site ? Aujourd'hui, « Envoyer un retour » (en haut de l'écran) et la carte « J'ai une demande » de l'aide envoient déjà un bug, une idée ou un commentaire à l'équipe, mais sans note.
 - À vérifier sur la version actuelle : la page d'accueil (N3), la taille du texte sur téléphone (N4), la barre d'icônes (N17), les pseudos dans les messages (N32), « Devenir chauffeur » dans le menu du badge (N35), la note sur le rôle à l'inscription (N8), les formats étrangers à l'inscription transporteur (N38).
 
 ### 4. Every open point, by area
@@ -254,6 +261,8 @@ Each of these is a small change once one question is answered. The question is a
 | B7 | 1 Dec | Clicking a driver's message does nothing (Nicolas) | 🔍 | Not reproduced; needs his device. If it recurs: make the row a `<Link>` | XS | — |
 | B8 | 1 Dec | « Should appear a field to fill for answer » (Nicolas) | ❓ | The bar covering the composer, or the counter answer (B1)? The bar and its reserve changed in 2.108.0–2.111.0: ask him to retest | — | U8 |
 | N32 | 19 Nov | Initials and pseudo instead of the full name | 🟠 | Pseudo in the list, name in the thread header. Confirm | — | U11 |
+| W1 | WhatsApp, 10 Dec | « Il faudra proposer une rubrique pour que les utilisateurs laissent un avis sur l'appli » | ❓ | Read at `61a5363`. **A channel exists, a review does not.** « Envoyer un retour » in the header (`FeedbackLauncher`; in the toolbox menu below `md`) and the « J'ai une demande » card on `/help` and `/driver/help` (`FeedbackRequestCard`) open one dialog: un bug / une idée / un commentaire, up to 4 screenshots, the person's own history, triaged at `/admin/feedback` (`feedback_tickets`, `feedback_spec.md`). No rating, nothing called « avis », nothing shown publicly. Delivery reviews (U9, T20) rate a carrier or a client, never the app. Ask (§3): a private star rating, or reviews shown on the site? Private: a rating on the ticket, a « Donner mon avis » entry in the profile and on `/help`, an average in the console. Public: consent per review, moderation, and real reviews only (`blog_guides_spec.md`: no invented ratings) | S + mig. private · M + mig. public | U9, T20 |
+| W2 | WhatsApp, 10 Dec | « Donner la possibilité d'enregistrer des messages écrits utilisables dans les échanges de message » (e.g. « votre annonce m'intéresse, pouvez-vous me donner des informations plus précises svp ? ») | 🆕 | Read at `61a5363`. **Nothing exists**: no table, nothing beside the composer but the price offer (`ThreadOfferAction` in `MessageDetail.tsx`). The one canned text in the app is the fixed opening line « Contacter » posts from « Transporteurs disponibles » (`openingMessage`, `carrier-discovery.service.ts`). Proposed (§1a): a `saved_messages` table (owner, text, position), private to its owner and capped; a button beside the composer opens the list (a bottom sheet on a phone); a tap **puts the text in the box and never sends it**; add, edit and delete from the list; a few starters per mode. The composer stays 16 px (iOS zooms under 16). His example is a carrier's first line on a job | M + mig. | — |
 
 #### 4.6 Driver: board, dashboard, offers, trips and runs
 
@@ -313,7 +322,7 @@ Each of these is a small change once one question is answered. The question is a
 1. **By hand, today**: runs 100024 and 100025 (§6). They are paid and have not started since 30 Nov.
 2. **Build §1a**, in three releases on `dev`: first the small set (L2, T12, the T11 note, the T14 and U7 tails: **done in 2.112.0**); then the
    negotiation and message set (T10 + B4, U10: **done in 2.113.0**); then the driver set (T17, T20 on direct jobs, U9, T15) with R1's parts
-   and N2: **done in 2.114.0**. §1a is empty.
+   and N2: **done in 2.114.0**. W2 (saved messages) joined §1a in 2.114.3: write its spec, then build it.
 3. **Send the questions** in §3 in one message, and ask the client to retest B8, N3, N4, N17, N32 and N35 on the current build.
 4. **Take the decisions** in §2, the three of §1b first (R2, C15, U12): each one unlocks a change of under a day.
 5. **Device checks**, none of which can be done from a laptop: N18 (one live read of the assistant's dates), B7 (his device), T16 (a
@@ -989,6 +998,42 @@ than leaving it in a chat message.
       after approval (the 2.61.0 entry, "What was wrong" item 4). To restore them, open
       `/admin/users`, then the roles dialog for that account, and add both.
       Until then its application page says driver access is off.
+
+---
+
+## ✅ 2026-12-10 — Nicolas's two WhatsApp points on the portal: a review of the app, saved messages (2.114.3)
+
+*The owner: « check if it's exist or not then add it into the status.md »*, about a WhatsApp screenshot with two points from Nicolas
+(2:57 PM and 3:21 PM; the screenshot carries no date, and 10 December is the day it was passed on). Evan's message above them,
+« @Nicolas ici pour le côté dev », points Nicolas to the dev side and is not a point. Both were read in the code at `61a5363`.
+
+- **W1, « une rubrique pour que les utilisateurs laissent un avis sur l'appli »: a channel exists, a review does not.** Every signed-in
+  user can already write to the team: « Envoyer un retour » in the header (`FeedbackLauncher`, inline from `md`, in the toolbox menu
+  below it) and the « J'ai une demande » card on `/help` and `/driver/help` (`FeedbackRequestCard`) open `FeedbackDialog`, which files
+  a bug, an idea or a comment with up to 4 screenshots into `feedback_tickets`, triaged at `/admin/feedback`. It has no rating, is not
+  called « avis », and shows nothing publicly. The delivery reviews of U9 and T20 rate a party to a job, not the app. What « avis »
+  means decides the size, so W1 is ❓ in §4.5 and its question is in §3: a private rating (S + mig.) or reviews on the site
+  (M + mig., with consent, moderation, and `blog_guides_spec.md`'s rule against invented ratings).
+- **W2, saved messages to reuse in a conversation: nothing exists.** `src/db/schema`, `src/features/app/messages`,
+  `messages.service.ts` and `messages.dal.ts` hold no template, saved reply or snippet (the only « snippet » is the inbox's preview line).
+  The composer's one other action is the price offer. The only canned text is `openingMessage` in `carrier-discovery.service.ts`, the
+  fixed line « Contacter » posts. W2 is 🆕 and placed in §1a **on a proposed default**: personal, private messages that a tap puts
+  in the box and never sends, with a few starters per mode. Admin-managed messages for everyone would be an addition, not a redesign.
+  Spec before build (`saved_messages_spec.md`, not written).
+- **Counts.** Rows 117 → 119; §4.5 16 → 18; 🆕 7 → 8; ❓ 21 → 22; §3 27 → 28 questions; §1a none → 1. The portal header names
+  W1/W2's read and says `dev` is two documentation releases ahead of production (2.114.1).
+- **Synchronised with `CHANGELOG.md`.** Every release number cited in §4 exists in the changelog, and the « At a glance » table matches
+  the State column (119 rows). Two counts in the source table had not followed their releases: 19 November listed « 19 rows still
+  open » after N2 was built in 2.114.0 (18 are open), and the late-November batch « 15 open rows » after B4 was built in 2.113.0 (14).
+  Both now say so.
+
+**Verification.** `pnpm changelog:check` and `src/lib/__tests__/changelog.test.ts`. No code changed.
+
+**Known limits.**
+- W2's default is a proposal written here, not something the client or the owner has agreed. If either wants Expeditop-written messages
+  for everyone, it is a second table and an admin screen on top.
+- Both rows are read from the code. The feedback dialog was not opened in a browser for this entry.
+- The screenshot's date is unknown. « 10 Dec » in the From column is when it reached the repo.
 
 ---
 

@@ -18,6 +18,13 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.114.3] - 2026-12-10 · infra
+
+Rien de visible ne change. Deux nouvelles demandes des testeurs ont été ajoutées à la liste qui suit leurs retours.
+
+- **Un avis sur l'application :** vous pouvez déjà nous envoyer un bug, une idée ou un commentaire depuis le haut de l'écran et depuis l'Aide, mais pas noter l'application. La liste des retours demande maintenant au client si une note doit rester auprès de l'équipe ou s'afficher sur le site.
+- **Des messages enregistrés :** il faut encore retaper le même premier message dans chaque conversation. La liste des retours porte maintenant une proposition : enregistrer vos propres messages et en insérer un dans une conversation d'un geste, puis le modifier avant de l'envoyer.
+
 ## [2.114.2] - 2026-12-07 · infra
 
 Rien de visible ne change. La liste qui suit les retours des testeurs a été mise à jour après une vérification de l'assistant de demande sur le site en ligne.
