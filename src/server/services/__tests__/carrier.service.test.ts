@@ -593,8 +593,10 @@ describe("two kinds of driver", () => {
   });
 
   describe("grantRole — « Gérer le rôle »", () => {
+    const HOME = { addressLine: "12 rue des Lilas", city: "Lyon", postalCode: "69003" };
+
     it("creates an approved in-house file for someone with none", async () => {
-      await carrierService.grantRole("admin-1", "user-1", "driver");
+      await carrierService.grantRole("admin-1", "user-1", "driver", HOME);
 
       expect(carriersDal.create).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -603,14 +605,23 @@ describe("two kinds of driver", () => {
           companyName: "Expeditop",
           status: "approved",
           approvedBy: "admin-1",
+          ...HOME,
         }),
         expect.anything()
       );
       expect(granted()).toEqual(["driver"]);
     });
 
+    it("refuses to create a file without the person's address (C15)", async () => {
+      await expect(
+        carrierService.grantRole("admin-1", "user-1", "driver")
+      ).rejects.toMatchObject({ code: "ADDRESS_REQUIRED", status: 400 });
+      expect(carriersDal.create).not.toHaveBeenCalled();
+      expect(granted()).toEqual([]);
+    });
+
     it("creates an approved carrier file named after the account", async () => {
-      await carrierService.grantRole("admin-1", "user-1", "carrier");
+      await carrierService.grantRole("admin-1", "user-1", "carrier", HOME);
 
       expect(carriersDal.create).toHaveBeenCalledWith(
         expect.objectContaining({ kind: "professional", companyName: "Jean Masson", status: "approved" }),

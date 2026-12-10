@@ -1,6 +1,7 @@
 "use client";
 
 import { NotificationBell } from "@/components/NotificationBell";
+import { MessagesMenu } from "@/components/MessagesMenu";
 import { HeaderToolbox } from "@/components/layouts/HeaderToolbox";
 import { usePathname, useRouter } from "next/navigation";
 import { ChromeCollapse, useScrollChrome } from "@/components/layouts/use-scroll-chrome";
@@ -148,6 +149,7 @@ export function DriverLayout({ children }: DriverLayoutProps) {
                 {tCommon("buttons.back")}
               </Button>
               <HeaderToolbox />
+              <MessagesMenu href="/driver/messages" />
               <NotificationBell />
               <HeaderAccount profileHref="/driver/profile" />
             </div>

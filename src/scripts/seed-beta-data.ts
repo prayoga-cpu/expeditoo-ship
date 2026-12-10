@@ -282,6 +282,11 @@ async function ensureListing(
   const input = app.fixtures.listingInput(spec, now);
   const existing = await findListingByTitle(app, shipperId, input.title);
   if (existing) return existing;
+  // A request goes live only from an account with a phone (phones_spec.md §1).
+  const { userContactDal } = await import("@/server/dal/user-contact.dal");
+  if (!(await userContactDal.phoneOf(shipperId))) {
+    await userContactDal.upsertDetails(shipperId, { phone: "+33100000000" });
+  }
   const created = await app.listingsService.createListing(shipperId, input, {
     notifyRouteMatches: false,
   });

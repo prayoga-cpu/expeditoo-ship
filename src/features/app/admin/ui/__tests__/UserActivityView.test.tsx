@@ -112,7 +112,8 @@ beforeEach(() => {
   vi.clearAllMocks();
   api.summary.mockResolvedValue({
     user: { id: "u1", name: "Nicolas Denis", email: "n@example.com" },
-    counts: { requests: 1, offers: 0, conversations: 1 },
+    counts: { requests: 1, offers: 0, conversations: 1, contacts: 1 },
+      outcomes: { requestsAwarded: 1, offersAccepted: 0 },
   });
   api.requests.mockResolvedValue(page([request]));
   api.offers.mockResolvedValue(page([]));

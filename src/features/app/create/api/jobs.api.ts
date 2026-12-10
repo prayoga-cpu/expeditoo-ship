@@ -126,6 +126,15 @@ export function toCreatePayload(values: JobFormOutput, publish: boolean) {
     dropoffFrom: values.dropoffFrom.toISOString(),
     dropoffUntil: values.dropoffUntil.toISOString(),
     isFlexible: values.isFlexible,
+    dropoffIsFlexible: values.dropoffIsFlexible,
+    // One date is the window itself: only a set of several is sent.
+    pickupWindows:
+      (values.pickupWindows?.length ?? 0) > 1
+        ? values.pickupWindows.map((window) => ({
+            from: window.from.toISOString(),
+            until: window.until.toISOString(),
+          }))
+        : undefined,
     // Weekdays and times of day at each end — full sets unless a flexible
     // request narrowed them (request_availability_spec.md §3).
     pickupDays: values.pickupDays,

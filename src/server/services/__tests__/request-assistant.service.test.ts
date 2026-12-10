@@ -7,7 +7,7 @@ import {
   requestAssistantService,
 } from "../request-assistant.service";
 import { requestDraftSchema } from "@/server/dto/request-assistant.dto";
-import { getOpenAIClient } from "@/lib/ai/openai";
+import { getAssistantClient } from "@/lib/ai/openai";
 import { reverseGeocode, searchAddress } from "@/lib/geocoding";
 
 /**
@@ -16,13 +16,20 @@ import { reverseGeocode, searchAddress } from "@/lib/geocoding";
  * figure against an estimate, the all-or-nothing size, a town looked up
  * rather than trusted, and an answer that never leaves the form's vocabulary.
  */
-vi.mock("@/lib/ai/openai", () => ({ getOpenAIClient: vi.fn() }));
+vi.mock("@/lib/ai/openai", () => ({
+  getAssistantClient: vi.fn(),
+  assistantModels: () => ({
+    provider: "groq",
+    model: "test-model",
+    transcribeModel: "test-transcribe",
+  }),
+}));
 vi.mock("@/lib/geocoding", () => ({
   searchAddress: vi.fn(),
   reverseGeocode: vi.fn(),
 }));
 
-const clientMock = vi.mocked(getOpenAIClient);
+const clientMock = vi.mocked(getAssistantClient);
 const searchMock = vi.mocked(searchAddress);
 const reverseMock = vi.mocked(reverseGeocode);
 

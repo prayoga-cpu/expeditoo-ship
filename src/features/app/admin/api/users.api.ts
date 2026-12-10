@@ -1,3 +1,4 @@
+import type { GrantAddress } from "@/server/dto/user.dto";
 import type { ApiUser } from "../lib/map-api-user";
 
 /**
@@ -46,11 +47,11 @@ export function fetchUsers(params: { role?: string; search?: string } = {}) {
 }
 
 /** Additive — a user can hold several roles, and this never replaces the rest. */
-export function assignRole(userId: string, role: string) {
+export function assignRole(userId: string, role: string, address?: GrantAddress) {
   return request<{ success: boolean; message: string }>("/api/user/roles", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ userId, role }),
+    body: JSON.stringify({ userId, role, address }),
   });
 }
 

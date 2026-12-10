@@ -58,6 +58,12 @@ const GEOCODE_TIMEOUT_MS = 2500;
  * a coordinate in the middle of a field — resolves to null, and the stamp
  * simply omits the line.
  */
+/** The timeline line; a photo without a fix says so where staff read the run. */
+function photoNote(stage: "pickup" | "delivery", hasFix: boolean): string {
+  const base = stage === "pickup" ? "Photo de retrait ajoutée" : "Photo de livraison ajoutée";
+  return hasFix ? base : `${base} sans position`;
+}
+
 async function describeLocation(
   lat: number,
   lng: number
@@ -144,14 +150,21 @@ export const shipmentPhotosService = {
     );
     if (existing >= MAX_PER_STAGE) throw err("PHOTO_LIMIT_REACHED", 409);
 
-    const capturedAddress = await describeLocation(input.lat, input.lng);
+    // No fix is a recorded fact, not a refusal: the photo is what the status
+    // move needs, and a phone that will not give a position must not strand a
+    // delivered job (photo_without_location_spec.md).
+    const hasFix = input.lat !== undefined && input.lng !== undefined;
+    const lat = hasFix ? (input.lat as number) : null;
+    const lng = hasFix ? (input.lng as number) : null;
+    const capturedAddress =
+      lat !== null && lng !== null ? await describeLocation(lat, lng) : null;
     const recordedAt = new Date();
 
     const stamped = await photoStampService.stamp(file.buffer, {
       stage: input.stage,
-      lat: input.lat,
-      lng: input.lng,
-      accuracyM: input.accuracyM ?? null,
+      lat,
+      lng,
+      accuracyM: hasFix ? (input.accuracyM ?? null) : null,
       address: capturedAddress,
       recordedAt,
       shipmentRef: shipmentRef(shipmentId),
@@ -171,9 +184,9 @@ export const shipmentPhotosService = {
       objectKey,
       mimeType: stamped.mimeType,
       sizeBytes: stamped.sizeBytes,
-      capturedLat: input.lat,
-      capturedLng: input.lng,
-      capturedAccuracyM: input.accuracyM ?? null,
+      capturedLat: lat,
+      capturedLng: lng,
+      capturedAccuracyM: hasFix ? (input.accuracyM ?? null) : null,
       capturedAddress,
       capturedAt: input.capturedAt,
       recordedAt,
@@ -190,16 +203,14 @@ export const shipmentPhotosService = {
         previousStatus: null,
         actorId: viewer.userId,
         actorRole: actorRoleFor(party),
-        note:
-          input.stage === "pickup"
-            ? "Photo de retrait ajoutée"
-            : "Photo de livraison ajoutée",
+        note: photoNote(input.stage, hasFix),
         metadata: JSON.stringify({
           photoId: photo.id,
           stage: input.stage,
-          lat: input.lat,
-          lng: input.lng,
+          lat,
+          lng,
           address: capturedAddress,
+          withoutLocation: !hasFix,
         }),
       })
       .catch((error) => console.error("photo event failed", error));

@@ -220,7 +220,7 @@ describe("JobDetail, for the author of a request not yet live", () => {
     hooks.job = { ...JOB, status: "scheduled", scheduledPublishAt: "2026-10-05T06:00:00.000Z" };
     render();
 
-    expect(screen.getByText(/Planifiée — publication le/)).toBeInTheDocument();
+    expect(screen.getByText(/Publication programmée le/)).toBeInTheDocument();
     expect(screen.getByText(fr.myJobs.status.scheduled)).toBeInTheDocument();
   });
 });

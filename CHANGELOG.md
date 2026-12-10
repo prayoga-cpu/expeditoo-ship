@@ -14,6 +14,118 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.122.0] - 2026-12-10 · feat
+
+The pickup and the delivery each say whether their dates are fixed, and a pickup can name several possible dates.
+
+- **The delivery has its own « dates fixes ? » question:** you can now set a precise pickup with a flexible delivery, or the other way round. Until you answer for the delivery, it follows the pickup as before.
+- **Several possible pickup dates:** under « Date précise », « Ajouter une autre date possible » lets you name up to six days at the same time of day, for example the 15th, the 17th or the 19th.
+- **Carriers offer on one of your dates:** their calendar opens only the days you named, and offers are accepted until six hours before your last date.
+- **Your request says it clearly:** it lists the possible pickup dates and says which end is flexible.
+- **Offers keep « le jour même / J+1 / J+2 / J+3 » for delivery.** A delivery calendar on offers was looked at and not built in this version.
+
+## [2.121.0] - 2026-12-10 · ux
+
+The request form is shorter and easier on a phone, and « Mes demandes » shows more requests per screen.
+
+- **A shorter request form on a phone:** each step now shows what it needs and keeps the rest behind one « Plus de détails » button. The first step is a little over one screen instead of two.
+- **« Suivant » always in reach:** the button stays at the bottom of the screen on a phone, with the way back and « Brouillon » beside it. You no longer scroll to the end of a step to continue.
+- **You see where you are:** a line under the four steps reads « Étape 2 sur 4 — Quand », and tapping an earlier step takes you back to it.
+- **Nothing was removed:** description, fragility, packaging, exact hours, access notes and contacts are all still there. Anything you already filled in opens by itself, on a saved draft too.
+- **« Mes demandes » on a phone opens as cards:** four requests fit on a screen instead of two. The other views are one tap away and your choice is remembered.
+- **A lighter detailed view on a phone:** each request keeps its status, reference, price, towns and dates. Packaging and weight are on the request's page.
+- **Fix: the map's credit no longer covers the map** when you choose an address on a phone.
+- **On a computer** the form and the lists are unchanged.
+
+## [2.120.1] - 2026-12-10 · infra
+
+Nothing you can see changes. The record of the last release was corrected, and one check was ticked off.
+
+- **The corridor fault never reached the test site:** the note on yesterday's fix said public route pages had failed on the test site. They had not: the build check refused that version before it went online.
+- **The admin activity page was opened on full data:** an account's requests, offers, conversations and contacts were read on a database with four months of history, on a phone and on a desktop screen.
+
+## [2.120.0] - 2026-12-10 · feat
+
+Start a request without an account: you fill the form first, and create your account when you publish.
+
+- **The form opens for everyone:** « Demander un transport » no longer asks you to sign in first. You fill in what, when, where and your budget; the last button, « Créer mon compte et publier », keeps your request on your device while you create your account, and you find it again right after, ready to publish.
+- **Photos come once you have an account:** a guest's form says so where the photos go, and invites you to add them when your request is back on screen.
+- **Weight and size on the home page:** the home page's form has two new lists, « Poids » and « Taille ». What you choose there is already filled in when the request form opens.
+
+## [2.119.0] - 2026-12-10 · feat
+
+Four more points of the open feedback: a map on the home page, a page for carriers, favourites, and who each account talks with.
+
+- **A map on the home page:** under the latest requests, a small map now draws each one as a line between its two towns. It places a town, never a street: the points are rounded to about ten kilometres before they leave the server.
+- **A page for carriers:** « Devenir transporteur » in the site's menu and footer now opens its own page, which says what a carrier does on Expeditop, what the application asks for and how it is checked, with one button to start.
+- **Favourites:** on a delivery's page, a heart keeps the carrier (or, for a carrier, the requester) you worked with. « Mes favoris », from your profile, lists them with their rating, how many jobs you did together and the towns of those jobs. Only someone you already shared a job with can be kept.
+- **For the team, who talks with whom:** an account's activity page has a « Contacts » tab: each person the account talked with, with the conversations, linked requests and messages between them. The top of the page also says how many requests were awarded and how many offers were accepted.
+
+## [2.118.0] - 2026-12-10 · feat
+
+Phones: asked once when you publish your first request, and shown to the other side only once a job is paid.
+
+- **Your phone, asked once:** the first time you publish a request, the last step asks for your phone number. It is saved to your profile and not asked again. Saving a draft never asks for it.
+- **The other side's phone, after payment:** on a delivery's page, the requester now sees the carrier's phone and the carrier sees the requester's, as soon as the job is awarded and paid. Before payment the page says the number will appear there; after a cancellation it is hidden again. Messages stay open the whole time.
+- **A second number for your contact person:** « Coordonnées personnelles » on your profile takes a second phone for the person to contact. Their numbers are seen only by you and the Expeditop team, never by a carrier or a requester.
+
+## [2.117.0] - 2026-12-10 · feat
+
+Two rules changed for people in the middle of a job: offers are no longer lost when bidding closes, and a delivery photo no longer needs your phone's position.
+
+- **Your offers wait for you:** when the time to send offers ended, a request used to close at once and every offer on it was lost, even with hours left before the pickup. A request that has offers now stays open for your choice until its pickup window ends. No new offer comes in, you are told once, and the request shows « Offres closes · à choisir ».
+- **Same-day requests:** a request for today at a set hour still takes offers for 30 minutes, but you now have until the pickup to accept one of them.
+- **Photos without a position:** a pickup or delivery photo used to be refused when the phone gave no position, which left a driver unable to mark a job delivered. If your position cannot be read you can now try again or send the photo without it. It is marked « Position indisponible », flagged to the team, and shown as « Sans position » to the client.
+- **Decided, not built:** the home page will not promise fast payouts or compare fees with other services; an offer is never accepted automatically; a private driver is still approved by hand.
+
+## [2.116.0] - 2026-12-10 · feat
+
+Six changes asked for by testers: messages you can reuse, a way to rate the app, a message icon beside the bell, and a job board that can show only what lies on your trips.
+
+- **Saved messages:** a new button beside the message box opens your own list of messages. Tap one and it is placed in the box for you to change and send; nothing is sent for you. You can add messages, save the one you are writing, edit and delete them. A few ready-made ones are there to start with.
+- **Rate the app:** in « Envoyer un retour » and on the Help page you can now give the app one to five stars, with or without a comment. Your rating goes to the team only and is not published.
+- **A message icon beside the bell:** on a computer or a tablet, an envelope shows how many messages you have not read, and its menu opens your messages on the filter you pick. The bell now counts notifications only.
+- **Drivers, « Sur mes trajets »:** a new button on the job board shows only the jobs that lie along a trip you declared, in the right direction. Your dashboard shows that number too. If you have not declared a trip yet, the board tells you where to do it.
+- **Carriers, the client's note where you look:** the access conditions and the contact on site that the client wrote now appear on the delivery page you open from your runs, with the phone number ready to call.
+- **Say your request aloud:** « Ou dictez votre demande » under the search card on the home page takes you to the request form with the assistant open. It fills the form for you; you still check it and press « Publier » yourself.
+
+## [2.115.0] - 2026-12-10 · ux
+
+Fourteen small points from testers' feedback, built in one go: clearer labels, a field in a better place, and a few rules that protect you from a mistake.
+
+- **Duplicate any request:** « Republier » is now « Dupliquer », and it is offered on a request that is live, taken or under way, not only on one that has ended. You get a copy as a draft to check before publishing; the original does not change.
+- **« Publication programmée »:** a request waiting for its publication date no longer reads « Planifiée », which was easy to confuse with a request that has been awarded.
+- **How it works, before you start:** the short explanation of what happens after « Publier » now sits at the top of the first step, folded under one line, instead of at the very end.
+- **Access height asked with the addresses:** the lowest clearance on the way in is now the last question of the « Où » step, and a move is asked it too.
+- **Fragile items:** the hint now says to explain the care needed in « Détails ».
+- **A question before withdrawing an offer:** in a conversation, « Retirer et proposer un autre prix » now tells you the offer and any counter-price will be removed, and waits for your yes.
+- **Payment methods in a set order:** when you pay for an offer, the card comes first, then PayPal, Link and the phone wallets.
+- **No rating where there is nobody to rate:** a carrier is no longer offered « Noter le client » on a job that came from Expedion, whose client has no account here.
+- **Drivers, on the dashboard:** the figure for offers awaiting a decision is titled « Missions – offres en attente ».
+- **« Mon espace »:** when you are signed in, the button at the top of the home page says where it takes you.
+- **Home page:** the line under the slogan is smaller and wraps evenly on a phone, and the page now says plainly that every carrier is checked by hand before a first offer.
+- **For admins:** giving someone the driver or carrier role now asks for their address when they have no driver file yet, instead of creating one with an empty address.
+
+## [2.114.4] - 2026-12-10 · infra
+
+Nothing you can see changes yet. The assistant that fills in a request from one sentence was made ready to run on another service, so it can come back without waiting on the one that ran out of credit.
+
+- **The request assistant has a second engine:** reading a typed sentence and dictation can now run on a free service. They come back as soon as the team switches it on; nothing changes in how you use them.
+- **The open questions from testers were decided:** the feedback list now records what was chosen for each point that was waiting on a decision, so building can start.
+
+## [2.114.3] - 2026-12-10 · infra
+
+Nothing you can see changes. Two new requests from testers were added to the list that tracks their feedback.
+
+- **A review of the app:** you can already send us a bug, an idea or a comment from the top of the screen and from Help, but you cannot rate the app. The feedback list now asks the client whether a rating should stay with the team or appear on the site.
+- **Saved messages:** you still have to type the same first message again in every conversation. The feedback list now carries a proposal: save your own messages and drop one into a conversation in one tap, then change it before you send.
+
+## [2.114.2] - 2026-12-07 · infra
+
+Nothing you can see changes. The list that tracks testers' feedback was updated after a check of the request assistant on the live site.
+
+- **The feedback list says why dictation failed:** the problem a tester reported with the dictation assistant came from the outside service it relies on, not from the app, and the list now names what fixes it.
+
 ## [2.114.1] - 2026-12-07 · fix
 
 The link to a carrier's reviews is easier to spot on a phone.

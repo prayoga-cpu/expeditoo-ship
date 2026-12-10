@@ -78,7 +78,7 @@ function HeroCopy() {
           (`md`–`xl`) and under it once the card has its own column. */}
       <div className="flex flex-col gap-7 md:flex-row md:items-end md:justify-between xl:flex-col xl:items-start">
         <p
-          className={`${styles.blurIn} m-0 max-w-[32rem] text-[1.05rem] leading-[1.6] text-pretty text-[#e4eeff] sm:text-[1.15rem]`}
+          className={`${styles.blurIn} m-0 max-w-[32rem] text-[0.9375rem] leading-[1.5] text-balance text-[#e4eeff] sm:text-[1.15rem] sm:leading-[1.6] sm:text-pretty`}
           style={revealDelay(2)}
         >
           {t("subtitle")}

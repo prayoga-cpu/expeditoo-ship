@@ -36,6 +36,7 @@ const typeColors: Record<NotificationType, string> = {
   offer_declined: "tone-neutral",
   offer_invalidated: "tone-warning",
   listing_expired: "tone-warning",
+  listing_awaiting_choice: "tone-info",
   listing_posted: "tone-success",
   listing: "tone-info",
   delivery: "tone-success",

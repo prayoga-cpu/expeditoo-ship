@@ -34,6 +34,7 @@ vi.mock("@/lib/use-active-access-mode", () => ({
   useActiveAccessMode: () => ({ mode: "admin", qualifiedModes: ["admin", "user"], setMode: vi.fn() }),
 }));
 vi.mock("@/components/NotificationBell", () => ({ NotificationBell: () => null }));
+vi.mock("@/components/MessagesMenu", () => ({ MessagesMenu: () => null }));
 vi.mock("@/components/layouts/HeaderToolbox", () => ({ HeaderToolbox: () => null }));
 vi.mock("@/components/layouts/HeaderAccount", () => ({
   HeaderAccount: (props: { profileHref: string }) => {

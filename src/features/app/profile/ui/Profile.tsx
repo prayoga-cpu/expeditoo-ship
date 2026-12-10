@@ -13,23 +13,25 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Route,
-  CreditCard,
-  Star,
-  Settings,
-  Edit2,
-  Shield,
-  HelpCircle,
-  Headset,
-  Truck,
-  ClipboardList,
-  LogOut,
+import {
   Camera,
+  ClipboardList,
+  CreditCard,
+  DollarSign,
+  Edit2,
+  Headset,
+  Heart,
+  HelpCircle,
+  LogOut,
+  Receipt,
+  Route,
+  Settings,
+  Shield,
+  Star,
   Trash2,
   TrendingUp,
+  Truck,
   Users,
-  DollarSign,
-  Receipt,
 } from "lucide-react";
 import Link from "next/link";
 import { useProfile } from "../hooks/useProfile";
@@ -316,6 +318,7 @@ type QuickLink = {
 // nav already carries.
 const ACCOUNT_LINKS: QuickLink[] = [
   { href: "/profile/reviews", labelKey: "myReviews", icon: Star },
+  { href: "/profile/favourites", labelKey: "myFavourites", icon: Heart },
   { href: "/profile/payment-methods", labelKey: "paymentMethods", icon: CreditCard },
   // /profile/invoices existed but was linked from nowhere except an email
   // body, so the only way in was to know the URL.

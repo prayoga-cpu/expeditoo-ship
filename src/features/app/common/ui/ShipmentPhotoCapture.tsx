@@ -1,11 +1,12 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Camera, Loader2, MapPin, X } from "lucide-react";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import {
+  isLocationFailure,
   useCaptureShipmentPhoto,
   useShipmentPhotos,
 } from "../hooks/useShipmentPhotos";
@@ -34,6 +35,10 @@ export function ShipmentPhotoCapture({
   const { pickup, delivery } = useShipmentPhotos(shipmentId);
   const capture = useCaptureShipmentPhoto(shipmentId, stage);
 
+  // The photo whose position could not be read, kept so the driver can send
+  // that same photo without one instead of taking it again.
+  const [unlocated, setUnlocated] = useState<File | null>(null);
+
   const photos = stage === "pickup" ? pickup : delivery;
   const isBusy = capture.isPending || capture.isLocating;
 
@@ -45,7 +50,24 @@ export function ShipmentPhotoCapture({
       toast.error(t("errors.invalidType"));
       return;
     }
-    capture.mutate(file);
+    // A device with no geolocation at all goes straight to the question.
+    if (!capture.isSupported) {
+      setUnlocated(file);
+      return;
+    }
+    setUnlocated(null);
+    capture.mutate(
+      { file },
+      { onError: (error) => isLocationFailure(error) && setUnlocated(file) }
+    );
+  };
+
+  const sendWithoutLocation = () => {
+    if (!unlocated) return;
+    capture.mutate(
+      { file: unlocated, withoutLocation: true },
+      { onSuccess: () => setUnlocated(null) }
+    );
   };
 
   return (
@@ -63,7 +85,7 @@ export function ShipmentPhotoCapture({
         variant="outline"
         className="h-auto min-h-9 w-full gap-2 py-2 whitespace-normal"
         onClick={() => inputRef.current?.click()}
-        disabled={isBusy || !capture.isSupported}
+        disabled={isBusy}
       >
         {isBusy ? (
           <Loader2 className="h-4 w-4 animate-spin" />
@@ -77,10 +99,30 @@ export function ShipmentPhotoCapture({
             : t(photos.length === 0 ? "takeFirst" : "takeAnother")}
       </Button>
 
-      {!capture.isSupported && (
-        <p className="text-xs text-destructive">
-          {t("errors.locationUnsupported")}
-        </p>
+      {unlocated && (
+        <div className="tone-warning space-y-2 rounded-md p-3 text-xs">
+          <p>{t("withoutLocation.explain")}</p>
+          <div className="flex flex-wrap gap-2">
+            <Button size="sm" onClick={sendWithoutLocation} disabled={isBusy}>
+              {t("withoutLocation.send")}
+            </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => {
+                const file = unlocated;
+                setUnlocated(null);
+                capture.mutate(
+                  { file },
+                  { onError: (error) => isLocationFailure(error) && setUnlocated(file) }
+                );
+              }}
+              disabled={isBusy || !capture.isSupported}
+            >
+              {t("withoutLocation.retry")}
+            </Button>
+          </div>
+        </div>
       )}
 
       {photos.length > 0 ? (

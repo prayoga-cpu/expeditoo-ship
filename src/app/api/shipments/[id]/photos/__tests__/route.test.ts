@@ -78,7 +78,7 @@ describe("POST /api/shipments/:id/photos", () => {
   });
 
   it.each([
-    ["blank coordinates, which coerce to a valid 0,0", { lat: "", lng: "" }],
+    ["half a position", { lat: "" }],
     ["a blank capture time, which would coerce to the epoch", { capturedAt: "" }],
     ["a latitude past the pole", { lat: "91" }],
     ["a longitude off the globe", { lng: "181" }],
@@ -89,6 +89,15 @@ describe("POST /api/shipments/:id/photos", () => {
     expect(response.status).toBe(400);
     expect((await response.json()).error.code).toBe("LOCATION_REQUIRED");
     expect(shipmentPhotosService.capture).not.toHaveBeenCalled();
+  });
+
+  it("takes blank coordinates as a photo without a position, never as 0,0", async () => {
+    const response = await POST(multipart({ ...VALID, lat: "", lng: "" }), PARAMS);
+
+    expect(response.status).toBe(201);
+    const input = vi.mocked(shipmentPhotosService.capture).mock.calls[0][1];
+    expect(input.lat).toBeUndefined();
+    expect(input.lng).toBeUndefined();
   });
 
   it("passes the parsed fix and the bytes through together", async () => {

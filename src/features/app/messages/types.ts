@@ -117,6 +117,8 @@ export interface ThreadOfferJob {
   pickupFrom: string;
   pickupUntil: string;
   isFlexible: boolean;
+  /** Each window of a pickup on several precise dates (R14); null for one. */
+  pickupWindows?: { from: string; until: string }[] | null;
 }
 
 /**

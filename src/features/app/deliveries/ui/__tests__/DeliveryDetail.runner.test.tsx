@@ -23,6 +23,8 @@ vi.mock("@/features/app/driver/ui/ShipmentActions", () => ({
   ),
 }));
 vi.mock("@/features/app/incidents/ui", () => ({ ShipmentIncidentsSection: () => null }));
+vi.mock("../CounterpartPhone", () => ({ CounterpartPhone: () => null }));
+vi.mock("@/features/app/favourites/ui/FavouriteToggle", () => ({ FavouriteToggle: () => null }));
 vi.mock("@/features/app/common/ui/StopTransportDialog", () => ({
   StopTransportDialog: () => null,
 }));
@@ -56,6 +58,8 @@ function delivery(over: Partial<DeliveryDetailView>): DeliveryDetailView {
     status: "PENDING",
     role: "carrier",
     pickupAddress: "92 avenue Paul Valéry, 92160 Antony",
+    pickupStop: { note: null, contactName: null, contactPhone: null },
+    dropoffStop: { note: null, contactName: null, contactPhone: null },
     dropoffAddress: "1 bis avenue Marcel Ramolfo Garnier, 91300 Massy",
     scheduledPickup: null,
     scheduledDelivery: null,
@@ -105,5 +109,38 @@ describe("DeliveryDetail — who may run the delivery", () => {
   it("shows nothing to staff looking on without being a party", () => {
     render(<DeliveryDetail delivery={delivery({ role: null, status: "PENDING" })} />);
     expect(controls()).not.toBeInTheDocument();
+  });
+});
+
+// T11: the requester's note and contact were shown only to an in-house driver.
+describe("DeliveryDetail — what the requester wrote for whoever turns up", () => {
+  it("shows the access note and the on-site contact of a stop", () => {
+    render(
+      <DeliveryDetail
+        delivery={delivery({
+          role: "carrier",
+          pickupStop: {
+            note: "Code portail 1234, sonner chez Martin",
+            contactName: "Claire Martin",
+            contactPhone: "06 12 34 56 78",
+          },
+        })}
+       
+      />
+    );
+
+    expect(screen.getByText("Code portail 1234, sonner chez Martin")).toBeInTheDocument();
+    expect(screen.getByText(/Claire Martin/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "06 12 34 56 78" })).toHaveAttribute(
+      "href",
+      "tel:0612345678"
+    );
+  });
+
+  it("adds nothing to a stop with neither", () => {
+    render(<DeliveryDetail delivery={delivery({ role: "carrier" })} />);
+
+    expect(screen.queryByText("deliveries.details.accessNote")).toBeNull();
+    expect(screen.queryByText("deliveries.details.onSiteContact")).toBeNull();
   });
 });

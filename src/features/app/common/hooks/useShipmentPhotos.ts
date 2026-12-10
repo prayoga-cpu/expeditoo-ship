@@ -32,9 +32,20 @@ export function useShipmentPhotos(shipmentId: string) {
  * Take one photo: get a fresh fix, then send it with the bytes.
  *
  * The fix comes first and a failure stops the upload, rather than sending the
- * photo and attaching a location later. There is no "continue without
- * location" branch anywhere in this flow.
+ * photo and attaching a location later. The driver may then send the same
+ * photo **without** a position, knowingly (`withoutLocation`): it is recorded
+ * and stamped as such, never given a guessed place
+ * (photo_without_location_spec.md).
  */
+export interface PhotoToSend {
+  file: File;
+  withoutLocation?: boolean;
+}
+
+/** True for the failures of the position, as opposed to those of the upload. */
+export function isLocationFailure(error: unknown): error is GeolocationFailure {
+  return typeof error === "string";
+}
 export function useCaptureShipmentPhoto(
   shipmentId: string,
   stage: ShipmentPhotoStage
@@ -44,12 +55,12 @@ export function useCaptureShipmentPhoto(
   const { locate, isLocating, isSupported } = useGeolocation();
 
   const mutation = useMutation({
-    mutationFn: async (file: File) => {
-      const location = await locate();
+    mutationFn: async ({ file, withoutLocation }: PhotoToSend) => {
+      const location = withoutLocation ? null : await locate();
       return shipmentPhotosApi.capture(shipmentId, stage, file, location);
     },
-    onSuccess: () => {
-      toast.success(t("added"));
+    onSuccess: (photo) => {
+      toast.success(t(photo.capturedLat === null ? "addedWithoutLocation" : "added"));
       queryClient.invalidateQueries({
         queryKey: ["shipment-photos", shipmentId],
       });

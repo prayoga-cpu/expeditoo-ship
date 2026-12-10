@@ -16,6 +16,7 @@ import {
 } from "../api/deliveries.api";
 import type {
   DeliveryDetailView,
+  OnSiteDetails,
   DeliveryRole,
   TimelineConfirmation,
   TimelineStep,
@@ -85,6 +86,16 @@ function roleFor(
   return null;
 }
 
+/** What a stop says beyond its address; blanks read as absent. */
+function onSite(
+  note: string | null | undefined,
+  contactName: string | null | undefined,
+  contactPhone: string | null | undefined
+): OnSiteDetails {
+  const text = (value: string | null | undefined) => value?.trim() || null;
+  return { note: text(note), contactName: text(contactName), contactPhone: text(contactPhone) };
+}
+
 function toDetailView(
   shipment: ShipmentWithEvents,
   viewerId: string,
@@ -104,6 +115,8 @@ function toDetailView(
     priceCents: shipment.priceCents,
     pickupAddress: shipment.pickupAddress,
     dropoffAddress: shipment.dropoffAddress,
+    pickupStop: onSite(shipment.pickupNote, shipment.pickupContactName, shipment.pickupContactPhone),
+    dropoffStop: onSite(shipment.dropoffNote, shipment.dropoffContactName, shipment.dropoffContactPhone),
     scheduledPickup: shipment.scheduledPickup,
     scheduledDelivery: shipment.scheduledDelivery,
     deliveredAt: shipment.deliveredAt,

@@ -20,6 +20,9 @@ import {
 } from "@/features/auth/ui";
 import { useTranslations } from "next-intl";
 
+/** Read on the click, not during render: no Suspense, no hydration question. */
+const callbackUrl = () => new URLSearchParams(window.location.search).get("callbackUrl");
+
 export default function SignupPage() {
   const {
     signUp,
@@ -51,12 +54,12 @@ export default function SignupPage() {
       firstName: data.firstName,
       lastName: data.lastName,
       alias: data.alias,
-    });
+    }, callbackUrl());
     // If success, useAuthActions will redirect to verify-email
   };
 
   const handleGoogleSignIn = async () => {
-    await signInWithGoogle();
+    await signInWithGoogle(callbackUrl());
   };
 
   return (

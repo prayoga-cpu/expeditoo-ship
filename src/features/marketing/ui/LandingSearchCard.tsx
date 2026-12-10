@@ -11,14 +11,16 @@ import {
 } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { ArrowRight, CalendarDays, MapPin, Navigation, Package } from "lucide-react";
+import { ArrowRight, CalendarDays, MapPin, Navigation, Package, Mic, Ruler, Weight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   buildCreateUrl,
   EMPTY_SEARCH,
   EXAMPLE_ROUTES,
+  SEARCH_SIZES,
   SEARCH_TITLE_MAX,
   SEARCH_TOWN_MAX,
+  SEARCH_WEIGHTS,
   type LandingSearchValues,
 } from "../landing-search";
 
@@ -83,6 +85,57 @@ function SearchField({ name, label, icon: Icon, inputRef, onChange, ...input }: 
   );
 }
 
+interface SelectProps {
+  name: keyof LandingSearchValues;
+  label: string;
+  icon: ComponentType<{ className?: string }>;
+  value: string;
+  onChange: (value: string) => void;
+  placeholder: string;
+  options: { value: string; label: string }[];
+}
+
+/** A list in the same box as `SearchField` — weight and size (C8). */
+function SearchSelect({ name, label, icon: Icon, value, onChange, placeholder, options }: SelectProps) {
+  const labelId = useId();
+  return (
+    <label
+      className={cn(
+        "flex min-h-[60px] cursor-pointer items-center gap-3 rounded-xl border px-3.5 py-2 transition-colors",
+        "border-[#dfe4ec] bg-[#f6f8fb] hover:border-[#c5cdd9]",
+        "dark:border-[#22385e] dark:bg-[#0a1a36] dark:hover:border-[#2f4a78]",
+        "focus-within:border-primary focus-within:bg-white focus-within:ring-[3px] focus-within:ring-[rgb(7_107_227/0.22)]",
+        "dark:focus-within:bg-[#0a1a36] dark:focus-within:ring-[rgb(91_157_255/0.3)]"
+      )}
+    >
+      <Icon className="h-5 w-5 flex-none text-[#5b6675] dark:text-[#9fb0c8]" aria-hidden />
+      <span className="flex min-w-0 flex-1 flex-col">
+        <span id={labelId} className="text-[0.75rem] leading-tight font-semibold text-[#3d4652] dark:text-[#c6d3e8]">
+          {label}
+        </span>
+        <select
+          name={name}
+          aria-labelledby={labelId}
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          className={cn(
+            "w-full min-w-0 cursor-pointer border-0 bg-transparent p-0 text-[0.95rem] outline-none",
+            value ? "text-[#0f1722] dark:text-[#eef2f6]" : "text-[#6f7985] dark:text-[#8193ad]",
+            "[color-scheme:light] dark:[color-scheme:dark]"
+          )}
+        >
+          <option value="">{placeholder}</option>
+          {options.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+      </span>
+    </label>
+  );
+}
+
 /**
  * The hero's search card: Ville de départ · Destination · Date · « Que
  * transportez-vous ? », and one button that opens `/create` with the four
@@ -91,11 +144,14 @@ function SearchField({ name, label, icon: Icon, inputRef, onChange, ...input }: 
  *
  * It is a real GET form on `/create`, so it still works before the script
  * has loaded; once it has, the submit builds a clean link without the empty
- * keys. A signed-out visitor is sent to sign in by `/create` itself and
- * brought back with the values.
+ * keys. Weight and size are two lists (C8, 1 Dec), in the request form's own
+ * words. A signed-out visitor fills the form on `/create` and is asked for an
+ * account at « Publier » (guest_request_spec.md).
  */
 export function LandingSearchCard() {
   const t = useTranslations("marketing.search");
+  // The request form's own words for a weight and a size: one vocabulary.
+  const tCargo = useTranslations("create.what");
   const router = useRouter();
   const [values, setValues] = useState<LandingSearchValues>(EMPTY_SEARCH);
   // The earliest day the date input offers. Set after mount: the server's
@@ -167,6 +223,30 @@ export function LandingSearchCard() {
           inputRef={titleRef}
           autoComplete="off"
         />
+        <SearchSelect
+          name="weight"
+          label={t("weight.label")}
+          placeholder={t("weight.placeholder")}
+          icon={Weight}
+          value={values.weight}
+          onChange={set("weight")}
+          options={SEARCH_WEIGHTS.map((id) => ({
+            value: id,
+            label: tCargo(`weightBrackets.${id}.label`),
+          }))}
+        />
+        <SearchSelect
+          name="size"
+          label={t("size.label")}
+          placeholder={t("size.placeholder")}
+          icon={Ruler}
+          value={values.size}
+          onChange={set("size")}
+          options={SEARCH_SIZES.map((id) => ({
+            value: id,
+            label: `${tCargo(`sizePresets.${id}.label`)} · ${tCargo(`sizePresets.${id}.example`)}`,
+          }))}
+        />
       </div>
 
       <button
@@ -176,6 +256,16 @@ export function LandingSearchCard() {
         {t("submit")}
         <ArrowRight className="h-[18px] w-[18px]" aria-hidden />
       </button>
+
+      {/* H1: say it instead of typing it. The assistant fills the form on
+          `/create`; nothing is posted until « Publier » there. */}
+      <a
+        href="/create?assistant=1"
+        className="mt-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-5 text-[0.9rem] font-semibold text-[#0b4fb0] transition-colors hover:bg-[#eef4fe] focus-visible:ring-[3px] focus-visible:ring-[rgb(7_107_227/0.3)] focus-visible:outline-none dark:text-[#8fb8ff] dark:hover:bg-[#12284f]"
+      >
+        <Mic className="h-[18px] w-[18px]" aria-hidden />
+        {t("dictate")}
+      </a>
 
       <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-2 px-1 pb-0.5">
         <span className="text-[0.8rem] text-[#5b6675] dark:text-[#9fb0c8]">{t("examples")}</span>

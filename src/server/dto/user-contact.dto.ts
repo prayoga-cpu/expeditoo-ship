@@ -29,6 +29,7 @@ export const updateUserContactSchema = z
     phone: optionalPhone.optional(),
     relativeName: z.string().trim().max(80).optional(),
     relativePhone: optionalPhone.optional(),
+    relativePhone2: optionalPhone.optional(),
   })
   .strict();
 
@@ -43,4 +44,5 @@ export interface UserContactView {
   phone: string | null;
   relativeName: string | null;
   relativePhone: string | null;
+  relativePhone2: string | null;
 }

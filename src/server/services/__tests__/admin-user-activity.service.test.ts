@@ -80,6 +80,11 @@ beforeEach(() => {
       { id: "o1", priceCents: 21_000, status: "pending", createdAt: NOW, job },
     ]),
     countConversations: vi.fn().mockResolvedValue(1),
+    countRequestsAwarded: vi.fn().mockResolvedValue(1),
+    countOffersAccepted: vi.fn().mockResolvedValue(0),
+    listContacts: vi.fn().mockResolvedValue([
+      { id: "u2", name: "Jean Transport", conversations: "1", jobs: "1", messages: "2" },
+    ]),
     listConversations: vi.fn().mockResolvedValue([conversationRow]),
     getConversationOf: vi.fn().mockResolvedValue(conversationRow),
     otherParties: vi.fn().mockResolvedValue([
@@ -128,6 +133,7 @@ const READS: [string, () => Promise<unknown>][] = [
   ["requests", () => service.requests("viewer", "u1")],
   ["offers", () => service.offers("viewer", "u1")],
   ["conversations", () => service.conversations("viewer", "u1")],
+  ["contacts", () => service.contacts("viewer", "u1")],
   ["thread", () => service.thread("viewer", "u1", "c1")],
 ];
 
@@ -174,11 +180,18 @@ describe("who may read an account's activity", () => {
 });
 
 describe("what is read", () => {
-  it("summarises the account and its three counts", async () => {
+  it("summarises the account, its counts and what was awarded or accepted", async () => {
     expect(await service.summary("viewer", "u1")).toEqual({
       user: { id: "u1", name: "Nicolas Denis", email: "n@example.com" },
-      counts: { requests: 1, offers: 1, conversations: 1 },
+      counts: { requests: 1, offers: 1, conversations: 1, contacts: 1 },
+      outcomes: { requestsAwarded: 1, offersAccepted: 0 },
     });
+  });
+
+  it("lists the people the account talked with, as numbers and nothing else", async () => {
+    expect(await service.contacts("viewer", "u1")).toEqual([
+      { id: "u2", name: "Jean Transport", conversations: 1, jobs: 1, messages: 2 },
+    ]);
   });
 
   it("pages every list at 50, newest first, from the page asked for", async () => {

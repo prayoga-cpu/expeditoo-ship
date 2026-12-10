@@ -392,7 +392,8 @@
       "driverDashboard": "Driver dashboard",
       "driverApplication": "My driver application",
       "becomeDriver": "Become a driver",
-      "myInvoices": "Transaction history"
+      "myInvoices": "Transaction history",
+      "myFavourites": "My favourites"
     },
     "address": {
       "title": "Addresses",
@@ -616,7 +617,7 @@
     "contact": {
       "title": "Personal contact details",
       "staffTitle": "Personal contact details (visible to staff)",
-      "privacy": "Your phone and your emergency contact are seen only by you and the Expeditop team — never by a carrier or a requester. Your alias is different: it is the name people see in your messages.",
+      "privacy": "Your phone and your contact person are seen only by you and the Expeditop team. Your phone is also shown to the other party of a job once it is awarded and paid, never before; your contact person's never is. Your alias is the name shown to the people you message.",
       "fullName": "Full name",
       "firstName": "First name",
       "lastName": "Last name",
@@ -642,7 +643,8 @@
         "nameTooLong": "80 characters at most",
         "aliasTooLong": "40 characters at most",
         "invalidPhone": "This phone number is not valid"
-      }
+      },
+      "relativePhone2": "Their other phone"
     },
     "activity": {
       "posted": "Requests published",
@@ -788,7 +790,10 @@
           "refusedBidLive": "The requester declined this price. Your offer stays on the job until you withdraw it.",
           "withdrawAndRepropose": "Withdraw and offer another price",
           "refused": "The other person declined this price. You can send them a new offer.",
-          "repropose": "Offer another price"
+          "repropose": "Offer another price",
+          "confirmWithdraw": "Your offer will be taken off the job, along with the requester's counter-price if there is one. You can then offer another price.",
+          "confirmWithdrawAction": "Withdraw my offer",
+          "keepOffer": "Keep my offer"
         },
         "initialPrice": "First offered: {price}",
         "counterSent": "Price proposed to the carrier: {price} · waiting for their answer"
@@ -832,7 +837,30 @@
       "openListing": "Open the listing"
     },
     "deleted": "Conversation deleted",
-    "deleteFailed": "Could not delete the conversation. Try again."
+    "deleteFailed": "Could not delete the conversation. Try again.",
+    "saved": {
+      "button": "Saved messages",
+      "title": "Saved messages",
+      "hint": "Tap a message to put it in the message box. Nothing is sent until you press Send.",
+      "loading": "Loading…",
+      "empty": "No saved messages yet. Add one to reuse it in your conversations.",
+      "add": "New message",
+      "saveDraft": "Save the current message",
+      "edit": "Edit",
+      "delete": "Delete",
+      "field": "Message text",
+      "placeholder": "Write the message to reuse",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saved": "Message saved",
+      "limit": "You have reached 30 saved messages. Delete one to add another.",
+      "failed": "The message could not be saved. Try again."
+    },
+    "menu": {
+      "label": "Messages",
+      "all": "All messages",
+      "unread": "{count, plural, one {# unread message} other {# unread messages}}"
+    }
   },
   "deliveries": {
     "title": "Shipments",
@@ -858,7 +886,9 @@
       "dropoff": "Dropoff",
       "carrier": "Carrier",
       "shipper": "Client",
-      "cancellationReason": "Cancellation reason"
+      "cancellationReason": "Cancellation reason",
+      "accessNote": "Access conditions",
+      "onSiteContact": "Contact on site"
     },
     "buttons": {
       "reviewed": "Reviewed",
@@ -925,7 +955,12 @@
       "notYours": "The carrier records this step; only the client confirms it.",
       "failed": "The confirmation could not be saved. Please try again in a moment."
     },
-    "backToList": "All my deliveries"
+    "backToList": "All my deliveries",
+    "phone": {
+      "afterPayment": "Their phone appears here once the job is paid.",
+      "carrier": "The carrier's phone",
+      "requester": "The requester's phone"
+    }
   },
   "listing": {
     "reviewsTitle": "Reviews",
@@ -1000,7 +1035,8 @@
         "deliveryLabel": "Delivery",
         "leadSameDay": "Same day",
         "leadDays": "D+{count}",
-        "deliveryHint": "By 22:00 at the latest, on the stated day after collection."
+        "deliveryHint": "By 22:00 at the latest, on the stated day after collection.",
+        "datesHint": "Possible dates for this request: {dates} — other days are closed."
       },
       "offerCard": {
         "selected": "Selected",
@@ -1187,7 +1223,8 @@
       "post": "Post request",
       "posting": "Posting…",
       "next": "Next",
-      "schedule": "Schedule request"
+      "schedule": "Schedule request",
+      "saveDraftShort": "Draft"
     },
     "toast": {
       "draftSaved": "Draft saved",
@@ -1202,7 +1239,8 @@
       "finishSteps": "Complete the next steps to save your request.",
       "addressSaveFailed": "Could not save that address to your profile. Your request itself is unaffected.",
       "sameAddress": "Pickup and delivery are the same address. Choose a different delivery address to continue.",
-      "tooClose": "Pickup and delivery are too close together. Check both addresses to continue."
+      "tooClose": "Pickup and delivery are too close together. Check both addresses to continue.",
+      "phoneRequired": "Add your phone to publish the request."
     },
     "what": {
       "titleLabel": "What are you moving?",
@@ -1253,7 +1291,7 @@
       "width": "Width (cm)",
       "height": "Height (cm)",
       "fragile": "Fragile",
-      "fragileHint": "Needs careful handling",
+      "fragileHint": "Needs careful handling, to be explained in “Details”",
       "fragileNoteLabel": "Note for the carrier (optional)",
       "accessHeight": "Maximum access height for the vehicle",
       "accessHeightHint": "Car park, archway, passage: the lowest clearance the carrier has to get through (optional).",
@@ -1358,7 +1396,9 @@
         }
       },
       "sizeUpTo": "Up to {lengthCm} × {widthCm} × {heightCm} cm",
-      "photosHint": "You can add several at once."
+      "photosHint": "You can add several at once.",
+      "photosGuest": "You can add photos once your account is created, before posting.",
+      "detailsHint": "Description, fragility, loading help, packaging"
     },
     "where": {
       "pickup": "Pickup",
@@ -1417,7 +1457,8 @@
       "floorHint": "0 = ground floor",
       "liftYes": "Yes",
       "liftNo": "No",
-      "postalCodeOptional": "Optional"
+      "postalCodeOptional": "Optional",
+      "detailsHint": "Another country, floor, access notes, on-site contact, clearance height"
     },
     "locationTypes": {
       "house": "House",
@@ -1474,7 +1515,13 @@
         "6": "Sat",
         "7": "Sun"
       },
-      "clampedFrom": "Times that have already passed don't count: pickup starts {from} at the earliest."
+      "clampedFrom": "Times that have already passed don't count: pickup starts {from} at the earliest.",
+      "detailsHint": "Exact hours at pickup and at delivery",
+      "dropoffModeLabel": "Are your delivery dates fixed?",
+      "addDate": "Add another possible date",
+      "moreDateLabel": "Date {number}",
+      "removeDate": "Remove date {number}",
+      "moreDatesHint": "Same time for each date. The carrier picks one."
     },
     "publication": {
       "pickupInPast": "This pickup window has already passed. Choose dates still to come.",
@@ -1505,9 +1552,16 @@
       "howItWorks": {
         "title": "How does it work?",
         "offers": "Carriers send you their offers and can write to you in your messages.",
-        "choose": "You choose the one that suits you best.",
-        "pay": "You pay when you accept the offer, by secure payment.",
+        "choose": "You choose the one that suits you and pay when you accept it, by secure payment.",
         "payout": "The carrier is paid once the delivery is done."
+      },
+      "phone": {
+        "label": "Your phone",
+        "placeholder": "06 12 34 56 78",
+        "hint": "Asked once. It is shown to the carrier you choose only once the job is paid, never before.",
+        "required": "Add your phone to publish.",
+        "invalid": "This phone number is not valid.",
+        "saveFailed": "Your phone could not be saved. Try again."
       }
     },
     "dropzone": {
@@ -1629,6 +1683,20 @@
         "toItemsQuestion": "Sending one or more items?",
         "toItems": "Back to the items form"
       }
+    },
+    "guest": {
+      "publish": "Create my account and post",
+      "publishHint": "Your request is kept on this device while you create your account. You find it here afterwards, ready to post.",
+      "keepFailed": "Your request could not be kept on this device. Create your account, then enter it again.",
+      "restored": "Your request was waiting for you",
+      "restoredHint": "Add photos if you wish, then post it.",
+      "home": "Back to the Expeditop home page",
+      "signIn": "Already have an account? Log in"
+    },
+    "progress": "Step {current} of {total} — {name}",
+    "details": {
+      "more": "More details",
+      "less": "Fewer details"
     }
   },
   "myJobs": {
@@ -1662,7 +1730,7 @@
     },
     "status": {
       "draft": "Draft",
-      "scheduled": "Scheduled",
+      "scheduled": "Scheduled to publish",
       "open": "Open",
       "awarded": "Awarded",
       "in_progress": "In progress",
@@ -1740,7 +1808,8 @@
       },
       "map": {
         "label": "Route from {from} to {to}"
-      }
+      },
+      "awaitsChoice": "Offers closed · your choice"
     },
     "carriers": {
       "tab": "Available carriers",
@@ -1779,7 +1848,10 @@
       "weight": "{weight} kg",
       "quantity": "{count, plural, one {# item} other {# items}}",
       "needsHelp": "Help with loading and/or unloading",
-      "flexible": "Flexible dates"
+      "flexible": "Flexible dates",
+      "flexiblePickup": "Flexible pickup dates",
+      "flexibleDropoff": "Flexible delivery dates",
+      "pickupDates": "Possible pickup dates: {dates}"
     },
     "draft": {
       "publish": "Publish",
@@ -1797,7 +1869,7 @@
       "unscheduled": "Request back to draft",
       "failed": "That didn't work. Please try again.",
       "bannerDraft": "Draft — not visible to carriers yet.",
-      "bannerScheduled": "Scheduled — goes live on {date}. Carriers can't see it until then.",
+      "bannerScheduled": "Scheduled to publish on {date}. Carriers can't see it until then.",
       "datesPassed": "Dates passed — update them",
       "notScheduled": "This request is no longer scheduled.",
       "noLongerEditable": "This request was published or closed in the meantime: it can no longer be changed here.",
@@ -1830,8 +1902,8 @@
       "cancelConfirm": "Cancel the request",
       "offersWithdrawn": "{count, plural, one {The offer received will be withdrawn and its carrier told.} other {The # offers received will be withdrawn and their carriers told.}}",
       "keep": "Keep it as it is",
-      "repost": "Post again",
-      "repostHint": "A copy as a draft, to check before you publish it.",
+      "repost": "Duplicate",
+      "repostHint": "A copy as a draft, to check before you publish it. This request does not change.",
       "working": "One moment…",
       "trackDelivery": "Track the delivery",
       "done": {
@@ -1843,12 +1915,13 @@
         "LISTING_NOT_OPEN": "This request is no longer online: a carrier may already have been chosen. The page has been refreshed.",
         "LISTING_NOT_CANCELLABLE": "This request can no longer be cancelled here. The page has been refreshed.",
         "CANCEL_VIA_SHIPMENT": "A carrier has been chosen: cancel from the delivery.",
-        "LISTING_NOT_ENDED": "This request is still running: it cannot be posted again.",
+        "LISTING_NOT_ENDED": "A draft cannot be duplicated: finish it or delete it.",
         "generic": "That did not go through. Please try again."
       }
     },
     "unread": "{count, plural, one {# unread message} other {# unread messages}}",
-    "unreadOpen": "{count, plural, one {Read the unread message} other {Read the # unread messages}}"
+    "unreadOpen": "{count, plural, one {Read the unread message} other {Read the # unread messages}}",
+    "awaitsChoice": "Offers closed · your choice"
   },
   "driver": {
     "panelTitle": "Driver panel",
@@ -2030,7 +2103,7 @@
     "navbar": {
       "howItWorks": "How it works",
       "login": "Log in",
-      "openApp": "Open app",
+      "openApp": "My account",
       "becomeCarrier": "Become a carrier",
       "themeLabel": "Theme",
       "langLabel": "Language",
@@ -2613,7 +2686,16 @@
       "submit": "Get offers",
       "examples": "Examples:",
       "exampleRoute": "{from} → {to}",
-      "exampleFill": "Fill in the trip {from} → {to}"
+      "exampleFill": "Fill in the trip {from} → {to}",
+      "dictate": "Or say your request aloud",
+      "weight": {
+        "label": "Weight",
+        "placeholder": "Choose (optional)"
+      },
+      "size": {
+        "label": "Size",
+        "placeholder": "Choose (optional)"
+      }
     },
     "trust": {
       "payment": {
@@ -2622,7 +2704,7 @@
       },
       "verified": {
         "title": "Checked carriers",
-        "desc": "Expeditop drivers and professional carriers, checked before their first offer."
+        "desc": "Every carrier is checked by hand by our team before their first offer."
       },
       "photos": {
         "title": "Photos at pickup and delivery",
@@ -2657,7 +2739,11 @@
         "description": "Describe what you need moved: your request will be the first on the list.",
         "cta": "Post a request"
       },
-      "eyebrow": "Open to offers"
+      "eyebrow": "Open to offers",
+      "map": {
+        "label": "Map of the routes of recent requests, town to town",
+        "caption": "The routes asked for right now, town to town. Addresses are never shown."
+      }
     },
     "howItWorks": {
       "eyebrow": "Simple and quick",
@@ -2794,6 +2880,60 @@
           "desc": "Every carrier file is reviewed before a first offer. The team follows transports and handles incidents."
         }
       }
+    },
+    "driverPage": {
+      "eyebrow": "Carriers and drivers",
+      "title": "Jobs on the road you already drive",
+      "intro": "An independent driver or a transport professional: you offer your price on open requests, and you choose the ones that suit you.",
+      "advantages": {
+        "title": "What the app does for you",
+        "items": [
+          {
+            "title": "You set your price",
+            "desc": "Every request is open to offers. You propose your price, your pickup slots and the vehicle; the requester chooses."
+          },
+          {
+            "title": "Requests on your trips",
+            "desc": "Declare the trips you make, regular or one-off: the job board can show only the jobs that lie on your road."
+          },
+          {
+            "title": "A verified network",
+            "desc": "Every file is checked by a person before the first offer. Requesters know who they hand their goods to."
+          },
+          {
+            "title": "Your earnings, in view",
+            "desc": "Once the delivery is recorded, the job's earnings join your balance, commission deducted. You ask for a withdrawal, paid by bank transfer."
+          }
+        ]
+      },
+      "steps": {
+        "title": "How to start",
+        "items": [
+          {
+            "title": "Create your account",
+            "desc": "An email address is enough to start. The same account posts a request and carries one."
+          },
+          {
+            "title": "Fill in your file",
+            "desc": "Your details, your SIRET, a vehicle and your documents. You can save and come back later."
+          },
+          {
+            "title": "We check it",
+            "desc": "An operator checks the documents and tells you the decision."
+          },
+          {
+            "title": "Make your offers",
+            "desc": "Once approved, you answer open requests and follow your jobs from pickup to delivery, with photos."
+          }
+        ]
+      },
+      "file": {
+        "title": "What to prepare",
+        "body": "A SIRET, an identity document, an insurance certificate and the vehicle's papers. Your documents are kept in private storage and are never shown to a requester.",
+        "link": "See how verification works"
+      },
+      "cta": "Submit my file",
+      "ctaSecondary": "Read the occasional carrier's guide"
     }
   },
   "help": {
@@ -3176,7 +3316,11 @@
       "finance": "Finance",
       "openApplications": "Open applications",
       "inHouseHint": "In-house Expeditop driver: this role creates (or approves) their file. They appear in the Drivers list and receive the runs you assign; they do not bid on requests and see no prices. Then complete their details in",
-      "carrierHint": "Outside carrier: this role creates (or approves) their file. They appear in the Drivers list and can bid on requests. Then complete their details in"
+      "carrierHint": "Outside carrier: this role creates (or approves) their file. They appear in the Drivers list and can bid on requests. Then complete their details in",
+      "addressLegend": "The person's address (their driver file is created with it)",
+      "addressLine": "Address",
+      "postalCode": "Postal code",
+      "city": "City"
     },
     "payments": {
       "title": "Payments",
@@ -3876,7 +4020,8 @@
       "tabs": {
         "requests": "Requests posted ({count})",
         "offers": "Offers made ({count})",
-        "conversations": "Conversations ({count})"
+        "conversations": "Conversations ({count})",
+        "contacts": "Contacts ({count})"
       },
       "requests": {
         "emptyTitle": "No requests posted",
@@ -3924,6 +4069,14 @@
         "declined": "Declined",
         "withdrawn": "Withdrawn",
         "expired": "Expired"
+      },
+      "outcomes": "{requests, plural, =0 {No request posted} one {# request posted, {awarded} awarded} other {# requests posted, {awarded} awarded}} · {offers, plural, =0 {no offer made} one {# offer made, {accepted} accepted} other {# offers made, {accepted} accepted}}",
+      "contacts": {
+        "emptyTitle": "No contact",
+        "emptyDescription": "This account has not talked with anyone yet.",
+        "loadError": "The contacts could not be loaded.",
+        "backToUsers": "Back to users",
+        "line": "{conversations, plural, one {# conversation} other {# conversations}} · {jobs, plural, =0 {no linked request} one {# linked request} other {# linked requests}} · {messages, plural, =0 {no message} one {# message} other {# messages}}"
       }
     }
   },
@@ -4551,10 +4704,11 @@
     "stats": {
       "openJobs": "Jobs open for offers",
       "activeRuns": "Active runs",
-      "liveOffers": "Offers awaiting a decision",
+      "liveOffers": "Jobs – offers pending",
       "myRequests": "My requests",
       "assignedRuns": "Assigned missions",
-      "endedRuns": "Cancelled or withdrawn runs"
+      "endedRuns": "Cancelled or withdrawn runs",
+      "tripJobs": "Jobs on my trips"
     },
     "myRequests": {
       "title": "{count, plural, one {Your live request} other {Your # live requests}}",
@@ -4673,7 +4827,16 @@
     "pendingNoticeAction": "View my application",
     "newJobToastAction": "View the job",
     "modeNotice": "You're browsing as a requester. Switch to Driver mode to make offers and follow your runs.",
-    "modeNoticeAction": "Switch to Driver mode"
+    "modeNoticeAction": "Switch to Driver mode",
+    "mine": {
+      "toggle": "On my trips",
+      "emptyTitle": "No job on your trips for now",
+      "emptyDescription": "As soon as a request lies along one of your trips, it will show here. Meanwhile every job is still open to offers.",
+      "noTripsTitle": "You have not declared a trip yet",
+      "noTripsDescription": "Declare the trips you make: this filter will show you the jobs that lie on your way.",
+      "declare": "Declare a trip",
+      "showAll": "See every job"
+    }
   },
   "impersonation": {
     "viewingAs": "Viewing as",
@@ -4973,18 +5136,25 @@
     "sending": "Sending the photo…",
     "takeFirst": "Take a photo of the load",
     "takeAnother": "Take another photo",
-    "locationHint": "Each photo records where and when it was taken.",
+    "locationHint": "Each photo records the time and, when your phone gives it, your position.",
     "required": "Take at least one photo of the load first.",
     "errors": {
-      "locationDenied": "Location is required for photos. Allow location access and try again.",
-      "locationUnavailable": "Could not get your location. Move somewhere with a clearer view of the sky and try again.",
-      "locationUnsupported": "This device cannot report a location, so photos cannot be sent from it.",
+      "locationDenied": "Access to your position is refused. Allow it and try again, or send the photo without a position.",
+      "locationUnavailable": "Your position could not be found. Try again somewhere more open, or send the photo without a position.",
+      "locationUnsupported": "This device gives no position: the photo can be sent without one.",
       "stageClosed": "This step has moved on — photos can no longer be added to it.",
       "limitReached": "You have already sent the maximum number of photos for this step.",
       "tooLarge": "That photo is too large. Try again with a smaller one.",
       "invalidType": "That file is not an image.",
       "loadFailed": "The photos could not be loaded.",
       "generic": "The photo could not be sent. Try again."
+    },
+    "addedWithoutLocation": "Photo sent without a position",
+    "noLocation": "No position",
+    "withoutLocation": {
+      "explain": "Your position could not be read. Try again, or send this photo without a position: it will be marked “position unavailable” and flagged to the team.",
+      "send": "Send without a position",
+      "retry": "Try again with the position"
     }
   },
   "incidents": {
@@ -5080,7 +5250,7 @@
     "types": {
       "bug": "A bug",
       "idea": "An idea",
-      "general": "A comment"
+      "general": "A review of the app"
     },
     "roles": {
       "user": "User",
@@ -5130,7 +5300,10 @@
       "screenshots": "Screenshots (optional)",
       "screenshotsHint": "Up to {max} images.",
       "removeScreenshot": "Remove screenshot",
-      "addScreenshot": "Add a screenshot"
+      "addScreenshot": "Add a screenshot",
+      "rating": "Your rating",
+      "ratingValue": "{value} out of 5",
+      "ratingHint": "Optional. Your review stays between you and the team: it is not published."
     },
     "actions": {
       "submit": "Send",
@@ -5190,12 +5363,17 @@
       "error": "Feedback could not be loaded. Refresh to try again.",
       "previous": "Previous",
       "next": "Next",
-      "showing": "{shown} of {total} feedback items"
+      "showing": "{shown} of {total} feedback items",
+      "rating": "App rating",
+      "ratingValue": "{average} out of 5 ({count, plural, one {# review} other {# reviews}})",
+      "noRating": "No rating yet",
+      "rated": "Rating: {value} out of 5"
     },
     "helpCard": {
       "title": "I have a request",
       "description": "A question, an idea, a problem in the app: write to us and your message goes straight to the team.",
-      "button": "Send a request"
+      "button": "Send a request",
+      "rate": "Review the app"
     }
   },
   "acceptPayment": {
@@ -5315,5 +5493,36 @@
     "delivery": "Delivery:",
     "yourAvailability": "Your delivery availability: {availability}. Check that it matches before paying.",
     "noAvailability": "You did not limit the delivery days or times."
+  },
+  "favourites": {
+    "title": "My favourites",
+    "intro": "People you have already done a job with and want to find again. Only you see this list.",
+    "sections": {
+      "carrier": "Carriers",
+      "requester": "Requesters"
+    },
+    "add": "Add to favourites",
+    "remove": "Remove from favourites",
+    "added": "Added to your favourites",
+    "removed": "Removed from your favourites",
+    "failed": "Your favourites could not be changed. Try again.",
+    "contact": "Contact",
+    "contactFailed": "The conversation could not be opened. Try again.",
+    "jobsTogether": "{count, plural, =0 {No job delivered together} one {# job delivered together} other {# jobs delivered together}}",
+    "rating": "rated {rating}/5",
+    "loadError": "Your favourites could not be loaded.",
+    "backToProfile": "Back to profile",
+    "empty": {
+      "carrier": {
+        "title": "No favourite carrier",
+        "description": "From a delivery's page, add the carrier to your favourites to find them here and write to them.",
+        "cta": "See my deliveries"
+      },
+      "requester": {
+        "title": "No favourite requester",
+        "description": "From a job's page, add the requester to your favourites to find them here and write to them.",
+        "cta": "See my jobs"
+      }
+    }
   }
 }

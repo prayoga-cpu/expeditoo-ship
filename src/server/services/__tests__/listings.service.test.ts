@@ -12,6 +12,9 @@ vi.mock("@/db", () => ({
 }));
 vi.mock("@/server/dal/listings.dal", () => ({ listingsDal: {} }));
 vi.mock("@/server/dal/shipments.dal", () => ({ shipmentsDal: {} }));
+vi.mock("@/server/dal/user-contact.dal", () => ({
+  userContactDal: { phoneOf: vi.fn().mockResolvedValue("+33612345678") },
+}));
 vi.mock("@/server/dal/messages.dal", () => ({
   messagesDAL: { countUnreadByListing: vi.fn().mockResolvedValue(new Map()) },
 }));
@@ -19,7 +22,10 @@ vi.mock("@/server/services/offers.service", () => ({
   offersService: { expirePendingOffers: vi.fn().mockResolvedValue([]) },
 }));
 vi.mock("@/server/services/notifications.service", () => ({
-  notificationsService: { createNotification: vi.fn().mockResolvedValue({}) },
+  notificationsService: {
+    createNotification: vi.fn().mockResolvedValue({}),
+    createOncePerListing: vi.fn().mockResolvedValue({}),
+  },
 }));
 vi.mock("@/server/services/email.service", () => ({
   emailService: { sendListingPostedEmail: vi.fn().mockResolvedValue(true) },
@@ -45,10 +51,14 @@ vi.mock("@/server/services/account-policy", () => ({
 vi.mock("@/server/services/user.service", () => ({
   hasAnyRole: vi.fn().mockResolvedValue(false),
 }));
+vi.mock("@/server/dal/carrier-routes.dal", () => ({
+  carrierRoutesDal: { listByCarrier: vi.fn().mockResolvedValue([]) },
+}));
 vi.mock("@/server/dal/carriers.dal", () => ({
   carriersDal: { getByUserId: vi.fn().mockResolvedValue(undefined) },
 }));
 
+import { carrierRoutesDal } from "@/server/dal/carrier-routes.dal";
 import {
   listingsService,
   resolveExpiresAt,
@@ -59,6 +69,7 @@ import { shipmentsDal } from "@/server/dal/shipments.dal";
 import { messagesDAL } from "@/server/dal/messages.dal";
 import { offersService } from "@/server/services/offers.service";
 import { notificationsService } from "@/server/services/notifications.service";
+import { userContactDal } from "@/server/dal/user-contact.dal";
 import { emailService } from "@/server/services/email.service";
 import { carrierRouteAlertsService } from "@/server/services/carrier-route-alerts.service";
 import { driverAlertsService } from "@/server/services/driver-alerts.service";
@@ -89,6 +100,7 @@ beforeEach(() => {
     delete: vi.fn(),
     addPhotos: vi.fn(),
     findExpired: vi.fn().mockResolvedValue([]),
+    findAwaitingChoice: vi.fn().mockResolvedValue([]),
     markExpired: vi.fn(async (id) => ({ ...job(), id, status: "expired" })),
     browse: vi.fn().mockResolvedValue({ items: [], total: 0 }),
     getByShipperId: vi.fn().mockResolvedValue([]),
@@ -158,6 +170,26 @@ describe("resolveExpiresAt", () => {
 describe("listingsService — finishing a saved request", () => {
   const draftInput = (over: Record<string, unknown> = {}) =>
     createInput({ publish: false, photos: ["https://x/a.jpg", "https://x/b.jpg"], ...over });
+
+  /** phones_spec.md §1 */
+  it("refuses to publish from an account with no phone, and never refuses a draft for it", async () => {
+    vi.mocked(userContactDal.phoneOf).mockResolvedValue(null);
+
+    expect(
+      await codeFrom(() =>
+        listingsService.saveDraft("shipper-1", "job-1", draftInput({ publish: true }))
+      )
+    ).toBe("PHONE_REQUIRED");
+    expect(
+      await codeFrom(() => listingsService.createListing("shipper-1", createInput({ publish: true })))
+    ).toBe("PHONE_REQUIRED");
+    expect(listingsDal.create).not.toHaveBeenCalled();
+
+    await expect(
+      listingsService.saveDraft("shipper-1", "job-1", draftInput())
+    ).resolves.toBeDefined();
+    vi.mocked(userContactDal.phoneOf).mockResolvedValue("+33612345678");
+  });
 
   it("saves it again as a draft, with its photos, and announces nothing", async () => {
     const view = await listingsService.saveDraft("shipper-1", "job-1", draftInput());
@@ -385,7 +417,7 @@ describe("listingsService.repostAsDraft — an ended request posted again", () =
     });
   });
 
-  it.each(["expired", "cancelled", "completed"])("copies a %s request into a new draft", async (status) => {
+  it.each(["expired", "cancelled", "completed", "scheduled", "open", "awarded", "in_progress"])("copies a %s request into a new draft", async (status) => {
     vi.mocked(listingsDal.getById).mockResolvedValue(job({ status, origin: "direct" }) as never);
 
     const result = await listingsService.repostAsDraft("shipper-1", "job-1");
@@ -399,7 +431,7 @@ describe("listingsService.repostAsDraft — an ended request posted again", () =
     expect(listingsDal.updateIfStatus).not.toHaveBeenCalled();
   });
 
-  it.each(["draft", "scheduled", "open", "awarded"])("refuses a request that is %s", async (status) => {
+  it.each(["draft"])("refuses a request that is %s", async (status) => {
     vi.mocked(listingsDal.getById).mockResolvedValue(job({ status, origin: "direct" }) as never);
 
     expect(await codeFrom(() => listingsService.repostAsDraft("shipper-1", "job-1"))).toBe(
@@ -690,6 +722,34 @@ describe("listingsService.expireDueListings", () => {
         return row && { ...row, status: "expired" };
       }),
     });
+
+  it("reminds the requester of a direct job whose offers wait for a choice, and expires nothing of it", async () => {
+    vi.mocked(listingsDal.findAwaitingChoice).mockResolvedValueOnce([
+      job({ id: "w", origin: "direct", pickupUntil: new Date("2030-01-02T18:00:00Z") }),
+      job({ id: "x", origin: "expedion" }),
+    ] as never);
+    due();
+
+    const count = await listingsService.expireDueListings();
+
+    expect(count).toBe(0);
+    expect(listingsDal.markExpired).not.toHaveBeenCalled();
+    expect(notificationsService.createOncePerListing).toHaveBeenCalledTimes(1);
+    expect(notificationsService.createOncePerListing).toHaveBeenCalledWith(
+      expect.objectContaining({ type: "listing_awaiting_choice", linkUrl: "/listing/w" }),
+      "w"
+    );
+  });
+
+  it("still expires the due jobs when a reminder fails", async () => {
+    vi.mocked(listingsDal.findAwaitingChoice).mockResolvedValueOnce([
+      job({ id: "w", origin: "direct", pickupUntil: new Date("2030-01-02T18:00:00Z") }),
+    ] as never);
+    vi.mocked(notificationsService.createOncePerListing).mockRejectedValueOnce(new Error("down"));
+    due(job({ id: "a" }));
+
+    expect(await listingsService.expireDueListings()).toBe(1);
+  });
 
   it("expires each due job, settles its offers and tells the shipper", async () => {
     due(job({ id: "a" }), job({ id: "b" }));
@@ -1510,6 +1570,59 @@ describe("listingsService — what each viewer reads", () => {
     expect(listingsDal.browse).toHaveBeenCalledWith(expect.anything(), {
       exactLocation: false,
     });
+  });
+
+  // T1 / T3: « Sur mes trajets ».
+  it("reads « Sur mes trajets » against the session's own active trips", async () => {
+    // Asked twice: once for what the viewer may read, once for their trips.
+    asApprovedCarrier();
+    vi.mocked(carriersDal.getByUserId).mockResolvedValueOnce({ id: "c9", status: "approved" } as never);
+    const trip = (over: object) => ({
+      isActive: true,
+      originLat: 50.63,
+      originLng: 3.06,
+      destinationLat: 43.3,
+      destinationLng: 5.37,
+      radiusKm: 40,
+      ...over,
+    });
+    vi.mocked(carrierRoutesDal.listByCarrier).mockResolvedValueOnce([
+      trip({}),
+      trip({ isActive: false, radiusKm: 99 }),
+    ] as never);
+
+    const result = await listingsService.browse(
+      { page: 1, limit: 20, mine: true } as never,
+      "carrier-9"
+    );
+
+    const [filters] = vi.mocked(listingsDal.browse).mock.calls.at(-1)!;
+    expect(filters).not.toHaveProperty("mine");
+    expect(filters.routes).toHaveLength(1);
+    expect(filters.routes![0].radiusKm).toBe(40);
+    // Nobody carries their own request.
+    expect(filters.excludeShipperId).toBe("carrier-9");
+    expect(result.routeCount).toBe(1);
+  });
+
+  it("matches nothing, and says so, for someone with no trip", async () => {
+    const result = await listingsService.browse(
+      { page: 1, limit: 20, mine: true } as never,
+      "visitor-9"
+    );
+
+    const [filters] = vi.mocked(listingsDal.browse).mock.calls.at(-1)!;
+    expect(filters.routes).toEqual([]);
+    expect(result.routeCount).toBe(0);
+  });
+
+  it("leaves the whole board alone when the filter is off", async () => {
+    const result = await listingsService.browse({ page: 1, limit: 20 } as never, "visitor-9");
+
+    const [filters] = vi.mocked(listingsDal.browse).mock.calls.at(-1)!;
+    expect(filters.routes).toBeUndefined();
+    expect(filters.excludeShipperId).toBeUndefined();
+    expect(result).not.toHaveProperty("routeCount");
   });
 
   it("gives an approved carrier the board with streets and exact pins, searched exactly", async () => {

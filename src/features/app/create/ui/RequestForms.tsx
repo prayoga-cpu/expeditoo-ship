@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertTriangle, SearchX } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { CenteredEmptyState } from "@/components/ui/centered-empty-state";
 import { PageLoader } from "@/components/ui/page-loader";
@@ -14,8 +15,60 @@ import { listingsApi } from "@/features/app/listing/api/listings.api";
 import { jobKeys } from "@/features/app/listing/hooks/useJobDetail";
 import type { DraftJob } from "@/features/app/listing/types";
 import type { JobKind } from "@/lib/moving";
+import type { ResumedForm as KeptRequest } from "../from-listing";
+import { takeGuestRequest } from "../guest-request";
+import type { RequestPrefill } from "../prefill";
 import { useJobForm } from "../hooks/useJobForm";
 import { JobForm } from "./JobForm";
+import { PrefilledRequestForm } from "./PrefilledRequestForm";
+
+/** The Budget step, where a picked-up request is published. */
+const LAST_STEP = 3;
+
+interface StartProps {
+  kind?: JobKind;
+  prefill: RequestPrefill | null;
+}
+
+/**
+ * The form with no session (guest_request_spec.md): the same four steps,
+ * nothing that needs an account, and « Publier » asks for one.
+ */
+export function GuestRequestForm({ kind, prefill }: StartProps) {
+  return <JobForm {...useJobForm({ kind, prefill: prefill ?? undefined, guest: true })} />;
+}
+
+/**
+ * A new request for someone signed in — or the one they wrote as a guest
+ * before creating their account, picked up once and opened on its last step.
+ * Read after mount: the server cannot see this device's storage, and reading
+ * it during render would be a hydration mismatch.
+ */
+export function StartRequestForm({ kind, prefill }: StartProps) {
+  const t = useTranslations("create.guest");
+  const [kept, setKept] = useState<KeptRequest | null>(null);
+  const looked = useRef(false);
+
+  useEffect(() => {
+    if (looked.current) return;
+    looked.current = true;
+    const found = takeGuestRequest(window.localStorage, Date.now());
+    if (!found) return;
+    setKept(found);
+    toast.success(t("restored"), { description: t("restoredHint") });
+  }, [t]);
+
+  if (kept) return <KeptRequestForm kept={kept} />;
+  return prefill ? (
+    <PrefilledRequestForm kind={kind} prefill={prefill} />
+  ) : (
+    <NewRequestForm kind={kind} />
+  );
+}
+
+function KeptRequestForm({ kept }: { kept: KeptRequest }) {
+  return <JobForm {...useJobForm({ restored: kept, startStep: LAST_STEP })} />;
+}
 
 /** A new request, from a blank form — items, or a move (`?type=moving`). */
 export function NewRequestForm({ kind }: { kind?: JobKind }) {

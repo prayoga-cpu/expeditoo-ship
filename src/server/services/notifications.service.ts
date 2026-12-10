@@ -31,6 +31,16 @@ export const notificationsService = {
     return notification;
   },
 
+  /**
+   * The same notification, at most once per job: for a sweep that meets the
+   * same row every fifteen minutes and has no transition to hang the message on.
+   */
+  async createOncePerListing(data: CreateNotificationInput, listingId: string) {
+    const told = await notificationsDal.existsForListing(data.userId, data.type, listingId);
+    if (told) return null;
+    return await this.createNotification({ ...data, data: { listingId } });
+  },
+
   async getUserNotifications(userId: string, query: GetNotificationsQuery) {
     const { limit, offset, filter } = query;
     const { items, total } = await notificationsDal.getByUserId(

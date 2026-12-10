@@ -1,3 +1,4 @@
+import { MAX_PICKUP_DATES } from "@/lib/pickup-windows";
 import {
   ISO_WEEKDAYS,
   TIME_SLOTS,
@@ -79,12 +80,35 @@ export interface EndpointTiming {
   periods: TimeSlot[];
   /** Flexible mode only: the weekdays someone is there. All seven = every day. */
   days: IsoWeekday[];
+  /**
+   * Exact mode, pickup only: further precise days, at the same time of day
+   * as `date` (R14, timing_per_end_spec.md §3). Absent or empty: one date.
+   */
+  moreDates?: string[];
 }
 
 export interface TimingState {
+  /** The pickup's answer to « vos dates sont-elles fixes ? ». */
   mode: TimingMode;
+  /**
+   * The delivery's own answer (R12). Absent: it follows the pickup, as it
+   * always did — so a state built before R12 means what it meant.
+   */
+  dropoffMode?: TimingMode;
   pickup: EndpointTiming;
   dropoff: EndpointTiming;
+}
+
+export const dropoffModeOf = (timing: TimingState): TimingMode =>
+  timing.dropoffMode ?? timing.mode;
+
+/**
+ * The pickup's precise days, first to last: the main date and the further
+ * ones, valid, de-duplicated, capped at `MAX_PICKUP_DATES`.
+ */
+export function pickupDates(endpoint: EndpointTiming): string[] {
+  const days = [endpoint.date, ...(endpoint.moreDates ?? [])].filter(isAvailabilityDay);
+  return [...new Set(days)].sort().slice(0, MAX_PICKUP_DATES);
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -334,42 +358,55 @@ function resolveExact(
  * that has since become too soon.
  */
 export function resolveTimingWindows(timing: TimingState, now = new Date()) {
-  if (timing.mode === "exact") {
-    const pickup = resolveExact(timing.pickup, firstUsablePickup(now));
-    // A delivery cannot start before the pickup does.
-    const dropoff = resolveExact(
-      timing.dropoff,
-      pickup.from ? new Date(pickup.from) : null
+  const pickupExact = timing.mode === "exact";
+  const dropoffExact = dropoffModeOf(timing) === "exact";
+  const notBefore = firstUsablePickup(now);
+
+  // Several precise dates are several windows; the pair the schema validates
+  // is their envelope, first start to last end (`pickup-windows.ts`).
+  let pickup: ResolvedEndpoint;
+  let pickupWindows: { from: string; until: string }[] = [];
+  if (pickupExact) {
+    const each = pickupDates(timing.pickup).map((date) =>
+      resolveExact({ ...timing.pickup, date }, notBefore)
     );
-    return {
-      pickupFrom: pickup.from,
-      pickupUntil: pickup.until,
-      dropoffFrom: dropoff.from,
-      dropoffUntil: dropoff.until,
-      isFlexible: false,
-      pickupDays: [...ISO_WEEKDAYS],
-      pickupPeriods: [...TIME_SLOTS],
-      dropoffDays: [...ISO_WEEKDAYS],
-      dropoffPeriods: [...TIME_SLOTS],
-      pickupClampedFrom: pickup.clamped ? pickup.from : null,
-    };
+    if (each.length > 1 && each.every((window) => window.from !== "")) {
+      pickup = {
+        from: each[0].from,
+        until: each[each.length - 1].until,
+        clamped: each[0].clamped,
+      };
+      pickupWindows = each.map(({ from, until }) => ({ from, until }));
+    } else {
+      pickup = resolveExact(timing.pickup, notBefore);
+    }
+  } else {
+    pickup = resolveFlexible(timing.pickup, notBefore);
   }
 
-  const pickup = resolveFlexible(timing.pickup, firstUsablePickup(now));
+  // A delivery cannot start before the pickup does, whichever way each end
+  // answered (R12).
   const pickupStart = pickup.from ? new Date(pickup.from) : null;
-  // A delivery cannot start before the pickup does.
-  const dropoff = resolveFlexible(timing.dropoff, pickupStart);
+  const dropoff = dropoffExact
+    ? resolveExact(timing.dropoff, pickupStart)
+    : resolveFlexible(timing.dropoff, pickupStart);
 
   return {
     pickupFrom: pickup.from,
     pickupUntil: pickup.until,
     dropoffFrom: dropoff.from,
     dropoffUntil: dropoff.until,
-    isFlexible: true,
-    pickupDays: storedDays(timing.pickup),
-    pickupPeriods: canonicalPeriods(timing.pickup.periods),
-    dropoffDays: storedDays(timing.dropoff),
-    dropoffPeriods: canonicalPeriods(timing.dropoff.periods),
+    isFlexible: !pickupExact,
+    dropoffIsFlexible: !dropoffExact,
+    pickupWindows,
+    // Weekdays and times of day narrow a flexible end only; an exact one
+    // names its own hour and keeps the full sets.
+    pickupDays: pickupExact ? [...ISO_WEEKDAYS] : storedDays(timing.pickup),
+    pickupPeriods: pickupExact ? [...TIME_SLOTS] : canonicalPeriods(timing.pickup.periods),
+    dropoffDays: dropoffExact ? [...ISO_WEEKDAYS] : storedDays(timing.dropoff),
+    dropoffPeriods: dropoffExact
+      ? [...TIME_SLOTS]
+      : canonicalPeriods(timing.dropoff.periods),
     pickupClampedFrom: pickup.clamped ? pickup.from : null,
   };
 }
@@ -498,7 +535,22 @@ export function switchTimingMode(
     };
   }
 
-  return { mode, pickup, dropoff };
+  return { ...timing, mode, pickup, dropoff };
+}
+
+/**
+ * The When step after a press on the delivery's own toggle (R12). Going to
+ * « Date précise » keeps the delivery on or after the pickup's day; nothing
+ * else the requester chose is touched.
+ */
+export function switchDropoffMode(timing: TimingState, mode: TimingMode): TimingState {
+  if (mode === dropoffModeOf(timing)) return timing;
+  let { dropoff } = timing;
+  if (mode === "exact" && isAvailabilityDay(timing.pickup.date) && dropoff.date < timing.pickup.date) {
+    const next = addDays(timing.pickup.date, 1);
+    dropoff = { ...dropoff, date: next, dateUntil: dropoff.dateUntil < next ? next : dropoff.dateUntil };
+  }
+  return { ...timing, dropoffMode: mode, dropoff };
 }
 
 export { ISO_WEEKDAYS, TIME_SLOTS, type IsoWeekday, type TimeSlot };

@@ -68,6 +68,9 @@ export function RequestActions({
         <Button asChild size="sm" variant="outline">
           <Link href="/deliveries">{t("trackDelivery")}</Link>
         </Button>
+        <Button type="button" size="sm" variant="ghost" disabled={busy} onClick={() => repost.mutate(job.id)}>
+          {repost.isPending ? t("working") : t("repost")}
+        </Button>
       </div>
     );
   }
@@ -110,6 +113,9 @@ export function RequestActions({
         onClick={() => setConfirming("cancel")}
       >
         {t("cancel")}
+      </Button>
+      <Button type="button" size="sm" variant="ghost" disabled={busy} onClick={() => repost.mutate(job.id)}>
+        {t("repost")}
       </Button>
 
       <AlertDialog open={confirming !== null} onOpenChange={(open) => !open && setConfirming(null)}>

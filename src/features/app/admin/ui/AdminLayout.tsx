@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { NotificationBell } from "@/components/NotificationBell";
+import { MessagesMenu } from "@/components/MessagesMenu";
 import { HeaderToolbox } from "@/components/layouts/HeaderToolbox";
 import { AppVersionLink } from "@/components/ui/app-version";
 import { usePathname, useRouter } from "next/navigation";
@@ -192,6 +193,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
                 {tCommon("buttons.back")}
               </Button>
               <HeaderToolbox />
+              <MessagesMenu href="/admin/support" withFilters={false} />
               <NotificationBell />
               {/* `/admin/profile` is Settings, which operator and support may
                   not open; their name leads to their own first page instead

@@ -175,7 +175,16 @@ export function OfferSlotsField({
                 : t("dayLimit", { count: MAX_OFFER_SLOT_DAYS })}
             </p>
             {/* Why days are closed: the job's own window. */}
-            {!window.isFlexible && (
+            {!window.isFlexible && window.windows && window.windows.length > 1 && (
+              <p className="text-muted-foreground mt-1 text-sm">
+                {t("datesHint", {
+                  dates: window.windows
+                    .map((span) => format(span.from, "d MMM", { locale: dateLocale }))
+                    .join(", "),
+                })}
+              </p>
+            )}
+            {!window.isFlexible && !(window.windows && window.windows.length > 1) && (
               <p className="text-muted-foreground mt-1 text-sm">
                 {t("windowHint", {
                   from: format(window.from, "d MMM", { locale: dateLocale }),

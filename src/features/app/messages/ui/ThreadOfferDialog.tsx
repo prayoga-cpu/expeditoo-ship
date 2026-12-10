@@ -196,6 +196,10 @@ export function ThreadOfferDialog({
                       from: new Date(job.pickupFrom),
                       until: new Date(job.pickupUntil),
                       isFlexible: job.isFlexible,
+                      windows: job.pickupWindows?.map((span) => ({
+                        from: new Date(span.from),
+                        until: new Date(span.until),
+                      })),
                     }
                   : undefined
               }

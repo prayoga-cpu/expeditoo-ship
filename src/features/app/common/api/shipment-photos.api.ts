@@ -16,8 +16,9 @@ export interface ShipmentPhoto {
   id: string;
   stage: ShipmentPhotoStage;
   url: string;
-  capturedLat: number;
-  capturedLng: number;
+  /** Null together: sent from a phone that gave no position. */
+  capturedLat: number | null;
+  capturedLng: number | null;
   capturedAccuracyM: number | null;
   capturedAddress: string | null;
   capturedAt: string;
@@ -51,17 +52,20 @@ export const shipmentPhotosApi = {
     shipmentId: string,
     stage: ShipmentPhotoStage,
     file: File,
-    location: CapturedLocation
+    location: CapturedLocation | null
   ) => {
     const body = new FormData();
     body.append("file", file);
     body.append("stage", stage);
-    body.append("lat", String(location.lat));
-    body.append("lng", String(location.lng));
-    if (location.accuracyM !== null) {
-      body.append("accuracyM", String(location.accuracyM));
+    if (location) {
+      body.append("lat", String(location.lat));
+      body.append("lng", String(location.lng));
+      if (location.accuracyM !== null) {
+        body.append("accuracyM", String(location.accuracyM));
+      }
     }
-    body.append("capturedAt", location.capturedAt);
+    // Without a fix the device clock is still recorded, as it always was.
+    body.append("capturedAt", location?.capturedAt ?? new Date().toISOString());
 
     return api.post<ShipmentPhoto>(
       `/api/shipments/${shipmentId}/photos`,

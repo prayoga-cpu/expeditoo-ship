@@ -1,4 +1,4 @@
-import { pgTable, text, timestamp, pgEnum, index, jsonb } from "drizzle-orm/pg-core";
+import { pgTable, text, timestamp, pgEnum, index, jsonb, smallint } from "drizzle-orm/pg-core";
 import { user } from "./users";
 
 // ========================================
@@ -80,6 +80,10 @@ export const feedbackTickets = pgTable(
     pathname: text("pathname"),
 
     description: text("description").notNull(),
+
+    // 1–5, on a « general » ticket only: the person's rating of the app
+    // (docs/specs/app_rating_spec.md). Private to the team, never published.
+    rating: smallint("rating"),
 
     // An array, like `shipment_incidents.photo_urls` on the same upload path —
     // a bug is often two screens. Capped in the DTO, not here.

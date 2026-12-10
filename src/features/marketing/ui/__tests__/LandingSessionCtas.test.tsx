@@ -61,7 +61,7 @@ describe("navbar", () => {
       "href",
       "/carrier/application"
     );
-    expect(screen.getByText("Open app")).toBeInTheDocument();
+    expect(screen.getByText("My account")).toBeInTheDocument();
   });
 });
 

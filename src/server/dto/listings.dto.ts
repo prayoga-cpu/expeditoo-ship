@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { pickupWindowsProblem, type PickupSpan } from "@/lib/pickup-windows";
 import { ILLUSTRATION_KINDS } from "@/lib/illustrations";
 import {
   ISO_WEEKDAYS,
@@ -227,6 +228,18 @@ const baseListingSchema = z.object({
   dropoffFrom: z.coerce.date(),
   dropoffUntil: z.coerce.date(),
   isFlexible: z.boolean().default(false),
+  /**
+   * The delivery's own answer to « vos dates sont-elles fixes ? » (R12).
+   * Absent: it follows `isFlexible` (timing_per_end_spec.md §2).
+   */
+  dropoffIsFlexible: z.boolean().optional(),
+  /**
+   * Several precise pickup dates (R14): each one's window. Absent for the
+   * ordinary request. Checked against the envelope below (spec §3).
+   */
+  pickupWindows: z
+    .array(z.object({ from: z.coerce.date(), until: z.coerce.date() }))
+    .optional(),
   pickupDays: weekdaySet.optional(),
   pickupPeriods: periodSet.optional(),
   dropoffDays: weekdaySet.optional(),
@@ -376,12 +389,37 @@ export const createListingSchema = baseListingSchema.superRefine((data, ctx) => 
     });
   }
 
+  // Several dates belong to « date précise »: a flexible range already says
+  // "any day between". The set must be its own envelope, in order.
+  if (data.pickupWindows && data.pickupWindows.length > 0) {
+    const problem = data.isFlexible
+      ? "REQUIRES_EXACT"
+      : pickupWindowsProblem(data.pickupWindows, {
+          from: data.pickupFrom,
+          until: data.pickupUntil,
+        });
+    if (problem) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: `PICKUP_WINDOWS_${problem}`,
+        path: ["pickupWindows"],
+      });
+    }
+  }
+
   // Weekdays and times of day narrow a flexible range; an exact request names
   // its own hour, so a narrower set beside it would contradict it. Whether
   // the range contains an allowed weekday needs the requester's calendar,
   // which this payload does not carry — the form checks that one.
-  if (!data.isFlexible) {
+  // Each end answers for itself since R12; a delivery that does not say
+  // follows the pickup.
+  const flexibleEnd = {
+    pickup: data.isFlexible,
+    dropoff: data.dropoffIsFlexible ?? data.isFlexible,
+  };
+  {
     for (const [field, full] of AVAILABILITY_FIELDS) {
+      if (flexibleEnd[field.startsWith("pickup") ? "pickup" : "dropoff"]) continue;
       const set = data[field];
       if (set && set.length < full) {
         ctx.addIssue({
@@ -395,6 +433,14 @@ export const createListingSchema = baseListingSchema.superRefine((data, ctx) => 
 });
 
 export type CreateListingInput = z.infer<typeof createListingSchema>;
+
+/** The stored shape of `pickupWindows`: ISO instants, or none. */
+export function storedPickupWindows(
+  windows: CreateListingInput["pickupWindows"]
+): PickupSpan[] | null {
+  if (!windows || windows.length === 0) return null;
+  return windows.map((w) => ({ from: w.from.toISOString(), until: w.until.toISOString() }));
+}
 
 export const updateListingSchema = baseListingSchema
   .omit({ publish: true, scheduledPublishAt: true })
@@ -429,6 +475,8 @@ export const MATERIAL_FIELDS = [
   "dropoffFrom",
   "dropoffUntil",
   "isFlexible",
+  "dropoffIsFlexible",
+  "pickupWindows",
   "pickupDays",
   "pickupPeriods",
   "pickupTimeFrom",
@@ -521,6 +569,17 @@ export const browseListingsQuerySchema = z.object({
     .optional(),
   /** Radius around the departure, or half-width of the corridor. */
   radiusKm: z.coerce.number().positive().max(1000).optional(),
+
+  /**
+   * « Sur mes trajets » (portal rows T1 / T3): only the jobs that lie along a
+   * trip the viewer declared, in its direction, inside its own radius. The
+   * trips are read on the server from the session — nothing here names them,
+   * so the flag cannot be used to read someone else's.
+   */
+  mine: z
+    .enum(["1"])
+    .optional()
+    .transform((value) => value === "1"),
 
   /**
    * The days the driver can drive, and the times of day within them. A job

@@ -58,6 +58,7 @@ export function toFormValues(details: ContactDetails | null | undefined): Contac
     phone: details?.phone ?? "",
     relativeName: details?.relativeName ?? "",
     relativePhone: details?.relativePhone ?? "",
+    relativePhone2: details?.relativePhone2 ?? "",
   };
 }
 
@@ -82,4 +83,5 @@ export const contactFormSchema = z.object({
   phone,
   relativeName: z.string().trim().max(80, "errors.nameTooLong"),
   relativePhone: phone,
+  relativePhone2: phone,
 });

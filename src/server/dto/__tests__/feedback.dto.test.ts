@@ -52,6 +52,8 @@ describe("toFeedbackView — the privacy boundary", () => {
         "createdAt",
         "description",
         "id",
+        // The submitter's own rating of the app, which they gave (W1).
+        "rating",
         "screenshotUrls",
         "status",
         "surface",
@@ -231,5 +233,41 @@ describe("feedbackQuerySchema", () => {
     expect(feedbackQuerySchema.safeParse({ sort: "alphabetical" }).success).toBe(
       false
     );
+  });
+});
+
+// docs/specs/app_rating_spec.md §4
+describe("submitFeedbackSchema — a rating of the app", () => {
+  const base = { surface: "other", locale: "fr" } as const;
+
+  it("takes a rating alone on a review", () => {
+    const parsed = submitFeedbackSchema.parse({ ...base, type: "general", rating: 4 });
+    expect(parsed).toMatchObject({ rating: 4, description: "" });
+  });
+
+  it("refuses a rating on a bug or an idea", () => {
+    for (const type of ["bug", "idea"] as const) {
+      const result = submitFeedbackSchema.safeParse({
+        ...base,
+        type,
+        rating: 5,
+        description: "Assez long pour passer.",
+      });
+      expect(result.success).toBe(false);
+    }
+  });
+
+  it("keeps the rating between 1 and 5, whole", () => {
+    for (const rating of [0, 6, 2.5]) {
+      expect(submitFeedbackSchema.safeParse({ ...base, type: "general", rating }).success).toBe(false);
+    }
+  });
+
+  it("still wants words when there is no rating, and real ones when there are some", () => {
+    expect(submitFeedbackSchema.safeParse({ ...base, type: "general" }).success).toBe(false);
+    expect(
+      submitFeedbackSchema.safeParse({ ...base, type: "general", rating: 3, description: "ok" }).success
+    ).toBe(false);
+    expect(submitFeedbackSchema.safeParse({ ...base, type: "bug", description: "" }).success).toBe(false);
   });
 });

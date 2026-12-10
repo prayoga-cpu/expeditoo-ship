@@ -13,6 +13,7 @@ import {
   MessageSquarePlus,
   Pencil,
   Search,
+  Star,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -110,6 +111,7 @@ const PRIORITY_TONE: Record<FeedbackPriorityValue, string> = {
  */
 export function FeedbackConsole() {
   const t = useTranslations("feedback");
+  const locale = useLocale();
   const [status, setStatus] = useState<FeedbackStatusValue | undefined>();
   const [type, setType] = useState<FeedbackTypeValue | undefined>();
   const [priority, setPriority] = useState<FeedbackPriorityValue | undefined>();
@@ -142,6 +144,24 @@ export function FeedbackConsole() {
       <div>
         <h1 className="text-xl sm:text-2xl font-bold">{t("console.title")}</h1>
         <p className="text-sm text-muted-foreground">{t("console.subtitle")}</p>
+        {/* Every rating ever given, whatever the queue is filtered on (W1). */}
+        {meta?.rating && (
+          <p className="mt-2 flex items-center gap-1.5 text-sm">
+            <Star className="h-4 w-4 fill-warning text-warning" aria-hidden />
+            <span className="font-medium">{t("console.rating")}</span>
+            <span className="text-muted-foreground">
+              {meta.rating.count > 0 && meta.rating.average !== null
+                ? t("console.ratingValue", {
+                    average: meta.rating.average.toLocaleString(locale, {
+                      minimumFractionDigits: 1,
+                      maximumFractionDigits: 1,
+                    }),
+                    count: meta.rating.count,
+                  })
+                : t("console.noRating")}
+            </span>
+          </p>
+        )}
       </div>
 
       {/* Counts come from the server with the page, so a tile can never
@@ -350,6 +370,25 @@ function FeedbackRow({ item }: { item: AdminFeedbackView }) {
           {new Date(item.createdAt).toLocaleDateString(locale)}
         </span>
       </div>
+
+      {item.rating !== null && (
+        <p
+          className="flex items-center gap-0.5"
+          aria-label={t("console.rated", { value: item.rating })}
+        >
+          {[1, 2, 3, 4, 5].map((value) => (
+            <Star
+              key={value}
+              aria-hidden
+              className={
+                value <= (item.rating ?? 0)
+                  ? "h-4 w-4 fill-warning text-warning"
+                  : "h-4 w-4 text-muted-foreground/40"
+              }
+            />
+          ))}
+        </p>
+      )}
 
       <p className="whitespace-pre-wrap text-sm">
         {expanded || !isLong

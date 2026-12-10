@@ -29,16 +29,37 @@ export const STATUS_TONE: Record<ListingStatus, string> = {
  * — which filters on `expires_at` itself — had long stopped showing them
  * (client_feedback_2026_10_21_spec.md §X1).
  */
-export function displayStatus(
-  job: { status: ListingStatus; expiresAt?: string | null },
-  now: Date = new Date()
-): ListingStatus {
-  if (
-    job.status === "open" &&
-    job.expiresAt &&
-    new Date(job.expiresAt).getTime() < now.getTime()
-  ) {
-    return "expired";
-  }
+export function displayStatus(job: ShownJob, now: Date = new Date()): ListingStatus {
+  if (biddingClosed(job, now) && !awaitsChoice(job, now)) return "expired";
   return job.status;
+}
+
+interface ShownJob {
+  status: ListingStatus;
+  expiresAt?: string | null;
+  pickupUntil?: string | null;
+  offersCount?: number | null;
+}
+
+function biddingClosed(job: ShownJob, now: Date): boolean {
+  return (
+    job.status === "open" &&
+    Boolean(job.expiresAt) &&
+    new Date(job.expiresAt as string).getTime() < now.getTime()
+  );
+}
+
+/**
+ * Bidding is over but the job is not: it has offers and its pickup window is
+ * still ahead, so the sweep leaves it open for a choice
+ * (expiry_rule_spec.md §2). Read from the denormalised `offersCount`; the
+ * sweep counts pending offers itself and stays the only writer.
+ */
+export function awaitsChoice(job: ShownJob, now: Date = new Date()): boolean {
+  return (
+    biddingClosed(job, now) &&
+    (job.offersCount ?? 0) > 0 &&
+    Boolean(job.pickupUntil) &&
+    new Date(job.pickupUntil as string).getTime() > now.getTime()
+  );
 }

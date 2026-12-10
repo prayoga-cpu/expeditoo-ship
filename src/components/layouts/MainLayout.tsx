@@ -13,6 +13,7 @@ import { useNavPrefetch } from "./use-nav-prefetch";
 import { RAIL, WHEN_RAIL, useSidebarRail, type SidebarRail } from "./use-sidebar-rail";
 import { BottomNav } from "../BottomNav";
 import { NotificationBell } from "../NotificationBell";
+import { MessagesMenu } from "@/components/MessagesMenu";
 import { HeaderToolbox } from "./HeaderToolbox";
 import { AppVersionLink } from "../ui/app-version";
 import { AppSidebarHeader } from "./AppSidebarHeader";
@@ -403,6 +404,7 @@ function Header({ rail }: { rail: SidebarRail }) {
         <div className="flex items-center gap-1 min-w-0 ml-auto">
           <HeaderQuickActions />
           <HeaderToolbox showAccess />
+          <MessagesMenu href="/messages" />
           <NotificationBell />
           <HeaderAccount profileHref="/profile" />
         </div>

@@ -392,7 +392,8 @@
       "driverDashboard": "Tableau de bord chauffeur",
       "driverApplication": "Mon dossier chauffeur",
       "becomeDriver": "Devenir chauffeur",
-      "myInvoices": "Historique des transactions"
+      "myInvoices": "Historique des transactions",
+      "myFavourites": "Mes favoris"
     },
     "address": {
       "title": "Adresses",
@@ -616,7 +617,7 @@
     "contact": {
       "title": "Coordonnées personnelles",
       "staffTitle": "Coordonnées personnelles (visibles par l'équipe)",
-      "privacy": "Votre téléphone et la personne à contacter ne sont visibles que par vous et par l'équipe Expeditop — jamais par un transporteur ni par un demandeur. Votre pseudo, lui, est le nom affiché à vos interlocuteurs dans les messages.",
+      "privacy": "Votre téléphone et la personne à contacter ne sont visibles que par vous et par l'équipe Expeditop. Votre téléphone est aussi montré à l'autre partie d'une course une fois celle-ci attribuée et payée, jamais avant ; celui de votre proche ne l'est jamais. Votre pseudo est le nom affiché à vos interlocuteurs dans les messages.",
       "fullName": "Nom et prénom",
       "firstName": "Prénom",
       "lastName": "Nom",
@@ -642,7 +643,8 @@
         "nameTooLong": "80 caractères au maximum",
         "aliasTooLong": "40 caractères au maximum",
         "invalidPhone": "Ce numéro de téléphone n'est pas valide"
-      }
+      },
+      "relativePhone2": "Autre téléphone du proche"
     },
     "activity": {
       "posted": "Demandes publiées",
@@ -788,7 +790,10 @@
           "refusedBidLive": "Le demandeur a refusé ce prix. Votre offre reste enregistrée sur l'annonce tant que vous ne la retirez pas.",
           "withdrawAndRepropose": "Retirer et proposer un autre prix",
           "refused": "Votre interlocuteur a refusé ce prix. Vous pouvez lui envoyer une nouvelle offre.",
-          "repropose": "Proposer un autre prix"
+          "repropose": "Proposer un autre prix",
+          "confirmWithdraw": "Votre offre sera retirée de l'annonce, avec la contre-proposition du demandeur s'il y en a une. Vous pourrez ensuite proposer un autre prix.",
+          "confirmWithdrawAction": "Retirer mon offre",
+          "keepOffer": "Garder mon offre"
         },
         "initialPrice": "Prix initial : {price}",
         "counterSent": "Prix proposé au transporteur : {price} · en attente de sa réponse"
@@ -832,7 +837,30 @@
       "openListing": "Ouvrir l'annonce"
     },
     "deleted": "Conversation supprimée",
-    "deleteFailed": "Impossible de supprimer la conversation. Réessayez."
+    "deleteFailed": "Impossible de supprimer la conversation. Réessayez.",
+    "saved": {
+      "button": "Messages enregistrés",
+      "title": "Messages enregistrés",
+      "hint": "Touchez un message pour le placer dans la zone de saisie. Rien n'est envoyé tant que vous n'appuyez pas sur Envoyer.",
+      "loading": "Chargement…",
+      "empty": "Aucun message enregistré pour l'instant. Ajoutez-en un pour le réutiliser dans vos conversations.",
+      "add": "Nouveau message",
+      "saveDraft": "Enregistrer le message en cours",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "field": "Texte du message",
+      "placeholder": "Écrivez le message à réutiliser",
+      "cancel": "Annuler",
+      "save": "Enregistrer",
+      "saved": "Message enregistré",
+      "limit": "Vous avez atteint 30 messages enregistrés. Supprimez-en un pour en ajouter un autre.",
+      "failed": "Le message n'a pas pu être enregistré. Réessayez."
+    },
+    "menu": {
+      "label": "Messages",
+      "all": "Tous les messages",
+      "unread": "{count, plural, one {# message non lu} other {# messages non lus}}"
+    }
   },
   "deliveries": {
     "title": "Expéditions",
@@ -858,7 +886,9 @@
       "dropoff": "Livraison",
       "carrier": "Transporteur",
       "shipper": "Client",
-      "cancellationReason": "Motif d'annulation"
+      "cancellationReason": "Motif d'annulation",
+      "accessNote": "Conditions d'accès",
+      "onSiteContact": "Contact sur place"
     },
     "buttons": {
       "reviewed": "Noté",
@@ -925,7 +955,12 @@
       "notYours": "Le transporteur enregistre cette étape ; seul le client la confirme.",
       "failed": "La confirmation n'a pas pu être enregistrée. Réessayez dans un instant."
     },
-    "backToList": "Toutes mes livraisons"
+    "backToList": "Toutes mes livraisons",
+    "phone": {
+      "afterPayment": "Son téléphone s'affiche ici une fois la course payée.",
+      "carrier": "Téléphone du transporteur",
+      "requester": "Téléphone du demandeur"
+    }
   },
   "listing": {
     "reviewsTitle": "Avis",
@@ -1000,7 +1035,8 @@
         "deliveryLabel": "Livraison",
         "leadSameDay": "Le jour même",
         "leadDays": "J+{count}",
-        "deliveryHint": "Au plus tard à 22 h, le jour indiqué après l'enlèvement."
+        "deliveryHint": "Au plus tard à 22 h, le jour indiqué après l'enlèvement.",
+        "datesHint": "Dates possibles pour cette demande : {dates} — les autres jours sont fermés."
       },
       "offerCard": {
         "selected": "Retenue",
@@ -1187,7 +1223,8 @@
       "post": "Publier la demande",
       "posting": "Publication…",
       "next": "Suivant",
-      "schedule": "Planifier la demande"
+      "schedule": "Planifier la demande",
+      "saveDraftShort": "Brouillon"
     },
     "toast": {
       "draftSaved": "Brouillon enregistré",
@@ -1202,7 +1239,8 @@
       "finishSteps": "Complétez les étapes suivantes pour enregistrer votre demande.",
       "addressSaveFailed": "Impossible d'enregistrer cette adresse dans votre profil. Votre demande n'est pas affectée.",
       "sameAddress": "Le retrait et la livraison sont à la même adresse. Choisissez une autre adresse de livraison pour continuer.",
-      "tooClose": "Le retrait et la livraison sont trop proches l'un de l'autre. Vérifiez les deux adresses pour continuer."
+      "tooClose": "Le retrait et la livraison sont trop proches l'un de l'autre. Vérifiez les deux adresses pour continuer.",
+      "phoneRequired": "Ajoutez votre téléphone pour publier la demande."
     },
     "what": {
       "titleLabel": "Que transportez-vous ?",
@@ -1253,7 +1291,7 @@
       "width": "Largeur (cm)",
       "height": "Hauteur (cm)",
       "fragile": "Fragile",
-      "fragileHint": "Nécessite une manipulation soignée",
+      "fragileHint": "Nécessite une manipulation soignée, à préciser dans « Détails »",
       "fragileNoteLabel": "Note pour le transporteur (facultatif)",
       "accessHeight": "Hauteur maximale d'accès au véhicule",
       "accessHeightHint": "Parking, porche, passage : la plus petite hauteur sous laquelle le transporteur devra passer (facultatif).",
@@ -1358,7 +1396,9 @@
         }
       },
       "sizeUpTo": "Jusqu'à {lengthCm} × {widthCm} × {heightCm} cm",
-      "photosHint": "Vous pouvez en ajouter plusieurs à la fois."
+      "photosHint": "Vous pouvez en ajouter plusieurs à la fois.",
+      "photosGuest": "Vous pourrez ajouter des photos une fois votre compte créé, avant de publier.",
+      "detailsHint": "Description, fragilité, aide au chargement, emballage"
     },
     "where": {
       "pickup": "Retrait",
@@ -1417,7 +1457,8 @@
       "floorHint": "0 = rez-de-chaussée",
       "liftYes": "Oui",
       "liftNo": "Non",
-      "postalCodeOptional": "Facultatif"
+      "postalCodeOptional": "Facultatif",
+      "detailsHint": "Autre pays, étage, consignes d'accès, contact sur place, hauteur de passage"
     },
     "locationTypes": {
       "house": "Maison",
@@ -1474,7 +1515,13 @@
         "6": "Sam",
         "7": "Dim"
       },
-      "clampedFrom": "Les créneaux déjà passés ne comptent pas : l'enlèvement commencera au plus tôt le {from}."
+      "clampedFrom": "Les créneaux déjà passés ne comptent pas : l'enlèvement commencera au plus tôt le {from}.",
+      "detailsHint": "Plage horaire précise au retrait et à la livraison",
+      "dropoffModeLabel": "Vos dates de livraison sont-elles fixes ?",
+      "addDate": "Ajouter une autre date possible",
+      "moreDateLabel": "Date {number}",
+      "removeDate": "Retirer la date {number}",
+      "moreDatesHint": "Même horaire pour chaque date. Le transporteur en choisit une."
     },
     "publication": {
       "pickupInPast": "Ce créneau d'enlèvement est déjà passé. Choisissez des dates à venir.",
@@ -1505,9 +1552,16 @@
       "howItWorks": {
         "title": "Comment ça marche ?",
         "offers": "Les transporteurs vous font leurs offres et peuvent vous écrire dans la messagerie.",
-        "choose": "Vous choisissez celle qui vous convient le mieux.",
-        "pay": "Vous payez au moment d'accepter l'offre, par paiement sécurisé.",
+        "choose": "Vous choisissez celle qui vous convient et payez au moment de l'accepter, par paiement sécurisé.",
         "payout": "Le transporteur est payé une fois la livraison effectuée."
+      },
+      "phone": {
+        "label": "Votre téléphone",
+        "placeholder": "06 12 34 56 78",
+        "hint": "Demandé une seule fois. Il n'est montré au transporteur que vous choisissez qu'une fois la course payée, jamais avant.",
+        "required": "Indiquez votre téléphone pour publier.",
+        "invalid": "Ce numéro de téléphone n'est pas valide.",
+        "saveFailed": "Votre téléphone n'a pas pu être enregistré. Réessayez."
       }
     },
     "dropzone": {
@@ -1629,6 +1683,20 @@
         "toItemsQuestion": "Vous envoyez un ou plusieurs objets ?",
         "toItems": "Revenir au formulaire objets"
       }
+    },
+    "guest": {
+      "publish": "Créer mon compte et publier",
+      "publishHint": "Votre demande est conservée sur cet appareil pendant la création du compte. Vous la retrouvez ici ensuite, prête à publier.",
+      "keepFailed": "Impossible de conserver votre demande sur cet appareil. Créez votre compte, puis saisissez-la à nouveau.",
+      "restored": "Votre demande vous attendait",
+      "restoredHint": "Ajoutez des photos si vous le souhaitez, puis publiez-la.",
+      "home": "Retour à l'accueil d'Expeditop",
+      "signIn": "Déjà un compte ? Se connecter"
+    },
+    "progress": "Étape {current} sur {total} — {name}",
+    "details": {
+      "more": "Plus de détails",
+      "less": "Moins de détails"
     }
   },
   "myJobs": {
@@ -1662,7 +1730,7 @@
     },
     "status": {
       "draft": "Brouillon",
-      "scheduled": "Planifiée",
+      "scheduled": "Publication programmée",
       "open": "Ouverte",
       "awarded": "Attribuée",
       "in_progress": "En cours",
@@ -1740,7 +1808,8 @@
       },
       "map": {
         "label": "Itinéraire de {from} à {to}"
-      }
+      },
+      "awaitsChoice": "Offres closes · à choisir"
     },
     "carriers": {
       "tab": "Transporteurs disponibles",
@@ -1779,7 +1848,10 @@
       "weight": "{weight} kg",
       "quantity": "{count, plural, one {# objet} other {# objets}}",
       "needsHelp": "Aide au chargement et/ou déchargement",
-      "flexible": "Dates flexibles"
+      "flexible": "Dates flexibles",
+      "flexiblePickup": "Dates de retrait flexibles",
+      "flexibleDropoff": "Dates de livraison flexibles",
+      "pickupDates": "Dates de retrait possibles : {dates}"
     },
     "draft": {
       "publish": "Publier",
@@ -1797,7 +1869,7 @@
       "unscheduled": "Demande repassée en brouillon",
       "failed": "Impossible d'effectuer cette action. Veuillez réessayer.",
       "bannerDraft": "Brouillon — pas encore visible par les transporteurs.",
-      "bannerScheduled": "Planifiée — publication le {date}. Invisible des transporteurs d'ici là.",
+      "bannerScheduled": "Publication programmée le {date}. Invisible des transporteurs d'ici là.",
       "datesPassed": "Dates passées — à mettre à jour",
       "notScheduled": "Cette demande n'est plus planifiée.",
       "noLongerEditable": "Cette demande a été publiée ou fermée entre-temps : elle ne peut plus être modifiée ici.",
@@ -1830,8 +1902,8 @@
       "cancelConfirm": "Annuler la demande",
       "offersWithdrawn": "{count, plural, one {L'offre reçue sera retirée et son transporteur prévenu.} other {Les # offres reçues seront retirées et leurs transporteurs prévenus.}}",
       "keep": "Garder telle quelle",
-      "repost": "Republier",
-      "repostHint": "Une copie en brouillon, à vérifier avant de la publier.",
+      "repost": "Dupliquer",
+      "repostHint": "Une copie en brouillon, à vérifier avant de la publier. Cette demande ne change pas.",
       "working": "Un instant…",
       "trackDelivery": "Suivre la livraison",
       "done": {
@@ -1843,12 +1915,13 @@
         "LISTING_NOT_OPEN": "Cette demande n'est plus en ligne : un transporteur a peut-être déjà été choisi. La page a été actualisée.",
         "LISTING_NOT_CANCELLABLE": "Cette demande ne peut plus être annulée d'ici. La page a été actualisée.",
         "CANCEL_VIA_SHIPMENT": "Un transporteur a été choisi : l'annulation se fait depuis la livraison.",
-        "LISTING_NOT_ENDED": "Cette demande est encore en cours : elle ne peut pas être republiée.",
+        "LISTING_NOT_ENDED": "Un brouillon ne se duplique pas : terminez-le ou supprimez-le.",
         "generic": "L'action n'a pas abouti. Réessayez."
       }
     },
     "unread": "{count, plural, one {# message non lu} other {# messages non lus}}",
-    "unreadOpen": "{count, plural, one {Lire le message non lu} other {Lire les # messages non lus}}"
+    "unreadOpen": "{count, plural, one {Lire le message non lu} other {Lire les # messages non lus}}",
+    "awaitsChoice": "Offres closes · à choisir"
   },
   "driver": {
     "panelTitle": "Espace chauffeur",
@@ -2084,7 +2157,7 @@
     "navbar": {
       "howItWorks": "Comment ça marche",
       "login": "Connexion",
-      "openApp": "Ouvrir l'app",
+      "openApp": "Mon espace",
       "becomeCarrier": "Devenir transporteur",
       "themeLabel": "Thème",
       "langLabel": "Langue",
@@ -2667,7 +2740,16 @@
       "submit": "Obtenir des offres",
       "examples": "Exemples :",
       "exampleRoute": "{from} → {to}",
-      "exampleFill": "Remplir le trajet {from} → {to}"
+      "exampleFill": "Remplir le trajet {from} → {to}",
+      "dictate": "Ou dictez votre demande",
+      "weight": {
+        "label": "Poids",
+        "placeholder": "Choisir (facultatif)"
+      },
+      "size": {
+        "label": "Taille",
+        "placeholder": "Choisir (facultatif)"
+      }
     },
     "trust": {
       "payment": {
@@ -2676,7 +2758,7 @@
       },
       "verified": {
         "title": "Transporteurs contrôlés",
-        "desc": "Chauffeurs Expeditop et transporteurs professionnels, contrôlés avant leur première offre."
+        "desc": "Chaque transporteur est vérifié à la main par notre équipe avant sa première offre."
       },
       "photos": {
         "title": "Photos au retrait et à la livraison",
@@ -2711,7 +2793,11 @@
         "description": "Décrivez ce que vous voulez transporter : votre demande sera la première de la liste.",
         "cta": "Publier une demande"
       },
-      "eyebrow": "Ouvertes aux offres"
+      "eyebrow": "Ouvertes aux offres",
+      "map": {
+        "label": "Carte des trajets des demandes récentes, de ville à ville",
+        "caption": "Les trajets demandés en ce moment, de ville à ville. Les adresses ne sont jamais affichées."
+      }
     },
     "howItWorks": {
       "eyebrow": "Simple et rapide",
@@ -2848,6 +2934,60 @@
           "desc": "Chaque dossier de transporteur est examiné avant sa première offre. L'équipe suit les transports et traite les incidents."
         }
       }
+    },
+    "driverPage": {
+      "eyebrow": "Transporteurs et chauffeurs",
+      "title": "Des courses sur la route que vous faites déjà",
+      "intro": "Chauffeur indépendant ou professionnel du transport : vous proposez votre prix sur des demandes ouvertes, et vous choisissez celles qui vous conviennent.",
+      "advantages": {
+        "title": "Ce que l'application fait pour vous",
+        "items": [
+          {
+            "title": "Vous fixez votre prix",
+            "desc": "Chaque demande est ouverte aux offres. Vous proposez votre prix, vos créneaux de retrait et le véhicule ; le demandeur choisit."
+          },
+          {
+            "title": "Des demandes sur vos trajets",
+            "desc": "Déclarez les trajets que vous faites, réguliers ou ponctuels : le tableau des missions peut n'afficher que celles qui se trouvent sur votre route."
+          },
+          {
+            "title": "Un réseau vérifié",
+            "desc": "Chaque dossier est contrôlé par une personne avant la première offre. Les demandeurs savent à qui ils confient leur envoi."
+          },
+          {
+            "title": "Vos gains, visibles",
+            "desc": "Une fois la livraison enregistrée, le gain de la course rejoint votre solde, commission déduite. Vous demandez un retrait, versé par virement."
+          }
+        ]
+      },
+      "steps": {
+        "title": "Comment commencer",
+        "items": [
+          {
+            "title": "Créez votre compte",
+            "desc": "Une adresse e-mail suffit pour commencer. Le même compte sert à publier une demande et à transporter."
+          },
+          {
+            "title": "Remplissez votre dossier",
+            "desc": "Vos coordonnées, votre SIRET, un véhicule et vos documents. Vous pouvez enregistrer et revenir plus tard."
+          },
+          {
+            "title": "Nous le vérifions",
+            "desc": "Un opérateur contrôle les documents et vous prévient de la décision."
+          },
+          {
+            "title": "Faites vos offres",
+            "desc": "Une fois validé, vous répondez aux demandes ouvertes et suivez vos courses, du retrait à la livraison, photos à l'appui."
+          }
+        ]
+      },
+      "file": {
+        "title": "Ce qu'il faut préparer",
+        "body": "Un SIRET, une pièce d'identité, une attestation d'assurance et les papiers du véhicule. Vos documents sont conservés dans un stockage privé et ne sont jamais montrés à un demandeur.",
+        "link": "Voir le détail de la vérification"
+      },
+      "cta": "Déposer mon dossier",
+      "ctaSecondary": "Lire le guide du transporteur occasionnel"
     }
   },
   "help": {
@@ -3176,7 +3316,11 @@
       "finance": "Finance",
       "openApplications": "Ouvrir les candidatures",
       "inHouseHint": "Chauffeur interne Expeditop : ce rôle crée (ou approuve) son dossier. Il apparaît dans la liste des chauffeurs et reçoit les courses que vous lui attribuez ; il ne répond pas aux demandes et ne voit pas les prix. Complétez ensuite ses informations dans",
-      "carrierHint": "Transporteur externe : ce rôle crée (ou approuve) son dossier. Il apparaît dans la liste des chauffeurs et peut répondre aux demandes. Complétez ensuite ses informations dans"
+      "carrierHint": "Transporteur externe : ce rôle crée (ou approuve) son dossier. Il apparaît dans la liste des chauffeurs et peut répondre aux demandes. Complétez ensuite ses informations dans",
+      "addressLegend": "Adresse de la personne (son dossier chauffeur sera créé avec)",
+      "addressLine": "Adresse",
+      "postalCode": "Code postal",
+      "city": "Ville"
     },
     "payments": {
       "title": "Paiements",
@@ -3876,7 +4020,8 @@
       "tabs": {
         "requests": "Demandes publiées ({count})",
         "offers": "Offres faites ({count})",
-        "conversations": "Conversations ({count})"
+        "conversations": "Conversations ({count})",
+        "contacts": "Contacts ({count})"
       },
       "requests": {
         "emptyTitle": "Aucune demande publiée",
@@ -3924,6 +4069,14 @@
         "declined": "Refusée",
         "withdrawn": "Retirée",
         "expired": "Expirée"
+      },
+      "outcomes": "{requests, plural, =0 {Aucune demande publiée} one {# demande publiée, dont {awarded} attribuée} other {# demandes publiées, dont {awarded, plural, =0 {aucune attribuée} one {# attribuée} other {# attribuées}}}} · {offers, plural, =0 {aucune offre faite} one {# offre faite, dont {accepted} acceptée} other {# offres faites, dont {accepted, plural, =0 {aucune acceptée} one {# acceptée} other {# acceptées}}}}",
+      "contacts": {
+        "emptyTitle": "Aucun contact",
+        "emptyDescription": "Ce compte n'a encore échangé avec personne.",
+        "loadError": "Impossible de charger les contacts.",
+        "backToUsers": "Retour aux utilisateurs",
+        "line": "{conversations, plural, one {# conversation} other {# conversations}} · {jobs, plural, =0 {aucune demande liée} one {# demande liée} other {# demandes liées}} · {messages, plural, =0 {aucun message} one {# message} other {# messages}}"
       }
     }
   },
@@ -4551,10 +4704,11 @@
     "stats": {
       "openJobs": "Missions ouvertes aux offres",
       "activeRuns": "Courses en cours",
-      "liveOffers": "Offres en attente de décision",
+      "liveOffers": "Missions – offres en attente",
       "myRequests": "Mes demandes",
       "assignedRuns": "Missions attribuées",
-      "endedRuns": "Courses annulées ou retirées"
+      "endedRuns": "Courses annulées ou retirées",
+      "tripJobs": "Missions sur mes trajets"
     },
     "myRequests": {
       "title": "{count, plural, one {Votre demande en cours} other {Vos # demandes en cours}}",
@@ -4673,7 +4827,16 @@
     "pendingNoticeAction": "Voir mon dossier",
     "newJobToastAction": "Voir la mission",
     "modeNotice": "Vous parcourez en tant que demandeur. Passez en mode Chauffeur pour faire des offres et suivre vos courses.",
-    "modeNoticeAction": "Passer en mode Chauffeur"
+    "modeNoticeAction": "Passer en mode Chauffeur",
+    "mine": {
+      "toggle": "Sur mes trajets",
+      "emptyTitle": "Aucune mission sur vos trajets pour l'instant",
+      "emptyDescription": "Dès qu'une demande passera par l'un de vos trajets, elle apparaîtra ici. En attendant, toutes les missions restent ouvertes aux offres.",
+      "noTripsTitle": "Vous n'avez pas encore déclaré de trajet",
+      "noTripsDescription": "Déclarez les trajets que vous faites : ce filtre vous montrera les missions qui se trouvent sur votre route.",
+      "declare": "Déclarer un trajet",
+      "showAll": "Voir toutes les missions"
+    }
   },
   "impersonation": {
     "viewingAs": "Connecté en tant que",
@@ -4973,18 +5136,25 @@
     "sending": "Envoi de la photo…",
     "takeFirst": "Prendre une photo du chargement",
     "takeAnother": "Prendre une autre photo",
-    "locationHint": "Chaque photo enregistre le lieu et l'heure de la prise de vue.",
+    "locationHint": "Chaque photo enregistre l'heure et, si votre téléphone la donne, votre position.",
     "required": "Prenez d'abord au moins une photo du chargement.",
     "errors": {
-      "locationDenied": "La localisation est obligatoire pour les photos. Autorisez l'accès à votre position puis réessayez.",
-      "locationUnavailable": "Impossible d'obtenir votre position. Déplacez-vous vers un endroit plus dégagé puis réessayez.",
-      "locationUnsupported": "Cet appareil ne peut pas transmettre de position : les photos ne peuvent pas être envoyées depuis celui-ci.",
+      "locationDenied": "L'accès à votre position est refusé. Autorisez-le puis réessayez, ou envoyez la photo sans position.",
+      "locationUnavailable": "Impossible d'obtenir votre position. Réessayez dans un endroit plus dégagé, ou envoyez la photo sans position.",
+      "locationUnsupported": "Cet appareil ne transmet pas de position : la photo peut être envoyée sans.",
       "stageClosed": "Cette étape est terminée : plus aucune photo ne peut y être ajoutée.",
       "limitReached": "Vous avez déjà envoyé le nombre maximum de photos pour cette étape.",
       "tooLarge": "Cette photo est trop volumineuse. Réessayez avec une photo plus légère.",
       "invalidType": "Ce fichier n'est pas une image.",
       "loadFailed": "Les photos n'ont pas pu être chargées.",
       "generic": "La photo n'a pas pu être envoyée. Réessayez."
+    },
+    "addedWithoutLocation": "Photo envoyée sans position",
+    "noLocation": "Sans position",
+    "withoutLocation": {
+      "explain": "Votre position n'a pas pu être lue. Vous pouvez réessayer, ou envoyer cette photo sans position : elle sera marquée « position indisponible » et signalée à l'équipe.",
+      "send": "Envoyer sans position",
+      "retry": "Réessayer avec la position"
     }
   },
   "incidents": {
@@ -5080,7 +5250,7 @@
     "types": {
       "bug": "Un bug",
       "idea": "Une idée",
-      "general": "Un commentaire"
+      "general": "Un avis sur l'application"
     },
     "roles": {
       "user": "Utilisateur",
@@ -5130,7 +5300,10 @@
       "screenshots": "Captures d'écran (facultatif)",
       "screenshotsHint": "Jusqu'à {max} images.",
       "removeScreenshot": "Retirer la capture",
-      "addScreenshot": "Ajouter une capture"
+      "addScreenshot": "Ajouter une capture",
+      "rating": "Votre note",
+      "ratingValue": "{value} sur 5",
+      "ratingHint": "Facultatif. Votre avis reste entre vous et l'équipe : il n'est pas publié."
     },
     "actions": {
       "submit": "Envoyer",
@@ -5190,12 +5363,17 @@
       "error": "Les retours n'ont pas pu être chargés. Actualisez pour réessayer.",
       "previous": "Précédent",
       "next": "Suivant",
-      "showing": "{shown} sur {total} retours"
+      "showing": "{shown} sur {total} retours",
+      "rating": "Note de l'application",
+      "ratingValue": "{average} sur 5 ({count, plural, one {# avis} other {# avis}})",
+      "noRating": "Aucune note pour l'instant",
+      "rated": "Note : {value} sur 5"
     },
     "helpCard": {
       "title": "J'ai une demande",
       "description": "Une question, une idée, un problème dans l'application : écrivez-nous, votre message arrive directement à l'équipe.",
-      "button": "Envoyer une demande"
+      "button": "Envoyer une demande",
+      "rate": "Donner mon avis sur l'application"
     }
   },
   "acceptPayment": {
@@ -5315,5 +5493,36 @@
     "delivery": "Livraison :",
     "yourAvailability": "Vos disponibilités à la livraison : {availability}. Vérifiez qu'elles correspondent avant de payer.",
     "noAvailability": "Vous n'avez pas limité les jours ni les horaires de livraison."
+  },
+  "favourites": {
+    "title": "Mes favoris",
+    "intro": "Les personnes avec qui vous avez déjà fait une course et que vous souhaitez retrouver. Vous seul voyez cette liste.",
+    "sections": {
+      "carrier": "Transporteurs",
+      "requester": "Demandeurs"
+    },
+    "add": "Ajouter aux favoris",
+    "remove": "Retirer des favoris",
+    "added": "Ajouté à vos favoris",
+    "removed": "Retiré de vos favoris",
+    "failed": "Impossible de modifier vos favoris. Réessayez.",
+    "contact": "Contacter",
+    "contactFailed": "Impossible d'ouvrir la conversation. Réessayez.",
+    "jobsTogether": "{count, plural, =0 {Aucune course livrée ensemble} one {# course livrée ensemble} other {# courses livrées ensemble}}",
+    "rating": "note {rating}/5",
+    "loadError": "Impossible de charger vos favoris.",
+    "backToProfile": "Retour au profil",
+    "empty": {
+      "carrier": {
+        "title": "Aucun transporteur en favori",
+        "description": "Depuis la page d'une livraison, ajoutez le transporteur à vos favoris pour le retrouver ici et lui écrire.",
+        "cta": "Voir mes livraisons"
+      },
+      "requester": {
+        "title": "Aucun demandeur en favori",
+        "description": "Depuis la page d'une course, ajoutez le demandeur à vos favoris pour le retrouver ici et lui écrire.",
+        "cta": "Voir mes courses"
+      }
+    }
   }
 }

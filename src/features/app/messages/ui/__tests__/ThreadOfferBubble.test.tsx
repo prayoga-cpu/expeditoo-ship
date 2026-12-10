@@ -258,6 +258,11 @@ describe("ThreadOfferBubble — after the recipient declined here", () => {
     fireEvent.click(
       screen.getByRole("button", { name: copy(`${AFTER}.withdrawAndRepropose`) })
     );
+    // B3: nothing is withdrawn until the sender says so a second time.
+    expect(withdraw).not.toHaveBeenCalled();
+    fireEvent.click(
+      screen.getByRole("button", { name: copy(`${AFTER}.confirmWithdrawAction`) })
+    );
 
     await waitFor(() => expect(onRepropose).toHaveBeenCalledTimes(1));
     expect(withdraw).toHaveBeenCalledWith("to-1");
@@ -270,6 +275,9 @@ describe("ThreadOfferBubble — after the recipient declined here", () => {
 
     fireEvent.click(
       screen.getByRole("button", { name: copy(`${AFTER}.withdrawAndRepropose`) })
+    );
+    fireEvent.click(
+      screen.getByRole("button", { name: copy(`${AFTER}.confirmWithdrawAction`) })
     );
 
     await waitFor(() =>

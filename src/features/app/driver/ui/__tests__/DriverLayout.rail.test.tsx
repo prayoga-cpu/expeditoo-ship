@@ -18,6 +18,7 @@ vi.mock("@/lib/use-active-access-mode", () => ({
   useActiveAccessMode: () => ({ mode: "carrier", qualifiedModes: ["carrier"], setMode: vi.fn() }),
 }));
 vi.mock("@/components/NotificationBell", () => ({ NotificationBell: () => null }));
+vi.mock("@/components/MessagesMenu", () => ({ MessagesMenu: () => null }));
 vi.mock("@/components/layouts/HeaderToolbox", () => ({ HeaderToolbox: () => null }));
 vi.mock("@/components/layouts/HeaderAccount", () => ({ HeaderAccount: () => null }));
 vi.mock("@/components/layouts/AccessSwitcher", () => ({ AccessSwitcher: () => null }));

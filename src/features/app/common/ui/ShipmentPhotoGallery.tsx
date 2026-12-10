@@ -81,6 +81,7 @@ export function ShipmentPhotoGallery({
 
 /** The same three facts the burn-in carries, as selectable text. */
 function PhotoMeta({ photo }: { photo: ShipmentPhoto }) {
+  const t = useTranslations("shipmentPhotos");
   return (
     <div className="space-y-0.5 text-xs text-muted-foreground">
       <p className="font-mono">
@@ -92,11 +93,15 @@ function PhotoMeta({ photo }: { photo: ShipmentPhoto }) {
           <span className="min-w-0 break-words">{photo.capturedAddress}</span>
         </p>
       )}
-      <p className="font-mono">
-        {photo.capturedLat.toFixed(5)}, {photo.capturedLng.toFixed(5)}
-        {photo.capturedAccuracyM !== null &&
-          ` · ±${Math.round(photo.capturedAccuracyM)} m`}
-      </p>
+      {photo.capturedLat !== null && photo.capturedLng !== null ? (
+        <p className="font-mono">
+          {photo.capturedLat.toFixed(5)}, {photo.capturedLng.toFixed(5)}
+          {photo.capturedAccuracyM !== null &&
+            ` · ±${Math.round(photo.capturedAccuracyM)} m`}
+        </p>
+      ) : (
+        <p className="tone-warning inline-block rounded px-1.5 py-0.5">{t("noLocation")}</p>
+      )}
     </div>
   );
 }

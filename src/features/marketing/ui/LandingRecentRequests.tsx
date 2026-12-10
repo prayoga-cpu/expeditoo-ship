@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { ArrowRight, CalendarDays, House, Inbox, Package } from "lucide-react";
@@ -134,6 +136,46 @@ function RequestCard({ item }: { item: RecentRequest }) {
   );
 }
 
+/** MapLibre is ~200 kB: fetched only when the map is about to be seen. */
+const RequestsMap = dynamic(() => import("./LandingRequestsMap"), { ssr: false });
+
+/**
+ * The map's slot. It mounts the map once the slot nears the screen, and holds
+ * no height before that for a list with nothing to draw.
+ */
+function MapSlot({ items }: { items: RecentRequest[] }) {
+  const t = useTranslations("marketing.recent");
+  const slot = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+  const drawable = items.some((item) => item.pickupPoint && item.dropoffPoint);
+
+  useEffect(() => {
+    const node = slot.current;
+    if (!node || near || !drawable) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setNear(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => entries.some((entry) => entry.isIntersecting) && setNear(true),
+      { rootMargin: "300px" }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [near, drawable]);
+
+  if (!drawable) return null;
+
+  return (
+    <figure className="m-0 flex flex-col gap-2">
+      <div ref={slot} className="min-h-[220px] sm:min-h-[320px]">
+        {near && <RequestsMap items={items} label={t("map.label")} />}
+      </div>
+      <figcaption className="text-xs text-[var(--h-muted)]">{t("map.caption")}</figcaption>
+    </figure>
+  );
+}
+
 const GRID = "grid list-none grid-cols-1 gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3";
 
 function CardsSkeleton() {
@@ -184,11 +226,14 @@ function RecentList() {
   }
 
   return (
-    <ul className={GRID}>
-      {data.items.map((item) => (
-        <RequestCard key={item.id} item={item} />
-      ))}
-    </ul>
+    <div className="flex flex-col gap-6">
+      <MapSlot items={data.items} />
+      <ul className={GRID}>
+        {data.items.map((item) => (
+          <RequestCard key={item.id} item={item} />
+        ))}
+      </ul>
+    </div>
   );
 }
 

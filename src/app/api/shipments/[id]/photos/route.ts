@@ -60,8 +60,9 @@ export async function POST(req: Request, { params }: RouteParams) {
     }
     const blob = file as Blob;
 
-    // Missing, unparseable and out-of-range fixes are one code: the driver's
-    // remedy is identical for all three (shipment_photos_spec.md §3.4).
+    // Half a position, an unparseable one and an out-of-range one are one
+    // code: the driver's remedy is identical (shipment_photos_spec.md §3.4).
+    // No position at all is not an error (photo_without_location_spec.md).
     const parsed = shipmentPhotoCaptureSchema.safeParse({
       stage: form.get("stage"),
       lat: form.get("lat"),
@@ -75,7 +76,7 @@ export async function POST(req: Request, { params }: RouteParams) {
           ? "PHOTO_STAGE_NOT_OPEN"
           : "LOCATION_REQUIRED",
         400,
-        "A live location is required for every shipment photo"
+        "The location sent with this photo is not usable"
       );
     }
 

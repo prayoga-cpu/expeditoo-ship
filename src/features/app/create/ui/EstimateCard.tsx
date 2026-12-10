@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatCurrency } from "@/lib/currency";
 import { usePriceSuggestion } from "../hooks/usePriceSuggestion";
@@ -70,22 +71,27 @@ export function EstimateCard({ form }: { form: JobFormApi["form"] }) {
   );
 }
 
-const STEPS = ["offers", "choose", "pay", "payout"] as const;
+const STEPS = ["offers", "choose", "payout"] as const;
 
 /**
- * « Comment ça marche ? »: what happens after « Publier », in four steps, in
+ * « Comment ça marche ? »: what happens after « Publier », in three lines, in
  * this platform's order — the requester pays when they accept an offer, and
- * the transporter is paid once the goods are delivered (spec §4).
+ * the transporter is paid once the goods are delivered (spec §4). Folded, at
+ * the top of the first step (R13): one line until someone wants the rest.
  */
 export function HowItWorks() {
   const t = useTranslations("create.budget.howItWorks");
 
   return (
-    <section aria-labelledby="how-it-works" className="space-y-2">
-      <h3 id="how-it-works" className="text-sm font-semibold">
+    <details className="group rounded-lg border px-3 py-2 sm:px-4 sm:py-3">
+      <summary className="flex min-h-8 cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold [&::-webkit-details-marker]:hidden">
         {t("title")}
-      </h3>
-      <ol className="space-y-1.5 sm:space-y-2">
+        <ChevronDown
+          aria-hidden
+          className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none"
+        />
+      </summary>
+      <ol className="mt-2 space-y-1.5 sm:space-y-2">
         {STEPS.map((step, index) => (
           <li key={step} className="flex items-start gap-2 text-xs sm:gap-3 sm:text-sm">
             <span
@@ -98,6 +104,6 @@ export function HowItWorks() {
           </li>
         ))}
       </ol>
-    </section>
+    </details>
   );
 }

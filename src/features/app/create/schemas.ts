@@ -394,6 +394,13 @@ export const jobFormSchema = z
     dropoffFrom: datetimeLocal,
     dropoffUntil: datetimeLocal,
     isFlexible: z.boolean().default(false),
+    // Derived by `timing.ts` like the four dates: the delivery's own answer
+    // (R12; absent, it follows the pickup) and the windows of a pickup on
+    // several precise dates (R14; empty for one). timing_per_end_spec.md.
+    dropoffIsFlexible: z.boolean().optional(),
+    pickupWindows: z
+      .array(z.object({ from: datetimeLocal, until: datetimeLocal }))
+      .default([]),
     // Derived by `timing.ts` from the When step, never typed: the weekdays
     // and times of day someone is there at each end. Full sets in exact mode
     // (request_availability_spec.md §1).
@@ -580,12 +587,16 @@ export const jobFormSchema = z
     // Every weekday unticked between the two dates is a contradiction in what
     // was typed, not a question of time — so, unlike the publication checks in
     // `publication.ts`, it blocks a draft too (request_availability_spec.md §4).
-    if (data.isFlexible) {
+    {
+      // Each end is asked only if it is flexible; a delivery that has not
+      // answered for itself follows the pickup (R12).
+      const dropoffFlexible = data.dropoffIsFlexible ?? data.isFlexible;
       const ends = [
-        ["pickupDays", data.pickupFrom, data.pickupUntil, data.pickupDays],
-        ["dropoffDays", data.dropoffFrom, data.dropoffUntil, data.dropoffDays],
+        ["pickupDays", data.pickupFrom, data.pickupUntil, data.pickupDays, data.isFlexible],
+        ["dropoffDays", data.dropoffFrom, data.dropoffUntil, data.dropoffDays, dropoffFlexible],
       ] as const;
-      for (const [path, from, until, days] of ends) {
+      for (const [path, from, until, days, flexible] of ends) {
+        if (!flexible) continue;
         // A cleared date reaches here as the raw string a failed `.pipe` left
         // behind, and an inverted window is reported by the rules above.
         if (!(from instanceof Date) || !(until instanceof Date) || from >= until) {
@@ -622,7 +633,6 @@ export const STEP_FIELDS = [
     "exactWeightKg",
     "quantity",
     "lengthCm",
-    "accessHeightCm",
     "fragileNote",
   ],
   [
@@ -637,6 +647,6 @@ export const STEP_FIELDS = [
     "dropoffTimeFrom",
     "dropoffTimeTo",
   ],
-  ["pickup", "dropoff"],
+  ["pickup", "dropoff", "accessHeightCm"],
   ["budgetEuros", "publishMode", "scheduledPublishAt"],
 ] as const;

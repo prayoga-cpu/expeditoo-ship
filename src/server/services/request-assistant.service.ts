@@ -34,7 +34,7 @@ import {
   parisWeekday,
   statedDates,
 } from "@/features/app/create/assistant-dates";
-import { getOpenAIClient } from "@/lib/ai/openai";
+import { assistantModels, getAssistantClient } from "@/lib/ai/openai";
 import {
   countryCodeFrom,
   DEFAULT_COUNTRY,
@@ -66,10 +66,6 @@ export class RequestAssistantError extends Error {
 
 const err = (code: string, status: number, message?: string) =>
   new RequestAssistantError(code, status, message);
-
-/** Cheap and fast: one short paragraph, one small JSON object back. */
-const MODEL = "gpt-4o-mini";
-const TRANSCRIBE_MODEL = "gpt-4o-mini-transcribe";
 
 /** The title the form accepts (`jobFormSchema`). */
 const TITLE_MAX = 120;
@@ -221,14 +217,14 @@ const todayLine = (now: Date) =>
 // ========================================
 
 async function readDraft(requestText: string, now: Date): Promise<ModelDraft> {
-  const client = getOpenAIClient();
+  const client = getAssistantClient();
   if (!client) throw err("ASSISTANT_UNAVAILABLE", 503);
 
   let content: string | null | undefined;
   try {
     const response = await client.chat.completions.create(
       {
-        model: MODEL,
+        model: assistantModels().model,
         temperature: 0,
         messages: [
           { role: "system", content: `${SYSTEM_PROMPT}\n\n${todayLine(now)}` },
@@ -495,7 +491,7 @@ const AUDIO_TYPE = /^(audio\/|video\/(webm|mp4))/;
 export const requestAssistantService = {
   /** Whether the assistant can answer at all — no key, no box on the form. */
   isAvailable(): boolean {
-    return getOpenAIClient() !== null;
+    return getAssistantClient() !== null;
   },
 
   /**
@@ -509,7 +505,7 @@ export const requestAssistantService = {
 
   /** A short recording as the text the person would have typed. */
   async transcribe(audio: File, locale: "fr" | "en"): Promise<string> {
-    const client = getOpenAIClient();
+    const client = getAssistantClient();
     if (!client) throw err("ASSISTANT_UNAVAILABLE", 503);
     if (audio.size === 0) throw err("AUDIO_REQUIRED", 400);
     if (audio.size > ASSISTANT_AUDIO_MAX_BYTES) throw err("AUDIO_TOO_LARGE", 413);
@@ -517,7 +513,7 @@ export const requestAssistantService = {
 
     try {
       const result = await client.audio.transcriptions.create(
-        { file: audio, model: TRANSCRIBE_MODEL, language: locale },
+        { file: audio, model: assistantModels().transcribeModel, language: locale },
         { timeout: TRANSCRIBE_TIMEOUT_MS, maxRetries: 0 }
       );
       return result.text.trim();

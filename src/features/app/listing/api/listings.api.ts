@@ -2,6 +2,8 @@ import { api, toQuery } from "@/lib/fetcher";
 import type { Job, BrowseResult, DraftJob, OffersResponse } from "../types";
 
 export interface BrowseParams {
+  /** « Sur mes trajets »: the server reads the trips from the session. */
+  mine?: "1";
   categoryId?: string;
   q?: string;
   origin?: "direct" | "expedion";

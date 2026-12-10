@@ -175,25 +175,57 @@ export function timingFromListing(job: DraftJob): {
   timing: TimingState;
   snappedTimes: SnappedTime[];
 } {
-  const pickupFrom = new Date(job.pickupFrom);
   const dropoffFrom = new Date(job.dropoffFrom);
-  if (!job.isFlexible) {
-    const pickup = exactEndpoint(pickupFrom, new Date(job.pickupUntil), "pickup");
-    const dropoff = exactEndpoint(dropoffFrom, new Date(job.dropoffUntil), "dropoff");
-    return {
-      timing: { mode: "exact", pickup: pickup.endpoint, dropoff: dropoff.endpoint },
-      snappedTimes: [pickup.snapped, dropoff.snapped].filter(
-        (time): time is SnappedTime => time !== null
-      ),
-    };
+  const dropoffUntil = new Date(job.dropoffUntil);
+  // Each end as it answered (R12); a request saved before that has one
+  // answer for both.
+  const dropoffFlexible = job.dropoffIsFlexible ?? job.isFlexible;
+  const snappedTimes: SnappedTime[] = [];
+
+  let pickup: EndpointTiming;
+  if (job.isFlexible) {
+    pickup = flexibleEndpoint(
+      new Date(job.pickupFrom),
+      new Date(job.pickupUntil),
+      job.pickupDays,
+      job.pickupPeriods
+    );
+  } else {
+    // Several precise dates (R14): the first is the date, the others follow
+    // it at the same hour. The envelope's end is the last date's, not this one's.
+    const windows = job.pickupWindows && job.pickupWindows.length > 1 ? job.pickupWindows : null;
+    const first = windows
+      ? { from: new Date(windows[0].from), until: new Date(windows[0].until) }
+      : { from: new Date(job.pickupFrom), until: new Date(job.pickupUntil) };
+    const exact = exactEndpoint(first.from, first.until, "pickup");
+    pickup = windows
+      ? {
+          ...exact.endpoint,
+          moreDates: windows.slice(1).map((window) => toDayString(new Date(window.from))),
+        }
+      : exact.endpoint;
+    if (exact.snapped) snappedTimes.push(exact.snapped);
   }
+
+  let dropoff: EndpointTiming;
+  if (dropoffFlexible) {
+    dropoff = flexibleEndpoint(dropoffFrom, dropoffUntil, job.dropoffDays, job.dropoffPeriods);
+  } else {
+    const exact = exactEndpoint(dropoffFrom, dropoffUntil, "dropoff");
+    dropoff = exact.endpoint;
+    if (exact.snapped) snappedTimes.push(exact.snapped);
+  }
+
   return {
     timing: {
-      mode: "flexible",
-      pickup: flexibleEndpoint(pickupFrom, new Date(job.pickupUntil), job.pickupDays, job.pickupPeriods),
-      dropoff: flexibleEndpoint(dropoffFrom, new Date(job.dropoffUntil), job.dropoffDays, job.dropoffPeriods),
+      mode: job.isFlexible ? "flexible" : "exact",
+      ...(dropoffFlexible === job.isFlexible
+        ? {}
+        : { dropoffMode: dropoffFlexible ? ("flexible" as const) : ("exact" as const) }),
+      pickup,
+      dropoff,
     },
-    snappedTimes: [],
+    snappedTimes,
   };
 }
 

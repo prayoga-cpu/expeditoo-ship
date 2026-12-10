@@ -48,6 +48,7 @@ import { useJobDetail, useJobOffers, useAcceptOffer } from "../hooks/useJobDetai
 import { useAcceptReturn } from "@/features/app/offers/hooks/useAcceptReturn";
 import { useListingCarriers } from "../hooks/useListingCarriers";
 import { useEndpointText } from "../hooks/useEndpointText";
+import { useTimingNotes } from "../hooks/useTimingNotes";
 import { JobBidSection } from "./JobBidSection";
 import { ListingReference } from "./ListingReference";
 import { AvailableCarriersPanel } from "./AvailableCarriersPanel";
@@ -56,7 +57,7 @@ import { OfferCard } from "./OfferCard";
 import { BookingSummary } from "./BookingSummary";
 import { DraftActions } from "./DraftActions";
 import { RequestActions } from "./RequestActions";
-import { STATUS_TONE, displayStatus } from "../statusTone";
+import { STATUS_TONE, awaitsChoice, displayStatus } from "../statusTone";
 import { UrgencyBadge } from "./UrgencyBadge";
 import type { Job } from "../types";
 import type { RoutePins } from "./JobRouteMap";
@@ -351,6 +352,7 @@ function JobHeader({ job }: { job: Job }) {
           {tStatus(displayStatus(job))}
         </Badge>
         <UrgencyBadge job={job} />
+        {awaitsChoice(job) && <Badge className="tone-warning">{t("awaitsChoice")}</Badge>}
         {job.jobKind === "moving" && (
           <Badge variant="outline" className="border-primary/40 text-primary">
             <Truck className="mr-1 h-3 w-3" />
@@ -678,7 +680,9 @@ function OfferSort({
 
 function JobRoute({ job, canEdit }: { job: Job; canEdit: boolean }) {
   const t = useTranslations("myJobs.detail");
+  const tSummary = useTranslations("myJobs.summary");
   const text = useEndpointText();
+  const timing = useTimingNotes(job);
 
   return (
     <Card className="gap-0 space-y-3 p-3 sm:space-y-4 sm:p-5">
@@ -705,8 +709,8 @@ function JobRoute({ job, canEdit }: { job: Job; canEdit: boolean }) {
             city={text.town(job.pickupPostalCode, job.pickupCity, job.pickupCountry)}
             locationType={job.pickupLocationType}
             floor={text.floor(job.pickupFloor, job.pickupHasLift)}
-            from={job.pickupFrom}
-            until={job.pickupUntil}
+            from={timing.pickup.from}
+            until={timing.pickup.until}
             days={job.pickupDays}
             periods={job.pickupPeriods}
             hours={{ from: job.pickupTimeFrom, to: job.pickupTimeTo }}
@@ -729,8 +733,18 @@ function JobRoute({ job, canEdit }: { job: Job; canEdit: boolean }) {
         </EndpointSlide>
       </div>
 
-      {job.isFlexible && (
+      {timing.dates && (
+        <p className="text-sm text-muted-foreground">
+          {tSummary("pickupDates", { dates: timing.dates })}
+        </p>
+      )}
+      {timing.flexible === "both" && (
         <p className="text-sm text-muted-foreground">{t("flexibleDates")}</p>
+      )}
+      {(timing.flexible === "pickup" || timing.flexible === "dropoff") && (
+        <p className="text-sm text-muted-foreground">
+          {tSummary(timing.flexible === "pickup" ? "flexiblePickup" : "flexibleDropoff")}
+        </p>
       )}
     </Card>
   );

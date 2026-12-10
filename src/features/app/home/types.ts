@@ -31,6 +31,8 @@ export interface JobFilters {
   days: string[];
   /** Times of day within those days. Empty means the whole day. */
   slots: TimeSlot[];
+  /** « Sur mes trajets »: only jobs along a trip the viewer declared (T1 / T3). */
+  mine: boolean;
   sort: JobSort;
 }
 
@@ -78,5 +80,6 @@ export const DEFAULT_JOB_FILTERS: JobFilters = {
   radiusKm: null,
   days: [],
   slots: [],
+  mine: false,
   sort: "created_desc",
 };

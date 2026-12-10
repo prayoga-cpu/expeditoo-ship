@@ -12,6 +12,7 @@ import { listings } from "@/db/schema/listings";
 import { recentRequestsDal } from "@/server/dal/recent-requests.dal";
 import {
   RECENT_REQUEST_FIELDS,
+  RECENT_REQUEST_POINT_FIELDS,
   RECENT_REQUESTS_LIMIT,
 } from "@/server/dto/recent-requests.dto";
 import { PUBLIC_LISTING_FIELDS } from "../listing-view";
@@ -87,6 +88,8 @@ describe("recentRequestsService.list", () => {
         "weightKg",
         "movingSurfaceM2",
         "movingVolumeM3",
+        "pickupPoint",
+        "dropoffPoint",
       ].sort()
     );
   });
@@ -95,7 +98,9 @@ describe("recentRequestsService.list", () => {
     const outside = RECENT_REQUEST_FIELDS.filter(
       (field) => !(PUBLIC_LISTING_FIELDS as readonly string[]).includes(field)
     );
-    expect(outside).toEqual([]);
+    // The two town points are computed here, from the public pin, and are the
+    // only fields that are not a public column (landing_2026_11_spec.md §4.5).
+    expect([...outside].sort()).toEqual([...RECENT_REQUEST_POINT_FIELDS].sort());
   });
 
   it("returns exactly the card's fields from a whole row", async () => {
@@ -105,6 +110,27 @@ describe("recentRequestsService.list", () => {
 
     expect(items).toHaveLength(1);
     expect(Object.keys(items[0]).sort()).toEqual([...RECENT_REQUEST_FIELDS].sort());
+  });
+
+  it("gives each town as a point to one decimal, never the pin", async () => {
+    latestOpen.mockResolvedValue([wholeRow()]);
+
+    const [item] = (await recentRequestsService.list(NOW)).items;
+
+    expect(item.pickupPoint).toEqual({ lat: 48.9, lng: 2.4 });
+    expect(item.dropoffPoint).toEqual({ lat: 45.8, lng: 4.8 });
+    const wire = JSON.stringify(item);
+    expect(wire).not.toContain("48.85");
+    expect(wire).not.toContain("4.83");
+  });
+
+  it("gives no point for a request with no pin", async () => {
+    latestOpen.mockResolvedValue([wholeRow({ pickupLat: null, pickupLng: null })]);
+
+    const [item] = (await recentRequestsService.list(NOW)).items;
+
+    expect(item.pickupPoint).toBeNull();
+    expect(item.dropoffPoint).not.toBeNull();
   });
 
   it("never carries a street, a pin, a contact, a note, a budget, a photo or the requester", async () => {

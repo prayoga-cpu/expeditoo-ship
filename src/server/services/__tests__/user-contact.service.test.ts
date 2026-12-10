@@ -21,6 +21,7 @@ const row = (over: Record<string, unknown> = {}) => ({
   phone: null,
   relativeName: null,
   relativePhone: null,
+  relativePhone2: null,
   ...over,
 });
 

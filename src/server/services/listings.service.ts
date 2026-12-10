@@ -3,6 +3,9 @@ import { nanoid } from "nanoid";
 import { listingPinsService } from "@/server/services/listing-pins.service";
 import { db } from "@/db";
 import { listingsDal, type BrowseFilters } from "@/server/dal/listings.dal";
+import { carriersDal } from "@/server/dal/carriers.dal";
+import { carrierRoutesDal } from "@/server/dal/carrier-routes.dal";
+import { corridorPath } from "@/lib/route-corridor";
 import { shipmentsDal } from "@/server/dal/shipments.dal";
 import { messagesDAL } from "@/server/dal/messages.dal";
 import { offersService } from "@/server/services/offers.service";
@@ -11,6 +14,7 @@ import { carrierRouteAlertsService } from "@/server/services/carrier-route-alert
 import { driverAlertsService } from "@/server/services/driver-alerts.service";
 import { emailService } from "@/server/services/email.service";
 import { isSystemAccount } from "@/server/services/account-policy";
+import { userContactDal } from "@/server/dal/user-contact.dal";
 import {
   resolveListingViewer,
   searchesExactLocation,
@@ -30,6 +34,7 @@ import {
   MATERIAL_FIELDS,
   type CreateListingInput,
   type UpdateListingInput,
+  storedPickupWindows,
 } from "@/server/dto/listings.dto";
 import type { InsertListing, Listing } from "@/db/schema/listings";
 import type { Viewer } from "@/server/services/shipment.service";
@@ -39,6 +44,37 @@ import type { Viewer } from "@/server/services/shipment.service";
  * has already paid: when it closes with no driver, staff must hear of it or
  * nobody assigns one. Best effort — a failure never stops the sweep.
  */
+/**
+ * Bidding closed with offers waiting: say so once, with the hour the choice
+ * runs out. Escalated jobs belong to a system account nobody reads; their
+ * offers already sit in the operators' award queue.
+ */
+async function remindOfPendingChoice(now: Date) {
+  const waiting = await listingsDal.findAwaitingChoice(now);
+  for (const listing of waiting) {
+    if (listing.origin !== "direct") continue;
+    const until = listing.pickupUntil.toLocaleString("fr-FR", {
+      timeZone: "Europe/Paris",
+      day: "numeric",
+      month: "long",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+    await notificationsService
+      .createOncePerListing(
+        {
+          userId: listing.shipperId,
+          type: "listing_awaiting_choice",
+          title: "Les offres sont closes, il vous reste à choisir",
+          message: `« ${listing.title} » ne reçoit plus d'offres. Vous pouvez en accepter une jusqu'au ${until}.`,
+          linkUrl: `/listing/${listing.id}`,
+        },
+        listing.id
+      )
+      .catch((e) => console.error("listing_awaiting_choice notification failed", e));
+  }
+}
+
 async function alertOperatorsOfExpiry(listing: Listing) {
   try {
     const staff = [
@@ -83,6 +119,18 @@ export class ListingError extends Error {
 }
 
 const err = (code: string, status: number) => new ListingError(code, status);
+
+/**
+ * A request goes live only from an account with a phone on file: the carrier
+ * who is chosen and paid must be able to reach the requester
+ * (phones_spec.md §1). Asked here, at the first publication, rather than at
+ * sign-up — a Google sign-up never sees that form. A draft is never refused,
+ * and the system account that owns escalated jobs has no phone to give.
+ */
+async function assertReachable(shipperId: string, publishing: boolean) {
+  if (!publishing || isSystemAccount(shipperId)) return;
+  if (!(await userContactDal.phoneOf(shipperId))) throw err("PHONE_REQUIRED", 409);
+}
 
 /**
  * A job posted well ahead closes to bids 6 h before pickup. One posted at
@@ -149,8 +197,13 @@ function draftExpiresAt(pickupFrom: Date, now: Date): Date {
   return expiresAtFor(pickupFrom, now) ?? pickupFrom;
 }
 
-/** A request that has run its course, which « Republier » copies (no_dead_ends_spec.md §3). */
-const REPOSTABLE: Listing["status"][] = ["expired", "cancelled", "completed"];
+/**
+ * What « Dupliquer » copies: every request but a draft, which is already an
+ * unpublished copy of itself (no_dead_ends_spec.md §3; widened from the ended
+ * statuses on 2026-12-10, R2). The copy is a draft, so nothing goes live and
+ * no offer, run or payment is touched whatever the source's status.
+ */
+const NOT_DUPLICABLE: Listing["status"][] = ["draft"];
 
 /** Going live now — not saved as a draft, not scheduled for later. */
 const isLiveNow = (data: CreateListingInput) =>
@@ -222,6 +275,10 @@ function toColumns(data: CreateListingInput, expiresAt: Date, now: Date) {
     dropoffFrom: data.dropoffFrom,
     dropoffUntil: data.dropoffUntil,
     isFlexible: data.isFlexible,
+    // Written every time, null included: a draft saved again as one date, or
+    // with one answer for both ends, must lose what it held (gotcha 19).
+    dropoffIsFlexible: data.dropoffIsFlexible ?? null,
+    pickupWindows: storedPickupWindows(data.pickupWindows),
     // Absent means unrestricted: the full set, which is also the column
     // default (request_availability_spec.md §2).
     pickupDays: data.pickupDays ?? [...ISO_WEEKDAYS],
@@ -388,6 +445,25 @@ async function withPins<T extends Parameters<typeof listingPinsService.ensurePin
   }
 }
 
+/**
+ * The active trips this account declared, as corridors the board query can
+ * read. Empty for someone with no carrier file or no trips.
+ */
+async function declaredRoutes(userId: string) {
+  const carrier = await carriersDal.getByUserId(userId);
+  if (!carrier) return [];
+  const routes = await carrierRoutesDal.listByCarrier(carrier.id);
+  return routes
+    .filter((route) => route.isActive)
+    .map((route) => ({
+      path: corridorPath([
+        { lat: route.originLat, lng: route.originLng },
+        { lat: route.destinationLat, lng: route.destinationLng },
+      ]),
+      radiusKm: route.radiusKm,
+    }));
+}
+
 export const listingsService = {
   /**
    * `options.notifyRouteMatches` defaults true and is not part of the
@@ -408,6 +484,7 @@ export const listingsService = {
     const expiresAt = data.publish
       ? assertPublishable(data, now, runsUntil)
       : draftExpiresAt(data.pickupFrom, now);
+    await assertReachable(shipperId, data.publish);
     // A requester describes an object, not a taxonomy node, so the category is
     // resolved here when the caller did not name one.
     const categoryId =
@@ -451,6 +528,7 @@ export const listingsService = {
     const expiresAt = data.publish
       ? assertPublishable(data, now, runsUntil)
       : draftExpiresAt(data.pickupFrom, now);
+    await assertReachable(shipperId, data.publish);
 
     const listing = await db.transaction(async (tx) => {
       const updated = await listingsDal.updateUnpublished(
@@ -525,14 +603,14 @@ export const listingsService = {
   },
 
   /**
-   * A request that has ended — expired, cancelled or delivered — copied into
-   * a new draft, to post it again without typing it again
-   * (no_dead_ends_spec.md §3). The ended request is left exactly as it was:
-   * its offers, its run and its money belong to it.
+   * A request copied into a new draft, to post it again without typing it
+   * again (no_dead_ends_spec.md §3) — live, scheduled, taken or ended. The
+   * source is left exactly as it was: its offers, its run and its money
+   * belong to it.
    */
   async repostAsDraft(shipperId: string, listingId: string) {
     const listing = assertOwner(await listingsDal.getById(listingId), shipperId);
-    if (listing.origin !== "direct" || !REPOSTABLE.includes(listing.status)) {
+    if (listing.origin !== "direct" || NOT_DUPLICABLE.includes(listing.status)) {
       throw err("LISTING_NOT_ENDED", 409);
     }
 
@@ -632,14 +710,22 @@ export const listingsService = {
    * exact pins for someone shown rounded ones, a radius search gives the pin
    * back one question at a time.
    */
-  async browse(filters: BrowseFilters, viewerId: string) {
+  async browse(filters: BrowseFilters & { mine?: boolean }, viewerId: string) {
     const viewer = await resolveListingViewer(viewerId);
-    const result = await listingsDal.browse(filters, {
-      exactLocation: searchesExactLocation(viewer),
-    });
+    const { mine, ...rest } = filters;
+    // « Sur mes trajets »: the trips are the session's own, read here, so the
+    // flag can never be pointed at somebody else's (T1 / T3).
+    const routes = mine ? await declaredRoutes(viewerId) : undefined;
+    const result = await listingsDal.browse(
+      { ...rest, routes, excludeShipperId: mine ? viewerId : undefined },
+      { exactLocation: searchesExactLocation(viewer) }
+    );
     return {
       ...result,
       items: result.items.map((listing) => viewFor(listing, viewer)),
+      // How many trips the answer was read against, so an empty board can say
+      // « déclarez un trajet » rather than « rien pour l'instant ».
+      ...(routes ? { routeCount: routes.length } : {}),
     };
   },
 
@@ -742,8 +828,17 @@ export const listingsService = {
     );
   },
 
-  /** Expiry cron: a job whose window closed with no carrier selected. */
+  /**
+   * Expiry cron: a job whose window closed with no carrier selected.
+   *
+   * A job with an offer still pending is not closed while its pickup window is
+   * ahead: bidding is over (`expires_at` has passed, so the board hides it and
+   * `submitOffer` answers `LISTING_EXPIRED`), but the person choosing keeps the
+   * offers they were sent. `findExpired` leaves those rows out and
+   * `remindOfPendingChoice` tells the requester, once (expiry_rule_spec.md).
+   */
   async expireDueListings(now = new Date()) {
+    await remindOfPendingChoice(now);
     const due = await listingsDal.findExpired(now);
     let expired = 0;
 

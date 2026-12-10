@@ -11,6 +11,7 @@ const { dal, getUserById, getUsersByRole, createNotification } = vi.hoisted(
       listForUser: vi.fn(),
       listQueue: vi.fn(),
       countsByStatus: vi.fn(),
+      ratingSummary: vi.fn().mockResolvedValue({ average: null, count: 0 }),
       update: vi.fn(),
       countRecentByUser: vi.fn(),
     },

@@ -108,7 +108,7 @@ describe('userService', () => {
                 const result = await userService.assignRole({ userId: 'target', role }, 'admin-id');
 
                 expect(result.success).toBe(true);
-                expect(carrierService.grantRole).toHaveBeenCalledWith('admin-id', 'target', role);
+                expect(carrierService.grantRole).toHaveBeenCalledWith('admin-id', 'target', role, undefined);
                 // The service writes the role with its file; the DAL is not asked to.
                 expect(usersDAL.assignRole).not.toHaveBeenCalled();
             }

@@ -1,8 +1,11 @@
 "use client";
 
 import { useId, type ReactNode } from "react";
+import { Plus, X } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
+import { MAX_PICKUP_DATES } from "@/lib/pickup-windows";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -16,6 +19,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { toDayString, weekdaysBetween } from "@/lib/availability-window";
 import { cn } from "@/lib/utils";
 import { FieldError } from "./FieldError";
+import { DetailsToggle, folded, useDetails, type Details } from "./MoreDetails";
 import { MOMENT_FORMAT, PickupPublicationNotice } from "./PublicationNotice";
 import type { PublicationIssues } from "../publication";
 import {
@@ -24,7 +28,9 @@ import {
   TIME_SLOTS,
   TIMING_MODES,
   defaultHourForSlot,
+  dropoffModeOf,
   hourOptions,
+  switchDropoffMode,
   switchTimingMode,
   togglePeriods,
   type EndpointTiming,
@@ -76,6 +82,18 @@ export function TimingField({
   const t = useTranslations("create.when");
   const format = useFormatter();
   const today = toDayString(new Date());
+  // The exact hours are the step's fold on a phone: optional at both ends,
+  // and open the moment one is set or refused (create_redesign_spec.md §3.2).
+  const details = useDetails(
+    Boolean(
+      hours?.pickup.from ||
+        hours?.pickup.to ||
+        hours?.dropoff.from ||
+        hours?.dropoff.to ||
+        hoursError?.pickup ||
+        hoursError?.dropoff
+    )
+  );
 
   return (
     <div className="space-y-3 sm:space-y-5">
@@ -105,6 +123,7 @@ export function TimingField({
         side="pickup"
         title={t("pickupTitle")}
         mode={timing.mode}
+        severalDates
         value={timing.pickup}
         minDate={today}
         onChange={(pickup) => onChange({ ...timing, pickup })}
@@ -113,6 +132,7 @@ export function TimingField({
         hours={hours?.pickup}
         onHoursChange={onHoursChange && ((next) => onHoursChange("pickup", next))}
         hoursError={hoursError?.pickup}
+        details={details}
       >
         {pickupClampedFrom && !publication.pickup && (
           <p className="text-xs text-muted-foreground">
@@ -126,7 +146,29 @@ export function TimingField({
       <EndpointTimingFields
         side="dropoff"
         title={t("dropoffTitle")}
-        mode={timing.mode}
+        mode={dropoffModeOf(timing)}
+        // The delivery answers for itself (R12): it follows the pickup until
+        // this toggle is pressed (timing_per_end_spec.md §2).
+        header={
+          <div>
+            <Label>{t("dropoffModeLabel")}</Label>
+            <ToggleGroup
+              type="single"
+              variant="outline"
+              value={dropoffModeOf(timing)}
+              onValueChange={(next) =>
+                next && onChange(switchDropoffMode(timing, next as TimingMode))
+              }
+              className="w-full"
+            >
+              {TIMING_MODES.map((mode) => (
+                <ToggleGroupItem key={mode} value={mode} className="flex-1">
+                  {t(`mode.${mode}`)}
+                </ToggleGroupItem>
+              ))}
+            </ToggleGroup>
+          </div>
+        }
         value={timing.dropoff}
         minDate={timing.pickup.date || today}
         onChange={(dropoff) => onChange({ ...timing, dropoff })}
@@ -135,7 +177,9 @@ export function TimingField({
         hours={hours?.dropoff}
         onHoursChange={onHoursChange && ((next) => onHoursChange("dropoff", next))}
         hoursError={hoursError?.dropoff}
+        details={details}
       />
+      {hours && onHoursChange && <DetailsToggle details={details} hint={t("detailsHint")} />}
     </div>
   );
 }
@@ -167,8 +211,16 @@ function EndpointTimingFields({
   hours,
   onHoursChange,
   hoursError,
+  details,
+  header,
+  severalDates = false,
   children,
 }: {
+  details: Details;
+  /** Shown above the end's fields: the delivery's own toggle. */
+  header?: ReactNode;
+  /** The pickup on « date précise » may name further days (R14). */
+  severalDates?: boolean;
   side: "pickup" | "dropoff";
   title: string;
   mode: TimingMode;
@@ -187,6 +239,7 @@ function EndpointTimingFields({
   return (
     <section className="space-y-3 rounded-lg border border-border p-3">
       <h3 className="font-medium">{title}</h3>
+      {header}
 
       {mode === "exact" ? (
         <>
@@ -195,11 +248,16 @@ function EndpointTimingFields({
             <Input
               id={`${side}-date`}
               type="date"
+              aria-required="true"
               min={minDate}
               value={value.date}
               onChange={(e) => onChange({ ...value, date: e.target.value })}
             />
           </div>
+
+          {severalDates && (
+            <MoreDatesField side={side} value={value} minDate={minDate} onChange={onChange} />
+          )}
 
           <div>
             <Label>{t("slotLabel")}</Label>
@@ -263,6 +321,7 @@ function EndpointTimingFields({
               <Input
                 id={`${side}-from`}
                 type="date"
+                aria-required="true"
                 min={minDate}
                 value={value.date}
                 onChange={(e) =>
@@ -275,6 +334,7 @@ function EndpointTimingFields({
               <Input
                 id={`${side}-until`}
                 type="date"
+                aria-required="true"
                 min={value.date || minDate}
                 value={value.dateUntil}
                 onChange={(e) =>
@@ -299,7 +359,7 @@ function EndpointTimingFields({
       )}
 
       {hours && onHoursChange && (
-        <div>
+        <div className={folded(details)}>
           <Label>{t("hoursLabel")}</Label>
           <div className="mt-1 grid grid-cols-2 gap-2 sm:gap-3">
             <div>
@@ -337,6 +397,72 @@ function EndpointTimingFields({
 }
 
 /**
+ * Further precise pickup days, at the same time of day as the first (R14):
+ * « le 12, le 14 ou le 20 ». One button at rest; each added day is a date box
+ * with its own way out. Capped at `MAX_PICKUP_DATES` with the first.
+ */
+function MoreDatesField({
+  side,
+  value,
+  minDate,
+  onChange,
+}: {
+  side: "pickup" | "dropoff";
+  value: EndpointTiming;
+  minDate: string;
+  onChange: (next: EndpointTiming) => void;
+}) {
+  const t = useTranslations("create.when");
+  const more = value.moreDates ?? [];
+  const set = (moreDates: string[]) => onChange({ ...value, moreDates });
+
+  return (
+    <div className="space-y-2">
+      {more.map((day, index) => (
+        <div key={index} className="flex items-end gap-2">
+          <div className="min-w-0 flex-1">
+            <Label htmlFor={`${side}-more-date-${index}`}>
+              {t("moreDateLabel", { number: index + 2 })}
+            </Label>
+            <Input
+              id={`${side}-more-date-${index}`}
+              type="date"
+              min={minDate}
+              value={day}
+              onChange={(e) => set(more.map((d, i) => (i === index ? e.target.value : d)))}
+            />
+          </div>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label={t("removeDate", { number: index + 2 })}
+            onClick={() => set(more.filter((_, i) => i !== index))}
+          >
+            <X className="h-4 w-4" aria-hidden />
+          </Button>
+        </div>
+      ))}
+      {more.length + 1 < MAX_PICKUP_DATES && (
+        <Button
+          type="button"
+          variant="link"
+          size="sm"
+          className="h-auto gap-1 p-0 has-[>svg]:px-0"
+          onClick={() => set([...more, ""])}
+        >
+          <Plus className="h-3.5 w-3.5" aria-hidden />
+          {t("addDate")}
+        </Button>
+      )}
+      {more.length > 0 && (
+        <p className="text-xs text-muted-foreground">{t("moreDatesHint")}</p>
+      )}
+    </div>
+  );
+}
+
+/**
  * Seven boxes, Monday first, all ticked by default — the client's own words
  * were "with checkbox already checked". A day that does not occur between
  * « Du » and « Au » is disabled but keeps its tick, so widening the range
@@ -367,7 +493,8 @@ function WeekdayField({
     );
 
   return (
-    <div role="group" aria-labelledby={labelId}>
+    // At least one day is an answer the schema asks for; all seven are given.
+    <div role="group" aria-labelledby={labelId} data-required>
       <Label id={labelId}>{t("daysLabel")}</Label>
       {/* Seven columns on a phone, each day's box over its name; from `sm`
           the row of boxes and names it always was. */}

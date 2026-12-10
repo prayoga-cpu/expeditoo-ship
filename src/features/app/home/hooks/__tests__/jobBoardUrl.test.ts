@@ -132,3 +132,20 @@ describe("paramsFromFilters", () => {
     expect(written.get("slots")).toBeNull();
   });
 });
+
+// T1 / T3: « Sur mes trajets » is held in the URL like every other filter.
+describe("the « Sur mes trajets » filter in the URL", () => {
+  it("round-trips as `mine=1`, and is absent when off", () => {
+    const on = paramsFromFilters({ ...filtersFromParams(new URLSearchParams()), mine: true });
+    expect(on.get("mine")).toBe("1");
+    expect(filtersFromParams(on).mine).toBe(true);
+
+    const off = paramsFromFilters(filtersFromParams(new URLSearchParams()));
+    expect(off.get("mine")).toBeNull();
+    expect(filtersFromParams(off).mine).toBe(false);
+  });
+
+  it("reads anything but `1` as off", () => {
+    expect(filtersFromParams(new URLSearchParams("mine=true")).mine).toBe(false);
+  });
+});

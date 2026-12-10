@@ -1,3 +1,4 @@
+import { pickupIntervals } from "@/lib/pickup-windows";
 import { nanoid } from "nanoid";
 import { mayTakeWork } from "@/lib/carrier-availability";
 import { getTableColumns } from "drizzle-orm";
@@ -104,8 +105,13 @@ function resolveSchedule(data: CreateOfferInput, listing: Listing): OfferSchedul
     data.tzOffset
   );
 
-  const window = { from: listing.pickupFrom, until: listing.pickupUntil };
-  if (!listing.isFlexible && !slots.every((s) => overlapsWindow(s, window))) {
+  // One window, or each of the dates the requester named (R14): a slot on a
+  // day between two of them is outside all of them.
+  const windows = pickupIntervals(listing);
+  if (
+    !listing.isFlexible &&
+    !slots.every((s) => windows.some((window) => overlapsWindow(s, window)))
+  ) {
     throw err("PICKUP_OUTSIDE_WINDOW", 400);
   }
 

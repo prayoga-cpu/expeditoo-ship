@@ -327,8 +327,8 @@ export const shipmentPhotos = pgTable(
     mimeType: text("mime_type").notNull(),
     sizeBytes: integer("size_bytes").notNull(),
 
-    capturedLat: doublePrecision("captured_lat").notNull(),
-    capturedLng: doublePrecision("captured_lng").notNull(),
+    capturedLat: doublePrecision("captured_lat"),
+    capturedLng: doublePrecision("captured_lng"),
     /** The fix's own error radius; null when the device reported none. */
     capturedAccuracyM: doublePrecision("captured_accuracy_m"),
     /** Reverse-geocoded label. Best effort: a slow geocoder must not cost a

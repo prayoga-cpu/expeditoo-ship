@@ -105,7 +105,7 @@ export function OfferCard({
           "border-primary ring-1 ring-primary/30"
       )}
     >
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+      <div className="flex flex-col gap-2 sm:gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex gap-3 min-w-0">
           <Avatar className="h-10 w-10 shrink-0">
             <AvatarImage src={offer.carrier.image ?? undefined} alt="" />
@@ -160,7 +160,7 @@ export function OfferCard({
               </span>
             </Link>
 
-            <dl className="mt-3 space-y-1.5 text-sm">
+            <dl className="mt-2 space-y-1 text-sm sm:mt-3 sm:space-y-1.5">
               <div className="flex items-center gap-2 text-muted-foreground">
                 <Truck className="h-4 w-4 shrink-0" />
                 <dd className="truncate">{vehicleLabel(offer.vehicle)}</dd>
@@ -209,7 +209,7 @@ export function OfferCard({
             )}
 
             {choosable && (
-              <div className="mt-3 space-y-2">
+              <div className="mt-2 space-y-2 sm:mt-3">
                 <Label className="text-sm font-medium">{t("chooseSlot")}</Label>
                 <RadioGroup
                   value={slotId}
@@ -236,7 +236,7 @@ export function OfferCard({
             )}
 
             {offer.message && (
-              <p className="mt-3 text-sm text-foreground/80 leading-relaxed">
+              <p className="mt-2 text-sm text-foreground/80 leading-relaxed sm:mt-3">
                 {offer.message}
               </p>
             )}
@@ -245,7 +245,7 @@ export function OfferCard({
 
         <div className="flex flex-row items-center justify-between gap-3 sm:flex-col sm:items-end">
           <div className="text-right">
-            <p className="font-mono text-xl font-semibold tabular-nums">
+            <p className="font-mono text-base font-semibold tabular-nums sm:text-xl">
               {euros(offer.priceCents)}
             </p>
             <p

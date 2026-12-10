@@ -95,6 +95,10 @@ export interface Job {
   dropoffFrom: string;
   dropoffUntil: string;
   isFlexible: boolean;
+  /** The delivery's own answer (R12); absent or null, it follows `isFlexible`. */
+  dropoffIsFlexible?: boolean | null;
+  /** Each window of a pickup on several precise dates (R14); null for one. */
+  pickupWindows?: { from: string; until: string }[] | null;
   /**
    * Who is there, when: ISO weekdays and times of day at each end. The full
    * set means unrestricted. Optional because two projections
@@ -300,4 +304,6 @@ export type OffersResponse =
 export interface BrowseResult {
   items: Job[];
   total: number;
+  /** Present on a « Sur mes trajets » answer: how many trips it was read against. */
+  routeCount?: number;
 }

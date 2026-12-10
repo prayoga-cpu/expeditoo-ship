@@ -219,7 +219,27 @@ export function toMessageView(row: ActivityMessageRow): ActivityMessageView {
 
 export interface ActivitySummaryView {
   user: { id: string; name: string; email: string };
-  counts: { requests: number; offers: number; conversations: number };
+  counts: {
+    requests: number;
+    offers: number;
+    conversations: number;
+    /** How many people this account talked with, up to `ACTIVITY_CONTACTS_LIMIT`. */
+    contacts: number;
+  };
+  /** Asked and accepted (C18): requests that found a carrier, offers that won. */
+  outcomes: { requestsAwarded: number; offersAccepted: number };
+}
+
+/** The most people the « Contacts » tab lists. */
+export const ACTIVITY_CONTACTS_LIMIT = 50;
+
+/** One person this account talked with, and how much (P3). */
+export interface ActivityContactView {
+  id: string;
+  name: string;
+  conversations: number;
+  jobs: number;
+  messages: number;
 }
 
 export interface ActivityThreadView {

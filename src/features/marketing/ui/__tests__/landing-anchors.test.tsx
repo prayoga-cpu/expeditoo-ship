@@ -81,7 +81,8 @@ describe("landing page anchors", () => {
     const { anchors } = anchorsAndIds();
 
     // `top` is the logo's link back to the hero.
-    expect(new Set(anchors)).toEqual(new Set(["top", "how", "recent", "carriers"]));
+    // « Devenir transporteur » is its own page since H2, not an anchor.
+    expect(new Set(anchors)).toEqual(new Set(["top", "how", "recent"]));
   });
 
   it("links the full-screen menu only to sections the page renders (2.97.0)", () => {

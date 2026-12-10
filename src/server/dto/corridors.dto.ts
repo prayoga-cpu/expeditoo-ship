@@ -25,7 +25,14 @@ export const corridorSummarySchema = z.object({
  * An open request on the page: what a card may carry, minus the two fields
  * that address a private page — the teaser links nowhere.
  */
-export const corridorRequestSchema = recentRequestSchema.omit({ id: true, reference: true });
+export const corridorRequestSchema = recentRequestSchema.omit({
+  id: true,
+  reference: true,
+  // The home page's map points (A2): a corridor page draws no map, and its
+  // promise is « no pin anywhere », rounded or not.
+  pickupPoint: true,
+  dropoffPoint: true,
+});
 
 export const corridorDetailSchema = corridorSummarySchema.extend({
   /** Present only from 5 requests (spec §4). Cents. */

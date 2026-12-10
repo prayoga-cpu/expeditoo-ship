@@ -12,7 +12,9 @@ import { JOB_KINDS } from "@/lib/moving";
 // The schema is the boundary, not a formality: the service parses the public
 // view through it, and `z.object` drops every key it does not name. No street,
 // no postal code, no pin (not even the rounded one), no contact, no note, no
-// requester, no budget, no photo. A fifteenth field is a spec change.
+// requester, no budget, no photo. Since 2.119.0 two
+// town-level points (one decimal, ~10 km) for the map. A seventeenth field is
+// a spec change.
 
 /** How many cards the landing shows, and the most the endpoint ever returns. */
 export const RECENT_REQUESTS_LIMIT = 6;
@@ -21,6 +23,13 @@ export const RECENT_REQUESTS_LIMIT = 6;
 const instant = z
   .union([z.date(), z.string()])
   .transform((value) => new Date(value).toISOString());
+
+const townPointSchema = z
+  .object({ lat: z.number().min(-90).max(90), lng: z.number().min(-180).max(180) })
+  .nullable();
+
+/** The two fields the service computes rather than projects. */
+export const RECENT_REQUEST_POINT_FIELDS = ["pickupPoint", "dropoffPoint"] as const;
 
 export const recentRequestSchema = z.object({
   /** Addresses `/listing/[id]`, whose own route projects for its viewer. */
@@ -41,6 +50,13 @@ export const recentRequestSchema = z.object({
   weightKg: z.number(),
   movingSurfaceM2: z.number().nullable(),
   movingVolumeM3: z.number().nullable(),
+  /**
+   * The two towns as points for the home-page map, to one decimal (~10 km,
+   * `toTownPoint`), null for a request with no pin. Not the public pin: these
+   * are written by the service, and say no more than the town names above.
+   */
+  pickupPoint: townPointSchema,
+  dropoffPoint: townPointSchema,
 });
 
 export const recentRequestListSchema = z.object({

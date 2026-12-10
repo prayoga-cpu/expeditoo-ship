@@ -3,6 +3,7 @@ import { reviewsDal } from "@/server/dal/reviews.dal";
 import { shipmentsDal } from "@/server/dal/shipments.dal";
 import { carriersDal } from "@/server/dal/carriers.dal";
 import * as usersDal from "@/server/dal/users.dal";
+import { isSystemAccount } from "@/server/services/account-policy";
 import type {
   CreateReviewInput,
   ReviewsQuery,
@@ -64,6 +65,11 @@ async function resolveCounterparty(
   }
 
   if (shipment.carrierId === authorId) {
+    // An escalated job belongs to the Expedion system account, which nobody
+    // signs into: a rating there would describe no one (T20).
+    if (isSystemAccount(shipment.shipperId)) {
+      throw err("REVIEW_NOT_AVAILABLE", 409);
+    }
     return {
       role: "carrier",
       targetUserId: shipment.shipperId,

@@ -49,7 +49,15 @@ const isRequestView = (
 export interface RequestViewOptions {
   storageKey?: string;
   allowed?: readonly RequestView[];
+  /**
+   * The view a phone opens on while the viewer has chosen none: the detailed
+   * row is 2–3 on a screen there, a card 4 (mobile_density_spec.md, L1).
+   */
+  phoneFallback?: RequestView;
 }
+
+/** Below Tailwind's `sm`. */
+const PHONE_QUERY = "(max-width: 639px)";
 
 /**
  * The viewer's chosen view, remembered in this browser. A convenience only:
@@ -57,7 +65,7 @@ export interface RequestViewOptions {
  */
 export function useRequestView(
   fallback: RequestView = "detailed",
-  { storageKey = STORAGE_KEY, allowed = REQUEST_VIEWS }: RequestViewOptions = {}
+  { storageKey = STORAGE_KEY, allowed = REQUEST_VIEWS, phoneFallback }: RequestViewOptions = {}
 ) {
   const [view, setView] = useState<RequestView>(fallback);
 
@@ -65,6 +73,7 @@ export function useRequestView(
     try {
       const stored = window.localStorage.getItem(storageKey);
       if (isRequestView(stored, allowed)) setView(stored);
+      else if (phoneFallback && window.matchMedia?.(PHONE_QUERY).matches) setView(phoneFallback);
     } catch {
       // Private window or blocked storage: keep the default.
     }

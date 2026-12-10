@@ -93,7 +93,7 @@ describe("LandingNavbar, signed out", () => {
     expect(cta.className).not.toMatch(/(^|\s)bg-/);
     fireEvent.click(screen.getByRole("button", { name: "Carry" }));
     expect(screen.getAllByRole("link", { name: "Become a carrier" })).toHaveLength(1);
-    expect(screen.getByRole("link", { name: "Carriers" })).toHaveAttribute("href", "/#carriers");
+    expect(screen.getByRole("link", { name: "Carriers" })).toHaveAttribute("href", "/devenir-transporteur");
   });
 
   it("says it in French", () => {
@@ -142,7 +142,7 @@ describe("LandingNavbar, grouped (2.105.0)", () => {
       fireEvent.click(group(name));
     }
     expect(hrefs.Send).toEqual(["/create", "/#how", "/#recent", "/transport", "/auction-houses"]);
-    expect(hrefs.Carry).toEqual(["/#carriers", "/verification", "/blog/devenir-transporteur-occasionnel"]);
+    expect(hrefs.Carry).toEqual(["/devenir-transporteur", "/verification", "/blog/devenir-transporteur-occasionnel"]);
     expect(hrefs.Resources).toEqual(["/blog", "/help", "/changelog", "/contact"]);
   });
 
@@ -210,11 +210,11 @@ describe("LandingNavbar, 2.97.0 floating bar", () => {
 });
 
 describe("LandingNavbar, signed in", () => {
-  it("keeps today's « Open app » and offers neither sign-in door", () => {
+  it("keeps today's « My account » and offers neither sign-in door", () => {
     auth.isAuthenticated = true;
     renderNavbar();
 
-    const openApp = screen.getByRole("link", { name: "Open app" });
+    const openApp = screen.getByRole("link", { name: "My account" });
     expect(openApp).toHaveAttribute("href", "/home");
     // Since 2.97.0 the preferences moved into the menu, which left a phone
     // room for the one door that matters.

@@ -41,10 +41,16 @@ const absentIfBlank = (schema: z.ZodTypeAny) =>
  * claim the feature makes is that *this* picture was taken *there*. Numbers
  * are coerced: they come off a multipart form, so they arrive as strings.
  */
-export const shipmentPhotoCaptureSchema = z.object({
+export const shipmentPhotoCaptureSchema = z
+  .object({
   stage: shipmentPhotoStageSchema,
-  lat: absentIfBlank(z.coerce.number().min(-90).max(90)),
-  lng: absentIfBlank(z.coerce.number().min(-180).max(180)),
+  /**
+   * Both or neither. A phone that refuses or cannot give a position sends
+   * neither, and the photo is recorded as taken without a fix
+   * (photo_without_location_spec.md): half a position is a malformed request.
+   */
+  lat: absentIfBlank(z.coerce.number().min(-90).max(90).optional()),
+  lng: absentIfBlank(z.coerce.number().min(-180).max(180).optional()),
   /**
    * The fix's error radius, when the device reports one. Absent rather than
    * zero when it does not: "±0 m" is a precision claim no phone can make.
@@ -57,7 +63,12 @@ export const shipmentPhotoCaptureSchema = z.object({
   ),
   /** The device clock at the fix. Recorded, never trusted, never stamped. */
   capturedAt: absentIfBlank(z.coerce.date()),
-});
+  })
+  .superRefine((value, ctx) => {
+    if ((value.lat === undefined) !== (value.lng === undefined)) {
+      ctx.addIssue({ code: "custom", path: ["lat"], message: "LOCATION_INCOMPLETE" });
+    }
+  });
 
 export type ShipmentPhotoCaptureInput = z.infer<
   typeof shipmentPhotoCaptureSchema
@@ -76,8 +87,9 @@ export interface ShipmentPhotoView {
   id: string;
   stage: (typeof shipmentPhotoStageEnum.enumValues)[number];
   url: string;
-  capturedLat: number;
-  capturedLng: number;
+  /** Null together: the photo was sent from a phone that gave no position. */
+  capturedLat: number | null;
+  capturedLng: number | null;
   capturedAccuracyM: number | null;
   capturedAddress: string | null;
   capturedAt: string;

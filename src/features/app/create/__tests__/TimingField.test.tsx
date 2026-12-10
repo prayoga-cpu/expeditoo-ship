@@ -264,7 +264,8 @@ describe("TimingField — the order of the two modes", () => {
       .getAllByRole("radio")
       .map((el) => el.textContent)
       .filter((text) => text === "Flexible" || text === "Date précise");
-    expect(modes).toEqual(["Flexible", "Date précise"]);
+    // Twice since R12: the pickup's question, then the delivery's own.
+    expect(modes).toEqual(["Flexible", "Date précise", "Flexible", "Date précise"]);
   });
 });
 

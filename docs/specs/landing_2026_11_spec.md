@@ -305,7 +305,7 @@ the requester's whole `user` row and every photo):
 The service drops any row that is not `open`, keeps at most
 `RECENT_REQUESTS_LIMIT` (6), runs each through `toListingView(row, "public")`
 and then `recentRequestSchema` (`src/server/dto/recent-requests.dto.ts`),
-which keeps exactly **fourteen** fields:
+which keeps exactly **fourteen** projected fields (plus the two points of §4.5):
 
 `id, reference, title, jobKind, pickupCity, pickupCountry, dropoffCity,
 dropoffCountry, pickupFrom, pickupUntil, isFlexible, weightKg,
@@ -315,6 +315,23 @@ All fourteen are in `PUBLIC_LISTING_FIELDS`. Never: a street, a postal code, a
 pin (not even the rounded one), a contact, a note, the description, the
 budget, a photo, the requester or `shipperId`. A fifteenth field is a spec
 change, and the service test fails on one.
+
+### 4.5 The map (2.119.0, A2)
+
+The client asked for a small map of the trajets on the home page. The answer
+gains two computed fields, `pickupPoint` and `dropoffPoint`
+(`{ lat, lng } | null`): the **public** pin rounded again to **one decimal**
+(`toTownPoint`, about ten kilometres), null for a request with no pin. They
+say no more than the two town names beside them; the pin itself, even the
+kilometre-rounded one, still never leaves. Sixteen fields; a seventeenth is a
+spec change.
+
+`LandingRequestsMap` draws each request as a dashed line between two dots,
+220 px tall on a phone and 320 px from `sm`. It is a picture: not
+interactive, `role="img"` with a label, a caption saying addresses are never
+shown. MapLibre is loaded with `next/dynamic` (no SSR) and only once the slot
+is within 300 px of the screen. Nothing is rendered when no request can be
+drawn.
 
 ### 4.4 Rendering
 

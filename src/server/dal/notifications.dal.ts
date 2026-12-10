@@ -1,6 +1,6 @@
 import { db } from "@/db";
 import { notifications } from "@/db/schema/notifications";
-import { and, count, desc, eq } from "drizzle-orm";
+import { and, count, desc, eq, sql } from "drizzle-orm";
 import { nanoid } from "nanoid";
 
 // Use schema type, not DTO (per rules.md - DAL cannot import DTO)
@@ -11,6 +11,22 @@ export const notificationsDal = {
     const id = nanoid();
     const [result] = await db.insert(notifications).values({ id, ...data }).returning();
     return result;
+  },
+
+  /** Whether this person was already told this about this job. */
+  async existsForListing(userId: string, type: string, listingId: string) {
+    const [row] = await db
+      .select({ id: notifications.id })
+      .from(notifications)
+      .where(
+        and(
+          eq(notifications.userId, userId),
+          eq(notifications.type, type),
+          sql`${notifications.data}->>'listingId' = ${listingId}`
+        )
+      )
+      .limit(1);
+    return Boolean(row);
   },
 
   async getByUserId(

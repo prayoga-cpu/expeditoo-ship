@@ -69,8 +69,9 @@ const MAX_EDGE = 1920;
 
 export interface StampInput {
   stage: ShipmentPhotoStage;
-  lat: number;
-  lng: number;
+  /** Null together when the phone gave no position: the band says so. */
+  lat: number | null;
+  lng: number | null;
   accuracyM?: number | null;
   /** The address, when a geocoder could name one. Omitted from the band when not. */
   address?: string | null;
@@ -114,7 +115,9 @@ function bandLines(input: StampInput): string[] {
     // A blank line is honest; "Unknown location" reads like a failure of the
     // evidence rather than of a geocoder, so the line is dropped entirely.
     input.address?.trim() || null,
-    `${coord(input.lat)}, ${coord(input.lng)}${accuracy} · ${input.shipmentRef}`,
+    input.lat !== null && input.lng !== null
+      ? `${coord(input.lat)}, ${coord(input.lng)}${accuracy} · ${input.shipmentRef}`
+      : `Position indisponible · ${input.shipmentRef}`,
   ];
 
   return lines.filter((line): line is string => !!line);

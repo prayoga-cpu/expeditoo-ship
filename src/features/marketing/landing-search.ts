@@ -1,6 +1,6 @@
 /**
  * The landing page's search card, as data (docs/specs/landing_2026_11_spec.md
- * §2): four values in, one `/create` link out. `/create` reads the same four
+ * §2): six values in, one `/create` link out. `/create` reads the same six
  * keys (`parseRequestPrefill`) and checks them again — this side only trims
  * and drops what is empty, so the link stays short and readable.
  */
@@ -14,12 +14,30 @@ export interface LandingSearchValues {
   to: string;
   /** `YYYY-MM-DD` from the date input, or empty. */
   date: string;
+  /** A weight bracket's id, or empty (C8). */
+  weight: string;
+  /** A size format's id, or empty (C8). */
+  size: string;
 }
 
-export const EMPTY_SEARCH: LandingSearchValues = { title: "", from: "", to: "", date: "" };
+export const EMPTY_SEARCH: LandingSearchValues = {
+  title: "",
+  from: "",
+  to: "",
+  date: "",
+  weight: "",
+  size: "",
+};
+
+/**
+ * What the card's two lists offer — the form's own vocabulary, less « Plus de
+ * 1 t », which asks for a figure the card has no box for.
+ */
+export const SEARCH_WEIGHTS = ["upTo5", "upTo30", "upTo100", "upTo500", "upTo1000", "notSure"] as const;
+export const SEARCH_SIZES = ["xs", "s", "m", "l", "xl", "xxl"] as const;
 
 /** In the order `/create` documents them. */
-const KEYS = ["title", "from", "to", "date"] as const;
+const KEYS = ["title", "from", "to", "date", "weight", "size"] as const;
 
 export function buildCreateUrl(values: Partial<LandingSearchValues>): string {
   const query = new URLSearchParams();

@@ -18,6 +18,118 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.122.0] - 2026-12-10 · feat
+
+Le retrait et la livraison indiquent chacun si leurs dates sont fixes, et un retrait peut proposer plusieurs dates.
+
+- **La livraison a sa propre question « dates fixes ? » :** vous pouvez désormais choisir un retrait à date précise avec une livraison flexible, ou l'inverse. Tant que vous ne répondez pas pour la livraison, elle suit le retrait comme avant.
+- **Plusieurs dates de retrait possibles :** sous « Date précise », « Ajouter une autre date possible » permet d'indiquer jusqu'à six jours au même horaire, par exemple le 15, le 17 ou le 19.
+- **Les transporteurs proposent l'une de vos dates :** leur calendrier n'ouvre que les jours indiqués, et les offres sont acceptées jusqu'à six heures avant votre dernière date.
+- **Votre demande le dit clairement :** elle liste les dates de retrait possibles et précise quelle étape est flexible.
+- **Les offres gardent « le jour même / J+1 / J+2 / J+3 » pour la livraison.** Un calendrier de livraison sur les offres a été étudié et n'est pas construit dans cette version.
+
+## [2.121.0] - 2026-12-10 · ux
+
+Le formulaire de demande est plus court et plus simple sur téléphone, et « Mes demandes » affiche plus de demandes par écran.
+
+- **Un formulaire de demande plus court sur téléphone :** chaque étape montre l'essentiel et garde le reste derrière un seul bouton « Plus de détails ». La première étape tient en un peu plus d'un écran au lieu de deux.
+- **« Suivant » toujours à portée :** le bouton reste en bas de l'écran sur téléphone, avec le retour et « Brouillon » à côté. Plus besoin de faire défiler jusqu'au bout d'une étape pour continuer.
+- **Vous savez où vous en êtes :** une ligne sous les quatre étapes indique « Étape 2 sur 4 — Quand », et toucher une étape précédente vous y ramène.
+- **Rien n'a été retiré :** description, fragilité, emballage, horaires précis, consignes d'accès et contacts sont toujours là. Ce que vous avez déjà rempli s'ouvre tout seul, y compris sur un brouillon enregistré.
+- **« Mes demandes » s'ouvre en cartes sur téléphone :** quatre demandes tiennent sur un écran au lieu de deux. Les autres vues sont à un geste et votre choix est mémorisé.
+- **Une vue détaillée allégée sur téléphone :** chaque demande garde son statut, sa référence, son prix, ses villes et ses dates. L'emballage et le poids sont sur la page de la demande.
+- **Correction : le crédit de la carte ne recouvre plus la carte** quand vous choisissez une adresse sur téléphone.
+- **Sur ordinateur,** le formulaire et les listes ne changent pas.
+
+## [2.120.1] - 2026-12-10 · infra
+
+Rien de visible ne change. Le compte rendu de la dernière version a été corrigé, et une vérification a été validée.
+
+- **Le défaut des pages de trajets n'a jamais atteint le site de test :** la note sur le correctif d'hier disait que les pages publiques de trajets avaient échoué sur le site de test. Ce n'était pas le cas : le contrôle de construction a refusé cette version avant sa mise en ligne.
+- **La page d'activité de l'administration a été ouverte sur des données complètes :** les demandes, offres, conversations et contacts d'un compte ont été lus sur une base de quatre mois d'historique, sur téléphone et sur écran d'ordinateur.
+
+## [2.120.0] - 2026-12-10 · feat
+
+Commencez une demande sans compte : vous remplissez d'abord le formulaire, et vous créez votre compte au moment de publier.
+
+- **Le formulaire s'ouvre pour tout le monde :** « Demander un transport » ne vous demande plus de vous connecter d'abord. Vous indiquez quoi, quand, où et votre budget ; le dernier bouton, « Créer mon compte et publier », conserve votre demande sur votre appareil pendant la création du compte, et vous la retrouvez juste après, prête à publier.
+- **Les photos viennent une fois le compte créé :** le formulaire d'un visiteur le dit à l'emplacement des photos, et vous invite à les ajouter quand votre demande revient à l'écran.
+- **Poids et taille sur la page d'accueil :** le formulaire de la page d'accueil a deux nouvelles listes, « Poids » et « Taille ». Ce que vous y choisissez est déjà rempli à l'ouverture du formulaire de demande.
+
+## [2.119.0] - 2026-12-10 · feat
+
+Quatre points de plus parmi les retours ouverts : une carte sur la page d'accueil, une page pour les transporteurs, les favoris, et qui échange avec qui.
+
+- **Une carte sur la page d'accueil :** sous les dernières demandes, une petite carte trace chacune d'elles par une ligne entre ses deux villes. Elle situe une ville, jamais une rue : les points sont arrondis à une dizaine de kilomètres avant de quitter le serveur.
+- **Une page pour les transporteurs :** « Devenir transporteur », dans le menu et le pied de page du site, ouvre désormais sa propre page, qui dit ce que fait un transporteur sur Expeditop, ce que le dossier demande et comment il est vérifié, avec un bouton pour commencer.
+- **Les favoris :** sur la page d'une livraison, un cœur garde le transporteur (ou, pour un transporteur, le demandeur) avec qui vous avez travaillé. « Mes favoris », depuis votre profil, les liste avec leur note, le nombre de courses faites ensemble et les villes de ces courses. Seule une personne avec qui vous avez déjà partagé une course peut être gardée.
+- **Pour l'équipe, qui échange avec qui :** la page d'activité d'un compte a un onglet « Contacts » : chaque personne avec qui le compte a échangé, avec les conversations, les demandes liées et les messages entre eux. Le haut de la page indique aussi combien de demandes ont été attribuées et combien d'offres ont été acceptées.
+
+## [2.118.0] - 2026-12-10 · feat
+
+Téléphones : demandé une seule fois à la publication de votre première demande, et montré à l'autre partie seulement quand la course est payée.
+
+- **Votre téléphone, demandé une fois :** la première fois que vous publiez une demande, la dernière étape demande votre numéro de téléphone. Il est enregistré dans votre profil et n'est plus redemandé. L'enregistrement d'un brouillon ne le demande jamais.
+- **Le téléphone de l'autre partie, après le paiement :** sur la page d'une livraison, le demandeur voit désormais le téléphone du transporteur et le transporteur celui du demandeur, dès que la course est attribuée et payée. Avant le paiement, la page indique que le numéro s'y affichera ; après une annulation, il est de nouveau masqué. Les messages restent ouverts tout du long.
+- **Un second numéro pour votre personne à contacter :** « Coordonnées personnelles », dans votre profil, accepte un second téléphone pour la personne à contacter. Ses numéros ne sont vus que par vous et par l'équipe Expeditop, jamais par un transporteur ni par un demandeur.
+
+## [2.117.0] - 2026-12-10 · feat
+
+Deux règles changent pour les personnes au milieu d'une course : les offres ne sont plus perdues à la clôture, et une photo de livraison n'exige plus la position du téléphone.
+
+- **Vos offres vous attendent :** à la fin du délai pour envoyer des offres, une demande se fermait aussitôt et toutes ses offres étaient perdues, même à plusieurs heures de l'enlèvement. Une demande qui a des offres reste désormais ouverte à votre choix jusqu'à la fin de son créneau d'enlèvement. Aucune nouvelle offre n'arrive, vous êtes prévenu une fois, et la demande affiche « Offres closes · à choisir ».
+- **Demandes pour le jour même :** une demande pour aujourd'hui à heure fixe reçoit toujours des offres pendant 30 minutes, mais vous avez maintenant jusqu'à l'enlèvement pour en accepter une.
+- **Photos sans position :** une photo de retrait ou de livraison était refusée quand le téléphone ne donnait pas de position, ce qui empêchait un chauffeur de déclarer la course livrée. Si votre position ne peut pas être lue, vous pouvez réessayer ou envoyer la photo sans elle. Elle porte la mention « Position indisponible », est signalée à l'équipe et s'affiche « Sans position » chez le client.
+- **Décidé, non construit :** la page d'accueil ne promettra pas de versements rapides et ne comparera pas les frais avec d'autres services ; une offre n'est jamais acceptée automatiquement ; un chauffeur particulier reste validé à la main.
+
+## [2.116.0] - 2026-12-10 · feat
+
+Six changements demandés par les testeurs : des messages à réutiliser, une façon de noter l'application, une icône de messages à côté de la cloche, et un tableau des missions qui peut n'afficher que ce qui se trouve sur vos trajets.
+
+- **Messages enregistrés :** un nouveau bouton à côté de la zone de saisie ouvre votre propre liste de messages. Touchez-en un et il est placé dans la zone pour que vous le modifiiez et l'envoyiez ; rien n'est envoyé à votre place. Vous pouvez ajouter des messages, enregistrer celui que vous écrivez, les modifier et les supprimer. Quelques messages tout prêts sont là pour commencer.
+- **Noter l'application :** dans « Envoyer un retour » et sur la page d'aide, vous pouvez maintenant donner une à cinq étoiles à l'application, avec ou sans commentaire. Votre note ne va qu'à l'équipe et n'est pas publiée.
+- **Une icône de messages à côté de la cloche :** sur ordinateur ou tablette, une enveloppe indique combien de messages vous n'avez pas lus, et son menu ouvre vos messages sur le filtre choisi. La cloche ne compte plus que les notifications.
+- **Chauffeurs, « Sur mes trajets » :** un nouveau bouton sur le tableau des missions n'affiche que les missions situées le long d'un trajet que vous avez déclaré, dans le bon sens. Votre tableau de bord affiche aussi ce chiffre. Si vous n'avez pas encore déclaré de trajet, le tableau vous indique où le faire.
+- **Transporteurs, la note du client là où vous regardez :** les conditions d'accès et le contact sur place indiqués par le client apparaissent maintenant sur la page de livraison que vous ouvrez depuis vos courses, avec le numéro de téléphone prêt à être appelé.
+- **Dictez votre demande :** « Ou dictez votre demande », sous la carte de recherche de la page d'accueil, vous amène au formulaire de demande avec l'assistant ouvert. Il remplit le formulaire pour vous ; vous le vérifiez et appuyez vous-même sur « Publier ».
+
+## [2.115.0] - 2026-12-10 · ux
+
+Quatorze petits points issus des retours des testeurs, réalisés d'un coup : des libellés plus clairs, un champ mieux placé et quelques règles qui vous évitent une erreur.
+
+- **Dupliquer n'importe quelle demande :** « Republier » devient « Dupliquer », et le bouton est proposé sur une demande en ligne, attribuée ou en cours, pas seulement sur une demande terminée. Vous obtenez une copie en brouillon à vérifier avant de la publier ; la demande d'origine ne change pas.
+- **« Publication programmée » :** une demande qui attend sa date de publication ne s'appelle plus « Planifiée », qu'on confondait facilement avec une demande attribuée.
+- **Comment ça marche, avant de commencer :** la courte explication de ce qui se passe après « Publier » se trouve maintenant en haut de la première étape, repliée sur une ligne, et non plus tout à la fin.
+- **Hauteur d'accès demandée avec les adresses :** la plus petite hauteur de passage est maintenant la dernière question de l'étape « Où », et elle est posée aussi pour un déménagement.
+- **Objets fragiles :** l'indication précise maintenant d'expliquer les précautions dans « Détails ».
+- **Une question avant de retirer une offre :** dans une conversation, « Retirer et proposer un autre prix » vous prévient que l'offre et la contre-proposition éventuelle seront retirées, et attend votre accord.
+- **Moyens de paiement dans un ordre fixe :** quand vous payez une offre, la carte vient en premier, puis PayPal, Link et les portefeuilles du téléphone.
+- **Pas de note quand il n'y a personne à noter :** un transporteur ne se voit plus proposer « Noter le client » sur une course venue d'Expedion, dont le client n'a pas de compte ici.
+- **Chauffeurs, sur le tableau de bord :** le chiffre des offres en attente de décision s'intitule « Missions – offres en attente ».
+- **« Mon espace » :** quand vous êtes connecté, le bouton en haut de la page d'accueil dit où il vous mène.
+- **Page d'accueil :** la phrase sous le slogan est plus petite et se répartit mieux sur un téléphone, et la page dit maintenant clairement que chaque transporteur est vérifié à la main avant sa première offre.
+- **Pour les administrateurs :** donner à quelqu'un le rôle de chauffeur ou de transporteur demande maintenant son adresse lorsqu'il n'a pas encore de dossier chauffeur, au lieu d'en créer un avec une adresse vide.
+
+## [2.114.4] - 2026-12-10 · infra
+
+Rien de visible ne change pour l'instant. L'assistant qui remplit une demande à partir d'une phrase a été préparé pour fonctionner avec un autre service, afin de revenir sans attendre celui qui n'a plus de crédit.
+
+- **L'assistant de demande a un second moteur :** la lecture d'une phrase tapée et la dictée peuvent maintenant fonctionner avec un service gratuit. Elles reviendront dès que l'équipe l'aura activé ; rien ne change dans la façon de les utiliser.
+- **Les questions ouvertes des testeurs ont été tranchées :** la liste des retours indique maintenant ce qui a été choisi pour chaque point en attente d'une décision, afin que la réalisation puisse commencer.
+
+## [2.114.3] - 2026-12-10 · infra
+
+Rien de visible ne change. Deux nouvelles demandes des testeurs ont été ajoutées à la liste qui suit leurs retours.
+
+- **Un avis sur l'application :** vous pouvez déjà nous envoyer un bug, une idée ou un commentaire depuis le haut de l'écran et depuis l'Aide, mais pas noter l'application. La liste des retours demande maintenant au client si une note doit rester auprès de l'équipe ou s'afficher sur le site.
+- **Des messages enregistrés :** il faut encore retaper le même premier message dans chaque conversation. La liste des retours porte maintenant une proposition : enregistrer vos propres messages et en insérer un dans une conversation d'un geste, puis le modifier avant de l'envoyer.
+
+## [2.114.2] - 2026-12-07 · infra
+
+Rien de visible ne change. La liste qui suit les retours des testeurs a été mise à jour après une vérification de l'assistant de demande sur le site en ligne.
+
+- **La liste des retours explique pourquoi la dictée a échoué :** le problème signalé par un testeur avec l'assistant de dictée venait du service extérieur dont il dépend, pas de l'application, et la liste indique maintenant ce qui le corrige.
+
 ## [2.114.1] - 2026-12-07 · fix
 
 Le lien vers les avis d'un transporteur se repère mieux sur téléphone.

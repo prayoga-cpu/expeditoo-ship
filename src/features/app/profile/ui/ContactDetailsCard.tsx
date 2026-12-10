@@ -72,7 +72,9 @@ export function ContactSummary({ details }: { details: ContactDetails }) {
   const t = useTranslations("profile.contact");
   const values = toFormValues(details);
   const fullName = [values.firstName, values.lastName].filter(Boolean).join(" ");
-  const relative = [details.relativeName, details.relativePhone].filter(Boolean).join(" — ");
+  const relative = [details.relativeName, details.relativePhone, details.relativePhone2]
+    .filter(Boolean)
+    .join(" — ");
 
   return (
     <dl className="grid gap-3 text-sm sm:grid-cols-2">
@@ -160,7 +162,7 @@ function ContactFields({ values, errors, set }: FieldsProps) {
       />
     </FormRow>
   );
-  const phone = (key: "phone" | "relativePhone", label: string) => (
+  const phone = (key: "phone" | "relativePhone" | "relativePhone2", label: string) => (
     <FormRow id={`contact-${key}`} label={label} error={errors[key]}>
       <PhoneInput
         id={`contact-${key}`}
@@ -185,6 +187,7 @@ function ContactFields({ values, errors, set }: FieldsProps) {
         <p className="text-xs text-muted-foreground">{t("relativeHint")}</p>
         {text("relativeName", t("relativeName"))}
         {phone("relativePhone", t("relativePhone"))}
+        {phone("relativePhone2", t("relativePhone2"))}
       </fieldset>
     </>
   );

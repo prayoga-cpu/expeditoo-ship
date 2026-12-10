@@ -852,6 +852,24 @@ every `dev` and production Vercel build before anything migrates (`AGENTS.md` §
   of `LandingAppTour` (« Dans l'application », `#app`) from them. **The legal
   pages are stale in substance since `/create` returned** — STATUS 2.98.0.
 
+- **The open feedback of December, built** (2.115.0–2.120.0; the portal at the top of `STATUS.md` has every row).
+  An open request with a pending offer **survives its bidding deadline** until the pickup window ends
+  (`findExpired`, `expiry_rule_spec.md`). A delivery photo may have **no position** (`photo_without_location_spec.md`).
+  A first publication needs a **phone** (`PHONE_REQUIRED`; a suite that publishes must mock `userContactDal.phoneOf`), and
+  the two sides of a **paid** run read each other's phone through `shipmentContactService` only (`phones_spec.md`).
+  **Favourites** exist only between people who shared a run (`favourites_spec.md`). The home page draws requests on a map
+  from **town-rounded** points (`toTownPoint`); `/devenir-transporteur` is the public carrier page. **A new request opens
+  without a session, on `/demande`** (public, outside the app shell; `/create` sends a visitor there): the request is kept on the device and the account is asked for at « Publier » — nothing is written
+  server-side for a guest, and no guest path may grow one (`guest_request_spec.md`).
+
+- **`/create` on a phone, and timing per end** (2.121.0–2.122.0). Each step of the request form folds its optional
+  fields behind one « Plus de détails » (`MoreDetails.tsx`; **a folded field must join its step's `held` expression**,
+  or an answer or an error sits out of sight) and the action row is pinned; `scripts/measure-create.mjs` holds the
+  targets (`create_redesign_spec.md`). The delivery answers « dates fixes ? » for itself (`dropoff_is_flexible`) and a
+  precise pickup may name up to six days (`pickup_windows`, `0055`): **`pickup_from`/`pickup_until` are always the
+  envelope**, `is_flexible` still means the pickup, and an offer's slot must overlap one of
+  `pickupIntervals(listing)` (`timing_per_end_spec.md`). The offer's delivery is still a lead in days (T6, spec §5).
+
 **Not done**
 - **`EXPEDION_APP_ORIGINS` is set in Vercel Production but not in `.env.local`**,
   so `user.origin` reads `expedion` on the deployment and never locally — an

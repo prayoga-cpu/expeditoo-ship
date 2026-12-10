@@ -49,7 +49,7 @@ export function CounterResponse({
   const minId = `revise-min-${offer.id}`;
 
   return (
-    <div className={cn("space-y-2 rounded-md border border-primary/30 bg-primary/5 p-3", className)}>
+    <div className={cn("space-y-2 rounded-md border border-primary/30 bg-primary/5 p-2 sm:p-3", className)}>
       {proposed && (
         <p className="flex items-start gap-1.5 text-sm">
           <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />

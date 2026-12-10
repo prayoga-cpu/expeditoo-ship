@@ -54,6 +54,13 @@ export interface TimelineStep {
   confirmation: TimelineConfirmation | null;
 }
 
+/** What the requester wrote for whoever turns up at a stop. */
+export interface OnSiteDetails {
+  note: string | null;
+  contactName: string | null;
+  contactPhone: string | null;
+}
+
 export interface DeliveryDetailView {
   id: string;
   listingId: string;
@@ -66,6 +73,9 @@ export interface DeliveryDetailView {
   priceCents?: number;
   pickupAddress: string;
   dropoffAddress: string;
+  /** The access note and the on-site contact of each end (T11). */
+  pickupStop: OnSiteDetails;
+  dropoffStop: OnSiteDetails;
   scheduledPickup: string | null;
   scheduledDelivery: string | null;
   deliveredAt: string | null;

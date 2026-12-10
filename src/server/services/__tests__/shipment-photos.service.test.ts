@@ -51,6 +51,7 @@ import { shipmentPhotosDal } from "@/server/dal/shipment-photos.dal";
 import { shipmentPhotoStorageService } from "@/server/services/shipment-photo-storage.service";
 import { photoStampService } from "@/server/services/photo-stamp.service";
 import { reverseGeocode } from "@/lib/geocoding";
+import { shipmentPhotoCaptureSchema } from "@/server/dto/shipment-photo.dto";
 
 const BASE = {
   id: "ship-1",
@@ -263,6 +264,45 @@ describe("the address is best effort", () => {
     expect(vi.mocked(shipmentPhotosDal.create).mock.calls[0][0]).toMatchObject({
       capturedAddress: "12 rue de la Paix, 75002 Paris",
     });
+  });
+});
+
+/** photo_without_location_spec.md */
+describe("a photo sent without a position", () => {
+  const NO_FIX = { stage: "pickup" as const, capturedAt: FIX.capturedAt };
+
+  it("is stored with no coordinates, no accuracy and no address, and never geocoded", async () => {
+    vi.mocked(reverseGeocode).mockClear();
+    await shipmentPhotosService.capture("ship-1", NO_FIX, FILE, DRIVER);
+
+    expect(reverseGeocode).not.toHaveBeenCalled();
+    expect(vi.mocked(shipmentPhotosDal.create).mock.calls[0][0]).toMatchObject({
+      capturedLat: null,
+      capturedLng: null,
+      capturedAccuracyM: null,
+      capturedAddress: null,
+    });
+    expect(vi.mocked(photoStampService.stamp).mock.calls[0][1]).toMatchObject({
+      lat: null,
+      lng: null,
+    });
+  });
+
+  it("says so on the timeline staff read", async () => {
+    await shipmentPhotosService.capture("ship-1", NO_FIX, FILE, DRIVER);
+
+    const event = vi.mocked(shipmentsDal.createEvent).mock.calls[0][0];
+    expect(event.note).toBe("Photo de retrait ajoutée sans position");
+    expect(JSON.parse(event.metadata as string)).toMatchObject({ withoutLocation: true });
+  });
+
+  it("is refused with half a position", () => {
+    expect(
+      shipmentPhotoCaptureSchema.safeParse({ ...NO_FIX, lat: "48.8" }).success
+    ).toBe(false);
+    expect(shipmentPhotoCaptureSchema.safeParse({ ...NO_FIX, lat: "", lng: "" }).success).toBe(
+      true
+    );
   });
 });
 
