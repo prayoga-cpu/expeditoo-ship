@@ -18,6 +18,13 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.114.4] - 2026-12-10 · infra
+
+Rien de visible ne change pour l'instant. L'assistant qui remplit une demande à partir d'une phrase a été préparé pour fonctionner avec un autre service, afin de revenir sans attendre celui qui n'a plus de crédit.
+
+- **L'assistant de demande a un second moteur :** la lecture d'une phrase tapée et la dictée peuvent maintenant fonctionner avec un service gratuit. Elles reviendront dès que l'équipe l'aura activé ; rien ne change dans la façon de les utiliser.
+- **Les questions ouvertes des testeurs ont été tranchées :** la liste des retours indique maintenant ce qui a été choisi pour chaque point en attente d'une décision, afin que la réalisation puisse commencer.
+
 ## [2.114.3] - 2026-12-10 · infra
 
 Rien de visible ne change. Deux nouvelles demandes des testeurs ont été ajoutées à la liste qui suit leurs retours.

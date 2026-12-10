@@ -55,7 +55,7 @@ the contract is `src/server/dto/request-assistant.dto.ts`.
 
 ### 3.1 `GET /api/listings/assist`
 
-`{ available: boolean }` — whether `OPENAI_API_KEY` is configured. The form
+`{ available: boolean }` — whether `GROQ_API_KEY` or `OPENAI_API_KEY` is configured (`ai_provider_spec.md`). The form
 renders the box only when this is `true`; a failed check hides it too.
 
 ### 3.2 `POST /api/listings/assist`

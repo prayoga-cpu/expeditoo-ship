@@ -1,6 +1,6 @@
 # STATUS.md
 
-## Client feedback portal: every open point, one list (as of 2026-12-10, on 2.114.3)
+## Client feedback portal: every open point, one list (as of 2026-12-10, on 2.114.4)
 
 _Owner: this section is for you, and it is the one place to follow client feedback. It merges every source into one list. **Only open
 points are listed**, except the December spreadsheet, which is here in full. Closed rows of the two WhatsApp batches were cleared on your
@@ -11,7 +11,7 @@ then set to ✅ by those releases. On the same day the list was read again again
 were opened in the code, and the rest of §1 still carries the cause from the first read. « Read from code » means not reproduced on a
 device or in a browser; **†** marks a cause that was re-read by hand after the first pass. W1 and W2 were added on 2026-12-10 (2.114.3)
 and read against `61a5363` (2.114.2); no other row was re-read that day. **Production serves 2.114.1** (launched by PR #21 on
-2026-12-07, checked on `www.expeditop.fr/changelog`); `dev` is two documentation releases ahead (2.114.2, 2.114.3). Specs: `docs/specs/client_feedback_2026_11_19_spec.md`,
+2026-12-07, checked on `www.expeditop.fr/changelog`); `dev` is three releases ahead (2.114.2, 2.114.3, and 2.114.4, which moves the assistant to Groq). Specs: `docs/specs/client_feedback_2026_11_19_spec.md`,
 `docs/specs/client_feedback_2026_12_01_spec.md`._
 
 | Source | IDs | Points | In this list |
@@ -95,6 +95,34 @@ Each of these is a small change once one question is answered. The question is a
 | **R13** | The text of « Comment ça marche » and where it goes | Client | S |
 
 ### 2. Decisions waiting on you
+
+**Decided on 2026-12-10.** *The owner: « go ahead for all of the decision suggested, then still take decision for me and client pass it
+to your suggestion if it's still can ».* Every point below, and every client question in §3 that has a proposal, is settled as proposed
+on the funnel page (`.claude/artifacts/feedback-funnel.html`, published as « Feedback funnel »). The rows in §4 keep their old state
+until the release that builds them sets it; the bullets under this block are kept as the record of what was asked.
+
+1. **Expiry (P1, B9; then R12, R14, T6).** A job with pending offers stays awardable until its pickup window ends; a job with none keeps
+   pickup − 6 h. One timing spec then covers several pickup dates, a fixed-dates question for the delivery, and a time of day on the
+   delivery lead (the J+N lead stays).
+2. **Phones (U1 = C13, C14, U8).** Asked at the first publish or the first bid, not at sign-up. Each party sees the other's phone once
+   the job is awarded and paid, never before. A second phone for the relative rides the same migration.
+3. **Delivery without a location fix (U17).** A photo is still required; it is accepted without a fix, stamped « position
+   indisponible » and flagged to staff. The client's confirmation still moves nothing (gotcha 10).
+4. **Guest request (C7, C8, C16).** The home card stays a GET form; `/create` lets a signed-out visitor fill the steps and creates the
+   account at « Publier »; photos come after sign-up.
+5. **Home claims (A4).** No « paiements rapides » while payouts are paid by hand, and no comparison with competitors' fees.
+6. **Two refusals stand (A5, N10).** No automatic acceptance; no instant approval of private drivers.
+7. **Favourites.** The requester's (U3) first; the driver's (T9) after it.
+8. **`/create` redesign (#QUJEPRMT).** A brief with measurable targets is written first, against the phone standard.
+
+Taken on the owner's and the client's behalf, same day: R2 duplicate on every status · C15 the admin grant asks for the address · U12
+the minimum stays 1,00 € · B3 a confirmation before withdrawing · T20 no rating on escalated jobs · U6 « Publication programmée » ·
+C4 = N27 « Mon espace » · R4 access height at the end of « Où », moves included · R5 « à préciser dans Détails » on the Fragile hint ·
+R13 three folded lines at the top of step 1 · T5 « Missions – offres en attente » · Q6 « Chaque transporteur est vérifié à la main » ·
+T1 / T3 a « Sur mes trajets » filter and count · U2 an envelope beside the bell · A2 town-level points · L1 the phone rule decides ·
+U15 order card, PayPal, Link, wallets (no Sofort, Bancontact or Wero) · W1 a private rating in the feedback dialog · W2 as proposed ·
+the assistant on Groq (2.114.4). **Not decided, because only the client knows**: A3, R3, R15, I1, N21, N22, Q5, U7 = C9, the screenshots
+of T11 / N30, and every « confirm on the current build » row.
 
 - **U5 / T3** — `/home` is one dashboard for both modes. Make the tiles depend on the mode? What should « missions sélectionnées » count
   (the whole board, or jobs on the driver's declared trips)?
@@ -333,6 +361,10 @@ Each of these is a small change once one question is answered. The question is a
 
 ### 6. Operator to-do (feedback)
 
+- [ ] **Create a Groq key and set `GROQ_API_KEY`** (2.114.4, `ai_provider_spec.md` §3): console.groq.com → API Keys → Create, turn on
+      Zero Data Retention in Data Controls, then add the key in Vercel for Production and for Preview (branch `dev`), redeploy, and put
+      it in `.env.local`. It is free. Then type one sentence on `/create` → « Analyser » and dictate one. This restores the assistant
+      without OpenAI credit; slip reading and the AI price suggestion still need the item below.
 - [ ] **Add credit to the OpenAI account behind production's `OPENAI_API_KEY`** (R1, found in 2.114.2). Production's logs show it
       empty: three dictations on 5 Dec failed with `429 insufficient_quota` / `credit_balance_exhausted`. One key serves every OpenAI
       feature (`src/lib/ai/openai.ts`): the `/create` assistant, typed and dictated, the Expedion AI price suggestion and slip reading.
@@ -998,6 +1030,35 @@ than leaving it in a chat message.
       after approval (the 2.61.0 entry, "What was wrong" item 4). To restore them, open
       `/admin/users`, then the roles dialog for that account, and add both.
       Until then its application page says driver access is off.
+
+---
+
+## ✅ 2026-12-10 — The request assistant can run on Groq; the open decisions are taken (2.114.4)
+
+*The owner: « go ahead for all of the decision suggested, then still take decision for me and client pass it to your suggestion if it's
+still can, then for the open AI pls research any other AI that compatitle … go ahead with your choosen, if any other AI just guide me
+how to setup the token ».*
+
+- **The assistant's provider.** `src/lib/ai/openai.ts` gains `getAssistantClient()` and `assistantModels()`: with `GROQ_API_KEY` the
+  request assistant calls Groq through the same `openai` SDK (base URL `https://api.groq.com/openai/v1`, `openai/gpt-oss-120b` for the
+  strict-schema reading, `whisper-large-v3-turbo` for dictation); without it, OpenAI as before. `request-assistant.service.ts` reads
+  both from there and no longer names a model. Spec with the comparison: `docs/specs/ai_provider_spec.md`.
+- **Why Groq.** Free with no card, the OpenAI wire format, strict JSON schemas on a production model, Whisper taking the webm and ogg
+  the browser records, and no retention of inputs by default. Gemini's free tier is barred for apps offered in the EEA by its own
+  terms; Mistral's free plan may train on requests, which here carry a person's towns and goods.
+- **Only the assistant moved.** Groq lists no production vision model, so slip reading, the AI price suggestion and image analysis
+  stay on `getOpenAIClient` and stay down until OpenAI has credit (their non-AI fallbacks are unchanged).
+- **The decisions.** §2 of the portal opens with what was decided today: the eight decisions as recommended, and the smaller calls
+  taken for the owner and the client. No row state changed: each batch sets its rows when it builds them. Nothing of it is built in
+  this release.
+
+**Verification.** `npx tsc --noEmit` 0 errors · `assistant-provider.test.ts` 4/4 · `request-assistant.service.test.ts` 67/67 ·
+`changelog:check`. ESLint on the four touched files. Full unit suite: 5,421 tests pass (401 files).
+
+**Known limits.**
+- **No live call**: there is no Groq key yet. Model ids and strict-schema support come from Groq's docs read on 2026-12-10; the first
+  sentence typed after the key is set is the real check (Operator to-do, first item).
+- Until the key is in Vercel, production is exactly as before: no working assistant.
 
 ---
 

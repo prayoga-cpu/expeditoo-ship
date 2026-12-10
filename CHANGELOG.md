@@ -14,6 +14,13 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.114.4] - 2026-12-10 · infra
+
+Nothing you can see changes yet. The assistant that fills in a request from one sentence was made ready to run on another service, so it can come back without waiting on the one that ran out of credit.
+
+- **The request assistant has a second engine:** reading a typed sentence and dictation can now run on a free service. They come back as soon as the team switches it on; nothing changes in how you use them.
+- **The open questions from testers were decided:** the feedback list now records what was chosen for each point that was waiting on a decision, so building can start.
+
 ## [2.114.3] - 2026-12-10 · infra
 
 Nothing you can see changes. Two new requests from testers were added to the list that tracks their feedback.
