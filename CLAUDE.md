@@ -870,6 +870,11 @@ every `dev` and production Vercel build before anything migrates (`AGENTS.md` §
   envelope**, `is_flexible` still means the pickup, and an offer's slot must overlap one of
   `pickupIntervals(listing)` (`timing_per_end_spec.md`). The offer's delivery is still a lead in days (T6, spec §5).
 
+- **`/help` is a page of the site** (2.122.1, `public_help_spec.md`): `(marketing)/help`, no session needed; the
+  app's help (request card, chat) is `/profile/help`. `(main)/layout.tsx` reads the session on the server and gives
+  a visitor `VisitorFrame`, never `MainLayout` — the only `(main)` page a visitor reaches is `/listing/:id`. A new
+  app route that must not be public goes in the proxy's `protectedRoutes`.
+
 **Not done**
 - **`EXPEDION_APP_ORIGINS` is set in Vercel Production but not in `.env.local`**,
   so `user.origin` reads `expedion` on the deployment and never locally — an

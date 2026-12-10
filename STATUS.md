@@ -1,6 +1,6 @@
 # STATUS.md
 
-## Client feedback portal: every open point, one list (as of 2026-12-10, on 2.122.0)
+## Client feedback portal: every open point, one list (as of 2026-12-10, on 2.122.1)
 
 _Owner: this section is for you, and it is the one place to follow client feedback. It merges every source into one list. **Only open
 points are listed**, except the December spreadsheet, which is here in full. Closed rows of the two WhatsApp batches were cleared on your
@@ -1026,6 +1026,30 @@ than leaving it in a chat message.
       Until then its application page says driver access is off.
 
 ---
+
+## ✅ 2026-12-10 — The help centre is public; a visitor never sees the app's shell (2.122.1)
+
+**Why.** The owner's report, the day 2.115.0–2.122.0 launched: « the help centre isn't supposed to be inside the
+login ». `/help` lived in `(app)/(main)`, unprotected, and every public link to it (home FAQ, menu, footer, sitemap,
+`llms.txt`) opened the app's shell — for a visitor, eight links to sign-in around five questions.
+
+**What changed** (`docs/specs/public_help_spec.md`).
+- `/help` is `(marketing)/help`: `MarketingPageShell`, seven questions from `HELP_CENTRE_ITEMS`, `FAQPage` data,
+  `<details>` answers, two cards (write to us; open the help in my account). Nothing on it needs a session.
+- The app's page moved to `/profile/help` (request card, mailbox, chat), behind the proxy. Profile link updated.
+- **Audit of every door**, in Chromium, signed out, following every link on `/`, `/help`, `/contact`,
+  `/devenir-transporteur`: three more pages drew the shell for a visitor. `/listings/me` and `/driver/*` are now in
+  the proxy's `protectedRoutes` (sign in, then back). `/listing/:id` is public on purpose — the home page links to
+  it — so `(main)/layout.tsx` now reads the session on the server and renders `VisitorFrame` (brand, sign in, sign
+  up, both returning to the page) instead of `MainLayout`.
+- `/create?assistant=1` still asks a visitor to sign in first. Left as it is: `create/page.tsx` does it on purpose.
+
+**Checked.** tsc, eslint, the full unit suite, `changelog:check`; the browser walk above at 1280 and 390, light and
+dark, no horizontal overflow, no page error; signed in, `/help` stays the site's page and `/profile/help`,
+`/listing/:id`, `/listings/me` keep the shell.
+
+**Not done.** `Auth preflight` has failed every night since at least 5 December: the repository variable
+`EXPEDION_APP_ORIGINS` is not set on GitHub (Operator to-do). It is not a required check.
 
 ## ✅ 2026-12-10 — Each end answers for itself; several precise pickup dates (2.122.0)
 

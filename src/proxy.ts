@@ -133,6 +133,11 @@ export async function proxy(req: NextRequest) {
     "/expedion",
     "/notifications",
     "/carrier",
+    // « Mes demandes » and the driver area drew the app's shell for a visitor
+    // with no session (public_help_spec.md §3). `/listing/` — one job's page —
+    // is public and does not start with `/listings`.
+    "/listings",
+    "/driver",
   ];
 
   // Admin-only routes

@@ -14,3 +14,14 @@ export const FAQ_ITEMS = [
   { source: "help", key: "q3" },
   { source: "help", key: "q1" },
 ] as const;
+
+/**
+ * The public help centre prints the same six and the one the home page leaves
+ * out — how to reach a carrier — so `/help` answers everything the home page
+ * does and the app's five (public_help_spec.md §2).
+ */
+export const HELP_CENTRE_ITEMS = [
+  ...FAQ_ITEMS.slice(0, 5),
+  { source: "help", key: "q4" },
+  FAQ_ITEMS[5],
+] as const;

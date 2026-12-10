@@ -323,7 +323,7 @@ const ACCOUNT_LINKS: QuickLink[] = [
   // /profile/invoices existed but was linked from nowhere except an email
   // body, so the only way in was to know the URL.
   { href: "/profile/invoices", labelKey: "myInvoices", icon: Receipt },
-  { href: "/help", labelKey: "contactHelp", icon: HelpCircle },
+  { href: "/profile/help", labelKey: "contactHelp", icon: HelpCircle },
 ];
 
 /**
@@ -429,7 +429,7 @@ function QuickLinks({ links }: { links: QuickLink[] }) {
       ))}
       {/* « J'ai une demande » used to be a link of its own here. The client
           asked for it under « Contact & Aide » (client_feedback_2026_10_spec.md
-          §6), so it is a card on /help now — the page that link opens. */}
+          §6), so it is a card on /profile/help now — the page that link opens. */}
     </>
   );
 }

@@ -23,14 +23,15 @@ vi.mock("@/features/app/messages/api/messages.api", () => ({
   messagesApi: { createSupportChat: vi.fn() },
 }));
 
-import HelpPage from "../(main)/help/page";
+import HelpPage from "../(main)/profile/help/page";
+import PublicHelpPage from "../../(marketing)/help/page";
 import DriverHelpPage from "../driver/help/page";
 
 const hrefs = (container: HTMLElement) =>
   Array.from(container.querySelectorAll("a"), (a) => a.getAttribute("href") ?? "");
 
 describe.each([
-  ["/help", HelpPage],
+  ["/profile/help", HelpPage],
   ["/driver/help", DriverHelpPage],
 ])("%s", (_path, Page) => {
   it("offers no phone number", () => {
@@ -49,16 +50,44 @@ describe.each([
   });
 });
 
-describe("/help, for answer engines", () => {
-  it("marks up exactly the questions the accordion prints, in order", () => {
-    const { container } = render(<HelpPage />);
+vi.mock("@/features/marketing/ui", () => ({
+  LP_BODY: "",
+  LP_CARD: "",
+  LP_CONTAINER: "",
+  LP_H3: "",
+  MarketingPageShell: ({ title, children }: { title: string; children: React.ReactNode }) => (
+    <main>
+      <h1>{title}</h1>
+      {children}
+    </main>
+  ),
+}));
+
+describe("/help, the public help centre", () => {
+  it("marks up exactly the questions it prints, in order", () => {
+    const { container } = render(<PublicHelpPage />);
 
     const ld = JSON.parse(container.querySelector('script[type="application/ld+json"]')!.textContent!);
     expect(ld["@type"]).toBe("FAQPage");
     const marked = ld.mainEntity.map((q: { name: string }) => q.name);
-    const printed = Array.from(container.querySelectorAll("h3 button"), (b) => b.textContent);
-    expect(marked).toEqual(["q1", "q2", "q3", "q4", "q5"].map((k) => `help.faq.${k}.question`));
+    const printed = Array.from(container.querySelectorAll("summary h3"), (h) => h.textContent);
     expect(printed).toEqual(marked);
+    // Every question the app's own help answers is answered here too.
+    expect(marked).toEqual(
+      expect.arrayContaining(["q1", "q2", "q3", "q4", "q5"].map((k) => `help.faq.${k}.question`))
+    );
+    expect(marked).toHaveLength(7);
+  });
+
+  it("needs no session: no request card, no chat, no phone, and a way to a person", () => {
+    const { container } = render(<PublicHelpPage />);
+
+    expect(container.querySelector("[data-testid='feedback-card']")).toBeNull();
+    expect(container.querySelector("button")).toBeNull();
+    expect(hrefs(container).filter((href) => href.startsWith("tel:"))).toEqual([]);
+    expect(hrefs(container)).toEqual(
+      expect.arrayContaining(["/contact", `mailto:${mailbox("support")}`, "/profile/help"])
+    );
   });
 });
 
