@@ -1,6 +1,6 @@
 # STATUS.md
 
-## Client feedback portal: every open point, one list (as of 2026-12-10, on 2.119.0)
+## Client feedback portal: every open point, one list (as of 2026-12-10, on 2.120.0)
 
 _Owner: this section is for you, and it is the one place to follow client feedback. It merges every source into one list. **Only open
 points are listed**, except the December spreadsheet, which is here in full. Closed rows of the two WhatsApp batches were cleared on your
@@ -38,19 +38,19 @@ column of §4: recount it when a state changes.
 
 ### At a glance
 
-**119 rows** (a row may carry two or three IDs of the same point). **81 are built** and wait only for the client's eyes. **One row can be built without a decision or an answer**: W2, saved messages in a conversation (§1a, added in 2.114.3, on a proposed default); 8 rows are one word away (§1b). The rest wait on your decision, on the client, on a device or on a spec. Most urgent now: **every OpenAI feature is down in production** — the `/create` assistant, typed or dictated, and the AI price suggestion — because the OpenAI account has no credit (§6; it is R1's error); two paid runs, 100024 and 100025, still sit at `PENDING` in production and need their driver or an operator (the fix for #ZFTICMKE is live since 2.111.2); and the timing rule that lets a paid Expedion job expire (P1 = X2; the alert exists since 2.111.3, the rule is your decision).
+**119 rows** (a row may carry two or three IDs of the same point). **84 are built** and wait only for the client's eyes. **One row can be built without a decision or an answer**: W2, saved messages in a conversation (§1a, added in 2.114.3, on a proposed default); 8 rows are one word away (§1b). The rest wait on your decision, on the client, on a device or on a spec. Most urgent now: **every OpenAI feature is down in production** — the `/create` assistant, typed or dictated, and the AI price suggestion — because the OpenAI account has no credit (§6; it is R1's error); two paid runs, 100024 and 100025, still sit at `PENDING` in production and need their driver or an operator (the fix for #ZFTICMKE is live since 2.111.2); and the timing rule that lets a paid Expedion job expire (P1 = X2; the alert exists since 2.111.3, the rule is your decision).
 
 | Area | Rows | 🐞 | ✏️ | 🆕 | 📝 | 🟠 | ⚖️ | ❓ | 🔍 | ✅ |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 4.1 Public site and home page | 14 | – | – | – | 2 | 1 | – | 2 | – | 9 |
+| 4.1 Public site and home page | 14 | – | – | – | – | 1 | – | 2 | – | 11 |
 | 4.2 Sign-up, sign-in and the driver application | 10 | – | 1 | – | – | 2 | – | 2 | – | 5 |
-| 4.3 Request form (`/create`) and the assistant | 24 | – | – | 2 | 2 | 3 | – | 3 | 1 | 13 |
+| 4.3 Request form (`/create`) and the assistant | 24 | – | – | 2 | 1 | 3 | – | 3 | 1 | 14 |
 | 4.4 Requester: « Mes demandes », the job page, offers and payment | 15 | – | – | – | – | – | – | – | – | 15 |
 | 4.5 Messages and notifications | 18 | – | – | 1 | – | 1 | – | 2 | 1 | 13 |
 | 4.6 Driver: board, dashboard, offers, trips and runs | 26 | – | – | – | – | 1 | 1 | 2 | 1 | 21 |
 | 4.7 Admin | 5 | – | – | – | – | – | – | – | 1 | 4 |
 | 4.8 Phone layout and device checks | 7 | – | – | – | – | 2 | 1 | – | 3 | 1 |
-| **Total** | **119** | **0** | **1** | **3** | **4** | **10** | **2** | **11** | **7** | **81** |
+| **Total** | **119** | **0** | **1** | **3** | **1** | **10** | **2** | **11** | **7** | **84** |
 
 | What a row waits on | Where | Rows |
 |---|---|---|
@@ -60,7 +60,7 @@ column of §4: recount it when a state changes.
 | The client's answer | §3 | 28 questions |
 | A real device | §5 step 5 | 7 |
 | A spec or a design brief | §5 step 6 | 4 rows marked 📝, plus the larger features |
-| The client's eyes on something already built | ✅ rows in §4 | 81 |
+| The client's eyes on something already built | ✅ rows in §4 | 84 |
 | A human hand outside the code | §6 | 14 tasks |
 
 ### 1. Ready to build
@@ -192,8 +192,8 @@ of T11 / N30, and every « confirm on the current build » row.
 | H2 | Sheet · home | « Revoir une page d'accueil spécifique chauffeur (avantages, inscription) » + « masson » | ✅ 2.119.0 | **Built in 2.119.0**: `/devenir-transporteur`, a public page (what a carrier does, what the file asks, how it is checked, one button). The site menu and footer point to it; it is in the sitemap and `llms.txt`. Copy states only what the app does. To check in a browser; « masson » stays unexplained (Q5). | M | — |
 | C4 | 1 Dec | Header button « Ouvrir l'app » → « Connexion-inscription » | ✅ 2.115.0 | **Built in 2.115.0**: a signed-in visitor's header button reads « Mon espace » (EN « My account »), bar and menu; signed-out visitors keep « Connexion / Inscription » | XS | N27 |
 | N27 | 19 Nov | Landing: « connexion/inscription » | ✅ 2.115.0 | **Built in 2.115.0**: same point as C4: a signed-in visitor reads « Mon espace »; signed-out visitors read « Connexion / Inscription » | XS | C4 |
-| C7 | 1 Dec | Home form: add photos of the items | 📝 | The card is a GET form to `/create`; a photo has nowhere to live before an account exists | L | C8, C16 |
-| C8 | 1 Dec | Home form: size and weight as dropdowns | 📝 | Do with C7 so the card is redesigned once | S | C7 |
+| C7 | 1 Dec | Home form: add photos of the items | ✅ 2.120.0 | **Closed by decision in 2.120.0, nothing built**: a file cannot ride the card's GET link and has nowhere to live before an account. Photos are asked in the form once the account exists; the guest's form says so. Say if a photo box on the card itself is still wanted. | L | C8, C16 |
+| C8 | 1 Dec | Home form: size and weight as dropdowns | ✅ 2.120.0 | **Built in 2.120.0**: Two lists on the home card, « Poids » and « Taille », in the form's own vocabulary; `/create?weight=&size=` fills them and marks them as chosen by hand. | S | C7 |
 | N3 | 19 Nov | Design: coly2go is clearer | 🟠 | Home page rebuilt on its structure (2.96.0–2.97.0). Needs his eyes | — | — |
 | Q5 | 1 Dec | « L'image est à revoir » | ❓ | Which image? The sign-in picture (S1) is the likeliest | — | S1 |
 | Q6 | 1 Dec | « Transporteurs professionnels seulement contrôlés » | ✅ 2.115.0 | **Built in 2.115.0**: `marketing.trust.verified.desc` reads « Chaque transporteur est vérifié à la main par notre équipe avant sa première offre. »: every carrier, not only professionals | XS | — |
@@ -240,8 +240,8 @@ of T11 / N30, and every « confirm on the current build » row.
 | N19 | 19 Nov | Every country and territory | 🟠 | 249 codes (2.94.0). Customs and escalated quotes abroad are not handled | — | #RZVALKCR |
 | N21 | 19 Nov | 5–30 kg shown as 100 kg | ❓ | Did he pick a title suggestion or use the assistant? | — | — |
 | N22 | 19 Nov | No « whenever » on a precise date | ❓ | Confirm « that day, any time » | — | — |
-| C16 | 1 Dec | Registration at the end of the transport request | 📝 | `/create` sends a signed-out visitor to sign-in first. A guest form, where the draft lives, e-mail verification mid-flow | L | C7, C8 |
-| #QUJEPRMT | Console · OPEN | `/create`: redo the design, minimal, organised, clear (Evan, 6 Dec) | 📝 | Still needs a design brief: « minimal, organised, clear » has no measurable target. 2.111.0 already made step 1 about 40 % shorter. Not started in 2.111.2 | L | R4–R13 |
+| C16 | 1 Dec | Registration at the end of the transport request | ✅ 2.120.0 | **Built in 2.120.0**: `/create` opens without a session; « Créer mon compte et publier » keeps the request on the device (`guest-request.ts`), sign-up carries `callbackUrl=/create` through verification, and the form restores it once on the next signed-in visit. Nothing is written server-side before the account exists. `guest_request_spec.md`. **To walk in a browser.** | L | C7, C8 |
+| #QUJEPRMT | Console · OPEN | `/create`: redo the design, minimal, organised, clear (Evan, 6 Dec) | 📝 | **The brief is written** (`create_redesign_brief.md`, 2.118.0): measurable targets for « minimal, organised, clear ». The redesign itself is not started; it should follow the guest form (2.120.0) once that is walked. 2.111.0 already made step 1 about 40 % shorter. Not started in 2.111.2 | L | R4–R13 |
 
 #### 4.4 Requester: « Mes demandes », the job page, offers and payment
 
@@ -1026,6 +1026,41 @@ than leaving it in a chat message.
       Until then its application page says driver access is off.
 
 ---
+
+## ✅ 2026-12-10 — A request before an account; weight and size on the home card (2.120.0)
+
+**Why.** Decision 4 of 10 December on C16, with C8 and C7 (1 Dec). Spec: `guest_request_spec.md`. It reverses 2.95.0, which
+sent a signed-out visitor to sign in before the form — that fix was for a form whose « Publier » could only answer 401; this
+one never calls the server as a guest.
+
+**What changed.**
+- **C16** — `create/page.tsx` sends a visitor with no session to **`/demande`** (a draft and `?assistant=1` still go to
+  sign-in), a public page that renders `GuestRequestForm` in `GuestRequestFrame` — not in `MainLayout`, whose bar, bell and
+  menus are all closed to a visitor. `AuthSwitchLink` now carries a checked `callbackUrl` between sign-up and sign-in.
+  `useJobForm({ guest })` runs nothing that needs a session: `useAddressBook(false)`, `useRequesterPhone(false)`, no photo
+  box, no assistant, no draft button, `saveRequestedAddresses` returns early. `submit` runs the schema and the publication
+  checks, then `keepForAccount` → `keepGuestRequest` (`localStorage`, `expeditop.guest-request.v1`, photos always `[]`) →
+  `/signup?callbackUrl=%2Fcreate`. `signUp` now takes the callback and hands it to `verifyEmailPath`. Signed in,
+  `StartRequestForm` calls `takeGuestRequest` after mount (removed as read, 7 days) and remounts through
+  `useJobForm({ restored })` on the Budget step. **`restored` is not a draft**: no id, `isResuming` false.
+- **C8** — `LandingSearchCard` gained `SearchSelect` twice; `landing-search.ts` and `prefill.ts` carry `weight` / `size`
+  from closed lists (never `over1000`). This amends « never change its fields » for that card: the client asked for these two.
+- **C7** — closed without a file box on the card; see the spec §5.
+
+**Found by the full suite, fixed here.** 2.119.0 put `pickupPoint` / `dropoffPoint` on `recentRequestSchema`, and
+`corridorRequestSchema` is that schema less two fields — so every `/transport/<slug>` page with an open request threw a
+`ZodError` on `dev` between the two releases. The corridor shape now omits the points (it draws no map). The suites run for
+2.119.0 did not include `corridors.service.test.ts`: **a change to a shared DTO needs the whole suite, not the touched files.**
+
+**Checks.** `tsc` 0 errors; eslint clean on every changed and new file; the full unit suite: 409 files, 5,511 tests — 5,502
+passed in the parallel run, the 7 corridor failures above are fixed and pass, and 2 that timed out under load pass alone.
+**Walked in Chromium on a production build over the demo seed** (scratch PostgreSQL, `0001`–`0054`): the whole guest trip at
+390 px (card → `/demande` → sign-up → sign-in → `/create` restored → phone asked → published); the home map (its credit
+box covered the southern towns on a phone — folded on load, `LandingRequestsMap`); the heart and the counterpart's phone on
+a paid delivery; « Mes favoris »; the admin « Contacts » tab at 390 and 1280 px; `/devenir-transporteur` and `/demande`
+light and dark; then **46 screen visits** as requester, carrier and admin at both widths — no failed request, no page
+error, no horizontal overflow. This is the pass owed since 2.115.0, for the screens it covers. **Still not seen:** the
+6-digit code by mail, the saved-messages sheet and the app rating opened by hand, and any real phone.
 
 ## ✅ 2026-12-10 — A home map, a carrier page, favourites, contacts per account (2.119.0)
 

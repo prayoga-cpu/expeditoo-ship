@@ -75,6 +75,7 @@ export function JobForm(props: JobFormApi) {
     formTopRef,
     photos,
     isResuming,
+    isGuest,
     snappedTimes,
     timing,
     pickupClampedFrom,
@@ -125,7 +126,7 @@ export function JobForm(props: JobFormApi) {
           question people have before they start typing, not after the price. */}
       {currentStep === 0 && <HowItWorks />}
 
-      {currentStep === 0 && !isResuming && !isMoving && (
+      {currentStep === 0 && !isResuming && !isMoving && !isGuest && (
         <RequestAssistant onApply={applyAssistant} />
       )}
 
@@ -139,6 +140,7 @@ export function JobForm(props: JobFormApi) {
             onPhotosChange={handlePhotosChange}
             onKindChange={setJobKind}
             cargoChoices={cargoChoices}
+            guest={isGuest}
           />
         )}
         {currentStep === 1 && (
@@ -152,7 +154,7 @@ export function JobForm(props: JobFormApi) {
           />
         )}
         {currentStep === 2 && (
-          <WhereStep form={form} onAddressesLoaded={prefillAddresses} />
+          <WhereStep form={form} onAddressesLoaded={prefillAddresses} guest={isGuest} />
         )}
         {currentStep === 3 && (
           <BudgetStep
@@ -178,17 +180,22 @@ export function JobForm(props: JobFormApi) {
         </Button>
 
         <div className="flex flex-wrap justify-end gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={saveDraft}
-            disabled={isSubmitting}
-          >
-            {t("buttons.saveDraft")}
-          </Button>
+          {/* A draft lives in an account; a guest has one button, at the end. */}
+          {!isGuest && (
+            <Button
+              type="button"
+              variant="outline"
+              onClick={saveDraft}
+              disabled={isSubmitting}
+            >
+              {t("buttons.saveDraft")}
+            </Button>
+          )}
           {isLastStep ? (
             <Button type="button" onClick={publish} disabled={isSubmitting}>
-              {isSubmitting
+              {isGuest
+                ? t("guest.publish")
+                : isSubmitting
                 ? t("buttons.posting")
                 : form.watch("publishMode") === "schedule"
                   ? t("buttons.schedule")
@@ -201,6 +208,9 @@ export function JobForm(props: JobFormApi) {
           )}
         </div>
       </div>
+      {isGuest && isLastStep && (
+        <p className="text-right text-xs text-muted-foreground">{t("guest.publishHint")}</p>
+      )}
     </div>
   );
 }
@@ -221,7 +231,9 @@ function WhatStep({
   onPhotosChange,
   onKindChange,
   cargoChoices,
+  guest,
 }: StepProps & {
+  guest: boolean;
   photos: string[];
   onPhotosChange: (p: string[]) => void;
   onKindChange: JobFormApi["setJobKind"];
@@ -298,10 +310,19 @@ function WhatStep({
         <p className="mb-2 mt-1 text-xs text-muted-foreground">
           {t("photosHint")}
         </p>
-        <PhotoDropzone photos={photos} onPhotosChange={onPhotosChange} />
-        <div className="mt-3">
-          <IllustrationField form={form} photos={photos} />
-        </div>
+        {guest ? (
+          // A photo is stored against an account: asked once there is one.
+          <p className="rounded-md border border-dashed p-3 text-sm text-muted-foreground">
+            {t("photosGuest")}
+          </p>
+        ) : (
+          <>
+            <PhotoDropzone photos={photos} onPhotosChange={onPhotosChange} />
+            <div className="mt-3">
+              <IllustrationField form={form} photos={photos} />
+            </div>
+          </>
+        )}
       </div>
     </div>
   );
@@ -335,12 +356,13 @@ function AccessHeightField({ form }: StepProps) {
 function WhereStep({
   form,
   onAddressesLoaded,
-}: StepProps & { onAddressesLoaded: (addresses: Address[]) => void }) {
+  guest,
+}: StepProps & { onAddressesLoaded: (addresses: Address[]) => void; guest: boolean }) {
   const t = useTranslations("create.where");
   // Every saved address, with a pin or not: one typed by hand — a foreign one
   // always is — is still an address, and a request needs no pin to be posted
   // (client_feedback_2026_10_31_spec.md §1.2).
-  const { data: savedAddresses } = useAddressBook();
+  const { data: savedAddresses } = useAddressBook(!guest);
 
   // Both ends are filled together, so they can never be filled with the same
   // address; the hook makes sure it happens once per request.

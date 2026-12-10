@@ -114,7 +114,8 @@ export function useAuthActions() {
   const signUp = (
     email: string,
     password: string,
-    person: { firstName: string; lastName: string; alias?: string }
+    person: { firstName: string; lastName: string; alias?: string },
+    callbackUrl?: string | null
   ) =>
     run(async () => {
       // `name` is the display string; the server re-composes it from the
@@ -136,7 +137,9 @@ export function useAuthActions() {
       // The account exists from here on, whether or not its first mail left
       // (the server never fails a sign-up on the mail). The verify screen is
       // told the address so its resend button works without asking for it.
-      router.push(verifyEmailPath(email));
+      // The page the person was headed to survives verification — a guest's
+      // request waits on `/create` (guest_request_spec.md §4).
+      router.push(verifyEmailPath(email, undefined, callbackUrl));
 
       return { success: true };
     });

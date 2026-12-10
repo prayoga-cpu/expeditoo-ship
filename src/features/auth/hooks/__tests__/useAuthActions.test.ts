@@ -262,6 +262,24 @@ describe("useAuthActions.signUp", () => {
     expect(mocks.push).toHaveBeenCalledWith("/verify-email?email=jean%40mail.com");
   });
 
+  it("keeps the page a guest was headed to through verification", async () => {
+    mocks.signUp.mockResolvedValue({ data: { user: { id: "u1" } }, error: null });
+    const { result } = renderHook(() => useAuthActions());
+
+    await act(async () => {
+      await result.current.signUp(
+        "jean@mail.com",
+        "secret-password",
+        { firstName: "Jean", lastName: "Martin" },
+        "/create"
+      );
+    });
+
+    expect(mocks.push).toHaveBeenCalledWith(
+      "/verify-email?email=jean%40mail.com&callbackUrl=%2Fcreate"
+    );
+  });
+
   it("sends an address that is already registered to sign in or reset", async () => {
     mocks.signUp.mockResolvedValue({
       data: null,

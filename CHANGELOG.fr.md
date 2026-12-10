@@ -18,6 +18,14 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.120.0] - 2026-12-10 · feat
+
+Commencez une demande sans compte : vous remplissez d'abord le formulaire, et vous créez votre compte au moment de publier.
+
+- **Le formulaire s'ouvre pour tout le monde :** « Demander un transport » ne vous demande plus de vous connecter d'abord. Vous indiquez quoi, quand, où et votre budget ; le dernier bouton, « Créer mon compte et publier », conserve votre demande sur votre appareil pendant la création du compte, et vous la retrouvez juste après, prête à publier.
+- **Les photos viennent une fois le compte créé :** le formulaire d'un visiteur le dit à l'emplacement des photos, et vous invite à les ajouter quand votre demande revient à l'écran.
+- **Poids et taille sur la page d'accueil :** le formulaire de la page d'accueil a deux nouvelles listes, « Poids » et « Taille ». Ce que vous y choisissez est déjà rempli à l'ouverture du formulaire de demande.
+
 ## [2.119.0] - 2026-12-10 · feat
 
 Quatre points de plus parmi les retours ouverts : une carte sur la page d'accueil, une page pour les transporteurs, les favoris, et qui échange avec qui.

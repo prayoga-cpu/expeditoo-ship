@@ -32,6 +32,7 @@ import {
 import { jobsApi } from "../api/jobs.api";
 import { postCreateDestination } from "../destination";
 import { fromListing, type ResumedForm } from "../from-listing";
+import { GUEST_SIGNUP_PATH, keepGuestRequest } from "../guest-request";
 import { prefillTiming, type RequestPrefill } from "../prefill";
 import { publicationIssues } from "../publication";
 import {
@@ -138,6 +139,14 @@ export interface JobFormSeed {
    * A fresh request's starting values only: ignored beside `draft`.
    */
   prefill?: RequestPrefill;
+  /**
+   * No session: the form is filled, and « Publier » keeps it on the device
+   * and asks for the account (guest_request_spec.md). Nothing that needs a
+   * session runs — address book, phone, photos, the assistant.
+   */
+  guest?: boolean;
+  /** A guest's request, picked back up once signed in. Not a draft: no id. */
+  restored?: ResumedForm;
 }
 
 /** One end with a prefilled town: no street, no postal code, no pin. */
@@ -192,11 +201,14 @@ export function useJobForm(seed: JobFormSeed = {}) {
   // Read once: a resumed request is the form's starting point, not a value it
   // tracks. Re-mounting (a different draft) is the caller's `key`.
   const [resumed] = useState<ResumedForm | null>(() =>
-    seed.draft ? fromListing(seed.draft, { locale, now: new Date() }) : null
+    seed.draft
+      ? fromListing(seed.draft, { locale, now: new Date() })
+      : (seed.restored ?? null)
   );
+  const guest = Boolean(seed.guest);
   const draftId = seed.draft?.id;
   // Never a resumed request's: its values are the ones it was saved with.
-  const prefill = seed.draft ? undefined : seed.prefill;
+  const prefill = seed.draft || seed.restored ? undefined : seed.prefill;
   // A saved time the list could not show was moved: the requester sees the
   // When step first, whichever step they asked for, so « Publier » never posts
   // a time they did not see (draft_requests_spec.md §2).
@@ -246,7 +258,10 @@ export function useJobForm(seed: JobFormSeed = {}) {
   // A saved request's weight and size are the requester's own answers; a
   // title suggestion never writes over them (client feedback 2026-11-19, #21).
   const cargoChoices = useCargoChoices(
-    resumed
+    // Picked on the home page's card: the requester's own answers too (C8).
+    !resumed && (prefill?.weight || prefill?.size)
+      ? { weight: Boolean(prefill.weight), size: Boolean(prefill.size) }
+      : resumed
       ? {
           weight: true,
           size:
@@ -265,6 +280,9 @@ export function useJobForm(seed: JobFormSeed = {}) {
       // No `weightBracket`: it is a required choice, and seeding one would
       // submit a weight nobody picked.
       sizeMode: "preset",
+      // Only what the home page's card carried (C8); otherwise unset, as above.
+      ...(prefill?.weight ? { weightBracket: prefill.weight } : {}),
+      ...(prefill?.size ? { sizePreset: prefill.size } : {}),
       quantity: 1,
       isFragile: false,
       needsHelp: false,
@@ -365,7 +383,7 @@ export function useJobForm(seed: JobFormSeed = {}) {
     [syncTiming]
   );
 
-  const requesterPhone = useRequesterPhone();
+  const requesterPhone = useRequesterPhone(!guest);
 
   const createJob = useMutation({
     mutationFn: ({
@@ -508,6 +526,9 @@ export function useJobForm(seed: JobFormSeed = {}) {
    * does not block advancing: the job itself does not depend on this.
    */
   const saveRequestedAddresses = useCallback(async () => {
+    // A guest has no address book yet: the tick is kept with the request and
+    // acted on when it is published from an account.
+    if (guest) return;
     for (const side of ["pickup", "dropoff"] as const) {
       const endpoint = form.getValues(side);
       if (!endpoint?.saveAddress) continue;
@@ -537,7 +558,7 @@ export function useJobForm(seed: JobFormSeed = {}) {
         toast.error(t("toast.addressSaveFailed"));
       }
     }
-  }, [form, locale, queryClient, t]);
+  }, [form, guest, locale, queryClient, t]);
 
   /** Items or a move, emptying what the kind left behind asked for. */
   const setJobKind = useCallback(
@@ -628,6 +649,25 @@ export function useJobForm(seed: JobFormSeed = {}) {
   );
 
   /**
+   * A guest's « Publier »: the request passed the same checks as anyone's,
+   * and is kept on this device while the account is created
+   * (guest_request_spec.md §3). Storage refused — private mode, a full disk —
+   * is said, and the form stays.
+   */
+  const keepForAccount = useCallback(() => {
+    const kept = keepGuestRequest(
+      window.localStorage,
+      { values: form.getValues(), timing },
+      Date.now()
+    );
+    if (!kept) {
+      toast.error(t("guest.keepFailed"));
+      return;
+    }
+    router.push(GUEST_SIGNUP_PATH);
+  }, [form, router, t, timing]);
+
+  /**
    * The whole schema for both buttons; the publication checks for "Publier"
    * only. Whatever stops a submit moves to the step that holds it — nothing
    * fails silently on a step that is not on screen any more.
@@ -655,6 +695,10 @@ export function useJobForm(seed: JobFormSeed = {}) {
                 release();
                 return sendToStep(BUDGET_STEP);
               }
+              if (guest) {
+                release();
+                return keepForAccount();
+              }
               // A first publication asks for the requester's phone, on the
               // step that is on screen; a draft never does (phones_spec.md §1).
               if (!(await requesterPhone.ensure())) {
@@ -662,6 +706,10 @@ export function useJobForm(seed: JobFormSeed = {}) {
                 toast.error(t("toast.phoneRequired"));
                 return showStep(BUDGET_STEP);
               }
+            }
+            if (guest) {
+              release();
+              return keepForAccount();
             }
             // An address ticked « Enregistrer » is saved when the Where step is
             // left with « Suivant » — or here, when the requester came back to
@@ -702,6 +750,8 @@ export function useJobForm(seed: JobFormSeed = {}) {
       createJob,
       currentStep,
       furthestStep,
+      guest,
+      keepForAccount,
       nameMove,
       requesterPhone,
       saveRequestedAddresses,
@@ -746,6 +796,7 @@ export function useJobForm(seed: JobFormSeed = {}) {
     formTopRef,
     photos,
     isResuming: Boolean(draftId),
+    isGuest: guest,
     snappedTimes,
     currentStep,
     steps: JOB_STEPS,

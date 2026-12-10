@@ -15,9 +15,14 @@ import { contactKeys } from "@/features/app/profile/hooks/useContactDetails";
  * `false` when there is none to save — the server would answer
  * `PHONE_REQUIRED` to the same request.
  */
-export function useRequesterPhone() {
+export function useRequesterPhone(enabled = true) {
   const queryClient = useQueryClient();
-  const { data, isSuccess } = useQuery({ queryKey: contactKeys.mine, queryFn: contactApi.mine });
+  const { data, isSuccess } = useQuery({
+    queryKey: contactKeys.mine,
+    queryFn: contactApi.mine,
+    // A guest has no account to read a phone from (guest_request_spec.md).
+    enabled,
+  });
   const [phone, setPhone] = useState("");
   const [error, setError] = useState<"required" | "invalid" | "saveFailed" | null>(null);
 

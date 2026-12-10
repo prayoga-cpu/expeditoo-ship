@@ -1,6 +1,12 @@
 import { parisDay, statedDay } from "./assistant-dates";
 import { defaultTimingState, oneDayTimingState, type TimingState } from "./timing";
 import { timingFromDraft } from "./assistant";
+import {
+  SIZE_PRESET_IDS,
+  WEIGHT_BRACKET_IDS,
+  type SizePresetId,
+  type WeightBracketId,
+} from "./cargo";
 
 /**
  * `/create?title=&from=&to=&date=` — what the landing page's search card
@@ -27,9 +33,21 @@ export interface RequestPrefill {
   to?: string;
   /** `YYYY-MM-DD`, today in France or later, within a year. */
   date?: string;
+  /** A weight bracket the card offered — never « Plus de 1 t », which needs a figure. */
+  weight?: WeightBracketId;
+  /** A standard size format. */
+  size?: SizePresetId;
 }
 
-export const PREFILL_KEYS = ["title", "from", "to", "date"] as const;
+export const PREFILL_KEYS = ["title", "from", "to", "date", "weight", "size"] as const;
+
+/** One of a closed list, or nothing: an unknown id is dropped, never guessed. */
+function oneOf<T extends string>(value: QueryValue, allowed: readonly T[]): T | undefined {
+  const text = single(value);
+  return (allowed as readonly string[]).includes(text) ? (text as T) : undefined;
+}
+
+const PREFILL_WEIGHTS = WEIGHT_BRACKET_IDS.filter((id) => id !== "over1000");
 
 type QueryValue = string | string[] | undefined;
 
@@ -72,6 +90,8 @@ export function parseRequestPrefill(
     from: town(query.from),
     to: town(query.to),
     date: statedDay(single(query.date) || null, parisDay(now)) ?? undefined,
+    weight: oneOf(query.weight, PREFILL_WEIGHTS),
+    size: oneOf(query.size, SIZE_PRESET_IDS),
   };
   const kept = Object.fromEntries(
     Object.entries(prefill).filter(([, value]) => value !== undefined)
@@ -85,6 +105,22 @@ export function prefillQuery(prefill: RequestPrefill | null): Record<string, str
   return Object.fromEntries(
     PREFILL_KEYS.flatMap((key) => (prefill[key] ? [[key, prefill[key]]] : []))
   );
+}
+
+/**
+ * `/create` or `/demande` with a kind and a checked prefill — how the two
+ * pages hand a visitor to each other without losing what the home card sent.
+ */
+export function requestPath(
+  base: "/create" | "/demande",
+  kind: "items" | "moving",
+  prefill: RequestPrefill | null
+): string {
+  const query = new URLSearchParams({
+    ...(kind === "moving" && { type: "moving" }),
+    ...prefillQuery(prefill),
+  }).toString();
+  return query ? `${base}?${query}` : base;
 }
 
 /**

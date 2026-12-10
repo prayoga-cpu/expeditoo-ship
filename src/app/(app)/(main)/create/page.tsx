@@ -1,9 +1,12 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
-import { DraftForm, NewRequestForm } from "@/features/app/create/ui/RequestForms";
-import { PrefilledRequestForm } from "@/features/app/create/ui/PrefilledRequestForm";
-import { parseRequestPrefill, prefillQuery } from "@/features/app/create/prefill";
+import { DraftForm, StartRequestForm } from "@/features/app/create/ui/RequestForms";
+import {
+  parseRequestPrefill,
+  prefillQuery,
+  requestPath,
+} from "@/features/app/create/prefill";
 
 type QueryValue = string | string[] | undefined;
 
@@ -18,6 +21,8 @@ interface PageProps {
     from?: QueryValue;
     to?: QueryValue;
     date?: QueryValue;
+    weight?: QueryValue;
+    size?: QueryValue;
   }>;
 }
 
@@ -37,8 +42,13 @@ const BUDGET_STEP = 3;
  * sent from here — so the requester owns it and chooses which carrier's offer
  * to accept, rather than an operator awarding it for them. The query is read
  * here, on the server, so no client component needs `useSearchParams` and the
- * Suspense boundary it would demand. Nobody reaches the form without a
- * session.
+ * Suspense boundary it would demand.
+ *
+ * **A new request opens without a session** (guest_request_spec.md), on
+ * `/demande`: the visitor fills it there, and the account is asked for at
+ * « Publier ». A draft and
+ * the assistant still need one — a draft lives in an account, and the
+ * assistant's reading is a paid call.
  */
 export default async function CreateJobPage({ searchParams }: PageProps) {
   const query = await searchParams;
@@ -47,13 +57,15 @@ export default async function CreateJobPage({ searchParams }: PageProps) {
   // for the clock, and this page is never prerendered (it reads the session).
   const prefill = draft ? null : parseRequestPrefill(query, new Date());
 
-  // `/create` is not in the proxy's protected list, and a request can only be
-  // posted with a session (`POST /api/listings`). Without this a signed-out
-  // visitor was handed the whole form — five steps, photos included — and
-  // lost it to a 401 on « Publier ». The way back is the whole link:
-  // `?type=moving`, the landing card's checked values, and « Publier
-  // maintenant »'s Budget step on a draft.
+  const kind = type === "moving" ? "moving" : "items";
   const session = await auth.api.getSession({ headers: await headers() });
+  // No session: the same form on its own public page, outside this shell.
+  if (!session && !draft && assistant !== "1") {
+    redirect(requestPath("/demande", kind, prefill));
+  }
+
+  // A draft or the assistant, signed out: sign in and come back by the whole
+  // link — « Publier maintenant »'s Budget step on a draft, `?type=moving`.
   if (!session) {
     const back = new URLSearchParams({
       ...(draft && { draft }),
@@ -69,14 +81,7 @@ export default async function CreateJobPage({ searchParams }: PageProps) {
     redirect(`/signin?callbackUrl=${encodeURIComponent(target)}`);
   }
 
-  const kind = type === "moving" ? "moving" : "items";
-  if (!draft) {
-    return prefill ? (
-      <PrefilledRequestForm kind={kind} prefill={prefill} />
-    ) : (
-      <NewRequestForm kind={kind} />
-    );
-  }
+  if (!draft) return <StartRequestForm kind={kind} prefill={prefill} />;
 
   return (
     <DraftForm

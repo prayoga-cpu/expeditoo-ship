@@ -17,21 +17,20 @@ vi.mock("@/lib/auth", () => ({
 }));
 vi.mock("@/features/app/create/ui/RequestForms", () => ({
   DraftForm: () => null,
-  NewRequestForm: () => null,
-}));
-vi.mock("@/features/app/create/ui/PrefilledRequestForm", () => ({
-  PrefilledRequestForm: () => null,
+  StartRequestForm: () => null,
 }));
 
 import CreateJobPage from "../page";
-import { DraftForm, NewRequestForm } from "@/features/app/create/ui/RequestForms";
-import { PrefilledRequestForm } from "@/features/app/create/ui/PrefilledRequestForm";
+import { DraftForm, StartRequestForm } from "@/features/app/create/ui/RequestForms";
 
 type Query = {
   draft?: string;
   step?: string;
   publish?: string;
   type?: string;
+  assistant?: string;
+  weight?: string;
+  size?: string;
   title?: string;
   from?: string;
   to?: string;
@@ -80,17 +79,41 @@ describe("/create?draft=…, signed out", () => {
 });
 
 /**
- * 2.95.0: `/create` itself. It is not in the proxy's protected list, so the
- * page is what stands between a signed-out visitor and a five-step form
- * whose « Publier » can only answer 401.
+ * guest_request_spec.md: a new request opens without a session — the account
+ * is asked for at « Publier ». Only a draft and the assistant still send a
+ * signed-out visitor to sign in.
  */
 describe("/create, signed out", () => {
-  it("sends a new request to sign in and back to the blank form", async () => {
-    expect(await callbackFor({})).toBe("/create");
+  /** Where a guest is sent: the public form, never sign-in. */
+  async function guestPathFor(query: Query) {
+    await expect(CreateJobPage({ searchParams: Promise.resolve(query) })).rejects.toThrow(
+      "NEXT_REDIRECT"
+    );
+    return redirect.mock.calls[0][0];
+  }
+
+  it("sends a guest to the public form, not to sign in", async () => {
+    expect(await guestPathFor({})).toBe("/demande");
   });
 
-  it("keeps « devis déménagement » a move on the way back", async () => {
-    expect(await callbackFor({ type: "moving" })).toBe("/create?type=moving");
+  it("keeps « devis déménagement » a move", async () => {
+    expect(await guestPathFor({ type: "moving" })).toBe("/demande?type=moving");
+  });
+
+  it("carries the home card's checked values, and only those", async () => {
+    expect(
+      await guestPathFor({
+        title: "Piano",
+        from: "<script>",
+        to: "Lyon",
+        weight: "upTo100",
+        size: "nope",
+      })
+    ).toBe("/demande?title=Piano&to=Lyon&weight=upTo100");
+  });
+
+  it("still asks for a session before the assistant, and comes back to it", async () => {
+    expect(await callbackFor({ assistant: "1" })).toBe("/create?assistant=1");
   });
 });
 
@@ -119,13 +142,20 @@ describe("/create, signed in", () => {
  * draft.
  */
 describe("/create?title=&from=&to=&date=", () => {
-  it("comes back from sign-in with the checked values", async () => {
+  it("comes back from sign-in with the checked values (the assistant's detour)", async () => {
     const date = dayAhead(10);
-    const callback = await callbackFor({ title: "Piano droit", from: "Paris", to: "Lyon", date });
+    const callback = await callbackFor({
+      assistant: "1",
+      title: "Piano droit",
+      from: "Paris",
+      to: "Lyon",
+      date,
+    });
     const back = new URL(callback ?? "", "https://expeditoo.test");
 
     expect(back.pathname).toBe("/create");
     expect(Object.fromEntries(back.searchParams)).toEqual({
+      assistant: "1",
       title: "Piano droit",
       from: "Paris",
       to: "Lyon",
@@ -134,15 +164,9 @@ describe("/create?title=&from=&to=&date=", () => {
   });
 
   it("drops what fails its check on the way through sign-in", async () => {
-    expect(await callbackFor({ title: "Piano", from: "<script>", date: "2020-01-01" })).toBe(
-      "/create?title=Piano"
-    );
-  });
-
-  it("keeps a move a move beside the prefill", async () => {
-    expect(await callbackFor({ type: "moving", from: "Lille" })).toBe(
-      "/create?type=moving&from=Lille"
-    );
+    expect(
+      await callbackFor({ assistant: "1", title: "Piano", from: "<script>", date: "2020-01-01" })
+    ).toBe("/create?assistant=1&title=Piano");
   });
 
   it("carries no prefill on a draft's way back", async () => {
@@ -158,7 +182,7 @@ describe("/create?title=&from=&to=&date=", () => {
       searchParams: Promise.resolve({ title: "Piano", to: "Lyon", from: "<b>" }),
     });
 
-    expect(page.type).toBe(PrefilledRequestForm);
+    expect(page.type).toBe(StartRequestForm);
     expect(page.props).toEqual({ kind: "items", prefill: { title: "Piano", to: "Lyon" } });
   });
 
@@ -167,7 +191,8 @@ describe("/create?title=&from=&to=&date=", () => {
 
     const page = await CreateJobPage({ searchParams: Promise.resolve({ from: "<b>" }) });
 
-    expect(page.type).toBe(NewRequestForm);
+    expect(page.type).toBe(StartRequestForm);
+    expect(page.props.prefill).toBeNull();
   });
 
   it("never applies a prefill to a draft", async () => {

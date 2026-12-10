@@ -88,10 +88,22 @@ export default function LandingRequestsMap({
       className="h-[220px] w-full overflow-hidden rounded-[22px] border border-[var(--h-line)] sm:h-[320px]"
     >
       <Map
-        initialViewState={{ bounds: boundsOf(drawn), fitBoundsOptions: { padding: 40, maxZoom: 7 } }}
+        initialViewState={{
+          bounds: boundsOf(drawn),
+          // More room below: the credit sits on the bottom edge.
+          fitBoundsOptions: { padding: { top: 40, right: 40, bottom: 56, left: 40 }, maxZoom: 7 },
+        }}
         mapStyle={getMapStyle(resolvedTheme === "dark")}
         interactive={false}
         attributionControl={{ compact: true }}
+        // The compact credit opens itself and closes on the first gesture —
+        // which never comes on a map nobody can move, so on a phone it sat
+        // over the southern towns. Folded here; its button still opens it.
+        onLoad={(event) => {
+          const credit = event.target.getContainer().querySelector(".maplibregl-ctrl-attrib");
+          credit?.classList.remove("maplibregl-compact-show");
+          credit?.removeAttribute("open");
+        }}
         style={{ width: "100%", height: "100%" }}
       >
         <Source id="recent-routes" type="geojson" data={routes}>

@@ -1394,7 +1394,8 @@
         }
       },
       "sizeUpTo": "Jusqu'à {lengthCm} × {widthCm} × {heightCm} cm",
-      "photosHint": "Vous pouvez en ajouter plusieurs à la fois."
+      "photosHint": "Vous pouvez en ajouter plusieurs à la fois.",
+      "photosGuest": "Vous pourrez ajouter des photos une fois votre compte créé, avant de publier."
     },
     "where": {
       "pickup": "Retrait",
@@ -1672,6 +1673,15 @@
         "toItemsQuestion": "Vous envoyez un ou plusieurs objets ?",
         "toItems": "Revenir au formulaire objets"
       }
+    },
+    "guest": {
+      "publish": "Créer mon compte et publier",
+      "publishHint": "Votre demande est conservée sur cet appareil pendant la création du compte. Vous la retrouvez ici ensuite, prête à publier.",
+      "keepFailed": "Impossible de conserver votre demande sur cet appareil. Créez votre compte, puis saisissez-la à nouveau.",
+      "restored": "Votre demande vous attendait",
+      "restoredHint": "Ajoutez des photos si vous le souhaitez, puis publiez-la.",
+      "home": "Retour à l'accueil d'Expeditop",
+      "signIn": "Déjà un compte ? Se connecter"
     }
   },
   "myJobs": {
@@ -2713,7 +2723,15 @@
       "examples": "Exemples :",
       "exampleRoute": "{from} → {to}",
       "exampleFill": "Remplir le trajet {from} → {to}",
-      "dictate": "Ou dictez votre demande"
+      "dictate": "Ou dictez votre demande",
+      "weight": {
+        "label": "Poids",
+        "placeholder": "Choisir (facultatif)"
+      },
+      "size": {
+        "label": "Taille",
+        "placeholder": "Choisir (facultatif)"
+      }
     },
     "trust": {
       "payment": {
@@ -4034,7 +4052,7 @@
         "withdrawn": "Retirée",
         "expired": "Expirée"
       },
-      "outcomes": "{requests, plural, =0 {Aucune demande publiée} one {# demande publiée} other {# demandes publiées}}, dont {awarded} attribuée(s) · {offers, plural, =0 {aucune offre faite} one {# offre faite} other {# offres faites}}, dont {accepted} acceptée(s)",
+      "outcomes": "{requests, plural, =0 {Aucune demande publiée} one {# demande publiée, dont {awarded} attribuée} other {# demandes publiées, dont {awarded, plural, =0 {aucune attribuée} one {# attribuée} other {# attribuées}}}} · {offers, plural, =0 {aucune offre faite} one {# offre faite, dont {accepted} acceptée} other {# offres faites, dont {accepted, plural, =0 {aucune acceptée} one {# acceptée} other {# acceptées}}}}",
       "contacts": {
         "emptyTitle": "Aucun contact",
         "emptyDescription": "Ce compte n'a encore échangé avec personne.",

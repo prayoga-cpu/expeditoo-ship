@@ -10,10 +10,11 @@ export const addressBookKeys = { all: ["user-addresses"] as const };
  * (`AddressManagement.tsx`), so posting a job right after saving an address
  * there — or the reverse — never shows a stale list.
  */
-export function useAddressBook() {
+export function useAddressBook(enabled = true) {
   return useQuery({
     queryKey: addressBookKeys.all,
     queryFn: fetchAddresses,
+    enabled,
   });
 }
 

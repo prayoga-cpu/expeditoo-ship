@@ -14,6 +14,14 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.120.0] - 2026-12-10 · feat
+
+Start a request without an account: you fill the form first, and create your account when you publish.
+
+- **The form opens for everyone:** « Demander un transport » no longer asks you to sign in first. You fill in what, when, where and your budget; the last button, « Créer mon compte et publier », keeps your request on your device while you create your account, and you find it again right after, ready to publish.
+- **Photos come once you have an account:** a guest's form says so where the photos go, and invites you to add them when your request is back on screen.
+- **Weight and size on the home page:** the home page's form has two new lists, « Poids » and « Taille ». What you choose there is already filled in when the request form opens.
+
 ## [2.119.0] - 2026-12-10 · feat
 
 Four more points of the open feedback: a map on the home page, a page for carriers, favourites, and who each account talks with.

@@ -1394,7 +1394,8 @@
         }
       },
       "sizeUpTo": "Up to {lengthCm} × {widthCm} × {heightCm} cm",
-      "photosHint": "You can add several at once."
+      "photosHint": "You can add several at once.",
+      "photosGuest": "You can add photos once your account is created, before posting."
     },
     "where": {
       "pickup": "Pickup",
@@ -1672,6 +1673,15 @@
         "toItemsQuestion": "Sending one or more items?",
         "toItems": "Back to the items form"
       }
+    },
+    "guest": {
+      "publish": "Create my account and post",
+      "publishHint": "Your request is kept on this device while you create your account. You find it here afterwards, ready to post.",
+      "keepFailed": "Your request could not be kept on this device. Create your account, then enter it again.",
+      "restored": "Your request was waiting for you",
+      "restoredHint": "Add photos if you wish, then post it.",
+      "home": "Back to the Expeditop home page",
+      "signIn": "Already have an account? Log in"
     }
   },
   "myJobs": {
@@ -2659,7 +2669,15 @@
       "examples": "Examples:",
       "exampleRoute": "{from} → {to}",
       "exampleFill": "Fill in the trip {from} → {to}",
-      "dictate": "Or say your request aloud"
+      "dictate": "Or say your request aloud",
+      "weight": {
+        "label": "Weight",
+        "placeholder": "Choose (optional)"
+      },
+      "size": {
+        "label": "Size",
+        "placeholder": "Choose (optional)"
+      }
     },
     "trust": {
       "payment": {
@@ -4034,7 +4052,7 @@
         "withdrawn": "Withdrawn",
         "expired": "Expired"
       },
-      "outcomes": "{requests, plural, =0 {No request posted} one {# request posted} other {# requests posted}}, {awarded} awarded · {offers, plural, =0 {no offer made} one {# offer made} other {# offers made}}, {accepted} accepted",
+      "outcomes": "{requests, plural, =0 {No request posted} one {# request posted, {awarded} awarded} other {# requests posted, {awarded} awarded}} · {offers, plural, =0 {no offer made} one {# offer made, {accepted} accepted} other {# offers made, {accepted} accepted}}",
       "contacts": {
         "emptyTitle": "No contact",
         "emptyDescription": "This account has not talked with anyone yet.",

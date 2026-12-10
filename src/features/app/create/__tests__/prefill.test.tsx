@@ -267,3 +267,26 @@ describe("useJobForm with a prefill", () => {
     expect(result.current.timing.pickup.date).not.toBe(dayFromNow(20));
   });
 });
+
+// C8 (1 Dec): the home card's two lists.
+describe("a weight and a size from the home card", () => {
+  it("keeps an id the card offers and drops anything else", () => {
+    expect(parseRequestPrefill({ weight: "upTo30", size: "m" }, NOW)).toEqual({
+      weight: "upTo30",
+      size: "m",
+    });
+    expect(parseRequestPrefill({ weight: "999kg", size: "huge" }, NOW)).toBeNull();
+  });
+
+  it("never takes « Plus de 1 t », which needs a figure the card cannot carry", () => {
+    expect(parseRequestPrefill({ weight: "over1000" }, NOW)).toBeNull();
+  });
+
+  it("goes back into the link with the rest", () => {
+    expect(prefillQuery({ title: "Piano", weight: "upTo500", size: "xl" })).toEqual({
+      title: "Piano",
+      weight: "upTo500",
+      size: "xl",
+    });
+  });
+});
