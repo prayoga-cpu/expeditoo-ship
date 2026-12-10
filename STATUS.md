@@ -1,6 +1,6 @@
 # STATUS.md
 
-## Client feedback portal: every open point, one list (as of 2026-12-10, on 2.121.0)
+## Client feedback portal: every open point, one list (as of 2026-12-10, on 2.122.0)
 
 _Owner: this section is for you, and it is the one place to follow client feedback. It merges every source into one list. **Only open
 points are listed**, except the December spreadsheet, which is here in full. Closed rows of the two WhatsApp batches were cleared on your
@@ -38,19 +38,19 @@ column of §4: recount it when a state changes.
 
 ### At a glance
 
-**119 rows** (a row may carry two or three IDs of the same point). **87 are built** and wait only for the client's eyes. **One row can be built without a decision or an answer**: W2, saved messages in a conversation (§1a, added in 2.114.3, on a proposed default); 8 rows are one word away (§1b). The rest wait on your decision, on the client, on a device or on a spec. Most urgent now: **every OpenAI feature is down in production** — the `/create` assistant, typed or dictated, and the AI price suggestion — because the OpenAI account has no credit (§6; it is R1's error); two paid runs, 100024 and 100025, still sit at `PENDING` in production and need their driver or an operator (the fix for #ZFTICMKE is live since 2.111.2); and the timing rule that lets a paid Expedion job expire (P1 = X2; the alert exists since 2.111.3, the rule is your decision).
+**119 rows** (a row may carry two or three IDs of the same point). **90 are built** and wait only for the client's eyes. **One row can be built without a decision or an answer**: W2, saved messages in a conversation (§1a, added in 2.114.3, on a proposed default); 8 rows are one word away (§1b). The rest wait on your decision, on the client, on a device or on a spec. Most urgent now: **every OpenAI feature is down in production** — the `/create` assistant, typed or dictated, and the AI price suggestion — because the OpenAI account has no credit (§6; it is R1's error); two paid runs, 100024 and 100025, still sit at `PENDING` in production and need their driver or an operator (the fix for #ZFTICMKE is live since 2.111.2); and the timing rule that lets a paid Expedion job expire (P1 = X2; the alert exists since 2.111.3, the rule is your decision).
 
 | Area | Rows | 🐞 | ✏️ | 🆕 | 📝 | 🟠 | ⚖️ | ❓ | 🔍 | ✅ |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 4.1 Public site and home page | 14 | – | – | – | – | 1 | – | 2 | – | 11 |
 | 4.2 Sign-up, sign-in and the driver application | 10 | – | 1 | – | – | 2 | – | 2 | – | 5 |
-| 4.3 Request form (`/create`) and the assistant | 24 | – | – | 2 | – | 3 | – | 3 | 1 | 15 |
+| 4.3 Request form (`/create`) and the assistant | 24 | – | – | 1 | – | 2 | – | 3 | 1 | 17 |
 | 4.4 Requester: « Mes demandes », the job page, offers and payment | 15 | – | – | – | – | – | – | – | – | 15 |
 | 4.5 Messages and notifications | 18 | – | – | 1 | – | 1 | – | 2 | 1 | 13 |
-| 4.6 Driver: board, dashboard, offers, trips and runs | 26 | – | – | – | – | 1 | 1 | 2 | 1 | 21 |
+| 4.6 Driver: board, dashboard, offers, trips and runs | 26 | – | – | – | – | 1 | – | 2 | 1 | 22 |
 | 4.7 Admin | 5 | – | – | – | – | – | – | – | – | 5 |
 | 4.8 Phone layout and device checks | 7 | – | – | – | – | 2 | – | – | 3 | 2 |
-| **Total** | **119** | **0** | **1** | **3** | **0** | **10** | **1** | **11** | **6** | **87** |
+| **Total** | **119** | **0** | **1** | **2** | **0** | **9** | **0** | **11** | **6** | **90** |
 
 | What a row waits on | Where | Rows |
 |---|---|---|
@@ -60,7 +60,7 @@ column of §4: recount it when a state changes.
 | The client's answer | §3 | 28 questions |
 | A real device | §5 step 5 | 7 |
 | A spec or a design brief | §5 step 6 | 4 rows marked 📝, plus the larger features |
-| The client's eyes on something already built | ✅ rows in §4 | 87 |
+| The client's eyes on something already built | ✅ rows in §4 | 90 |
 | A human hand outside the code | §6 | 14 tasks |
 
 ### 1. Ready to build
@@ -233,9 +233,9 @@ of T11 / N30, and every « confirm on the current build » row.
 | R9 | Sheet · demander | « revoir la date de début de l'enlèvement ou retrait : automatiquement date du jour » | ✅ 2.111.3 | **Built**: pickup « Du » is today (moved to the first usable slot), « Date précise » gets its own default; the « créneaux déjà passés » hint shows only after the dates are changed. Resumed drafts untouched | S | R10 |
 | R10 | Sheet · demander | « revoir la date de fin de l'enlèvement ou retrait : automatiquement à J+15 » | ✅ 2.111.3 | **Built**: pickup « Au » is today + 15 days, delivery today + 1 … today + 16 so it never ends before the pickup window. Say if he wants another delivery window | S | R9 |
 | R11 | Sheet · demander | « RAJOUTER deux champs de plage horaire precise (une ligne) et pareil pour la livraison » | ✅ | Shipped in 2.83.0 (`99c913a`, migration 0047): « Plage horaire précise (facultatif) », De / À on one line, both ends, both modes (`TimingField.tsx:300-330`). Easy to miss: show him | — | — |
-| R12 | Sheet · demander | « rajouter les champs de la question "vos dates sont-elles fixes ?" pour la livraison » | 🟠 | Asked once for both ends (`TimingField.tsx:81-101`, one `listings.is_flexible`); the delivery already has the matching fields. A separate choice needs `dropoff_is_flexible` | M + mig. | R14, T6 |
+| R12 | Sheet · demander | « rajouter les champs de la question "vos dates sont-elles fixes ?" pour la livraison » | ✅ 2.122.0 | **Built in 2.122.0**: the delivery answers « vos dates sont-elles fixes ? » for itself, in its own block; until it does it follows the pickup (`dropoff_is_flexible`, `0055`, `timing_per_end_spec.md` §2). A request says which end is flexible. Check on `/create` step « Quand » | M + mig. | R14, T6 |
 | R13 | Sheet · demander | « revoir le texte et le positionnement de comment ça marche » | ✅ 2.115.0 | **Built in 2.115.0**: folded under one line at the top of step 1, three lines (offers; choose and pay on accepting; the carrier is paid after delivery); gone from the Budget step | S | — |
-| R14 | Sheet · demander | « rajouter la possibilité de mettre plusieurs dates en enlèvement sous la rubrique date précise » | 🆕 | One window per end (`timing.ts:315`); offers on an exact job must overlap it (`PICKUP_OUTSIDE_WINDOW`). Touches offer validation, `expires_at`, board filters, resume and `listing-view` (gotcha 16). Design with R12 and T6 | L + mig. | R12, T6 |
+| R14 | Sheet · demander | « rajouter la possibilité de mettre plusieurs dates en enlèvement sous la rubrique date précise » | ✅ 2.122.0 | **Built in 2.122.0**: « Ajouter une autre date possible » under the pickup's precise date, up to six days at the same time of day (`pickup_windows`, `0055`, spec §3). The carrier's calendar opens those days only and the server refuses a day between two of them; offers are taken until six hours before the last date. Check: post one, then open it as a carrier | L + mig. | R12, T6 |
 | R15 | Sheet · demander | « créer une commande pour importer un fichier de demandes » | 🆕 | Only CSV export exists; no parser. Import as **drafts** (gotcha 19), each row through `createListingSchema` (budget required) and geocoding | L | — |
 | N19 | 19 Nov | Every country and territory | 🟠 | 249 codes (2.94.0). Customs and escalated quotes abroad are not handled | — | #RZVALKCR |
 | N21 | 19 Nov | 5–30 kg shown as 100 kg | ❓ | Did he pick a title suggestion or use the assistant? | — | — |
@@ -299,7 +299,7 @@ of T11 / N30, and every « confirm on the current build » row.
 | T4 | Sheet · chauffeur | « remplacer "courses en cours" par "missions attribuées" » | ✅ 2.111.3 | **Built**: in driver mode the tile reads « Missions attribuées », counts only the runs the user carries and opens « Mes trajets » `?tab=active`; the requester's tile keeps « Courses en cours » | S | — |
 | T5 | Sheet · chauffeur | « rajouter missions à "offres en attente" » | ✅ 2.115.0 | **Built in 2.115.0**: `dashboard.stats.liveOffers` reads « Missions – offres en attente » | XS | — |
 | #5LCO36N_ | Console · OPEN | Driver home: the three tiles first, a stronger « chauffeur approuvé » badge top right, « Course en cours » last (Evan, 6 Dec) | ✅ 2.111.2 | **Built**: the three tiles first, a « chauffeur approuvé » badge top right, « Course en cours » last (`DriverDashboard.tsx`). T2–T5 are separate rows | S | T2–T5 |
-| T6 | Sheet · chauffeur | « remplacer j+1/2 par un calendrier avec choix de date multiples et 2 créneaux horaires » | ⚖️ | Pickup is already a calendar (≤ 4 days, morning / afternoon / evening, ≤ 12 slots, `OfferSlotsField.tsx`). Delivery is one control, « Le jour même / J+1 / J+2 / J+3 », by design (`offer_time_slots_spec.md` §3.3: a delivery before the pickup cannot be expressed). A calendar means a delivery-slots table, checks, the award and the Expedion write-back | L + mig. | R12, R14, #HSNKRU1M |
+| T6 | Sheet · chauffeur | « remplacer j+1/2 par un calendrier avec choix de date multiples et 2 créneaux horaires » | ✅ 2.122.0 | **Closed by decision in 2.122.0, nothing built**: the offer's delivery stays « le jour même / J+1 / J+2 / J+3 ». A calendar of several delivery dates makes the requester book a pair (pickup slot and delivery slot) in the accept dialog, where the card is charged; that is its own release (`timing_per_end_spec.md` §5). Reopen if the client confirms he wants carriers to propose delivery dates | L + mig. | R12, R14, #HSNKRU1M |
 | #HSNKRU1M | Console · OPEN | « Mes trajets »: runs in progress do not show; same-day missions without a one-day delay (Evan, 6 Dec) | ❓ | Awarded runs are under « En cours » and **now refresh after a move** (2.111.2: the run list shares the `["carrier"]` key the move invalidates). The question stands: which screen shows the one-day delay? One candidate is B9 (30 minutes of bidding for a same-day job at a set hour) | — | #DLGSIYBD, B9, T6 |
 | #DLGSIYBD | Console · IN_PROGRESS | Same-day delivery does not work (Evan, 1 Dec; = B5) | ❓ | Slot booking fixed in 2.101.0; raised again on 6 Dec in #HSNKRU1M. No one-day delay exists in the code; the likely read is B9. Waits on the client's answer (§3) | — | #HSNKRU1M |
 | T7 | Sheet · chauffeur | « page mes offres : revoir le positionnement des rubriques dans la fenetre pour etre plus petite et plus lisible (contraste) » | ✅ 2.111.2 | **Built**: `STATUS_TONE` uses `tone-info / success / warning / neutral` (gotcha 26), so a spent bid is legible in dark; phone trim as #TFR7X4RW | S | #NR2PI5T-, #TFR7X4RW |
@@ -1026,6 +1026,42 @@ than leaving it in a chat message.
       Until then its application page says driver access is off.
 
 ---
+
+## ✅ 2026-12-10 — Each end answers for itself; several precise pickup dates (2.122.0)
+
+**Why.** The fourth of the owner's decisions of 10 December: the timing redesign (R12, R14, T6), « take your suggestion ».
+Spec: `timing_per_end_spec.md`.
+
+**Decided.** R12 and R14 are built. **T6 is not, on purpose**: a calendar of delivery dates on an offer makes the requester
+book a *pair* in the accept dialog, which is where the card is charged, and that was not changed on the day of a launch
+(spec §5). The row says what reopens it.
+
+**What changed.**
+- `0055_timing_per_end.sql`: `listings.dropoff_is_flexible boolean NULL` and `listings.pickup_windows jsonb NULL`. Additive;
+  `NULL` is every existing row and reads as before.
+- `src/lib/pickup-windows.ts` (new): `MAX_PICKUP_DATES`, `pickupIntervals`, `pickupWindowsProblem`. **`pickup_from` /
+  `pickup_until` are always the envelope of the set**, so sorting, expiry and the board filter are untouched.
+- `timing.ts`: `TimingState.dropoffMode?`, `EndpointTiming.moreDates?`, `dropoffModeOf`, `switchDropoffMode`, `pickupDates`;
+  `resolveTimingWindows` resolves each end by its own mode and returns `dropoffIsFlexible` and `pickupWindows`.
+  `switchTimingMode` keeps the delivery's answer.
+- `listings.dto.ts`: both fields; `PICKUP_WINDOWS_*`; `AVAILABILITY_REQUIRES_FLEXIBLE` per end; `storedPickupWindows`.
+  `listings.service.ts` writes both on every save, `null` included (gotcha 19). Both are material fields and public in
+  `listing-view.ts`.
+- `offers.service.ts` and `offer-slots.ts`: a slot must overlap **one of** the named dates. Same code as before
+  (`PICKUP_OUTSIDE_WINDOW`); nothing changes for a request with one window.
+- `listing-window.ts`: a re-board that slides the window returns `pickupWindows: null`.
+- UI: the delivery's toggle and « Ajouter une autre date possible » in `TimingField.tsx`; `useTimingNotes` for
+  `RequestSummary` and `JobDetail`; both offer forms close the days between named dates.
+
+**`is_flexible` still means the pickup.** Every rule that books or refuses reads it; `dropoff_is_flexible` changes what a
+request says and how the form reopens it, nothing else.
+
+**Checks.** `tsc` 0 errors. Unit: the full suite, 414 files / 5,545 tests. Browser (Chromium, production
+build over the demo seed with `0055` applied): a request posted at 390 px with three precise dates and a flexible delivery —
+row stored with three windows, `expires_at` six hours before the last date; the job page and « Mes demandes » print
+« Dates de retrait possibles : 15 déc., 17 déc., 19 déc. » and « Dates de livraison flexibles »; as a carrier the offer
+calendar opens the 15th, 17th and 19th only. `scripts/measure-create.mjs` still passes (« Quand » 908 px, 8 and 12 taps).
+Not checked in a browser: resuming such a draft (unit-tested), and the chat's offer dialog on such a request.
 
 ## ✅ 2026-12-10 — Phone rows on « Mes demandes »; `/create` rebuilt to its brief (2.121.0)
 

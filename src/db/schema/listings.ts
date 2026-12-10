@@ -18,6 +18,7 @@ import {
 } from "@/lib/availability-window";
 import { LOCATION_TYPES } from "@/lib/location-types";
 import { JOB_KINDS } from "@/lib/moving";
+import type { PickupSpan } from "@/lib/pickup-windows";
 import { user } from "./users";
 
 // ========================================
@@ -161,6 +162,13 @@ export const listings = pgTable(
     dropoffFrom: timestamp("dropoff_from").notNull(),
     dropoffUntil: timestamp("dropoff_until").notNull(),
     isFlexible: boolean("is_flexible").default(false).notNull(),
+    // The delivery's own answer to « vos dates sont-elles fixes ? » (0055,
+    // R12). NULL: it follows `is_flexible`, as every request did before.
+    dropoffIsFlexible: boolean("dropoff_is_flexible"),
+    // Several precise pickup dates (0055, R14): each one's window, as ISO
+    // instants. NULL for the ordinary request; `pickup_from`/`pickup_until`
+    // are always the envelope (`src/lib/pickup-windows.ts`).
+    pickupWindows: jsonb("pickup_windows").$type<PickupSpan[]>(),
     // Who is there, when, at each end: ISO weekdays (1 = Monday) and times of
     // day. The full set — the default — means "no restriction"; only a
     // flexible request narrows them (0035, request_availability_spec.md).

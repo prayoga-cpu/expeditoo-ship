@@ -1035,7 +1035,8 @@
         "deliveryLabel": "Livraison",
         "leadSameDay": "Le jour même",
         "leadDays": "J+{count}",
-        "deliveryHint": "Au plus tard à 22 h, le jour indiqué après l'enlèvement."
+        "deliveryHint": "Au plus tard à 22 h, le jour indiqué après l'enlèvement.",
+        "datesHint": "Dates possibles pour cette demande : {dates} — les autres jours sont fermés."
       },
       "offerCard": {
         "selected": "Retenue",
@@ -1515,7 +1516,12 @@
         "7": "Dim"
       },
       "clampedFrom": "Les créneaux déjà passés ne comptent pas : l'enlèvement commencera au plus tôt le {from}.",
-      "detailsHint": "Plage horaire précise au retrait et à la livraison"
+      "detailsHint": "Plage horaire précise au retrait et à la livraison",
+      "dropoffModeLabel": "Vos dates de livraison sont-elles fixes ?",
+      "addDate": "Ajouter une autre date possible",
+      "moreDateLabel": "Date {number}",
+      "removeDate": "Retirer la date {number}",
+      "moreDatesHint": "Même horaire pour chaque date. Le transporteur en choisit une."
     },
     "publication": {
       "pickupInPast": "Ce créneau d'enlèvement est déjà passé. Choisissez des dates à venir.",
@@ -1842,7 +1848,10 @@
       "weight": "{weight} kg",
       "quantity": "{count, plural, one {# objet} other {# objets}}",
       "needsHelp": "Aide au chargement et/ou déchargement",
-      "flexible": "Dates flexibles"
+      "flexible": "Dates flexibles",
+      "flexiblePickup": "Dates de retrait flexibles",
+      "flexibleDropoff": "Dates de livraison flexibles",
+      "pickupDates": "Dates de retrait possibles : {dates}"
     },
     "draft": {
       "publish": "Publier",

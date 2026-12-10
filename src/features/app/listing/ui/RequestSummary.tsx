@@ -6,6 +6,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import type { Job } from "../types";
 import { useEndpointText } from "../hooks/useEndpointText";
+import { useTimingNotes } from "../hooks/useTimingNotes";
 import { AvailabilityLine } from "./AvailabilityLine";
 
 type SummaryJob = Pick<
@@ -18,6 +19,8 @@ type SummaryJob = Pick<
   | "dropoffFrom"
   | "dropoffUntil"
   | "isFlexible"
+  | "dropoffIsFlexible"
+  | "pickupWindows"
   | "pickupDays"
   | "pickupPeriods"
   | "dropoffDays"
@@ -72,6 +75,7 @@ export function RequestSummary({
   const tDetail = useTranslations("myJobs.detail");
   const format = useFormatter();
   const text = useEndpointText();
+  const timing = useTimingNotes(job);
 
   const range = (from: string, until: string) =>
     format.dateTimeRange(new Date(from), new Date(until), WINDOW_FORMAT);
@@ -136,7 +140,7 @@ export function RequestSummary({
 
       <dl className="grid grid-cols-1 gap-x-3 gap-y-0.5 text-xs sm:grid-cols-2 sm:gap-x-6 sm:gap-y-2 sm:text-sm">
         <SummaryItem icon={CalendarClock} label={t("pickup")}>
-          {range(job.pickupFrom, job.pickupUntil)}
+          {range(timing.pickup.from, timing.pickup.until)}
           <AvailabilityLine
               days={job.pickupDays}
               periods={job.pickupPeriods}
@@ -161,8 +165,22 @@ export function RequestSummary({
         </SummaryItem>
       </dl>
 
-      {job.isFlexible && (
-        <p className="hidden text-xs text-muted-foreground sm:block">{t("flexible")}</p>
+      {/* Several precise days are a fact about the dates: said at every width. */}
+      {timing.dates && (
+        <p className="text-xs text-muted-foreground">
+          {t("pickupDates", { dates: timing.dates })}
+        </p>
+      )}
+      {timing.flexible && (
+        <p className="hidden text-xs text-muted-foreground sm:block">
+          {t(
+            timing.flexible === "both"
+              ? "flexible"
+              : timing.flexible === "pickup"
+                ? "flexiblePickup"
+                : "flexibleDropoff"
+          )}
+        </p>
       )}
     </div>
   );

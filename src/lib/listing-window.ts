@@ -178,7 +178,7 @@ export function rearmedWindow(
   listing: ListingWindow,
   now = new Date(),
   toWindowEnd = false
-): ListingWindow & { expiresAt: Date } {
+): ListingWindow & { expiresAt: Date; pickupWindows?: null } {
   // A *usable* window, not merely a future one. `expiresAtFor` happily returns
   // an expiry five minutes out — at posting time that is the poster's own
   // choice, but here it means the 15-minute sweep expires the job and every bid
@@ -204,7 +204,9 @@ export function rearmedWindow(
     biddingDeadline(slid.pickupFrom, toWindowEnd ? slid.pickupUntil : null, now) ??
     new Date(now.getTime() + MIN_BIDDING_WINDOW_MS);
 
-  return { ...slid, expiresAt };
+  // The dates the requester named have passed with the window they framed:
+  // the slid request is one window again (timing_per_end_spec.md §3.4).
+  return { ...slid, pickupWindows: null, expiresAt };
 }
 
 function toWindow(listing: ListingWindow): ListingWindow {

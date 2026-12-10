@@ -34,7 +34,13 @@ interface ThreadOfferSlotFieldProps {
   onDeliveryLeadChange: (days: number) => void;
   /** The job's pickup window on the job lane. Absent on a standalone thread,
    *  which has no job to constrain the calendar. */
-  window?: { from: Date; until: Date; isFlexible: boolean };
+  window?: {
+    from: Date;
+    until: Date;
+    isFlexible: boolean;
+    /** The days a « date précise » request named, when several (R14). */
+    windows?: readonly { from: Date; until: Date }[];
+  };
 }
 
 /**
@@ -68,7 +74,8 @@ export function ThreadOfferSlotField({
   const disabled = (date: Date) => {
     if (date < today) return true;
     if (!window || window.isFlexible) return false;
-    return date < startOfDay(window.from) || date > endOfDay(window.until);
+    const spans = window.windows && window.windows.length > 1 ? window.windows : [window];
+    return !spans.some((span) => date >= startOfDay(span.from) && date <= endOfDay(span.until));
   };
 
   return (

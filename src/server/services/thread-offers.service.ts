@@ -1,3 +1,4 @@
+import type { PickupSpan } from "@/lib/pickup-windows";
 import { nanoid } from "nanoid";
 import { mayTakeWork } from "@/lib/carrier-availability";
 
@@ -66,6 +67,7 @@ export interface ThreadOfferJob {
   pickupFrom: string;
   pickupUntil: string;
   isFlexible: boolean;
+  pickupWindows: PickupSpan[] | null;
 }
 
 export interface ThreadOfferContext {
@@ -658,6 +660,7 @@ function toJob(listing: ConversationRow["listing"]): ThreadOfferJob {
     pickupFrom: new Date(row.pickupFrom).toISOString(),
     pickupUntil: new Date(row.pickupUntil).toISOString(),
     isFlexible: row.isFlexible,
+    pickupWindows: row.pickupWindows ?? null,
   };
 }
 

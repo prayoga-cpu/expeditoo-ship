@@ -1035,7 +1035,8 @@
         "deliveryLabel": "Delivery",
         "leadSameDay": "Same day",
         "leadDays": "D+{count}",
-        "deliveryHint": "By 22:00 at the latest, on the stated day after collection."
+        "deliveryHint": "By 22:00 at the latest, on the stated day after collection.",
+        "datesHint": "Possible dates for this request: {dates} — other days are closed."
       },
       "offerCard": {
         "selected": "Selected",
@@ -1515,7 +1516,12 @@
         "7": "Sun"
       },
       "clampedFrom": "Times that have already passed don't count: pickup starts {from} at the earliest.",
-      "detailsHint": "Exact hours at pickup and at delivery"
+      "detailsHint": "Exact hours at pickup and at delivery",
+      "dropoffModeLabel": "Are your delivery dates fixed?",
+      "addDate": "Add another possible date",
+      "moreDateLabel": "Date {number}",
+      "removeDate": "Remove date {number}",
+      "moreDatesHint": "Same time for each date. The carrier picks one."
     },
     "publication": {
       "pickupInPast": "This pickup window has already passed. Choose dates still to come.",
@@ -1842,7 +1848,10 @@
       "weight": "{weight} kg",
       "quantity": "{count, plural, one {# item} other {# items}}",
       "needsHelp": "Help with loading and/or unloading",
-      "flexible": "Flexible dates"
+      "flexible": "Flexible dates",
+      "flexiblePickup": "Flexible pickup dates",
+      "flexibleDropoff": "Flexible delivery dates",
+      "pickupDates": "Possible pickup dates: {dates}"
     },
     "draft": {
       "publish": "Publish",

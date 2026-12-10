@@ -304,6 +304,51 @@ describe("offersService.submitOffer", () => {
     ).toBe("PICKUP_OUTSIDE_WINDOW");
   });
 
+  // Several precise dates (R14): the pair is their envelope, and a day
+  // between two of them is inside the envelope and inside no date.
+  describe("a request naming several pickup dates", () => {
+    const first = { from: soon(24 * HOUR), until: soon(32 * HOUR) };
+    const last = { from: soon(8 * 24 * HOUR), until: soon(8 * 24 * HOUR + 8 * HOUR) };
+    const named = () =>
+      listing({
+        pickupFrom: first.from,
+        pickupUntil: last.until,
+        dropoffFrom: soon(10 * 24 * HOUR),
+        dropoffUntil: soon(11 * 24 * HOUR),
+        expiresAt: soon(18 * HOUR),
+        pickupWindows: [first, last].map((span) => ({
+          from: span.from.toISOString(),
+          until: span.until.toISOString(),
+        })),
+      });
+
+    it("refuses a slot between two of them", async () => {
+      Object.assign(listingsDal, { getById: vi.fn().mockResolvedValue(named()) });
+
+      expect(
+        await codeFrom(() =>
+          offersService.submitOffer(
+            "carrier-1",
+            "job-1",
+            offerInput({ slots: [slotWithin(soon(4 * 24 * HOUR), soon(4 * 24 * HOUR + 8 * HOUR))] })
+          )
+        )
+      ).toBe("PICKUP_OUTSIDE_WINDOW");
+    });
+
+    it("accepts a slot on the later one", async () => {
+      Object.assign(listingsDal, { getById: vi.fn().mockResolvedValue(named()) });
+
+      await expect(
+        offersService.submitOffer(
+          "carrier-1",
+          "job-1",
+          offerInput({ slots: [slotWithin(last.from, last.until)] })
+        )
+      ).resolves.toBeDefined();
+    });
+  });
+
   it("permits a slot outside the window when the job is flexible", async () => {
     Object.assign(listingsDal, {
       getById: vi.fn().mockResolvedValue(listing({ isFlexible: true })),

@@ -357,6 +357,7 @@ export const messagesDAL = {
             budgetCents: true,
             expiresAt: true,
             isFlexible: true,
+            pickupWindows: true,
             weightKg: true,
             lengthCm: true,
             widthCm: true,

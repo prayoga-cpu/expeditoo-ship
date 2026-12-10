@@ -14,6 +14,16 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.122.0] - 2026-12-10 · feat
+
+The pickup and the delivery each say whether their dates are fixed, and a pickup can name several possible dates.
+
+- **The delivery has its own « dates fixes ? » question:** you can now set a precise pickup with a flexible delivery, or the other way round. Until you answer for the delivery, it follows the pickup as before.
+- **Several possible pickup dates:** under « Date précise », « Ajouter une autre date possible » lets you name up to six days at the same time of day, for example the 15th, the 17th or the 19th.
+- **Carriers offer on one of your dates:** their calendar opens only the days you named, and offers are accepted until six hours before your last date.
+- **Your request says it clearly:** it lists the possible pickup dates and says which end is flexible.
+- **Offers keep « le jour même / J+1 / J+2 / J+3 » for delivery.** A delivery calendar on offers was looked at and not built in this version.
+
 ## [2.121.0] - 2026-12-10 · ux
 
 The request form is shorter and easier on a phone, and « Mes demandes » shows more requests per screen.

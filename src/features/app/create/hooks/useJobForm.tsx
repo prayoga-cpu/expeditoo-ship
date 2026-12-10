@@ -365,6 +365,8 @@ export function useJobForm(seed: JobFormSeed = {}) {
       form.setValue("dropoffFrom", windows.dropoffFrom);
       form.setValue("dropoffUntil", windows.dropoffUntil);
       form.setValue("isFlexible", windows.isFlexible);
+      form.setValue("dropoffIsFlexible", windows.dropoffIsFlexible);
+      form.setValue("pickupWindows", windows.pickupWindows);
       form.setValue("pickupPeriods", windows.pickupPeriods);
       form.setValue("dropoffPeriods", windows.dropoffPeriods);
       form.setValue("pickupDays", windows.pickupDays);

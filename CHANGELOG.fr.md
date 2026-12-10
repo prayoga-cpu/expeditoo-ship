@@ -18,6 +18,16 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.122.0] - 2026-12-10 · feat
+
+Le retrait et la livraison indiquent chacun si leurs dates sont fixes, et un retrait peut proposer plusieurs dates.
+
+- **La livraison a sa propre question « dates fixes ? » :** vous pouvez désormais choisir un retrait à date précise avec une livraison flexible, ou l'inverse. Tant que vous ne répondez pas pour la livraison, elle suit le retrait comme avant.
+- **Plusieurs dates de retrait possibles :** sous « Date précise », « Ajouter une autre date possible » permet d'indiquer jusqu'à six jours au même horaire, par exemple le 15, le 17 ou le 19.
+- **Les transporteurs proposent l'une de vos dates :** leur calendrier n'ouvre que les jours indiqués, et les offres sont acceptées jusqu'à six heures avant votre dernière date.
+- **Votre demande le dit clairement :** elle liste les dates de retrait possibles et précise quelle étape est flexible.
+- **Les offres gardent « le jour même / J+1 / J+2 / J+3 » pour la livraison.** Un calendrier de livraison sur les offres a été étudié et n'est pas construit dans cette version.
+
 ## [2.121.0] - 2026-12-10 · ux
 
 Le formulaire de demande est plus court et plus simple sur téléphone, et « Mes demandes » affiche plus de demandes par écran.

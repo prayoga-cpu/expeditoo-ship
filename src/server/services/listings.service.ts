@@ -34,6 +34,7 @@ import {
   MATERIAL_FIELDS,
   type CreateListingInput,
   type UpdateListingInput,
+  storedPickupWindows,
 } from "@/server/dto/listings.dto";
 import type { InsertListing, Listing } from "@/db/schema/listings";
 import type { Viewer } from "@/server/services/shipment.service";
@@ -274,6 +275,10 @@ function toColumns(data: CreateListingInput, expiresAt: Date, now: Date) {
     dropoffFrom: data.dropoffFrom,
     dropoffUntil: data.dropoffUntil,
     isFlexible: data.isFlexible,
+    // Written every time, null included: a draft saved again as one date, or
+    // with one answer for both ends, must lose what it held (gotcha 19).
+    dropoffIsFlexible: data.dropoffIsFlexible ?? null,
+    pickupWindows: storedPickupWindows(data.pickupWindows),
     // Absent means unrestricted: the full set, which is also the column
     // default (request_availability_spec.md §2).
     pickupDays: data.pickupDays ?? [...ISO_WEEKDAYS],

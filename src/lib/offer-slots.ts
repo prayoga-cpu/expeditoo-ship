@@ -87,7 +87,17 @@ export interface PickupWindow {
   from: Date;
   until: Date;
   isFlexible: boolean;
+  /**
+   * The dates a « date précise » request named, when it named several (R14):
+   * a slot must fall in one of them, not merely between the first and the
+   * last. Absent or one: the window itself.
+   */
+  windows?: readonly { from: Date; until: Date }[];
 }
+
+/** The intervals a slot may fall in on a request that is not flexible. */
+export const windowIntervals = (window: PickupWindow) =>
+  window.windows && window.windows.length > 1 ? window.windows : [window];
 
 /**
  * Which periods on this day the server would actually accept.
@@ -110,7 +120,10 @@ export function offerablePeriods(
   return TIME_SLOTS.filter((slot) => {
     const interval = slotInterval(day, slot, tzOffsetMinutes);
     if (interval.end <= now) return false;
-    return window.isFlexible || overlapsWindow(interval, window);
+    return (
+      window.isFlexible ||
+      windowIntervals(window).some((span) => overlapsWindow(interval, span))
+    );
   });
 }
 

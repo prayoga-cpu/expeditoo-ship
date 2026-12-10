@@ -62,6 +62,8 @@ export const PUBLIC_LISTING_FIELDS = [
   "dropoffFrom",
   "dropoffUntil",
   "isFlexible",
+  "dropoffIsFlexible",
+  "pickupWindows",
   "pickupDays",
   "pickupPeriods",
   "dropoffDays",
