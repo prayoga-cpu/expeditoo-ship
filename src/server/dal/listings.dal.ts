@@ -15,16 +15,20 @@ import {
 const DEFAULT_CATEGORY_ID = "transport-general";
 const DEFAULT_CATEGORY_SLUG = "transport-general";
 import { shipments, type InsertShipment } from "@/db/schema/shipments";
+import { offers } from "@/db/schema/offers";
 import {
   and,
   asc,
   desc,
   eq,
+  exists,
+  gt,
   gte,
   inArray,
   lte,
   lt,
   ne,
+  notExists,
   notInArray,
   or,
   sql,
@@ -293,6 +297,14 @@ const pathProgressKmSql = (
     order by leg.d limit 1
   )`;
 };
+
+/** The pending offers of the listing in the outer query, as a subquery. */
+function pendingOffersOf() {
+  return db
+    .select({ one: sql`1` })
+    .from(offers)
+    .where(and(eq(offers.listingId, listings.id), eq(offers.status, "pending")));
+}
 
 export const listingsDal = {
   async create(data: InsertListing, tx: Executor = db) {
@@ -648,10 +660,34 @@ export const listingsDal = {
     return { items, total: Number(totals?.total ?? 0) };
   },
 
-  /** Open jobs past their window, for the expiry cron. */
+  /**
+   * Open jobs the expiry cron should close: past their bidding deadline, and
+   * either with no offer left to choose from or with a pickup window that has
+   * itself ended. A job somebody has bid on is not taken away from the person
+   * choosing while the pickup can still happen (expiry_rule_spec.md §2).
+   */
   async findExpired(now: Date, tx: Executor = db) {
     return await tx.query.listings.findMany({
-      where: and(eq(listings.status, "open"), lt(listings.expiresAt, now)),
+      where: and(
+        eq(listings.status, "open"),
+        lt(listings.expiresAt, now),
+        or(lte(listings.pickupUntil, now), notExists(pendingOffersOf()))
+      ),
+    });
+  },
+
+  /**
+   * Open jobs whose bidding has closed with offers still pending and a pickup
+   * window still ahead: closed to new offers, open to a choice.
+   */
+  async findAwaitingChoice(now: Date, tx: Executor = db) {
+    return await tx.query.listings.findMany({
+      where: and(
+        eq(listings.status, "open"),
+        lt(listings.expiresAt, now),
+        gt(listings.pickupUntil, now),
+        exists(pendingOffersOf())
+      ),
     });
   },
 

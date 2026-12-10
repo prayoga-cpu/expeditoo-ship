@@ -1,6 +1,6 @@
 # STATUS.md
 
-## Client feedback portal: every open point, one list (as of 2026-12-10, on 2.116.0)
+## Client feedback portal: every open point, one list (as of 2026-12-10, on 2.117.0)
 
 _Owner: this section is for you, and it is the one place to follow client feedback. It merges every source into one list. **Only open
 points are listed**, except the December spreadsheet, which is here in full. Closed rows of the two WhatsApp batches were cleared on your
@@ -38,19 +38,19 @@ column of §4: recount it when a state changes.
 
 ### At a glance
 
-**119 rows** (a row may carry two or three IDs of the same point). **66 are built** and wait only for the client's eyes. **One row can be built without a decision or an answer**: W2, saved messages in a conversation (§1a, added in 2.114.3, on a proposed default); 8 rows are one word away (§1b). The rest wait on your decision, on the client, on a device or on a spec. Most urgent now: **every OpenAI feature is down in production** — the `/create` assistant, typed or dictated, and the AI price suggestion — because the OpenAI account has no credit (§6; it is R1's error); two paid runs, 100024 and 100025, still sit at `PENDING` in production and need their driver or an operator (the fix for #ZFTICMKE is live since 2.111.2); and the timing rule that lets a paid Expedion job expire (P1 = X2; the alert exists since 2.111.3, the rule is your decision).
+**119 rows** (a row may carry two or three IDs of the same point). **72 are built** and wait only for the client's eyes. **One row can be built without a decision or an answer**: W2, saved messages in a conversation (§1a, added in 2.114.3, on a proposed default); 8 rows are one word away (§1b). The rest wait on your decision, on the client, on a device or on a spec. Most urgent now: **every OpenAI feature is down in production** — the `/create` assistant, typed or dictated, and the AI price suggestion — because the OpenAI account has no credit (§6; it is R1's error); two paid runs, 100024 and 100025, still sit at `PENDING` in production and need their driver or an operator (the fix for #ZFTICMKE is live since 2.111.2); and the timing rule that lets a paid Expedion job expire (P1 = X2; the alert exists since 2.111.3, the rule is your decision).
 
 | Area | Rows | 🐞 | ✏️ | 🆕 | 📝 | 🟠 | ⚖️ | ❓ | 🔍 | ✅ |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 4.1 Public site and home page | 14 | – | – | 1 | 2 | 2 | 2 | 2 | – | 5 |
-| 4.2 Sign-up, sign-in and the driver application | 10 | – | 1 | 1 | – | 2 | 2 | 2 | – | 2 |
+| 4.1 Public site and home page | 14 | – | – | 1 | 2 | 2 | – | 2 | – | 7 |
+| 4.2 Sign-up, sign-in and the driver application | 10 | – | 1 | 1 | – | 2 | 1 | 2 | – | 3 |
 | 4.3 Request form (`/create`) and the assistant | 24 | – | – | 2 | 2 | 3 | – | 3 | 1 | 13 |
-| 4.4 Requester: « Mes demandes », the job page, offers and payment | 15 | – | – | 1 | – | – | 2 | – | – | 12 |
+| 4.4 Requester: « Mes demandes », the job page, offers and payment | 15 | – | – | 1 | – | – | – | – | – | 14 |
 | 4.5 Messages and notifications | 18 | – | – | 1 | – | 1 | 1 | 2 | 1 | 12 |
 | 4.6 Driver: board, dashboard, offers, trips and runs | 26 | – | – | 1 | – | 1 | 1 | 2 | 1 | 20 |
-| 4.7 Admin | 5 | – | – | – | – | 2 | 1 | – | 1 | 1 |
+| 4.7 Admin | 5 | – | – | – | – | 2 | – | – | 1 | 2 |
 | 4.8 Phone layout and device checks | 7 | – | – | – | – | 2 | 1 | – | 3 | 1 |
-| **Total** | **119** | **0** | **1** | **7** | **4** | **13** | **10** | **11** | **7** | **66** |
+| **Total** | **119** | **0** | **1** | **7** | **4** | **13** | **4** | **11** | **7** | **72** |
 
 | What a row waits on | Where | Rows |
 |---|---|---|
@@ -60,7 +60,7 @@ column of §4: recount it when a state changes.
 | The client's answer | §3 | 28 questions |
 | A real device | §5 step 5 | 7 |
 | A spec or a design brief | §5 step 6 | 4 rows marked 📝, plus the larger features |
-| The client's eyes on something already built | ✅ rows in §4 | 66 |
+| The client's eyes on something already built | ✅ rows in §4 | 72 |
 | A human hand outside the code | §6 | 14 tasks |
 
 ### 1. Ready to build
@@ -161,7 +161,6 @@ of T11 / N30, and every « confirm on the current build » row.
 - U2 / U7 / C9 — Les filtres par statut : sur « Mes demandes », sur « Messages » ou les deux ? L'icône message : à quel endroit, et quels types dans le menu ?
 - U6 — « Planifiée » est une demande dont la publication est programmée, « Attribuée » une demande avec un transporteur choisi. Faut-il supprimer « Planifiée » ou seulement la renommer ?
 - U8 — Quelle est la « rubrique de confirmation » ? Qu'est-ce qui vous a empêché de continuer à échanger des messages ?
-- U17 — Qui doit pouvoir valider la livraison sans photo : le transporteur, le client ou un administrateur ?
 - T1 / T3 — « Missions ouvertes » doit-elle montrer toutes les missions, ou seulement celles qui correspondent à mes trajets (« missions sélectionnées ») ?
 - T5 — Le libellé exact souhaité pour « offres en attente » ?
 - #HSNKRU1M / #DLGSIYBD — Sur quel écran voyez-vous le délai d'un jour pour une mission le jour même ?
@@ -189,8 +188,8 @@ of T11 / N30, and every « confirm on the current build » row.
 | A1 | Sheet · Accueil | « revoir la mise en page du texte sous le slogan » | ✅ 2.115.0 | **Built in 2.115.0**: the line under the slogan is 15 px on a phone (was 16.8), balanced across its lines, with a tighter line height; unchanged from `sm` up (`LandingHero.tsx`). For the client to look at | S | — |
 | A2 | Sheet · Accueil | « afficher la carte en petite taille des trajets proposés » | 🆕 | Six request cards, no map. The public DTO carries no pin by rule (`landing_2026_11_spec.md` §4.3; a test fails on a 15th field), and the page is anonymous and cached. Town-level points (like the route pages) or rounded pins (a spec change); load MapLibre lazily | M | #NCBCGEFJ |
 | A3 | Sheet · Accueil | « proposer les trajets de plusieurs étapes » | ❓ | A request has one pickup and one delivery, and everything downstream assumes it; a carrier trip has one origin and one destination. `isOnPath` already matches along a multi-point path. Carrier trips with stops: M + mig. Requests with stops: L + mig. (shipment, photos, confirmations, price, Expedion write-back) | M–L | — |
-| A4 | Sheet · Accueil | « slogan : des paiements rapides / des frais de commission et de service réduits » + « (20 à 25% Concurrence) ou 1ER Mois » | ⚖️ | Driver commission 10 % (`payments.service.ts:64`); client fee `platform_settings.fee_basis_points`, admin-set, code default 0, live value not read; the `/create` estimate assumes 10 % (`src/lib/pricing/config.ts:48`). « Paiements rapides » is untrue today: payouts are recorded at delivery and paid by hand. No « first month » exists. The landing rule bans speeds and figures (`payout-claims.test.ts`) | XS copy · M first month | Q1 |
-| A5 | Sheet · Accueil | « manque de contact direct avec le demandeur compensé par un système de validation automatique selon les critères (offre sur frais liés) » | ⚖️ | Overrides gotcha 3 and `pay_at_accept_spec.md` (card authorised on-session for 3-D Secure; a saved card is optional). Automatic take exists only on escalated jobs. Both sides already talk in threads; only phone and e-mail are withheld | L + mig. | — |
+| A4 | Sheet · Accueil | « slogan : des paiements rapides / des frais de commission et de service réduits » + « (20 à 25% Concurrence) ou 1ER Mois » | ✅ 2.117.0 | **Closed by decision in 2.117.0, nothing built**: no « paiements rapides » while payouts are paid by hand, and no comparison with competitors' fees. The home page already says what is true: posting is free, the price and the service fee are shown before paying (`marketing.faq.cost`). A « first month » offer would be a pricing feature; ask for it as one | XS copy · M first month | Q1 |
+| A5 | Sheet · Accueil | « manque de contact direct avec le demandeur compensé par un système de validation automatique selon les critères (offre sur frais liés) » | ✅ 2.117.0 | **Closed by decision in 2.117.0, nothing built**: no automatic acceptance: lowest price never wins by itself (gotcha 3), and contact before award goes through the thread, « Transporteurs disponibles » and, since 2.116.0, saved messages | L + mig. | — |
 | H2 | Sheet · home | « Revoir une page d'accueil spécifique chauffeur (avantages, inscription) » + « masson » | 🟠 | No public driver page: the home band `#carriers`, the guide `/blog/devenir-transporteur-occasionnel`, and « Devenir transporteur » (2.107.0), which sends a signed-out visitor straight to sign-in. « masson » is not in the code; the only Masson on record is the applicant « Jean Masson » (16 Nov) | M | — |
 | C4 | 1 Dec | Header button « Ouvrir l'app » → « Connexion-inscription » | ✅ 2.115.0 | **Built in 2.115.0**: a signed-in visitor's header button reads « Mon espace » (EN « My account »), bar and menu; signed-out visitors keep « Connexion / Inscription » | XS | N27 |
 | N27 | 19 Nov | Landing: « connexion/inscription » | ✅ 2.115.0 | **Built in 2.115.0**: same point as C4: a signed-in visitor reads « Mon espace »; signed-out visitors read « Connexion / Inscription » | XS | C4 |
@@ -213,7 +212,7 @@ of T11 / N30, and every « confirm on the current build » row.
 | S2 | Sheet · Connexion | « msg s'inscrire » → « rajouter gratuitement » (+ « rn.cosococolissimo ») | ✅ 2.111.3 | **Built**: « S'inscrire gratuitement » on the sign-in page; the header button is unchanged | XS | — |
 | I1 | Sheet · inscription transporteur | « créer les rubriques complémentaires » | ❓ | Today: type, company (professionals), phone and address, documents, bank (IBAN last 4), availability once approved; vehicle and trips sit outside the form. Nowhere: services offered, areas served, photo and bio, languages, insurance amount, emergency contact | S–M each, mostly + mig. | C15 |
 | N38 | 19 Nov | « Cancel format of field » on professional registration | 🟠 | Foreign formats accepted (2.94.0); a 13-digit SIRET typo now passes. Confirm | — | — |
-| N10 | 19 Nov | Private drivers authorised at once | ⚖️ | Declined on 22 Nov: an approved driver reads street addresses (`vetted`). Overrule if wanted | — | — |
+| N10 | 19 Nov | Private drivers authorised at once | ✅ 2.117.0 | **Closed by decision in 2.117.0, nothing built**: approval stays by hand, because it grants the `vetted` view of streets and exact pins (`driver_types_spec.md` §3.1) | — | — |
 | C15 (tail) | 1 Dec | Driver sign-up address required | ✅ 2.115.0 | **Built in 2.115.0**: `grantRole` refuses to create a driver file without an address (`ADDRESS_REQUIRED`); « Gérer les rôles » asks for address, postal code and city when the account has no file, and keeps « Attribuer le rôle » shut until they are given | XS | — |
 
 #### 4.3 Request form (`/create`) and the assistant
@@ -261,8 +260,8 @@ of T11 / N30, and every « confirm on the current build » row.
 | U12 † | Sheet · user | « problème de blocage sur la contre-proposition à 0,50 € au lieu de 1,00 € » + « passe à 1,00 » | ✅ 2.115.0 | **Built in 2.115.0**: **closed as designed**: the minimum stays 1,00 € (Stripe takes 1,5 % + 0,25 € on a standard EEA card, half of a 0,50 € price); the « Minimum 1,00 € » hint is from 2.111.3 | XS | B1 |
 | U15 | Sheet · user | « changement de l'ordre d'apparition des partenaires financiers PAYPAL / ALL SOFORT / BELG - FRANCE WERO » | ✅ 2.115.0 | **Built in 2.115.0**: `paymentMethodOrder` = card, PayPal, Link, Apple Pay, Google Pay. An order, not a list: the Dashboard still decides what shows. Sofort ended on 31 Mar 2025; Bancontact and Wero cannot be held for capture, so neither fits the accept dialog | S order · L methods | Q3 |
 | U16 | Sheet · user | « PAIEMENT CARTE OK » | ✅ | The live card accept was exercised on 2026-11-26 (2.99.3) | — | — |
-| U17 | Sheet · user | « créer un bouton pour VALIDER LA LIVRAISON SANS PHOTO » | ⚖️ | DELIVERED is refused without a photo (`shipment.service.ts:90-111`), and a photo needs a location fix (`shipment-photo.dto.ts:46-47`). The client's « Oui, j'ai bien reçu » needs no photo but waits for DELIVERED (`shipment-confirmations.service.ts:158-163`). Likely trigger: a phone refusing location | S–M | #ZFTICMKE |
-| B9 | 1 Dec | Same-day job with a precise hour: 30 minutes of bidding | ⚖️ | Deliberate (`listing-window.ts`; `publication_timing_spec.md` §1). A different rule? Decide with P1 | S | P1, #HSNKRU1M |
+| U17 | Sheet · user | « créer un bouton pour VALIDER LA LIVRAISON SANS PHOTO » | ✅ 2.117.0 | **Built in 2.117.0**: a photo is still required, a position is not. When the phone gives no position the driver may send the same photo without one (« Envoyer sans position »); it is stored with no coordinates (`0052`), stamped « Position indisponible », written on the timeline as « … ajoutée sans position » and badged « Sans position » in every gallery (`photo_without_location_spec.md`). **Left**: the Flutter tracking screen must print the same when the coordinates are null | S–M | #ZFTICMKE |
+| B9 | 1 Dec | Same-day job with a precise hour: 30 minutes of bidding | ✅ 2.117.0 | **Built in 2.117.0**: answered by the expiry rule rather than a longer window: the 30 minutes is the time to bid; the time to choose now runs to the end of the pickup window (`expiry_rule_spec.md` §2) | S | P1, #HSNKRU1M |
 | #NCBCGEFJ | Console · OPEN | Job page: the mission on the left, a map with the route on the right (Evan, 6 Dec) | ✅ 2.111.2 | **Built**: from `lg` the job page is two columns, the mission left and a sticky map right (`JobRouteMap`: both pins, a dashed line, the viewer's own pin precision); one map, above the details on a phone; no map for a job with no pin | M | A2 |
 
 #### 4.5 Messages and notifications
@@ -323,7 +322,7 @@ of T11 / N30, and every « confirm on the current build » row.
 
 | ID | From | The point | State | Cause / what is left (at `3f758d9`) | Size | Linked |
 |---|---|---|---|---|---|---|
-| P1 = X2 † | Sheet · panneau admin; Code | « revoir le déclencheur de changement de statut d'annonce active à expirée » | ⚖️ | **Built in 2.111.3**: the expiry write is conditional (`markExpired`, only `open` → `expired`, so an award is never overwritten) and a paid Expedion job that expires alerts every admin and operator, linking to `/admin/expedion`. **Left**: the timing rule (pickup − 6 h; a job with pending offers dies 6 h before pickup) and writing the expiry back to Expedion — your decision | S–M | B9 |
+| P1 = X2 † | Sheet · panneau admin; Code | « revoir le déclencheur de changement de statut d'annonce active à expirée » | ✅ 2.117.0 | **Built in 2.117.0**: the timing rule. A job with a pending offer is no longer expired while its pickup window is ahead: bidding stays closed (`expires_at` is not moved) and the choice stays open; with no pending offer, or once the window has ended, it expires as before (`listingsDal.findExpired` / `findAwaitingChoice`, `expiry_rule_spec.md`). The requester is told once, with the hour the choice runs out, and the job reads « Ouverte » with the badge « Offres closes · à choisir ». **Left**: writing an expiry back to Expedion, which needs the quote-side status from the client | S–M | B9 |
 | P2 | Sheet · panneau admin | « page utilisateurs : ajouter le téléphone au-dessus du mail » | ✅ 2.111.3 | **Built**: the phone (profile phone, else the driver's `contact_phone`) above the e-mail in `/admin/users`, read inside the admin-only list; no other projection carries it | S | U1 |
 | P3 | Sheet · panneau admin | « ajouter une rubrique pour lier les utilisateurs en contact avec le nombre d'annonces liées ainsi que les messages liés » | 🟠 | `/admin/users/[id]/activity` already counts requests, offers and conversations, and names each conversation's other party, job and message count. Missing: a view by contact, and counts in the users table. Must stay read-only. Per user, or platform-wide pairs? | M | C18 |
 | C18 | 1 Dec | Admin users: asked / accepted counts, and what changed between inscription and agreement | 🟠 | Counts are a query. The history needs a new table and a decision on which fields to record | M + mig. | P3 |
@@ -1028,6 +1027,33 @@ than leaving it in a chat message.
       Until then its application page says driver access is off.
 
 ---
+
+## ✅ 2026-12-10 — Offers survive the bidding deadline; a photo without a position (2.117.0)
+
+**Why.** Decisions 1, 3, 5 and 6 of 10 December (§2 of the portal). Specs: `expiry_rule_spec.md`,
+`photo_without_location_spec.md`.
+
+**What changed, by portal row.**
+- **P1 = X2, B9** — the expiry sweep no longer closes an `open` job that has a pending offer while `pickup_until` is ahead.
+  `expires_at` is **not** moved, so the board and `submitOffer` (`LISTING_EXPIRED`) still treat bidding as closed; only the award
+  stays possible, and `acceptOffer` never read a date. `findExpired` gained the `NOT EXISTS pending offer OR pickup_until <= now`
+  arm; `findAwaitingChoice` is its mirror and feeds `remindOfPendingChoice`, one French notification per direct job
+  (`createOncePerListing` dedupes on `data->>'listingId'`, because the sweep meets the same row every 15 minutes and there is no
+  transition to hang the message on). Display: `awaitsChoice` in `statusTone.ts`; `displayStatus` keeps such a job « Ouverte ».
+  It reads the denormalised `offersCount`, so a job whose every offer was declined can read « Ouverte » for at most one sweep.
+- **U17** — `shipment_photos.captured_lat` / `captured_lng` are nullable (`0052`, loosening only). The capture DTO takes both or
+  neither; the service skips the geocoder, the stamp prints « Position indisponible », the event note ends « sans position » with
+  `withoutLocation: true`. The browser still asks for a fix first and only sends without one when the driver presses the button.
+- **A4, A5, N10** — closed by decision, no code.
+
+**Checks.** `tsc` 0 errors; eslint clean on the changed files; full unit suite run once: every failure but one was a 5 s timeout
+on an overloaded laptop (load average 90) and all twelve of those files pass run serially; the one real failure, the photo
+route test that expected blank coordinates to be refused, was rewritten to the new rule;
+both new queries and `0052` run on a scratch PostgreSQL with all 52 migrations applied. **Not checked in a browser** — the capture
+fallback and the new badge join the Chromium pass owed since 2.115.0.
+
+**Left.** The Flutter `suivi_de_livraison` screen must handle null coordinates before that app ships. Writing an expiry back to
+Expedion waits on the client naming the quote-side status.
 
 ## ✅ 2026-12-10 — Batch B, part one: saved messages, an app rating, the envelope, trips on the board (2.116.0)
 

@@ -42,6 +42,37 @@ import type { Viewer } from "@/server/services/shipment.service";
  * has already paid: when it closes with no driver, staff must hear of it or
  * nobody assigns one. Best effort — a failure never stops the sweep.
  */
+/**
+ * Bidding closed with offers waiting: say so once, with the hour the choice
+ * runs out. Escalated jobs belong to a system account nobody reads; their
+ * offers already sit in the operators' award queue.
+ */
+async function remindOfPendingChoice(now: Date) {
+  const waiting = await listingsDal.findAwaitingChoice(now);
+  for (const listing of waiting) {
+    if (listing.origin !== "direct") continue;
+    const until = listing.pickupUntil.toLocaleString("fr-FR", {
+      timeZone: "Europe/Paris",
+      day: "numeric",
+      month: "long",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+    await notificationsService
+      .createOncePerListing(
+        {
+          userId: listing.shipperId,
+          type: "listing_awaiting_choice",
+          title: "Les offres sont closes, il vous reste à choisir",
+          message: `« ${listing.title} » ne reçoit plus d'offres. Vous pouvez en accepter une jusqu'au ${until}.`,
+          linkUrl: `/listing/${listing.id}`,
+        },
+        listing.id
+      )
+      .catch((e) => console.error("listing_awaiting_choice notification failed", e));
+  }
+}
+
 async function alertOperatorsOfExpiry(listing: Listing) {
   try {
     const staff = [
@@ -777,8 +808,17 @@ export const listingsService = {
     );
   },
 
-  /** Expiry cron: a job whose window closed with no carrier selected. */
+  /**
+   * Expiry cron: a job whose window closed with no carrier selected.
+   *
+   * A job with an offer still pending is not closed while its pickup window is
+   * ahead: bidding is over (`expires_at` has passed, so the board hides it and
+   * `submitOffer` answers `LISTING_EXPIRED`), but the person choosing keeps the
+   * offers they were sent. `findExpired` leaves those rows out and
+   * `remindOfPendingChoice` tells the requester, once (expiry_rule_spec.md).
+   */
   async expireDueListings(now = new Date()) {
+    await remindOfPendingChoice(now);
     const due = await listingsDal.findExpired(now);
     let expired = 0;
 

@@ -14,6 +14,15 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.117.0] - 2026-12-10 · feat
+
+Two rules changed for people in the middle of a job: offers are no longer lost when bidding closes, and a delivery photo no longer needs your phone's position.
+
+- **Your offers wait for you:** when the time to send offers ended, a request used to close at once and every offer on it was lost, even with hours left before the pickup. A request that has offers now stays open for your choice until its pickup window ends. No new offer comes in, you are told once, and the request shows « Offres closes · à choisir ».
+- **Same-day requests:** a request for today at a set hour still takes offers for 30 minutes, but you now have until the pickup to accept one of them.
+- **Photos without a position:** a pickup or delivery photo used to be refused when the phone gave no position, which left a driver unable to mark a job delivered. If your position cannot be read you can now try again or send the photo without it. It is marked « Position indisponible », flagged to the team, and shown as « Sans position » to the client.
+- **Decided, not built:** the home page will not promise fast payouts or compare fees with other services; an offer is never accepted automatically; a private driver is still approved by hand.
+
 ## [2.116.0] - 2026-12-10 · feat
 
 Six changes asked for by testers: messages you can reuse, a way to rate the app, a message icon beside the bell, and a job board that can show only what lies on your trips.

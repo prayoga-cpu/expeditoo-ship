@@ -85,6 +85,18 @@ describe("the stamp", () => {
     expect(meta.format).toBe("webp");
   }, 30_000);
 
+  it("stamps a photo that came without a position", async () => {
+    const result = await photoStampService.stamp(await photo(1200, 900), {
+      ...DETAILS,
+      lat: null,
+      lng: null,
+      accuracyM: null,
+      address: null,
+    });
+    expect(result.mimeType).toBe("image/webp");
+    expect(result.sizeBytes).toBeGreaterThan(0);
+  });
+
   it("produces a shorter band when there is no address to name", async () => {
     const source = await photo(800, 600);
     const withAddress = await photoStampService.stamp(source, DETAILS);

@@ -1767,7 +1767,8 @@
       },
       "map": {
         "label": "Route from {from} to {to}"
-      }
+      },
+      "awaitsChoice": "Offers closed · your choice"
     },
     "carriers": {
       "tab": "Available carriers",
@@ -1875,7 +1876,8 @@
       }
     },
     "unread": "{count, plural, one {# unread message} other {# unread messages}}",
-    "unreadOpen": "{count, plural, one {Read the unread message} other {Read the # unread messages}}"
+    "unreadOpen": "{count, plural, one {Read the unread message} other {Read the # unread messages}}",
+    "awaitsChoice": "Offers closed · your choice"
   },
   "driver": {
     "panelTitle": "Driver panel",
@@ -5015,18 +5017,25 @@
     "sending": "Sending the photo…",
     "takeFirst": "Take a photo of the load",
     "takeAnother": "Take another photo",
-    "locationHint": "Each photo records where and when it was taken.",
+    "locationHint": "Each photo records the time and, when your phone gives it, your position.",
     "required": "Take at least one photo of the load first.",
     "errors": {
-      "locationDenied": "Location is required for photos. Allow location access and try again.",
-      "locationUnavailable": "Could not get your location. Move somewhere with a clearer view of the sky and try again.",
-      "locationUnsupported": "This device cannot report a location, so photos cannot be sent from it.",
+      "locationDenied": "Access to your position is refused. Allow it and try again, or send the photo without a position.",
+      "locationUnavailable": "Your position could not be found. Try again somewhere more open, or send the photo without a position.",
+      "locationUnsupported": "This device gives no position: the photo can be sent without one.",
       "stageClosed": "This step has moved on — photos can no longer be added to it.",
       "limitReached": "You have already sent the maximum number of photos for this step.",
       "tooLarge": "That photo is too large. Try again with a smaller one.",
       "invalidType": "That file is not an image.",
       "loadFailed": "The photos could not be loaded.",
       "generic": "The photo could not be sent. Try again."
+    },
+    "addedWithoutLocation": "Photo sent without a position",
+    "noLocation": "No position",
+    "withoutLocation": {
+      "explain": "Your position could not be read. Try again, or send this photo without a position: it will be marked “position unavailable” and flagged to the team.",
+      "send": "Send without a position",
+      "retry": "Try again with the position"
     }
   },
   "incidents": {

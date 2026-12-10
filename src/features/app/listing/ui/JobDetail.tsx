@@ -56,7 +56,7 @@ import { OfferCard } from "./OfferCard";
 import { BookingSummary } from "./BookingSummary";
 import { DraftActions } from "./DraftActions";
 import { RequestActions } from "./RequestActions";
-import { STATUS_TONE, displayStatus } from "../statusTone";
+import { STATUS_TONE, awaitsChoice, displayStatus } from "../statusTone";
 import { UrgencyBadge } from "./UrgencyBadge";
 import type { Job } from "../types";
 import type { RoutePins } from "./JobRouteMap";
@@ -351,6 +351,7 @@ function JobHeader({ job }: { job: Job }) {
           {tStatus(displayStatus(job))}
         </Badge>
         <UrgencyBadge job={job} />
+        {awaitsChoice(job) && <Badge className="tone-warning">{t("awaitsChoice")}</Badge>}
         {job.jobKind === "moving" && (
           <Badge variant="outline" className="border-primary/40 text-primary">
             <Truck className="mr-1 h-3 w-3" />

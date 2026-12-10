@@ -1767,7 +1767,8 @@
       },
       "map": {
         "label": "Itinéraire de {from} à {to}"
-      }
+      },
+      "awaitsChoice": "Offres closes · à choisir"
     },
     "carriers": {
       "tab": "Transporteurs disponibles",
@@ -1875,7 +1876,8 @@
       }
     },
     "unread": "{count, plural, one {# message non lu} other {# messages non lus}}",
-    "unreadOpen": "{count, plural, one {Lire le message non lu} other {Lire les # messages non lus}}"
+    "unreadOpen": "{count, plural, one {Lire le message non lu} other {Lire les # messages non lus}}",
+    "awaitsChoice": "Offres closes · à choisir"
   },
   "driver": {
     "panelTitle": "Espace chauffeur",
@@ -5015,18 +5017,25 @@
     "sending": "Envoi de la photo…",
     "takeFirst": "Prendre une photo du chargement",
     "takeAnother": "Prendre une autre photo",
-    "locationHint": "Chaque photo enregistre le lieu et l'heure de la prise de vue.",
+    "locationHint": "Chaque photo enregistre l'heure et, si votre téléphone la donne, votre position.",
     "required": "Prenez d'abord au moins une photo du chargement.",
     "errors": {
-      "locationDenied": "La localisation est obligatoire pour les photos. Autorisez l'accès à votre position puis réessayez.",
-      "locationUnavailable": "Impossible d'obtenir votre position. Déplacez-vous vers un endroit plus dégagé puis réessayez.",
-      "locationUnsupported": "Cet appareil ne peut pas transmettre de position : les photos ne peuvent pas être envoyées depuis celui-ci.",
+      "locationDenied": "L'accès à votre position est refusé. Autorisez-le puis réessayez, ou envoyez la photo sans position.",
+      "locationUnavailable": "Impossible d'obtenir votre position. Réessayez dans un endroit plus dégagé, ou envoyez la photo sans position.",
+      "locationUnsupported": "Cet appareil ne transmet pas de position : la photo peut être envoyée sans.",
       "stageClosed": "Cette étape est terminée : plus aucune photo ne peut y être ajoutée.",
       "limitReached": "Vous avez déjà envoyé le nombre maximum de photos pour cette étape.",
       "tooLarge": "Cette photo est trop volumineuse. Réessayez avec une photo plus légère.",
       "invalidType": "Ce fichier n'est pas une image.",
       "loadFailed": "Les photos n'ont pas pu être chargées.",
       "generic": "La photo n'a pas pu être envoyée. Réessayez."
+    },
+    "addedWithoutLocation": "Photo envoyée sans position",
+    "noLocation": "Sans position",
+    "withoutLocation": {
+      "explain": "Votre position n'a pas pu être lue. Vous pouvez réessayer, ou envoyer cette photo sans position : elle sera marquée « position indisponible » et signalée à l'équipe.",
+      "send": "Envoyer sans position",
+      "retry": "Réessayer avec la position"
     }
   },
   "incidents": {

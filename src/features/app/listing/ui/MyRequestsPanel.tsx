@@ -39,7 +39,7 @@ const RequestsMap = dynamic(
   () => import("./RequestsMap").then((m) => m.RequestsMap),
   { ssr: false, loading: () => <PageLoader /> }
 );
-import { STATUS_TONE, displayStatus } from "../statusTone";
+import { STATUS_TONE, awaitsChoice, displayStatus } from "../statusTone";
 import type { Job, ListingStatus } from "../types";
 
 /**
@@ -168,6 +168,9 @@ function JobRow({ job }: { job: Job }) {
               </Badge>
               <ListingReference reference={job.reference} />
               <UrgencyBadge job={job} />
+              {awaitsChoice(job) && (
+                <Badge className="tone-warning">{t("awaitsChoice")}</Badge>
+              )}
               <UnreadBadge count={job.unreadMessages} />
             </div>
             <div className="mt-1.5 sm:mt-2">

@@ -13,6 +13,7 @@ export type NotificationType =
   | "offer_declined"
   | "offer_invalidated"
   | "listing_expired"
+  | "listing_awaiting_choice"
   | "listing_posted"
   | "delivery"
   | "review"

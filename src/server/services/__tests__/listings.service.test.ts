@@ -19,7 +19,10 @@ vi.mock("@/server/services/offers.service", () => ({
   offersService: { expirePendingOffers: vi.fn().mockResolvedValue([]) },
 }));
 vi.mock("@/server/services/notifications.service", () => ({
-  notificationsService: { createNotification: vi.fn().mockResolvedValue({}) },
+  notificationsService: {
+    createNotification: vi.fn().mockResolvedValue({}),
+    createOncePerListing: vi.fn().mockResolvedValue({}),
+  },
 }));
 vi.mock("@/server/services/email.service", () => ({
   emailService: { sendListingPostedEmail: vi.fn().mockResolvedValue(true) },
@@ -93,6 +96,7 @@ beforeEach(() => {
     delete: vi.fn(),
     addPhotos: vi.fn(),
     findExpired: vi.fn().mockResolvedValue([]),
+    findAwaitingChoice: vi.fn().mockResolvedValue([]),
     markExpired: vi.fn(async (id) => ({ ...job(), id, status: "expired" })),
     browse: vi.fn().mockResolvedValue({ items: [], total: 0 }),
     getByShipperId: vi.fn().mockResolvedValue([]),
@@ -694,6 +698,34 @@ describe("listingsService.expireDueListings", () => {
         return row && { ...row, status: "expired" };
       }),
     });
+
+  it("reminds the requester of a direct job whose offers wait for a choice, and expires nothing of it", async () => {
+    vi.mocked(listingsDal.findAwaitingChoice).mockResolvedValueOnce([
+      job({ id: "w", origin: "direct", pickupUntil: new Date("2030-01-02T18:00:00Z") }),
+      job({ id: "x", origin: "expedion" }),
+    ] as never);
+    due();
+
+    const count = await listingsService.expireDueListings();
+
+    expect(count).toBe(0);
+    expect(listingsDal.markExpired).not.toHaveBeenCalled();
+    expect(notificationsService.createOncePerListing).toHaveBeenCalledTimes(1);
+    expect(notificationsService.createOncePerListing).toHaveBeenCalledWith(
+      expect.objectContaining({ type: "listing_awaiting_choice", linkUrl: "/listing/w" }),
+      "w"
+    );
+  });
+
+  it("still expires the due jobs when a reminder fails", async () => {
+    vi.mocked(listingsDal.findAwaitingChoice).mockResolvedValueOnce([
+      job({ id: "w", origin: "direct", pickupUntil: new Date("2030-01-02T18:00:00Z") }),
+    ] as never);
+    vi.mocked(notificationsService.createOncePerListing).mockRejectedValueOnce(new Error("down"));
+    due(job({ id: "a" }));
+
+    expect(await listingsService.expireDueListings()).toBe(1);
+  });
 
   it("expires each due job, settles its offers and tells the shipper", async () => {
     due(job({ id: "a" }), job({ id: "b" }));

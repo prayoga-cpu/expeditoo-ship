@@ -18,6 +18,15 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.117.0] - 2026-12-10 · feat
+
+Deux règles changent pour les personnes au milieu d'une course : les offres ne sont plus perdues à la clôture, et une photo de livraison n'exige plus la position du téléphone.
+
+- **Vos offres vous attendent :** à la fin du délai pour envoyer des offres, une demande se fermait aussitôt et toutes ses offres étaient perdues, même à plusieurs heures de l'enlèvement. Une demande qui a des offres reste désormais ouverte à votre choix jusqu'à la fin de son créneau d'enlèvement. Aucune nouvelle offre n'arrive, vous êtes prévenu une fois, et la demande affiche « Offres closes · à choisir ».
+- **Demandes pour le jour même :** une demande pour aujourd'hui à heure fixe reçoit toujours des offres pendant 30 minutes, mais vous avez maintenant jusqu'à l'enlèvement pour en accepter une.
+- **Photos sans position :** une photo de retrait ou de livraison était refusée quand le téléphone ne donnait pas de position, ce qui empêchait un chauffeur de déclarer la course livrée. Si votre position ne peut pas être lue, vous pouvez réessayer ou envoyer la photo sans elle. Elle porte la mention « Position indisponible », est signalée à l'équipe et s'affiche « Sans position » chez le client.
+- **Décidé, non construit :** la page d'accueil ne promettra pas de versements rapides et ne comparera pas les frais avec d'autres services ; une offre n'est jamais acceptée automatiquement ; un chauffeur particulier reste validé à la main.
+
 ## [2.116.0] - 2026-12-10 · feat
 
 Six changements demandés par les testeurs : des messages à réutiliser, une façon de noter l'application, une icône de messages à côté de la cloche, et un tableau des missions qui peut n'afficher que ce qui se trouve sur vos trajets.
