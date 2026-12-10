@@ -1,6 +1,6 @@
 # STATUS.md
 
-## Client feedback portal: every open point, one list (as of 2026-12-10, on 2.114.4)
+## Client feedback portal: every open point, one list (as of 2026-12-10, on 2.115.0)
 
 _Owner: this section is for you, and it is the one place to follow client feedback. It merges every source into one list. **Only open
 points are listed**, except the December spreadsheet, which is here in full. Closed rows of the two WhatsApp batches were cleared on your
@@ -38,19 +38,19 @@ column of §4: recount it when a state changes.
 
 ### At a glance
 
-**119 rows** (a row may carry two or three IDs of the same point). **44 are built** and wait only for the client's eyes. **One row can be built without a decision or an answer**: W2, saved messages in a conversation (§1a, added in 2.114.3, on a proposed default); 8 rows are one word away (§1b). The rest wait on your decision, on the client, on a device or on a spec. Most urgent now: **every OpenAI feature is down in production** — the `/create` assistant, typed or dictated, and the AI price suggestion — because the OpenAI account has no credit (§6; it is R1's error); two paid runs, 100024 and 100025, still sit at `PENDING` in production and need their driver or an operator (the fix for #ZFTICMKE is live since 2.111.2); and the timing rule that lets a paid Expedion job expire (P1 = X2; the alert exists since 2.111.3, the rule is your decision).
+**119 rows** (a row may carry two or three IDs of the same point). **59 are built** and wait only for the client's eyes. **One row can be built without a decision or an answer**: W2, saved messages in a conversation (§1a, added in 2.114.3, on a proposed default); 8 rows are one word away (§1b). The rest wait on your decision, on the client, on a device or on a spec. Most urgent now: **every OpenAI feature is down in production** — the `/create` assistant, typed or dictated, and the AI price suggestion — because the OpenAI account has no credit (§6; it is R1's error); two paid runs, 100024 and 100025, still sit at `PENDING` in production and need their driver or an operator (the fix for #ZFTICMKE is live since 2.111.2); and the timing rule that lets a paid Expedion job expire (P1 = X2; the alert exists since 2.111.3, the rule is your decision).
 
 | Area | Rows | 🐞 | ✏️ | 🆕 | 📝 | 🟠 | ⚖️ | ❓ | 🔍 | ✅ |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 4.1 Public site and home page | 14 | – | – | 1 | 2 | 2 | 2 | 6 | – | 1 |
-| 4.2 Sign-up, sign-in and the driver application | 10 | – | 1 | 1 | – | 2 | 3 | 2 | – | 1 |
-| 4.3 Request form (`/create`) and the assistant | 24 | – | 1 | 2 | 2 | 4 | 1 | 5 | 1 | 8 |
-| 4.4 Requester: « Mes demandes », the job page, offers and payment | 15 | – | – | 1 | – | – | 4 | 1 | – | 9 |
-| 4.5 Messages and notifications | 18 | – | – | 2 | – | 1 | 2 | 5 | 1 | 7 |
-| 4.6 Driver: board, dashboard, offers, trips and runs | 26 | – | 1 | 1 | – | 1 | 3 | 3 | 1 | 16 |
+| 4.1 Public site and home page | 14 | – | – | 1 | 2 | 2 | 2 | 2 | – | 5 |
+| 4.2 Sign-up, sign-in and the driver application | 10 | – | 1 | 1 | – | 2 | 2 | 2 | – | 2 |
+| 4.3 Request form (`/create`) and the assistant | 24 | – | – | 2 | 2 | 3 | 1 | 3 | 1 | 12 |
+| 4.4 Requester: « Mes demandes », the job page, offers and payment | 15 | – | – | 1 | – | – | 2 | – | – | 12 |
+| 4.5 Messages and notifications | 18 | – | – | 2 | – | 1 | 1 | 5 | 1 | 8 |
+| 4.6 Driver: board, dashboard, offers, trips and runs | 26 | – | – | 1 | – | 1 | 2 | 3 | 1 | 18 |
 | 4.7 Admin | 5 | – | – | – | – | 2 | 1 | – | 1 | 1 |
 | 4.8 Phone layout and device checks | 7 | – | – | – | – | 2 | 1 | – | 3 | 1 |
-| **Total** | **119** | **0** | **3** | **8** | **4** | **14** | **17** | **22** | **7** | **44** |
+| **Total** | **119** | **0** | **1** | **8** | **4** | **13** | **12** | **15** | **7** | **59** |
 
 | What a row waits on | Where | Rows |
 |---|---|---|
@@ -60,7 +60,7 @@ column of §4: recount it when a state changes.
 | The client's answer | §3 | 28 questions |
 | A real device | §5 step 5 | 7 |
 | A spec or a design brief | §5 step 6 | 4 rows marked 📝, plus the larger features |
-| The client's eyes on something already built | ✅ rows in §4 | 44 |
+| The client's eyes on something already built | ✅ rows in §4 | 59 |
 | A human hand outside the code | §6 | 14 tasks |
 
 ### 1. Ready to build
@@ -81,18 +81,14 @@ of §5 step 6.
 
 #### 1b. One word away
 
+R2, C15, U12, U6, T5 and R13 left this table in 2.115.0: their word was given on 10 December and they are built.
+
 Each of these is a small change once one question is answered. The question is also in §2 or §3.
 
 | Row | The word needed | From | Size once answered |
 |---|---|---|---|
-| **R2** | May open or scheduled requests be duplicated, or only ended ones? | You (§2) | S |
-| **C15** (tail) | Must an admin who grants the driver role give an address? | You (§2) | XS |
-| **U12** | Accept 0,50 €? It also lowers the floor for bids | You (§2) | XS |
 | **P3** | Contacts per user, or pairs across the platform? | You | M |
 | **S1** | Approval of one CC0 handover photo for the sign-in page | You | S |
-| **U6** | Rename « Planifiée » to « Publication programmée », or delete it? | Client (§3) | XS |
-| **T5** | The exact label for « offres en attente » | Client (§3) | XS |
-| **R13** | The text of « Comment ça marche » and where it goes | Client | S |
 
 ### 2. Decisions waiting on you
 
@@ -190,19 +186,19 @@ of T11 / N30, and every « confirm on the current build » row.
 
 | ID | From | The point | State | Cause / what is left (at `3f758d9`) | Size | Linked |
 |---|---|---|---|---|---|---|
-| A1 | Sheet · Accueil | « revoir la mise en page du texte sous le slogan » | ❓ | One left-aligned paragraph under the h1 (`marketing.hero.subtitle`, ≈17 px on a phone); from `md` to `xl` the spinning « Comment ça marche » badge sits beside it (`LandingHero.tsx:66-92`). Nothing is broken | S | — |
+| A1 | Sheet · Accueil | « revoir la mise en page du texte sous le slogan » | ✅ 2.115.0 | **Built in 2.115.0**: the line under the slogan is 15 px on a phone (was 16.8), balanced across its lines, with a tighter line height; unchanged from `sm` up (`LandingHero.tsx`). For the client to look at | S | — |
 | A2 | Sheet · Accueil | « afficher la carte en petite taille des trajets proposés » | 🆕 | Six request cards, no map. The public DTO carries no pin by rule (`landing_2026_11_spec.md` §4.3; a test fails on a 15th field), and the page is anonymous and cached. Town-level points (like the route pages) or rounded pins (a spec change); load MapLibre lazily | M | #NCBCGEFJ |
 | A3 | Sheet · Accueil | « proposer les trajets de plusieurs étapes » | ❓ | A request has one pickup and one delivery, and everything downstream assumes it; a carrier trip has one origin and one destination. `isOnPath` already matches along a multi-point path. Carrier trips with stops: M + mig. Requests with stops: L + mig. (shipment, photos, confirmations, price, Expedion write-back) | M–L | — |
 | A4 | Sheet · Accueil | « slogan : des paiements rapides / des frais de commission et de service réduits » + « (20 à 25% Concurrence) ou 1ER Mois » | ⚖️ | Driver commission 10 % (`payments.service.ts:64`); client fee `platform_settings.fee_basis_points`, admin-set, code default 0, live value not read; the `/create` estimate assumes 10 % (`src/lib/pricing/config.ts:48`). « Paiements rapides » is untrue today: payouts are recorded at delivery and paid by hand. No « first month » exists. The landing rule bans speeds and figures (`payout-claims.test.ts`) | XS copy · M first month | Q1 |
 | A5 | Sheet · Accueil | « manque de contact direct avec le demandeur compensé par un système de validation automatique selon les critères (offre sur frais liés) » | ⚖️ | Overrides gotcha 3 and `pay_at_accept_spec.md` (card authorised on-session for 3-D Secure; a saved card is optional). Automatic take exists only on escalated jobs. Both sides already talk in threads; only phone and e-mail are withheld | L + mig. | — |
 | H2 | Sheet · home | « Revoir une page d'accueil spécifique chauffeur (avantages, inscription) » + « masson » | 🟠 | No public driver page: the home band `#carriers`, the guide `/blog/devenir-transporteur-occasionnel`, and « Devenir transporteur » (2.107.0), which sends a signed-out visitor straight to sign-in. « masson » is not in the code; the only Masson on record is the applicant « Jean Masson » (16 Nov) | M | — |
-| C4 | 1 Dec | Header button « Ouvrir l'app » → « Connexion-inscription » | ❓ | He was signed in; signed-out visitors already read « Connexion » / « Inscription ». What should a signed-in visitor read? | XS | N27 |
-| N27 | 19 Nov | Landing: « connexion/inscription » | ❓ | Confirm he meant the header button | XS | C4 |
+| C4 | 1 Dec | Header button « Ouvrir l'app » → « Connexion-inscription » | ✅ 2.115.0 | **Built in 2.115.0**: a signed-in visitor's header button reads « Mon espace » (EN « My account »), bar and menu; signed-out visitors keep « Connexion / Inscription » | XS | N27 |
+| N27 | 19 Nov | Landing: « connexion/inscription » | ✅ 2.115.0 | **Built in 2.115.0**: same point as C4: a signed-in visitor reads « Mon espace »; signed-out visitors read « Connexion / Inscription » | XS | C4 |
 | C7 | 1 Dec | Home form: add photos of the items | 📝 | The card is a GET form to `/create`; a photo has nowhere to live before an account exists | L | C8, C16 |
 | C8 | 1 Dec | Home form: size and weight as dropdowns | 📝 | Do with C7 so the card is redesigned once | S | C7 |
 | N3 | 19 Nov | Design: coly2go is clearer | 🟠 | Home page rebuilt on its structure (2.96.0–2.97.0). Needs his eyes | — | — |
 | Q5 | 1 Dec | « L'image est à revoir » | ❓ | Which image? The sign-in picture (S1) is the likeliest | — | S1 |
-| Q6 | 1 Dec | « Transporteurs professionnels seulement contrôlés » | ❓ | Should the home page say only professionals are checked? | XS | — |
+| Q6 | 1 Dec | « Transporteurs professionnels seulement contrôlés » | ✅ 2.115.0 | **Built in 2.115.0**: `marketing.trust.verified.desc` reads « Chaque transporteur est vérifié à la main par notre équipe avant sa première offre. »: every carrier, not only professionals | XS | — |
 | M1 | Sheet · comment marche | « Ajoutez des photos si vous le souhaitez » → « Ajoutez des photos pour aider le transporteur » | ✅ 2.111.3 | **Built**: « Ajoutez des photos pour aider le transporteur » in `marketing.howItWorks.step1.desc`, and the same in `marketing.services.parcels.desc` | XS | — |
 
 #### 4.2 Sign-up, sign-in and the driver application
@@ -218,7 +214,7 @@ of T11 / N30, and every « confirm on the current build » row.
 | I1 | Sheet · inscription transporteur | « créer les rubriques complémentaires » | ❓ | Today: type, company (professionals), phone and address, documents, bank (IBAN last 4), availability once approved; vehicle and trips sit outside the form. Nowhere: services offered, areas served, photo and bio, languages, insurance amount, emergency contact | S–M each, mostly + mig. | C15 |
 | N38 | 19 Nov | « Cancel format of field » on professional registration | 🟠 | Foreign formats accepted (2.94.0); a 13-digit SIRET typo now passes. Confirm | — | — |
 | N10 | 19 Nov | Private drivers authorised at once | ⚖️ | Declined on 22 Nov: an approved driver reads street addresses (`vetted`). Overrule if wanted | — | — |
-| C15 (tail) | 1 Dec | Driver sign-up address required | ⚖️ | Built in 2.101.0; admin `grantRole` still writes an empty address | XS | — |
+| C15 (tail) | 1 Dec | Driver sign-up address required | ✅ 2.115.0 | **Built in 2.115.0**: `grantRole` refuses to create a driver file without an address (`ADDRESS_REQUIRED`); « Gérer les rôles » asks for address, postal code and city when the account has no file, and keeps « Attribuer le rôle » shut until they are given | XS | — |
 
 #### 4.3 Request form (`/create`) and the assistant
 
@@ -228,11 +224,11 @@ of T11 / N30, and every « confirm on the current build » row.
 | R1 | Sheet · demander | « revoir le dépôt d'annonce en mode dictée » | 🟠 | **The error is real** (production's logs, read in 2.114.2): three dictations on www.expeditop.fr on 5 Dec — 17:28, 17:29 and 23:15 UTC — failed with OpenAI's `429 insufficient_quota` (`credit_balance_exhausted`). The OpenAI account has no credit, so the assistant fails for everyone, typed or dictated (§6). **2.114.0 built the two known parts**: « Arrêter » now analyses (one press fewer: unfold, « Dicter », « Arrêter », « Remplir le formulaire », then the 4 steps), and Firefox's Ogg recording goes up as `request.ogg` rather than `request.webm` (`audioFileName`). Fills the object, quantity, weight, size, towns, postal codes, countries, one date per end and a budget the person states; never the street, pin, hour, fragile, help, floors or place type. Hidden without `OPENAI_API_KEY`; never tried on a real phone. Left: credit on the account, then one dictation on a phone; whether the steps are too many is worth asking once it works. | S | H1, N2, N18 |
 | N2 | 19 Nov | Assistant should keep asking for what is missing | ✅ 2.114.0 | **Built**: « budget » is asked last, after the dates, and a figure the person states is read into the Budget step's box. Only a figure written in what they said is kept, never an estimate (`statedBudget`); it still never posts (`request_assistant_spec.md` §2) | S | R1 |
 | N18 | 19 Nov | Assistant ignored the dates | 🔍 | One live read of the model's date arithmetic | — | R1 |
-| R2 | Sheet · demander | « créer un bouton pour dupliquer l'annonce » | 🟠 | « Republier » (`copyAsDraft`, 2.75.0) is offered only on **ended** requests (`listings.service.ts:118`, `REPOSTABLE`). Widen it and label it « Dupliquer » | S | — |
+| R2 | Sheet · demander | « créer un bouton pour dupliquer l'annonce » | ✅ 2.115.0 | **Built in 2.115.0**: « Dupliquer » (was « Republier ») on a live, awarded, in-progress or ended direct request; a copy as a draft, the original untouched. Only a draft is refused (`LISTING_NOT_ENDED`, reworded) | S | — |
 | R3 | Sheet · demander | « revoir les dimensions des catégories par taille » | ❓ | « Jusqu'à »: XS 20×20×20 · S 40×30×25 · M 80×60×50 · L 180×80×120 · XL 220×100×200 · XXL 300×150×220 cm (`create/cargo.ts:106-113`). A change relabels existing jobs on the board and shifts estimates. Need his target sizes | S | #M_WZBE34, T15 |
 | #M_WZBE34 | Console · OPEN | Size field: delete « (facultatif) » and « Passez cette étape si vous ne savez pas. » (Nicolas, Sept) | ✅ 2.111.2 | **Built**: size label « Taille », no « facultatif », no skip hint; pinned by `client-requested-copy.test.ts` so the next audit meets a failing test | XS | R3 |
-| R4 | Sheet · demander | « rajouter "au véhicule" après hauteur maximale d'accès : rubrique à faire figurer à la fin du formulaire » | ❓ | **Label built in 2.111.3**: « Hauteur maximale d'accès au véhicule » (both keys). **Left**: where the field goes (end of « Où » or of « Budget »?) and whether moves get it | S | R5 |
-| R5 | Sheet · demander | « rajouter " à préciser dans la rubrique commentaire" » | ❓ | Most likely the Fragile hint, the only field between R4's and R6's. Nothing on `/create` is called « commentaire » (nearest: « Détails », « Détails – conditions d'accès ») | XS | R4 |
+| R4 | Sheet · demander | « rajouter "au véhicule" après hauteur maximale d'accès : rubrique à faire figurer à la fin du formulaire » | ✅ 2.115.0 | **Built in 2.115.0**: the field closes the « Où » step, for items and for a move (`AccessHeightField`; `STEP_FIELDS` moved with it so its error shows on the right step) | S | R5 |
+| R5 | Sheet · demander | « rajouter " à préciser dans la rubrique commentaire" » | ✅ 2.115.0 | **Built in 2.115.0**: the Fragile hint reads « Nécessite une manipulation soignée, à préciser dans « Détails » » | XS | R4 |
 | R6 | Sheet · demander | « texte "aide au chargement" ajouter "et/ou déchargement" » | ✅ 2.111.3 | **Built**: « Aide au chargement et/ou déchargement » in the five keys, FR and EN; check on a 360 px phone that the badge wraps cleanly | XS | — |
 | R7 | Sheet · demander | « dernière illustration du camion à supprimer » | ✅ 2.111.3 | **Built**: `vehicle` is out of the picker and of `guessIllustration`; the picture and the enum stay so stored requests still render. A resumed request carrying it shows no highlighted tile | S | — |
 | R8 † | Sheet · demander | « à la validation de la 1ère page du formulaire pour atteindre la 2ème, celle-ci ne se remonte pas automatiquement » | ✅ 2.111.3 | **Built**: each step change scrolls the form header into view (`scrollIntoView`, `<main>` is the scroller); a refused « Suivant » keeps its scroll to the first error | S | — |
@@ -240,7 +236,7 @@ of T11 / N30, and every « confirm on the current build » row.
 | R10 | Sheet · demander | « revoir la date de fin de l'enlèvement ou retrait : automatiquement à J+15 » | ✅ 2.111.3 | **Built**: pickup « Au » is today + 15 days, delivery today + 1 … today + 16 so it never ends before the pickup window. Say if he wants another delivery window | S | R9 |
 | R11 | Sheet · demander | « RAJOUTER deux champs de plage horaire precise (une ligne) et pareil pour la livraison » | ✅ | Shipped in 2.83.0 (`99c913a`, migration 0047): « Plage horaire précise (facultatif) », De / À on one line, both ends, both modes (`TimingField.tsx:300-330`). Easy to miss: show him | — | — |
 | R12 | Sheet · demander | « rajouter les champs de la question "vos dates sont-elles fixes ?" pour la livraison » | 🟠 | Asked once for both ends (`TimingField.tsx:81-101`, one `listings.is_flexible`); the delivery already has the matching fields. A separate choice needs `dropoff_is_flexible` | M + mig. | R14, T6 |
-| R13 | Sheet · demander | « revoir le texte et le positionnement de comment ça marche » | ✏️ | Four lines shown last, on the Budget step under the publish controls (`EstimateCard.tsx:68-103`). Need the text and the position | S | — |
+| R13 | Sheet · demander | « revoir le texte et le positionnement de comment ça marche » | ✅ 2.115.0 | **Built in 2.115.0**: folded under one line at the top of step 1, three lines (offers; choose and pay on accepting; the carrier is paid after delivery); gone from the Budget step | S | — |
 | R14 | Sheet · demander | « rajouter la possibilité de mettre plusieurs dates en enlèvement sous la rubrique date précise » | 🆕 | One window per end (`timing.ts:315`); offers on an exact job must overlap it (`PICKUP_OUTSIDE_WINDOW`). Touches offer validation, `expires_at`, board filters, resume and `listing-view` (gotcha 16). Design with R12 and T6 | L + mig. | R12, T6 |
 | R15 | Sheet · demander | « créer une commande pour importer un fichier de demandes » | 🆕 | Only CSV export exists; no parser. Import as **drafts** (gotcha 19), each row through `createListingSchema` (budget required) and geocoding | L | — |
 | N19 | 19 Nov | Every country and territory | 🟠 | 249 codes (2.94.0). Customs and escalated quotes abroad are not handled | — | #RZVALKCR |
@@ -256,14 +252,14 @@ of T11 / N30, and every « confirm on the current build » row.
 | U3 | Sheet · user | « créer un répertoire des chauffeurs favoris avec la liste des villes associées (… enregistrer ce chauffeur dans mes favoris) » | 🆕 | Nothing exists. Declared trips are private unless the driver opted in (`is_discoverable`); towns of jobs done together raise no consent question | L + mig. | T9 |
 | U4 | Sheet · user | « créer un bouton mes annonces » | ✅ 2.111.3 | **Built** for the person who wrote it: a requester has « Mes demandes » on the phone bar (since 2.91.0), in the sidebar from `xl`, and as the first home tile (U5, 2.111.3). **Not changed, a decision (§2)**: an account with a driver role browsing in User mode gets « Missions » in that bar slot instead, on purpose and pinned by `BottomNav.test.tsx` | S | U5 |
 | U5 | Sheet · user | « dans tableau de bord remplacer le texte "missions ouvertes aux offres" par "mes demandes" » | ✅ 2.111.3 | **Built**: in requester mode the first tile is « Mes demandes » with the live count, → `/listings/me` (this is also U4). Driver mode keeps « Missions ouvertes aux offres » until T3 is decided | S | T3, U4 |
-| U6 | Sheet · user | « dans page mes demandes : supprimer la catégorie planifiée qui fait doublon avec attribuée » | ❓ | They do not overlap: « Planifiée » = `scheduled` (a future go-live, invisible to carriers), « Attribuée » = `awarded` (`MyRequestsPanel.tsx:44-53`). Rename « Publication programmée » rather than delete | XS | — |
+| U6 | Sheet · user | « dans page mes demandes : supprimer la catégorie planifiée qui fait doublon avec attribuée » | ✅ 2.115.0 | **Built in 2.115.0**: the status reads « Publication programmée » (EN « Scheduled to publish »), badge and banner. Not removed: it is a different state from « Attribuée » | XS | — |
 | X6 | Code | The « En cours » filter on « Mes demandes » is always empty | ✅ 2.111.3 | **Built**: « En cours » is no longer offered on « Mes demandes »; old rows still read « En cours » | S | U7 |
 | U9 | Sheet · user | « créer rubrique avis et consulter les avis transporteur » | ✅ 2.114.0 | **Built**: `/carriers/[id]` shows a carrier's reviews (average, distribution, list) under « Jean D. », authors shortened too, and only for an account with the carrier role; the offer card's rating links to it (« voir les avis », in the link colour at rest since 2.114.1: a phone has no hover). No new endpoint. The count is on the page, not on the card (`carrier_reviews_page_spec.md`) | M | T20 |
 | U10 | Sheet · user | « créer une pastille au niveau de l'annonce pour signifier un message non lu » | ✅ 2.113.0 | **Built**: `GET /api/listings/me` carries `unreadMessages` per request (`messagesDAL.countUnreadByListing`, the inbox's own rule, checked on a real Postgres); a « N messages non lus » badge on the list, card and detailed views and on the home digest, and on the detailed row « Lire les messages non lus » opens `/messages?listing=<id>`. Opening Messages marks every conversation seen, as it always has, so every badge clears together | M | — |
 | U11 | Sheet · user | « ajouter le prénom du chauffeur - initiales + pseudo dans le détail de l'offre envoyée » | ✅ 2.111.3 | **Built**: « Jean D. · @pseudo » on an offer, from `firstName`, `alias` and the last word of `name` (the last name itself is never sent); avatar initials « JD » | S | N32, X7 |
 | X7 | Code | Avatar initials take the first two letters (« JE » for Jean Dupont) | ✅ 2.111.3 | **Built**: `OfferCard` and `DeliveryDetail` both use `initialsOf` (`@/features/app/messages/lib/initials`); seen in the code at `333a98d`. The portal still listed the second one as open until 2.111.4 | XS | U11 |
-| U12 † | Sheet · user | « problème de blocage sur la contre-proposition à 0,50 € au lieu de 1,00 € » + « passe à 1,00 » | ⚖️ | **Hint built in 2.111.3**: « Minimum 1,00 € » under both price fields, in the error tone when below it. **Left**: whether 0,50 € should be accepted (it would also move the floor for bids) | XS | B1 |
-| U15 | Sheet · user | « changement de l'ordre d'apparition des partenaires financiers PAYPAL / ALL SOFORT / BELG - FRANCE WERO » | ⚖️ | No order is set (`AcceptPaymentDialog.tsx:604-606`); `paymentMethodOrder` would order without restricting, which fits `payment_alternatives_spec.md`. But manual capture (`pay_at_accept_spec.md`) shows only methods that can be held (card, Link, PayPal, wallets): Bancontact and Sofort never appear. Wero's capture and Sofort's retirement not checked against Stripe's docs | S order · L methods | Q3 |
+| U12 † | Sheet · user | « problème de blocage sur la contre-proposition à 0,50 € au lieu de 1,00 € » + « passe à 1,00 » | ✅ 2.115.0 | **Built in 2.115.0**: **closed as designed**: the minimum stays 1,00 € (Stripe takes 1,5 % + 0,25 € on a standard EEA card, half of a 0,50 € price); the « Minimum 1,00 € » hint is from 2.111.3 | XS | B1 |
+| U15 | Sheet · user | « changement de l'ordre d'apparition des partenaires financiers PAYPAL / ALL SOFORT / BELG - FRANCE WERO » | ✅ 2.115.0 | **Built in 2.115.0**: `paymentMethodOrder` = card, PayPal, Link, Apple Pay, Google Pay. An order, not a list: the Dashboard still decides what shows. Sofort ended on 31 Mar 2025; Bancontact and Wero cannot be held for capture, so neither fits the accept dialog | S order · L methods | Q3 |
 | U16 | Sheet · user | « PAIEMENT CARTE OK » | ✅ | The live card accept was exercised on 2026-11-26 (2.99.3) | — | — |
 | U17 | Sheet · user | « créer un bouton pour VALIDER LA LIVRAISON SANS PHOTO » | ⚖️ | DELIVERED is refused without a photo (`shipment.service.ts:90-111`), and a photo needs a location fix (`shipment-photo.dto.ts:46-47`). The client's « Oui, j'ai bien reçu » needs no photo but waits for DELIVERED (`shipment-confirmations.service.ts:158-163`). Likely trigger: a phone refusing location | S–M | #ZFTICMKE |
 | B9 | 1 Dec | Same-day job with a precise hour: 30 minutes of bidding | ⚖️ | Deliberate (`listing-window.ts`; `publication_timing_spec.md` §1). A different rule? Decide with P1 | S | P1, #HSNKRU1M |
@@ -285,7 +281,7 @@ of T11 / N30, and every « confirm on the current build » row.
 | T11 | Sheet · chauffeur | « le message transmis dans la rubrique n'est pas transmis au chauffeur » | ❓ | **Built in 2.112.0**: the client's note on a counter-price is in the driver's notification (« Message du client : « … » »); the e-mail and SMS still never quote the client, by design (`DriverAlertEmail.tsx`). **Left**: the access note and on-site contacts reach the shipment but show only on `/driver/shipments/[id]`, which carrier links never open. Which field did he mean? | S | #ZFTICMKE |
 | T12 | Sheet · chauffeur | « changer le terme "proposé" par "accepté" dans le message de notification de l'acceptation de la contre-proposition » | ✅ 2.112.0 | **Built**: `offers.counter_answer` (migration 0049: `accepted` / `declined` / `revised`), written by `respondToCounter` and cleared by a new counter-price. The driver's card on the job page reads « Vous avez accepté le prix du client : X » after taking it, « Vous avez proposé X » otherwise. The requester's notification already said « a accepté votre prix » | S + mig. | — |
 | B4 | 1 Dec | A driver's price does not appear in Messages (Nicolas) | ✅ 2.113.0 | **Built**: a card whose bid's price moved (a counter-price taken, a revised bid) shows the new price and, under it, « Prix initial : X ». No new card is posted for a revision. A dropped realtime message (`publishNewMessage` is fire-and-forget on Vercel) is still not confirmed either way | S | T10 |
-| B3 (tail) | 1 Dec | Refused chat card (Evan) | ⚖️ | « Retirer et proposer un autre prix » on a refused-but-live card withdraws the bid and any counter without a warning | XS | — |
+| B3 (tail) | 1 Dec | Refused chat card (Evan) | ✅ 2.115.0 | **Built in 2.115.0**: the button now asks first: « Votre offre sera retirée de l'annonce, avec la contre-proposition du demandeur… » with « Garder mon offre » / « Retirer mon offre » | XS | — |
 | B7 | 1 Dec | Clicking a driver's message does nothing (Nicolas) | 🔍 | Not reproduced; needs his device. If it recurs: make the row a `<Link>` | XS | — |
 | B8 | 1 Dec | « Should appear a field to fill for answer » (Nicolas) | ❓ | The bar covering the composer, or the counter answer (B1)? The bar and its reserve changed in 2.108.0–2.111.0: ask him to retest | — | U8 |
 | N32 | 19 Nov | Initials and pseudo instead of the full name | 🟠 | Pseudo in the list, name in the thread header. Confirm | — | U11 |
@@ -303,7 +299,7 @@ of T11 / N30, and every « confirm on the current build » row.
 | T2 | Sheet · chauffeur | « page tableau de bord : faire figurer mes courses annulées (avec mention d'un nouvel évènement - chiffre en rouge) » | ✅ 2.111.3 | **Built**: a red « Courses annulées ou retirées » tile in driver mode, counting unread cancelled / withdrawn notices; shown only when there is one, and it opens the ended runs | S | T14, #5LCO36N_ |
 | T3 | Sheet · chauffeur | « remplacer "missions ouvertes aux offres" par "missions sélectionnées" » | ⚖️ | Same key and component as U5; the number is the whole board, not a selection. Tiles by mode; « sélectionnées » only if filtered by the driver's trips | S | U5, T1 |
 | T4 | Sheet · chauffeur | « remplacer "courses en cours" par "missions attribuées" » | ✅ 2.111.3 | **Built**: in driver mode the tile reads « Missions attribuées », counts only the runs the user carries and opens « Mes trajets » `?tab=active`; the requester's tile keeps « Courses en cours » | S | — |
-| T5 | Sheet · chauffeur | « rajouter missions à "offres en attente" » | ✏️ | `dashboard.stats.liveOffers` « Offres en attente de décision »; the tab reads « En attente de réponse ». Need the exact words | XS | — |
+| T5 | Sheet · chauffeur | « rajouter missions à "offres en attente" » | ✅ 2.115.0 | **Built in 2.115.0**: `dashboard.stats.liveOffers` reads « Missions – offres en attente » | XS | — |
 | #5LCO36N_ | Console · OPEN | Driver home: the three tiles first, a stronger « chauffeur approuvé » badge top right, « Course en cours » last (Evan, 6 Dec) | ✅ 2.111.2 | **Built**: the three tiles first, a « chauffeur approuvé » badge top right, « Course en cours » last (`DriverDashboard.tsx`). T2–T5 are separate rows | S | T2–T5 |
 | T6 | Sheet · chauffeur | « remplacer j+1/2 par un calendrier avec choix de date multiples et 2 créneaux horaires » | ⚖️ | Pickup is already a calendar (≤ 4 days, morning / afternoon / evening, ≤ 12 slots, `OfferSlotsField.tsx`). Delivery is one control, « Le jour même / J+1 / J+2 / J+3 », by design (`offer_time_slots_spec.md` §3.3: a delivery before the pickup cannot be expressed). A calendar means a delivery-slots table, checks, the award and the Expedion write-back | L + mig. | R12, R14, #HSNKRU1M |
 | #HSNKRU1M | Console · OPEN | « Mes trajets »: runs in progress do not show; same-day missions without a one-day delay (Evan, 6 Dec) | ❓ | Awarded runs are under « En cours » and **now refresh after a move** (2.111.2: the run list shares the `["carrier"]` key the move invalidates). The question stands: which screen shows the one-day delay? One candidate is B9 (30 minutes of bidding for a same-day job at a set hour) | — | #DLGSIYBD, B9, T6 |
@@ -319,7 +315,7 @@ of T11 / N30, and every « confirm on the current build » row.
 | T17 | Sheet · chauffeur | « il faut supprimer le champ adresse et rétablir le lien entre ville et code postal plus carte pour l'enregistrement des trajets » | ✅ 2.114.0 | **Built**: the trip form has no street box (`townOnly`); typing a postcode fills the town and typing a town fills the postcode, in that end's country, and the map moves to it. A street kept from an older trip is dropped on its next save | S–M | #RZVALKCR, T16 |
 | #RZVALKCR | Console · IN_PROGRESS | Trip form: map optional, country per end, trips abroad, tail lift (Nicolas, Sept) | ✅ 2.111.2 | **Built**: a country per end (`CountrySelect`), the map and postal-code format follow it, the DTO takes any ISO country and a 4–12 character code, `locate()` receives the ISO code. Tail lift, optional map and country were already done | S | T17, N19 |
 | T18 | Sheet · chauffeur | « classer les annonces acceptées par date de retrait » | ✅ 2.111.3 | **Built**: the active runs on « Mes trajets » sort by pickup date, earliest first, undated last. `/driver/shipments` keeps its own delivery-date toggle | S | — |
-| T20 | Sheet · chauffeur | « créer un bouton pour donner un avis et la notation 5 étoiles » | ⚖️ | **Direct jobs built in 2.114.0**: on « Livré » the carrier gets « Livré : notez votre client » in the bell, the requester's reads « Livré : notez votre transporteur », and the driver's run page has « Noter le client » (or « Noté »), opening the review on `/deliveries/[id]`. Left: escalated jobs, where the carrier would rate the system account (§2) | S | U9 |
+| T20 | Sheet · chauffeur | « créer un bouton pour donner un avis et la notation 5 étoiles » | ✅ 2.115.0 | **Built in 2.115.0**: no rating on an escalated job: `reviewsService` answers `REVIEW_NOT_AVAILABLE` when the client is the Expedion system account, on the button's check and on the write. Direct jobs since 2.114.0 | S | U9 |
 | X5 | Code | A carrier who also posts requests sees them under « Terminés » | ✅ 2.111.3 | **Built**: « Terminés » keeps only the runs the user carried (`useCompletedTrips`) | XS | — |
 | N35 | 19 Nov | Bottom bar: requests instead of « Devenir chauffeur » | 🟠 | The entry lives in the access badge's menu and on the profile. Confirm | — | — |
 
@@ -1032,6 +1028,33 @@ than leaving it in a chat message.
       Until then its application page says driver access is off.
 
 ---
+
+## ✅ 2026-12-10 — Batch A of the open feedback: fourteen small points built (2.115.0)
+
+**Why.** The owner settled every open decision on 10 December (« go ahead for all of the decision suggested ») and asked for the
+batches to be built until nothing is left. This is the first: the points that are a wording, an order, a default or a small rule.
+
+**What changed, by portal row.**
+- **R2** — `listingsService.repostAsDraft` copies a direct request in any status but `draft` (`NOT_DUPLICABLE`); `RequestActions`
+  offers « Dupliquer » on the open and running branches too. The copy is still `listingsDal.copyAsDraft`, so the publish path stays one.
+- **C15** — `grantRole(adminId, userId, role, address?)`: no file and no address → `ADDRESS_REQUIRED` (400). `assignRoleInputSchema`
+  takes `address` (`grantAddressSchema`, the application's own rules); `RoleManagementDialog` asks for it when
+  `user.driverApplication` is null.
+- **T20** — `resolveCounterparty` throws `REVIEW_NOT_AVAILABLE` when the carrier's counterpart is `isSystemAccount`. New suite
+  `reviews.service.test.ts` (3 tests): there was none.
+- **B3** — `AfterDecline` holds a `confirming` state; the withdrawal fires on the second press only.
+- **U15** — `PAYMENT_METHOD_ORDER` on the Payment Element. It orders and never restricts (`payment_alternatives_spec.md`).
+- **R4** — `AccessHeightField` moved from `WhatStep` to the end of `WhereStep`; `STEP_FIELDS[2]` carries `accessHeightCm`.
+- **R13** — `HowItWorks` is a `<details>` rendered above the form on step 1; `create.budget.howItWorks.pay` removed, `choose` now
+  says the payment happens on accepting.
+- **A1, C4 = N27, Q6, R5, T5, U6** — copy and one class string. **U12** — closed as designed, nothing built.
+
+**Verification.** 117 test files / 1,499 tests of the touched areas pass, then the full suite; `tsc` 0 errors; eslint 0 errors on the
+changed files. **Not opened in a browser yet**: the folded block, the moved field and the role dialog are checked in jsdom only; the
+Chromium pass at 390 px is owed with the next batches.
+
+**Known limits.** « Dupliquer » on a *scheduled* request is allowed by the service but that screen's own action row does not offer
+it yet. The rows stay on the portal as ✅ until the client has seen them.
 
 ## ✅ 2026-12-10 — The request assistant can run on Groq; the open decisions are taken (2.114.4)
 

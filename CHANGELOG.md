@@ -14,6 +14,23 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.115.0] - 2026-12-10 · ux
+
+Fourteen small points from testers' feedback, built in one go: clearer labels, a field in a better place, and a few rules that protect you from a mistake.
+
+- **Duplicate any request:** « Republier » is now « Dupliquer », and it is offered on a request that is live, taken or under way, not only on one that has ended. You get a copy as a draft to check before publishing; the original does not change.
+- **« Publication programmée »:** a request waiting for its publication date no longer reads « Planifiée », which was easy to confuse with a request that has been awarded.
+- **How it works, before you start:** the short explanation of what happens after « Publier » now sits at the top of the first step, folded under one line, instead of at the very end.
+- **Access height asked with the addresses:** the lowest clearance on the way in is now the last question of the « Où » step, and a move is asked it too.
+- **Fragile items:** the hint now says to explain the care needed in « Détails ».
+- **A question before withdrawing an offer:** in a conversation, « Retirer et proposer un autre prix » now tells you the offer and any counter-price will be removed, and waits for your yes.
+- **Payment methods in a set order:** when you pay for an offer, the card comes first, then PayPal, Link and the phone wallets.
+- **No rating where there is nobody to rate:** a carrier is no longer offered « Noter le client » on a job that came from Expedion, whose client has no account here.
+- **Drivers, on the dashboard:** the figure for offers awaiting a decision is titled « Missions – offres en attente ».
+- **« Mon espace »:** when you are signed in, the button at the top of the home page says where it takes you.
+- **Home page:** the line under the slogan is smaller and wraps evenly on a phone, and the page now says plainly that every carrier is checked by hand before a first offer.
+- **For admins:** giving someone the driver or carrier role now asks for their address when they have no driver file yet, instead of creating one with an empty address.
+
 ## [2.114.4] - 2026-12-10 · infra
 
 Nothing you can see changes yet. The assistant that fills in a request from one sentence was made ready to run on another service, so it can come back without waiting on the one that ran out of credit.

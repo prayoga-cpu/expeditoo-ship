@@ -136,8 +136,20 @@ describe("RoleManagementDialog", () => {
       screen.getByRole("link", { name: "Open applications" })
     ).toHaveAttribute("href", "/admin/drivers?tab=applications");
 
-    fireEvent.click(screen.getByRole("button", { name: "Assign role" }));
-    expect(onUpdateRole).toHaveBeenCalledWith("driver");
+    // C15: the grant creates the file, so it asks for the person's address
+    // and stays shut until it has one.
+    const assign = screen.getByRole("button", { name: "Assign role" });
+    expect(assign).toBeDisabled();
+    fireEvent.change(screen.getByLabelText("Address"), { target: { value: "12 rue des Lilas" } });
+    fireEvent.change(screen.getByLabelText("Postal code"), { target: { value: "69003" } });
+    fireEvent.change(screen.getByLabelText("City"), { target: { value: "Lyon" } });
+
+    fireEvent.click(assign);
+    expect(onUpdateRole).toHaveBeenCalledWith("driver", {
+      addressLine: "12 rue des Lilas",
+      city: "Lyon",
+      postalCode: "69003",
+    });
   });
 
   it("offers both driver roles, and the others, to someone with none", async () => {

@@ -145,6 +145,14 @@ const KNOWN_ERRORS = [
  * button out. Link is on since 2.77.0: the owner asked for Stripe's own way to
  * pay beside the card fields (payment_alternatives_spec.md §1).
  */
+/**
+ * The order the methods are offered in (U15): card first, then PayPal, Link
+ * and the wallets. An order, not a list: Stripe still shows only what the
+ * Dashboard switches on and what can be held for capture, and puts anything
+ * unnamed after these (payment_alternatives_spec.md).
+ */
+const PAYMENT_METHOD_ORDER = ["card", "paypal", "link", "apple_pay", "google_pay"];
+
 const PAYMENT_WALLETS = {
   applePay: "auto",
   googlePay: "auto",
@@ -602,7 +610,11 @@ function NewCardFields({
           Apple Pay and Google Pay where the browser and the domain allow them
           (§C3 of the 29 October spec); see PAYMENT_WALLETS. */}
       <PaymentElement
-        options={{ layout: "tabs", wallets: PAYMENT_WALLETS }}
+        options={{
+          layout: "tabs",
+          wallets: PAYMENT_WALLETS,
+          paymentMethodOrder: PAYMENT_METHOD_ORDER,
+        }}
         onChange={(event) => {
           setMethod(event.value.type);
           if (event.value.type !== "card") setSaveCard(false);

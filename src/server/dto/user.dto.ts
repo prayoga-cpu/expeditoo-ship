@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { CONTACT_POSTAL_CODE_PATTERN } from "@/lib/french-identifiers";
 import { userRoleEnum } from "@/db/schema/users";
 import { carrierStatusEnum } from "@/db/schema/carriers";
 
@@ -110,10 +111,22 @@ export type UpdateProfileOutput = z.infer<typeof updateProfileOutputSchema>;
 // Assign Role (Admin Only)
 // ========================================
 
+export const grantAddressSchema = z.object({
+  addressLine: z.string().trim().min(1).max(300),
+  city: z.string().trim().min(1).max(120),
+  postalCode: z.string().trim().regex(CONTACT_POSTAL_CODE_PATTERN, "INVALID_POSTAL_CODE"),
+});
+
+export type GrantAddress = z.infer<typeof grantAddressSchema>;
+
 export const assignRoleInputSchema = z.object({
   userId: z.string().min(1, "Invalid user ID"),
   role: userRoleSchema,
   replace: z.boolean().optional(),
+  // The driver's own address, asked when « Chauffeur interne » or
+  // « Transporteur » is granted to someone with no driver file yet: the grant
+  // creates the file, and a file has had an address since 2.101.0.
+  address: grantAddressSchema.optional(),
 });
 
 export type AssignRoleInput = z.infer<typeof assignRoleInputSchema>;

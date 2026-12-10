@@ -162,7 +162,12 @@ export async function assignRole(
   // file (driver_types_spec.md §5), and the person lands in the Drivers list.
   if (DRIVER_ROLES.has(validated.role)) {
     try {
-      await carrierService.grantRole(adminId, validated.userId, validated.role as "driver" | "carrier");
+      await carrierService.grantRole(
+        adminId,
+        validated.userId,
+        validated.role as "driver" | "carrier",
+        validated.address
+      );
       return { success: true, message: `Role '${validated.role}' assigned to user successfully` };
     } catch (error) {
       if (error instanceof CarrierError) {

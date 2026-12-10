@@ -162,7 +162,7 @@ describe("the full-screen menu", () => {
     auth.isAuthenticated = true;
     fireEvent.click(screen.getByRole("button", { name: "Open the menu" }));
     const signedIn = screen.getByRole("dialog");
-    expect(within(signedIn).getByRole("link", { name: "Open app" })).toHaveAttribute("href", "/home");
+    expect(within(signedIn).getByRole("link", { name: "My account" })).toHaveAttribute("href", "/home");
     expect(within(signedIn).queryByRole("button", { name: "Become a carrier" })).not.toBeInTheDocument();
   });
 

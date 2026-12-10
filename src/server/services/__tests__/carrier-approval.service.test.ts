@@ -151,11 +151,13 @@ describe("approve congratulates the driver", () => {
   });
 });
 
+const HOME = { addressLine: "12 rue des Lilas", city: "Lyon", postalCode: "69003" };
+
 describe("grantRole congratulates as an approval does", () => {
   it("mails an account made an in-house driver from « Gérer le rôle »", async () => {
     dal.carriers.getByUserId.mockResolvedValue(undefined);
 
-    await carrierService.grantRole("admin-1", "u1", "driver");
+    await carrierService.grantRole("admin-1", "u1", "driver", HOME);
 
     expect(dal.email.sendDriverApprovedEmail).toHaveBeenCalledWith(
       "paul@example.com",
@@ -188,7 +190,7 @@ describe("grantRole congratulates as an approval does", () => {
     dal.carriers.getByUserId.mockResolvedValue(undefined);
     dal.email.sendDriverApprovedEmail.mockRejectedValue(new Error("Resend is down"));
 
-    await expect(carrierService.grantRole("admin-1", "u1", "driver")).resolves.toBeUndefined();
+    await expect(carrierService.grantRole("admin-1", "u1", "driver", HOME)).resolves.toBeUndefined();
     expect(dal.users.assignRoleIfMissing).toHaveBeenCalledWith("u1", "driver", "admin-1", {});
   });
 });

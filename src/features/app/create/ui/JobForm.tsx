@@ -120,6 +120,10 @@ export function JobForm(props: JobFormApi) {
 
       {/* A shortcut onto a blank items request, never onto one being finished:
           a saved draft is the requester's own words already. */}
+      {/* Before the first field, folded (R13): what posting leads to is a
+          question people have before they start typing, not after the price. */}
+      {currentStep === 0 && <HowItWorks />}
+
       {currentStep === 0 && !isResuming && !isMoving && (
         <RequestAssistant onApply={applyAssistant} />
       )}
@@ -257,18 +261,6 @@ function WhatStep({
 
       <SizeField form={form} onChosen={() => cargoChoices.mark("size")} />
 
-      <div>
-        <Label htmlFor="accessHeightCm">{t("accessHeight")}</Label>
-        <NumericInput
-          id="accessHeightCm"
-          rules={NUMERIC_RULES.CM}
-          placeholder={t("accessHeightPlaceholder")}
-          {...register("accessHeightCm")}
-        />
-        <p className="mt-1 text-xs text-muted-foreground">{t("accessHeightHint")}</p>
-        <FieldError message={errors.accessHeightCm?.message} />
-      </div>
-
       <div className="space-y-2 sm:space-y-3">
         <ToggleRow
           id="isFragile"
@@ -316,6 +308,28 @@ function WhatStep({
 /** The one message the two ends raise together (saved_addresses_spec.md §3.3). */
 const SAME_ADDRESS = "create.validation.sameAddress";
 
+/**
+ * The lowest clearance on the way in, asked last on « Où » (R4): it describes
+ * the places, not the goods, so a move is asked it too.
+ */
+function AccessHeightField({ form }: StepProps) {
+  const t = useTranslations("create.what");
+  const { register, formState } = form;
+  return (
+    <div>
+      <Label htmlFor="accessHeightCm">{t("accessHeight")}</Label>
+      <NumericInput
+        id="accessHeightCm"
+        rules={NUMERIC_RULES.CM}
+        placeholder={t("accessHeightPlaceholder")}
+        {...register("accessHeightCm")}
+      />
+      <p className="mt-1 text-xs text-muted-foreground">{t("accessHeightHint")}</p>
+      <FieldError message={formState.errors.accessHeightCm?.message} />
+    </div>
+  );
+}
+
 function WhereStep({
   form,
   onAddressesLoaded,
@@ -346,6 +360,7 @@ function WhereStep({
         title={t("dropoff")}
         addresses={savedAddresses}
       />
+      <AccessHeightField form={form} />
     </div>
   );
 }
@@ -751,7 +766,6 @@ function BudgetStep({
           (publication_timing_spec.md §3.3). */}
       <PickupPublicationNotice publication={publication} onEditDates={onEditDates} />
 
-      <HowItWorks />
     </div>
   );
 }

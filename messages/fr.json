@@ -788,7 +788,10 @@
           "refusedBidLive": "Le demandeur a refusé ce prix. Votre offre reste enregistrée sur l'annonce tant que vous ne la retirez pas.",
           "withdrawAndRepropose": "Retirer et proposer un autre prix",
           "refused": "Votre interlocuteur a refusé ce prix. Vous pouvez lui envoyer une nouvelle offre.",
-          "repropose": "Proposer un autre prix"
+          "repropose": "Proposer un autre prix",
+          "confirmWithdraw": "Votre offre sera retirée de l'annonce, avec la contre-proposition du demandeur s'il y en a une. Vous pourrez ensuite proposer un autre prix.",
+          "confirmWithdrawAction": "Retirer mon offre",
+          "keepOffer": "Garder mon offre"
         },
         "initialPrice": "Prix initial : {price}",
         "counterSent": "Prix proposé au transporteur : {price} · en attente de sa réponse"
@@ -1253,7 +1256,7 @@
       "width": "Largeur (cm)",
       "height": "Hauteur (cm)",
       "fragile": "Fragile",
-      "fragileHint": "Nécessite une manipulation soignée",
+      "fragileHint": "Nécessite une manipulation soignée, à préciser dans « Détails »",
       "fragileNoteLabel": "Note pour le transporteur (facultatif)",
       "accessHeight": "Hauteur maximale d'accès au véhicule",
       "accessHeightHint": "Parking, porche, passage : la plus petite hauteur sous laquelle le transporteur devra passer (facultatif).",
@@ -1505,8 +1508,7 @@
       "howItWorks": {
         "title": "Comment ça marche ?",
         "offers": "Les transporteurs vous font leurs offres et peuvent vous écrire dans la messagerie.",
-        "choose": "Vous choisissez celle qui vous convient le mieux.",
-        "pay": "Vous payez au moment d'accepter l'offre, par paiement sécurisé.",
+        "choose": "Vous choisissez celle qui vous convient et payez au moment de l'accepter, par paiement sécurisé.",
         "payout": "Le transporteur est payé une fois la livraison effectuée."
       }
     },
@@ -1662,7 +1664,7 @@
     },
     "status": {
       "draft": "Brouillon",
-      "scheduled": "Planifiée",
+      "scheduled": "Publication programmée",
       "open": "Ouverte",
       "awarded": "Attribuée",
       "in_progress": "En cours",
@@ -1797,7 +1799,7 @@
       "unscheduled": "Demande repassée en brouillon",
       "failed": "Impossible d'effectuer cette action. Veuillez réessayer.",
       "bannerDraft": "Brouillon — pas encore visible par les transporteurs.",
-      "bannerScheduled": "Planifiée — publication le {date}. Invisible des transporteurs d'ici là.",
+      "bannerScheduled": "Publication programmée le {date}. Invisible des transporteurs d'ici là.",
       "datesPassed": "Dates passées — à mettre à jour",
       "notScheduled": "Cette demande n'est plus planifiée.",
       "noLongerEditable": "Cette demande a été publiée ou fermée entre-temps : elle ne peut plus être modifiée ici.",
@@ -1830,8 +1832,8 @@
       "cancelConfirm": "Annuler la demande",
       "offersWithdrawn": "{count, plural, one {L'offre reçue sera retirée et son transporteur prévenu.} other {Les # offres reçues seront retirées et leurs transporteurs prévenus.}}",
       "keep": "Garder telle quelle",
-      "repost": "Republier",
-      "repostHint": "Une copie en brouillon, à vérifier avant de la publier.",
+      "repost": "Dupliquer",
+      "repostHint": "Une copie en brouillon, à vérifier avant de la publier. Cette demande ne change pas.",
       "working": "Un instant…",
       "trackDelivery": "Suivre la livraison",
       "done": {
@@ -1843,7 +1845,7 @@
         "LISTING_NOT_OPEN": "Cette demande n'est plus en ligne : un transporteur a peut-être déjà été choisi. La page a été actualisée.",
         "LISTING_NOT_CANCELLABLE": "Cette demande ne peut plus être annulée d'ici. La page a été actualisée.",
         "CANCEL_VIA_SHIPMENT": "Un transporteur a été choisi : l'annulation se fait depuis la livraison.",
-        "LISTING_NOT_ENDED": "Cette demande est encore en cours : elle ne peut pas être republiée.",
+        "LISTING_NOT_ENDED": "Un brouillon ne se duplique pas : terminez-le ou supprimez-le.",
         "generic": "L'action n'a pas abouti. Réessayez."
       }
     },
@@ -2084,7 +2086,7 @@
     "navbar": {
       "howItWorks": "Comment ça marche",
       "login": "Connexion",
-      "openApp": "Ouvrir l'app",
+      "openApp": "Mon espace",
       "becomeCarrier": "Devenir transporteur",
       "themeLabel": "Thème",
       "langLabel": "Langue",
@@ -2676,7 +2678,7 @@
       },
       "verified": {
         "title": "Transporteurs contrôlés",
-        "desc": "Chauffeurs Expeditop et transporteurs professionnels, contrôlés avant leur première offre."
+        "desc": "Chaque transporteur est vérifié à la main par notre équipe avant sa première offre."
       },
       "photos": {
         "title": "Photos au retrait et à la livraison",
@@ -3176,7 +3178,11 @@
       "finance": "Finance",
       "openApplications": "Ouvrir les candidatures",
       "inHouseHint": "Chauffeur interne Expeditop : ce rôle crée (ou approuve) son dossier. Il apparaît dans la liste des chauffeurs et reçoit les courses que vous lui attribuez ; il ne répond pas aux demandes et ne voit pas les prix. Complétez ensuite ses informations dans",
-      "carrierHint": "Transporteur externe : ce rôle crée (ou approuve) son dossier. Il apparaît dans la liste des chauffeurs et peut répondre aux demandes. Complétez ensuite ses informations dans"
+      "carrierHint": "Transporteur externe : ce rôle crée (ou approuve) son dossier. Il apparaît dans la liste des chauffeurs et peut répondre aux demandes. Complétez ensuite ses informations dans",
+      "addressLegend": "Adresse de la personne (son dossier chauffeur sera créé avec)",
+      "addressLine": "Adresse",
+      "postalCode": "Code postal",
+      "city": "Ville"
     },
     "payments": {
       "title": "Paiements",
@@ -4551,7 +4557,7 @@
     "stats": {
       "openJobs": "Missions ouvertes aux offres",
       "activeRuns": "Courses en cours",
-      "liveOffers": "Offres en attente de décision",
+      "liveOffers": "Missions – offres en attente",
       "myRequests": "Mes demandes",
       "assignedRuns": "Missions attribuées",
       "endedRuns": "Courses annulées ou retirées"

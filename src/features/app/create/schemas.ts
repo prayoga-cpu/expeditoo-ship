@@ -622,7 +622,6 @@ export const STEP_FIELDS = [
     "exactWeightKg",
     "quantity",
     "lengthCm",
-    "accessHeightCm",
     "fragileNote",
   ],
   [
@@ -637,6 +636,6 @@ export const STEP_FIELDS = [
     "dropoffTimeFrom",
     "dropoffTimeTo",
   ],
-  ["pickup", "dropoff"],
+  ["pickup", "dropoff", "accessHeightCm"],
   ["budgetEuros", "publishMode", "scheduledPublishAt"],
 ] as const;

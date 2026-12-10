@@ -428,6 +428,9 @@ function AfterDecline({
   onRepropose,
 }: AfterDeclineProps) {
   const t = useTranslations("messages.offer.card.afterDecline");
+  // Taking the bid back also drops any counter-price on it, and neither comes
+  // back: asked once before it happens (B3).
+  const [confirming, setConfirming] = useState(false);
 
   if (!isOwn) {
     const counter = liveBid !== null && canCounter;
@@ -456,12 +459,35 @@ function AfterDecline({
       <p className="text-xs text-muted-foreground">
         {liveBid ? t("refusedBidLive") : t("refused")}
       </p>
-      {liveBid ? (
+      {liveBid && confirming ? (
+        <div className="space-y-2" role="group" aria-label={t("withdrawAndRepropose")}>
+          <p className="text-xs">{t("confirmWithdraw")}</p>
+          <div className="flex gap-2">
+            <Button
+              size="sm"
+              variant="outline"
+              className="flex-1"
+              disabled={busy}
+              onClick={() => setConfirming(false)}
+            >
+              {t("keepOffer")}
+            </Button>
+            <Button
+              size="sm"
+              className="flex-1"
+              disabled={busy}
+              onClick={onWithdrawAndRepropose}
+            >
+              {t("confirmWithdrawAction")}
+            </Button>
+          </div>
+        </div>
+      ) : liveBid ? (
         <Button
           size="sm"
           className="w-full"
           disabled={busy}
-          onClick={onWithdrawAndRepropose}
+          onClick={() => setConfirming(true)}
         >
           {t("withdrawAndRepropose")}
         </Button>

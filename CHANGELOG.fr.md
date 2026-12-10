@@ -18,6 +18,23 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.115.0] - 2026-12-10 · ux
+
+Quatorze petits points issus des retours des testeurs, réalisés d'un coup : des libellés plus clairs, un champ mieux placé et quelques règles qui vous évitent une erreur.
+
+- **Dupliquer n'importe quelle demande :** « Republier » devient « Dupliquer », et le bouton est proposé sur une demande en ligne, attribuée ou en cours, pas seulement sur une demande terminée. Vous obtenez une copie en brouillon à vérifier avant de la publier ; la demande d'origine ne change pas.
+- **« Publication programmée » :** une demande qui attend sa date de publication ne s'appelle plus « Planifiée », qu'on confondait facilement avec une demande attribuée.
+- **Comment ça marche, avant de commencer :** la courte explication de ce qui se passe après « Publier » se trouve maintenant en haut de la première étape, repliée sur une ligne, et non plus tout à la fin.
+- **Hauteur d'accès demandée avec les adresses :** la plus petite hauteur de passage est maintenant la dernière question de l'étape « Où », et elle est posée aussi pour un déménagement.
+- **Objets fragiles :** l'indication précise maintenant d'expliquer les précautions dans « Détails ».
+- **Une question avant de retirer une offre :** dans une conversation, « Retirer et proposer un autre prix » vous prévient que l'offre et la contre-proposition éventuelle seront retirées, et attend votre accord.
+- **Moyens de paiement dans un ordre fixe :** quand vous payez une offre, la carte vient en premier, puis PayPal, Link et les portefeuilles du téléphone.
+- **Pas de note quand il n'y a personne à noter :** un transporteur ne se voit plus proposer « Noter le client » sur une course venue d'Expedion, dont le client n'a pas de compte ici.
+- **Chauffeurs, sur le tableau de bord :** le chiffre des offres en attente de décision s'intitule « Missions – offres en attente ».
+- **« Mon espace » :** quand vous êtes connecté, le bouton en haut de la page d'accueil dit où il vous mène.
+- **Page d'accueil :** la phrase sous le slogan est plus petite et se répartit mieux sur un téléphone, et la page dit maintenant clairement que chaque transporteur est vérifié à la main avant sa première offre.
+- **Pour les administrateurs :** donner à quelqu'un le rôle de chauffeur ou de transporteur demande maintenant son adresse lorsqu'il n'a pas encore de dossier chauffeur, au lieu d'en créer un avec une adresse vide.
+
 ## [2.114.4] - 2026-12-10 · infra
 
 Rien de visible ne change pour l'instant. L'assistant qui remplit une demande à partir d'une phrase a été préparé pour fonctionner avec un autre service, afin de revenir sans attendre celui qui n'a plus de crédit.

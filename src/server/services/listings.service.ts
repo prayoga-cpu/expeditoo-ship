@@ -149,8 +149,13 @@ function draftExpiresAt(pickupFrom: Date, now: Date): Date {
   return expiresAtFor(pickupFrom, now) ?? pickupFrom;
 }
 
-/** A request that has run its course, which « Republier » copies (no_dead_ends_spec.md §3). */
-const REPOSTABLE: Listing["status"][] = ["expired", "cancelled", "completed"];
+/**
+ * What « Dupliquer » copies: every request but a draft, which is already an
+ * unpublished copy of itself (no_dead_ends_spec.md §3; widened from the ended
+ * statuses on 2026-12-10, R2). The copy is a draft, so nothing goes live and
+ * no offer, run or payment is touched whatever the source's status.
+ */
+const NOT_DUPLICABLE: Listing["status"][] = ["draft"];
 
 /** Going live now — not saved as a draft, not scheduled for later. */
 const isLiveNow = (data: CreateListingInput) =>
@@ -525,14 +530,14 @@ export const listingsService = {
   },
 
   /**
-   * A request that has ended — expired, cancelled or delivered — copied into
-   * a new draft, to post it again without typing it again
-   * (no_dead_ends_spec.md §3). The ended request is left exactly as it was:
-   * its offers, its run and its money belong to it.
+   * A request copied into a new draft, to post it again without typing it
+   * again (no_dead_ends_spec.md §3) — live, scheduled, taken or ended. The
+   * source is left exactly as it was: its offers, its run and its money
+   * belong to it.
    */
   async repostAsDraft(shipperId: string, listingId: string) {
     const listing = assertOwner(await listingsDal.getById(listingId), shipperId);
-    if (listing.origin !== "direct" || !REPOSTABLE.includes(listing.status)) {
+    if (listing.origin !== "direct" || NOT_DUPLICABLE.includes(listing.status)) {
       throw err("LISTING_NOT_ENDED", 409);
     }
 

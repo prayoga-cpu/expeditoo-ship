@@ -23,6 +23,7 @@ import {
   type CarrierAvailabilityInput,
 } from "@/server/dto/carrier.dto";
 import type { Carrier } from "@/db/schema/carriers";
+import type { GrantAddress } from "@/server/dto/user.dto";
 import type { Viewer } from "@/server/services/shipment.service";
 
 // ========================================
@@ -432,13 +433,23 @@ export const carrierService = {
    * completed); an open file → its kind is set to match and it is approved; an
    * approved file → the role is simply added. A suspended file is refused —
    * reinstate it first.
+   *
+   * A file created here needs the person's address, as an application has
+   * since 2.101.0: without one the grant is refused (`ADDRESS_REQUIRED`) rather
+   * than writing three empty strings an admin then forgets to complete.
    */
-  async grantRole(adminId: string, userId: string, role: "driver" | "carrier") {
+  async grantRole(
+    adminId: string,
+    userId: string,
+    role: "driver" | "carrier",
+    address?: GrantAddress
+  ) {
     const kind = KIND_FOR_ROLE[role];
     const account = await usersDal.getUserById(userId);
     if (!account) throw err("USER_NOT_FOUND", 404);
     const existing = await carriersDal.getByUserId(userId);
     if (existing?.status === "suspended") throw err("CARRIER_SUSPENDED", 409);
+    if (!existing && !address) throw err("ADDRESS_REQUIRED", 400);
 
     const approvedNow = { status: "approved" as const, approvedAt: new Date(), approvedBy: adminId };
 
@@ -453,9 +464,9 @@ export const carrierService = {
             companyName: kind === "private" ? IN_HOUSE_COMPANY : account.name,
             siret: null,
             contactPhone: "",
-            addressLine: "",
-            city: "",
-            postalCode: "",
+            addressLine: address?.addressLine ?? "",
+            city: address?.city ?? "",
+            postalCode: address?.postalCode ?? "",
             ...approvedNow,
           },
           tx

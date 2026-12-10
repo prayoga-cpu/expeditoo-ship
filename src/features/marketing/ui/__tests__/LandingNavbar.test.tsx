@@ -210,11 +210,11 @@ describe("LandingNavbar, 2.97.0 floating bar", () => {
 });
 
 describe("LandingNavbar, signed in", () => {
-  it("keeps today's « Open app » and offers neither sign-in door", () => {
+  it("keeps today's « My account » and offers neither sign-in door", () => {
     auth.isAuthenticated = true;
     renderNavbar();
 
-    const openApp = screen.getByRole("link", { name: "Open app" });
+    const openApp = screen.getByRole("link", { name: "My account" });
     expect(openApp).toHaveAttribute("href", "/home");
     // Since 2.97.0 the preferences moved into the menu, which left a phone
     // room for the one door that matters.

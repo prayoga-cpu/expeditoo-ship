@@ -136,6 +136,21 @@ describe("RequestActions — after the award, and at the end", () => {
     }
   );
 
+  // R2: « Dupliquer » is offered whatever the status; the original is untouched.
+  it.each(["open", "awarded", "in_progress"] as const)(
+    "duplicates a %s request into a draft, and leaves it as it is",
+    async (status) => {
+      api.repost.mockResolvedValue({ id: "copy-3" });
+      wrap(<RequestActions job={job({ status })} />);
+
+      fireEvent.click(screen.getByRole("button", { name: O.repost }));
+
+      await waitFor(() => expect(router.push).toHaveBeenCalledWith("/create?draft=copy-3"));
+      expect(api.unpublish).not.toHaveBeenCalled();
+      expect(api.cancel).not.toHaveBeenCalled();
+    }
+  );
+
   it("offers nothing on an escalated job, which its client runs from Expedion", () => {
     const { container } = wrap(<RequestActions job={job({ origin: "expedion" })} />);
     expect(container.textContent).toBe("");

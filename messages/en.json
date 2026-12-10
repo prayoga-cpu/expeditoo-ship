@@ -788,7 +788,10 @@
           "refusedBidLive": "The requester declined this price. Your offer stays on the job until you withdraw it.",
           "withdrawAndRepropose": "Withdraw and offer another price",
           "refused": "The other person declined this price. You can send them a new offer.",
-          "repropose": "Offer another price"
+          "repropose": "Offer another price",
+          "confirmWithdraw": "Your offer will be taken off the job, along with the requester's counter-price if there is one. You can then offer another price.",
+          "confirmWithdrawAction": "Withdraw my offer",
+          "keepOffer": "Keep my offer"
         },
         "initialPrice": "First offered: {price}",
         "counterSent": "Price proposed to the carrier: {price} · waiting for their answer"
@@ -1253,7 +1256,7 @@
       "width": "Width (cm)",
       "height": "Height (cm)",
       "fragile": "Fragile",
-      "fragileHint": "Needs careful handling",
+      "fragileHint": "Needs careful handling, to be explained in “Details”",
       "fragileNoteLabel": "Note for the carrier (optional)",
       "accessHeight": "Maximum access height for the vehicle",
       "accessHeightHint": "Car park, archway, passage: the lowest clearance the carrier has to get through (optional).",
@@ -1505,8 +1508,7 @@
       "howItWorks": {
         "title": "How does it work?",
         "offers": "Carriers send you their offers and can write to you in your messages.",
-        "choose": "You choose the one that suits you best.",
-        "pay": "You pay when you accept the offer, by secure payment.",
+        "choose": "You choose the one that suits you and pay when you accept it, by secure payment.",
         "payout": "The carrier is paid once the delivery is done."
       }
     },
@@ -1662,7 +1664,7 @@
     },
     "status": {
       "draft": "Draft",
-      "scheduled": "Scheduled",
+      "scheduled": "Scheduled to publish",
       "open": "Open",
       "awarded": "Awarded",
       "in_progress": "In progress",
@@ -1797,7 +1799,7 @@
       "unscheduled": "Request back to draft",
       "failed": "That didn't work. Please try again.",
       "bannerDraft": "Draft — not visible to carriers yet.",
-      "bannerScheduled": "Scheduled — goes live on {date}. Carriers can't see it until then.",
+      "bannerScheduled": "Scheduled to publish on {date}. Carriers can't see it until then.",
       "datesPassed": "Dates passed — update them",
       "notScheduled": "This request is no longer scheduled.",
       "noLongerEditable": "This request was published or closed in the meantime: it can no longer be changed here.",
@@ -1830,8 +1832,8 @@
       "cancelConfirm": "Cancel the request",
       "offersWithdrawn": "{count, plural, one {The offer received will be withdrawn and its carrier told.} other {The # offers received will be withdrawn and their carriers told.}}",
       "keep": "Keep it as it is",
-      "repost": "Post again",
-      "repostHint": "A copy as a draft, to check before you publish it.",
+      "repost": "Duplicate",
+      "repostHint": "A copy as a draft, to check before you publish it. This request does not change.",
       "working": "One moment…",
       "trackDelivery": "Track the delivery",
       "done": {
@@ -1843,7 +1845,7 @@
         "LISTING_NOT_OPEN": "This request is no longer online: a carrier may already have been chosen. The page has been refreshed.",
         "LISTING_NOT_CANCELLABLE": "This request can no longer be cancelled here. The page has been refreshed.",
         "CANCEL_VIA_SHIPMENT": "A carrier has been chosen: cancel from the delivery.",
-        "LISTING_NOT_ENDED": "This request is still running: it cannot be posted again.",
+        "LISTING_NOT_ENDED": "A draft cannot be duplicated: finish it or delete it.",
         "generic": "That did not go through. Please try again."
       }
     },
@@ -2030,7 +2032,7 @@
     "navbar": {
       "howItWorks": "How it works",
       "login": "Log in",
-      "openApp": "Open app",
+      "openApp": "My account",
       "becomeCarrier": "Become a carrier",
       "themeLabel": "Theme",
       "langLabel": "Language",
@@ -2622,7 +2624,7 @@
       },
       "verified": {
         "title": "Checked carriers",
-        "desc": "Expeditop drivers and professional carriers, checked before their first offer."
+        "desc": "Every carrier is checked by hand by our team before their first offer."
       },
       "photos": {
         "title": "Photos at pickup and delivery",
@@ -3176,7 +3178,11 @@
       "finance": "Finance",
       "openApplications": "Open applications",
       "inHouseHint": "In-house Expeditop driver: this role creates (or approves) their file. They appear in the Drivers list and receive the runs you assign; they do not bid on requests and see no prices. Then complete their details in",
-      "carrierHint": "Outside carrier: this role creates (or approves) their file. They appear in the Drivers list and can bid on requests. Then complete their details in"
+      "carrierHint": "Outside carrier: this role creates (or approves) their file. They appear in the Drivers list and can bid on requests. Then complete their details in",
+      "addressLegend": "The person's address (their driver file is created with it)",
+      "addressLine": "Address",
+      "postalCode": "Postal code",
+      "city": "City"
     },
     "payments": {
       "title": "Payments",
@@ -4551,7 +4557,7 @@
     "stats": {
       "openJobs": "Jobs open for offers",
       "activeRuns": "Active runs",
-      "liveOffers": "Offers awaiting a decision",
+      "liveOffers": "Jobs – offers pending",
       "myRequests": "My requests",
       "assignedRuns": "Assigned missions",
       "endedRuns": "Cancelled or withdrawn runs"

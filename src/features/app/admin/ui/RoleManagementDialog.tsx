@@ -24,6 +24,10 @@ import { X } from "lucide-react";
 import type { User } from "../types";
 import { useTranslations } from "next-intl";
 import { useToast } from "@/hooks/use-toast";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { isValidContactPostalCode } from "@/lib/french-identifiers";
+import type { GrantAddress } from "@/server/dto/user.dto";
 import {
   DRIVER_FILE_ROLES,
   MANAGEABLE_ROLES,
@@ -31,11 +35,13 @@ import {
   type ManageableRole,
 } from "../lib/role-groups";
 
+const NO_ADDRESS: GrantAddress = { addressLine: "", city: "", postalCode: "" };
+
 interface RoleManagementDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   user: User | null;
-  onUpdateRole: (role: string) => void;
+  onUpdateRole: (role: string, address?: GrantAddress) => void;
   /** Omitted keeps the held chips read-only rather than showing a control
    * that would just 403 — same convention as `UsersTable`'s own chips. */
   onRemoveRole?: (
@@ -55,6 +61,7 @@ export function RoleManagementDialog({
 }: RoleManagementDialogProps) {
   const [selectedRole, setSelectedRole] = useState<string>("");
   const [removing, setRemoving] = useState<string | null>(null);
+  const [address, setAddress] = useState<GrantAddress>(NO_ADDRESS);
   const t = useTranslations("admin.roles");
   const tTable = useTranslations("admin.users.table");
   const { toast } = useToast();
@@ -67,19 +74,29 @@ export function RoleManagementDialog({
   // here because the file is what an admin then completes (driver_types_spec.md §5).
   const picksDriverFile = DRIVER_FILE_ROLES.includes(selectedRole as ManageableRole);
 
+  // The grant creates the driver file when there is none, and a file carries
+  // the person's address (C15): asked here, once, instead of left empty.
+  const needsAddress = picksDriverFile && !user?.driverApplication;
+  const addressReady =
+    address.addressLine.trim() !== "" &&
+    address.city.trim() !== "" &&
+    isValidContactPostalCode(address.postalCode);
+
   const handleOpenChange = (newOpen: boolean) => {
     if (!isUpdating) {
       onOpenChange(newOpen);
       if (!newOpen) {
         setSelectedRole("");
+        setAddress(NO_ADDRESS);
       }
     }
   };
 
   const handleAssignRole = () => {
     if (selectedRole) {
-      onUpdateRole(selectedRole);
+      onUpdateRole(selectedRole, needsAddress ? address : undefined);
       setSelectedRole("");
+      setAddress(NO_ADDRESS);
     }
   };
 
@@ -170,7 +187,7 @@ export function RoleManagementDialog({
                 </Select>
                 <Button
                   onClick={handleAssignRole}
-                  disabled={isUpdating || !selectedRole}
+                  disabled={isUpdating || !selectedRole || (needsAddress && !addressReady)}
                 >
                   {isUpdating ? (
                     <LottieLoader width={20} height={20} />
@@ -180,6 +197,43 @@ export function RoleManagementDialog({
                 </Button>
               </div>
             </div>
+          )}
+
+          {needsAddress && (
+            <fieldset className="space-y-2" disabled={isUpdating}>
+              <legend className="text-xs font-medium text-muted-foreground">
+                {t("addressLegend")}
+              </legend>
+              <div>
+                <Label htmlFor="grant-address-line">{t("addressLine")}</Label>
+                <Input
+                  id="grant-address-line"
+                  autoComplete="off"
+                  value={address.addressLine}
+                  onChange={(e) => setAddress({ ...address, addressLine: e.target.value })}
+                />
+              </div>
+              <div className="grid grid-cols-[7rem_1fr] gap-2">
+                <div>
+                  <Label htmlFor="grant-postal-code">{t("postalCode")}</Label>
+                  <Input
+                    id="grant-postal-code"
+                    autoComplete="off"
+                    value={address.postalCode}
+                    onChange={(e) => setAddress({ ...address, postalCode: e.target.value })}
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="grant-city">{t("city")}</Label>
+                  <Input
+                    id="grant-city"
+                    autoComplete="off"
+                    value={address.city}
+                    onChange={(e) => setAddress({ ...address, city: e.target.value })}
+                  />
+                </div>
+              </div>
+            </fieldset>
           )}
 
           {picksDriverFile && (

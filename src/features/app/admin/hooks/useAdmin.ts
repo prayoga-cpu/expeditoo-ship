@@ -6,6 +6,7 @@ import { mapApiUser } from "../lib/map-api-user";
 import { assignRole, fetchUsers, removeRole } from "../api/users.api";
 import { dbRolesFor } from "../lib/role-groups";
 import { useToast } from "@/hooks/use-toast";
+import type { GrantAddress } from "@/server/dto/user.dto";
 
 /**
  * The admin users table.
@@ -55,13 +56,13 @@ export function useAdmin() {
    * (a suspended file, say) comes back as `success: false`; the toast is the
    * catalogue's sentence, because the server's `message` is English. */
   const handleUpdateRole = useCallback(
-    async (role: string) => {
+    async (role: string, address?: GrantAddress) => {
       if (!selectedUser) return;
 
       setIsUpdatingRole(true);
       try {
         for (const dbRole of dbRolesFor(role)) {
-          const result = await assignRole(selectedUser.id, dbRole);
+          const result = await assignRole(selectedUser.id, dbRole, address);
           if (!result.success) {
             toast({ description: tMessages("errorDesc"), variant: "destructive" });
             return;

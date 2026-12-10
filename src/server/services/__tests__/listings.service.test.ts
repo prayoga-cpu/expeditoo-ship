@@ -385,7 +385,7 @@ describe("listingsService.repostAsDraft — an ended request posted again", () =
     });
   });
 
-  it.each(["expired", "cancelled", "completed"])("copies a %s request into a new draft", async (status) => {
+  it.each(["expired", "cancelled", "completed", "scheduled", "open", "awarded", "in_progress"])("copies a %s request into a new draft", async (status) => {
     vi.mocked(listingsDal.getById).mockResolvedValue(job({ status, origin: "direct" }) as never);
 
     const result = await listingsService.repostAsDraft("shipper-1", "job-1");
@@ -399,7 +399,7 @@ describe("listingsService.repostAsDraft — an ended request posted again", () =
     expect(listingsDal.updateIfStatus).not.toHaveBeenCalled();
   });
 
-  it.each(["draft", "scheduled", "open", "awarded"])("refuses a request that is %s", async (status) => {
+  it.each(["draft"])("refuses a request that is %s", async (status) => {
     vi.mocked(listingsDal.getById).mockResolvedValue(job({ status, origin: "direct" }) as never);
 
     expect(await codeFrom(() => listingsService.repostAsDraft("shipper-1", "job-1"))).toBe(
