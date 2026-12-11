@@ -7,6 +7,9 @@ import { withSidebarCopy } from "@/components/layouts/__tests__/sidebar-messages
 
 import { DriverLayout } from "../DriverLayout";
 
+vi.mock("@/features/app/profile/ui/RequiredContactDialog", () => ({
+  RequiredContactDialog: () => null,
+}));
 vi.mock("next/navigation", () => ({
   usePathname: () => "/driver/shipments",
   useRouter: () => ({ push: vi.fn() }),

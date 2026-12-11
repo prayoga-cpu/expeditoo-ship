@@ -1,5 +1,6 @@
 "use client";
 
+import { RequiredContactDialog } from "@/features/app/profile/ui/RequiredContactDialog";
 import { NotificationBell } from "@/components/NotificationBell";
 import { MessagesMenu } from "@/components/MessagesMenu";
 import { HeaderToolbox } from "@/components/layouts/HeaderToolbox";
@@ -174,6 +175,7 @@ export function DriverLayout({ children }: DriverLayoutProps) {
         {/* Mobile Bottom Nav - INSIDE flex-col like MainLayout */}
         {!hideBottomNav && <DriverBottomNav />}
       </div>
+      <RequiredContactDialog />
     </div>
   );
 }

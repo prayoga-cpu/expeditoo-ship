@@ -16,6 +16,13 @@ export interface ContactDetails {
   relativePhone2: string | null;
 }
 
+/** What staff read on an account (staff_contact_spec.md §2). */
+export interface StaffContactDetails extends ContactDetails {
+  email: string;
+  driverFile: { status: string; kind: string; phone: string; address: string } | null;
+  savedAddress: string | null;
+}
+
 /** What the card sends: every field it shows, `""` clearing one. */
 export interface ContactDetailsInput {
   firstName: string;
@@ -32,5 +39,22 @@ export const contactApi = {
   save: (input: ContactDetailsInput) =>
     api.put<ContactDetails>("/api/users/me/contact", input),
   forStaff: (userId: string) =>
-    api.get<ContactDetails>(`/api/admin/users/${userId}/contact`),
+    api.get<StaffContactDetails>(`/api/admin/users/${userId}/contact`),
+};
+
+/** What an account still owes before it may go on (required_contact_spec.md). */
+export interface RequiredContactStatus {
+  complete: boolean;
+  missing: { phone: boolean; address: boolean };
+}
+
+export interface RequiredContactInput {
+  phone?: string;
+  address?: { street: string; zip: string; city: string; country: string };
+}
+
+export const requiredContactApi = {
+  status: () => api.get<RequiredContactStatus>("/api/users/me/required-contact"),
+  complete: (input: RequiredContactInput) =>
+    api.put<RequiredContactStatus>("/api/users/me/required-contact", input),
 };

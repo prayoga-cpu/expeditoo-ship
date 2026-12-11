@@ -86,7 +86,7 @@ export function ContactSummary({ details }: { details: ContactDetails }) {
   );
 }
 
-function SummaryRow({ label, children }: { label: string; children: ReactNode }) {
+export function SummaryRow({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="space-y-0.5">
       <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">

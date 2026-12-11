@@ -1,5 +1,11 @@
 # Phones: asked at the first publication, shown once the job is paid
 
+> **Amended on 2026-12-11 (2.124.0, `required_contact_spec.md`).** §1 below asks
+> for the phone at the first publication. Since 2.124.0 a phone and an address
+> are asked of every account at its first page of the app, by a dialog that
+> must be answered to continue. `PHONE_REQUIRED` stays as the server-side
+> backstop on publication.
+
 Decision of 2026-12-10 on U1 = C13, C14 and U8 (STATUS.md §2). Amends
 `client_feedback_2026_10_spec.md` §7b, which kept every phone to its owner and
 staff.

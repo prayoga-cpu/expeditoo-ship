@@ -14,6 +14,15 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.124.0] - 2026-12-11 · feat
+
+A phone number and an address are now required to use Expeditop, and the team sees a person's full contact details in one place.
+
+- **Phone and address required:** an account that has no phone number or no address is asked for them when it opens the app, and they must be given to continue. This applies to accounts that already exist: they are asked at their next visit. Only what is missing is asked, and « Se déconnecter » is the way out.
+- **Asked once:** a driver whose application already holds a phone and an address is not asked again, and the address given is saved in « Mes adresses » so it can fill a request.
+- **For the team, on an account's page:** « Coordonnées personnelles » now also shows the e-mail, the address and whether a driver application exists, with its type and status. It showed « Non renseigné » for a phone that the driver application held.
+- **A driver's phone on their account:** the phone given in a driver application is also kept as the account's phone when the account had none.
+
 ## [2.123.0] - 2026-12-11 · feat
 
 A driver can be paid automatically through Stripe, and four layout problems reported on a tablet and a phone are fixed.

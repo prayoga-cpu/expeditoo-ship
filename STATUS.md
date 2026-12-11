@@ -1,6 +1,6 @@
 # STATUS.md
 
-## Client feedback portal: every open point, one list (as of 2026-12-11, on 2.123.0)
+## Client feedback portal: every open point, one list (as of 2026-12-11, on 2.124.0)
 
 _Owner: this section is for you, and it is the one place to follow client feedback. It merges every source into one list. **Only open
 points are listed**, except the December spreadsheet, which is here in full. Closed rows of the two WhatsApp batches were cleared on your
@@ -24,7 +24,8 @@ and by route on the live site); `dev` holds nothing production does not, apart f
 | Found in the code while checking the above (2026-12-07) | `X1` … `X8` | 8 | all 8 |
 | Left open by the phone-density work (2.111.0) | `L1`, `L2` | 2 | both |
 | WhatsApp, passed on 10 December (Nicolas; the screenshot shows times, not a date) | `W1`, `W2` | 2 | both |
-| WhatsApp, evening of 10 December, passed on 11 December (Evan 22:35–22:41, Nicolas 22:47–23:04; `client_feedback_2026_12_10_evening_spec.md`) | `K1` … `K5` | 5 | all 5, built in 2.123.0 on `dev` |
+| WhatsApp, evening of 10 December, passed on 11 December (Evan 22:35–22:41, Nicolas 22:47–23:04; `client_feedback_2026_12_10_evening_spec.md`) | `K1` … `K5` | 5 | all 5, built in 2.123.0, launched to production on 2026-12-11 |
+| WhatsApp, 11 December, passed on the same day (Nicolas; `required_contact_spec.md`) | `L1` | 1 | built in 2.124.0 |
 
 Two IDs joined by « = » are one point raised twice; they share a row. « Linked » names a related row that is not the same point.
 
@@ -40,7 +41,7 @@ column of §4: recount it when a state changes.
 
 ### At a glance
 
-**124 rows** (a row may carry two or three IDs of the same point). **94 are built or closed by decision**: 90 live in production since 2026-12-10, and K2 to K5 on `dev` in 2.123.0, not launched. They wait only for the client's eyes. **K1, automatic payouts through Stripe Connect, is built on `dev` and moves no money until it is launched to `main`: that launch is your decision, and it reverses the « payouts stay manual » decision of 30 October (§2).** **Nothing else is left that can be built without an answer.** Of the 30 open rows, one is K1, 21 wait on the client (11 questions ❓, 8 built rows he should look at 🟠, and two features whose shape is his to give: R15 file import, U7 status categories), 7 on a real device or one check by hand (6 🔍, and R1: a dictation on production), and one on a photo (S1: no usable public-domain picture exists; a photo from the client, or your OK for a free non-CC0 licence). Most urgent now, all by hand (§6): two paid runs, 100024 and 100025, still sit at `PENDING` in production; the questions of §3 have not been sent; and one dictation on www.expeditop.fr would confirm the assistant now answers through Groq.
+**125 rows** (a row may carry two or three IDs of the same point). **95 are built or closed by decision**: 90 live in production since 2026-12-10, K2 to K5 since 2026-12-11 (2.123.0), and L1 (a phone and an address required, 2.124.0). They wait only for the client's eyes. **K1, automatic payouts through Stripe Connect, was launched to production with 2.123.0 on 2026-12-11 on your instruction: the hourly job now sends real transfers to drivers with an active Stripe account, and the checks of `automatic_payouts_spec.md` §6 are still yours to make (§2).** **Nothing else is left that can be built without an answer.** Of the 30 open rows, one is K1, 21 wait on the client (11 questions ❓, 8 built rows he should look at 🟠, and two features whose shape is his to give: R15 file import, U7 status categories), 7 on a real device or one check by hand (6 🔍, and R1: a dictation on production), and one on a photo (S1: no usable public-domain picture exists; a photo from the client, or your OK for a free non-CC0 licence). Most urgent now, all by hand (§6): two paid runs, 100024 and 100025, still sit at `PENDING` in production; the questions of §3 have not been sent; and one dictation on www.expeditop.fr would confirm the assistant now answers through Groq.
 
 | Area | Rows | 🐞 | ✏️ | 🆕 | 📝 | 🟠 | ⚖️ | ❓ | 🔍 | ✅ |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -58,11 +59,11 @@ column of §4: recount it when a state changes.
 |---|---|---|
 | Nothing: it can be built now | §1a | 0 |
 | One word from you or the client, then a small change | §1b | 1 (S1) |
-| Your decision | §2 | 1: launching K1 (automatic payouts) to production |
+| Your checks after a launch | §2 | 1: K1 (automatic payouts) is live; the five checks of its spec §6 |
 | The client's answer | §3 | 28 questions |
 | A real device | §5 step 2 | 6 |
 | A spec or a design brief | §5 step 3 | 0 rows marked 📝; R15, A3, I1 and U7 need one once the client answers |
-| The client's eyes on something already built | ✅ rows in §4 | 94 (K2 to K5 once 2.123.0 is launched) |
+| The client's eyes on something already built | ✅ rows in §4 | 95 |
 | A human hand outside the code | §6 | 12 open tasks |
 
 ### 1. Ready to build
@@ -92,6 +93,8 @@ Each of these is a small change once one question is answered. The question is a
 | **S1** | Approval of one CC0 handover photo for the sign-in page | You | S |
 
 ### 2. Decisions waiting on you
+
+**K1 was launched on 2026-12-11 (pull request #25, on the owner's instruction); the five checks below are still open.** What follows is the decision as it stood before the launch.
 
 **Open since 2026-12-11 — K1, launching automatic payouts.** Evan asked on 10 December: « we need to automatize this payment with
 stripe connect / payout ». It is built in 2.123.0 (`automatic_payouts_spec.md`) and sits on `dev`, where nothing is scheduled. The
@@ -330,8 +333,9 @@ of T11 / N30, and every « confirm on the current build » row.
 | T20 | Sheet · chauffeur | « créer un bouton pour donner un avis et la notation 5 étoiles » | ✅ 2.115.0 | **Built in 2.115.0**: no rating on an escalated job: `reviewsService` answers `REVIEW_NOT_AVAILABLE` when the client is the Expedion system account, on the button's check and on the write. Direct jobs since 2.114.0 | S | U9 |
 | X5 | Code | A carrier who also posts requests sees them under « Terminés » | ✅ 2.111.3 | **Built**: « Terminés » keeps only the runs the user carried (`useCompletedTrips`) | XS | — |
 | N35 | 19 Nov | Bottom bar: requests instead of « Devenir chauffeur » | 🟠 | The entry lives in the access badge's menu and on the profile. Confirm | — | — |
-| K1 | WhatsApp, 10 Dec 22:35–22:41 (Evan) | « As a driver, if I want to get my incomes, from where I receive my money ? » · « we need to automatize this payment with stripe connect / payout » | 🟠 2.123.0 | **Built in 2.123.0, on `dev`; launching it is your decision (§2).** « Mes gains » has a « Virement automatique » card: an approved driver gives Stripe their bank account once (`POST /api/stripe/connect`, approved carriers only), and the hourly `release-payouts` job sends each delivery paid by card 48 h after delivery, with no minimum. The withdrawal request stays for everyone and for Expedion jobs. **Left**: the launch, the first real transfer, and the onboarding itself, which was not walked through against Stripe (`automatic_payouts_spec.md` §6) | M | Q1, Q2, A4, U12 |
+| K1 | WhatsApp, 10 Dec 22:35–22:41 (Evan) | « As a driver, if I want to get my incomes, from where I receive my money ? » · « we need to automatize this payment with stripe connect / payout » | 🟠 2.123.0 | **Built in 2.123.0 and live in production since 2026-12-11.** « Mes gains » has a « Virement automatique » card: an approved driver gives Stripe their bank account once (`POST /api/stripe/connect`, approved carriers only), and the hourly `release-payouts` job sends each delivery paid by card 48 h after delivery, with no minimum. The withdrawal request stays for everyone and for Expedion jobs. **Left**: the first real transfer, and the onboarding itself, which was not walked through against Stripe (`automatic_payouts_spec.md` §6) | M | Q1, Q2, A4, U12 |
 | K5 | WhatsApp, 10 Dec 23:04 (Nicolas) | « Message in red below is not necessary » (« Au-dessus du budget du client. C'est autorisé. » under the price of an offer) | ✅ 2.123.0 | **Built in 2.123.0**: removed from the offer form and from the offer dialog in a conversation. An offer above the budget is still accepted; the requester still sees the difference on the offer card | XS | — |
+| L1 | WhatsApp, 11 Dec (Nicolas) | « a driver tried to register yesterday as particular driver » · « Driver's Number phone must be filled necessary. we need also an email and adress. » | ✅ 2.124.0 | **Built in 2.124.0.** The owner's rule the same day: « email, address, and phone is required »; an account without them gets a dialog it must answer to continue (`RequiredContactDialog`, `GET\|PUT /api/users/me/required-contact`). Existing accounts are asked at their next visit; staff and borrowed sessions are not. The admin card now shows e-mail, address and the driver file. Amends the 10 December decision to ask for the phone at publication (`phones_spec.md`). `required_contact_spec.md` | S | C13, U8 |
 
 #### 4.7 Admin
 
@@ -400,7 +404,8 @@ Everything that needed no outside answer is built and launched (2.115.0 to 2.122
 - [ ] **Reply to Nicolas** (Q1): the client pays Expeditop in full, the driver's share is the price less 10 %, and payouts are made by
       hand. **Tell Evan** (Q2, K1) that a payout is recorded but no money moves until an operator pays it, and that the automatic
       transfer he asked for on 10 December is built and waits for the launch (§2).
-- [ ] **Reply to Nicolas** (K2–K5, after the launch of 2.123.0): the form's buttons stay above the bar on his tablet; the job page
+- [ ] **Reply to Nicolas** (L1): a phone and an address are now required of every account, asked by a dialog at the first page of the app; the account page in the admin shows the e-mail, the address and the driver file. The driver he photographed had created an account and never saved a driver file; they will be asked at their next visit.
+- [ ] **Reply to Nicolas** (K2–K5, live since 2026-12-11): the form's buttons stay above the bar on his tablet; the job page
       has the menu and a back arrow; the two addresses are one under the other on a phone, which replaces the cards to swipe he
       asked for in October; the over-budget line is gone.
 - [ ] One real pass in production: sign up → French mail → verify → welcome mail; then an unverified sign-in → `/verify-email`.
@@ -1051,6 +1056,36 @@ than leaving it in a chat message.
       Until then its application page says driver access is off.
 
 ---
+
+## ✅ 2026-12-11 — A phone and an address are required; staff read the whole contact (2.124.0)
+
+**Why.** Nicolas, WhatsApp, 11 December: a driver « tried to register as particular driver » and the admin card read « Téléphone :
+Non renseigné »; « we need also an email and address ». The owner the same day: « email, address, and phone is required. If
+registered but hasn't filled, make condition to popup filled that's required to continue ». Portal row L1; spec
+`docs/specs/required_contact_spec.md`, plan `docs/plans/plan_required_contact.md`.
+
+**What was actually wrong.** The driver application has always required a phone and an address, for both kinds. The person had an
+account and no driver file, and an account alone carried neither. The staff card read `user_contact_details` only, so it showed
+no e-mail, no address, and « Non renseigné » even for a driver whose file held a phone.
+
+**This reverses a decision of 10 December** (`phones_spec.md` §1: the phone is asked at the first publication, because a visitor
+asked for a phone before doing anything leaves). The owner's instruction is explicit, so the phone and an address are now asked of
+every non-staff account at its first page of the app. `PHONE_REQUIRED` on publication stays as the backstop. **Every existing
+account without them meets the dialog at its next visit**; watch sign-ups and returning visits after the launch.
+
+- **The rule** lives in `required-contact.service.ts`: complete = a phone (the account's or the driver file's) and an address (a
+  saved one or the driver file's). Staff are not asked. A borrowed session is answered « complete » without a read, so
+  impersonation neither shows nor answers the dialog.
+- **`PUT` never overwrites**: a part the account already has is ignored. The address is saved as a default `home` saved address,
+  with no pin; `/create` already handles one.
+- **The dialog never opens on a guess**: nothing shows while the status loads or if the read fails. A blocking dialog raised by a
+  network error would lock people out.
+- **Mounted in `MainLayout` and `DriverLayout`** only. A test that renders either shell stubs `RequiredContactDialog`.
+- `userContactService.adoptPhone` copies a driver file's phone to the account when it has none; `carrier.service.test.ts` mocks
+  `user-contact.service` for it.
+- No migration.
+
+**Not checked:** a real iPhone (Chromium at 390 px only), and the address is not geocoded.
 
 ## ✅ 2026-12-11 — Automatic payouts, and four layout points from the evening of 10 December (2.123.0)
 

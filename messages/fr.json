@@ -649,12 +649,37 @@
         "aliasTooLong": "40 caractères au maximum",
         "invalidPhone": "Ce numéro de téléphone n'est pas valide"
       },
-      "relativePhone2": "Autre téléphone du proche"
+      "relativePhone2": "Autre téléphone du proche",
+      "email": "E-mail",
+      "address": "Adresse",
+      "driverFile": "Dossier chauffeur",
+      "noDriverFile": "Aucun dossier déposé : le téléphone et l'adresse sont demandés dans le dossier.",
+      "driverFilePhone": "Téléphone du dossier chauffeur"
     },
     "activity": {
       "posted": "Demandes publiées",
       "taken": "Prises en charge par un transporteur",
       "viewDetails": "Voir les demandes et les messages"
+    },
+    "requiredContact": {
+      "title": "Complétez vos coordonnées",
+      "description": "Un téléphone et une adresse sont nécessaires pour utiliser Expeditop. Renseignez-les pour continuer.",
+      "phone": "Téléphone",
+      "phonePlaceholder": "06 12 34 56 78",
+      "phoneInvalid": "Indiquez un numéro de téléphone valide.",
+      "street": "Adresse (numéro et rue)",
+      "streetInvalid": "Indiquez le numéro et la rue.",
+      "zip": "Code postal",
+      "city": "Ville",
+      "townInvalid": "Indiquez le code postal et la ville.",
+      "country": "Pays",
+      "countryDefault": "France",
+      "privacy": "Ces coordonnées sont lues par l'équipe Expeditop, et votre téléphone par la personne avec qui vous réalisez un transport payé. Vous pouvez les modifier dans votre profil.",
+      "save": "Enregistrer et continuer",
+      "saving": "Enregistrement…",
+      "saved": "Coordonnées enregistrées.",
+      "saveFailed": "L'enregistrement a échoué. Réessayez.",
+      "signOut": "Se déconnecter"
     }
   },
   "settings": {

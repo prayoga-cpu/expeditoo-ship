@@ -5,6 +5,7 @@ import { composeName } from "@/lib/person-name";
 import {
   updateUserContactSchema,
   type UpdateUserContactInput,
+  type StaffContactView,
   type UserContactView,
 } from "@/server/dto/user-contact.dto";
 
@@ -99,8 +100,51 @@ export const userContactService = {
    * rest of the platform means. Nobody else reads another account's phones:
    * no listing, offer, shipment or message projection carries them.
    */
-  async getForStaff(viewer: Viewer, userId: string) {
+  async getForStaff(viewer: Viewer, userId: string): Promise<StaffContactView> {
     if (!viewer.isAdmin && !viewer.isOperator) throw err("FORBIDDEN", 403);
-    return read(userId);
+    const [contact, extra] = await Promise.all([
+      read(userId),
+      userContactDal.getForStaff(userId),
+    ]);
+    if (!extra) throw err("USER_NOT_FOUND", 404);
+
+    const line = (street: string, zip: string, city: string, country?: string) =>
+      [street, [zip, city].filter(Boolean).join(" "), country].filter(Boolean).join(", ");
+
+    return {
+      ...contact,
+      email: extra.email,
+      // A left join: no file means every carrier column is null.
+      driverFile:
+        extra.carrierStatus && extra.carrierKind
+          ? {
+              status: extra.carrierStatus,
+              kind: extra.carrierKind,
+              phone: extra.carrierPhone ?? "",
+              address: line(
+                extra.carrierAddressLine ?? "",
+                extra.carrierPostalCode ?? "",
+                extra.carrierCity ?? ""
+              ),
+            }
+          : null,
+      savedAddress: extra.saved
+        ? line(extra.saved.street, extra.saved.zip, extra.saved.city, extra.saved.country)
+        : null,
+    };
+  },
+
+  /**
+   * A driver file's phone becomes the account's phone when the account has
+   * none (staff_contact_spec.md §3). Never overwrites one the person gave.
+   * Contained: a failure here must not lose the application that was saved.
+   */
+  async adoptPhone(userId: string, phone: string) {
+    try {
+      if (!phone || (await userContactDal.phoneOf(userId))) return;
+      await userContactDal.upsertDetails(userId, { phone });
+    } catch (error) {
+      console.error("Could not copy the driver file's phone to the account", userId, error);
+    }
   },
 };
