@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Truck, TriangleAlert, RotateCw } from "lucide-react";
+import { Truck, RotateCw } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
@@ -93,8 +93,6 @@ export function ThreadOfferDialog({
 
   // Read on the digits, so « 40,05 » is 4005 cents and a blank box is none.
   const priceCents = parseCents(priceEuros);
-  const overBudget =
-    job !== null && priceCents !== null && priceCents > job.budgetCents;
   const canSubmit =
     priceCents !== null &&
     priceCents >= 100 &&
@@ -175,12 +173,6 @@ export function ThreadOfferDialog({
                 value={priceEuros}
                 onChange={(e) => setPriceEuros(e.target.value)}
               />
-              {overBudget && (
-                <p className="flex items-center gap-1.5 text-sm text-warning">
-                  <TriangleAlert className="h-3.5 w-3.5 shrink-0" />
-                  {tForm("overBudget")}
-                </p>
-              )}
             </div>
 
             <ThreadOfferSlotField

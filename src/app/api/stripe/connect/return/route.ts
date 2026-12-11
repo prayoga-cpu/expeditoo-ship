@@ -20,7 +20,7 @@ export async function GET() {
     console.log("Stripe Return: No session found");
   }
 
-  // On successful return, just redirect to profile
-  // The check above should have updated the status if account is ready
-  return NextResponse.redirect(`${appUrl()}/profile?stripe=success`);
+  // Back to « Mes gains », where the onboarding was started and where the
+  // card reads the status the check above just wrote (STATUS K1).
+  return NextResponse.redirect(`${appUrl()}/carrier/withdrawals?stripe=return`);
 }

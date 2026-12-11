@@ -1008,7 +1008,6 @@
         "vehicleTooSmall": "too small for this load",
         "vehicleInactive": "inactive",
         "price": "Your price (€)",
-        "overBudget": "Above the client's budget. That is allowed.",
         "pickupPreference": "Client's preference for pickup: {value}",
         "message": "Message (optional)",
         "messagePlaceholder": "Tell the client why you are the right carrier for this job.",
@@ -1796,7 +1795,6 @@
       },
       "requester": "Requester: {name}",
       "budgetLabel": "Budget",
-      "swipeHint": "Swipe to see the delivery →",
       "noOffersCarriers": "See carriers on this route",
       "moving": "Move",
       "noPackaging": "No protection or packaging",
@@ -1814,7 +1812,9 @@
       "map": {
         "label": "Route from {from} to {to}"
       },
-      "awaitsChoice": "Offers closed · your choice"
+      "awaitsChoice": "Offers closed · your choice",
+      "backToRequests": "Back to my requests",
+      "backToBoard": "Back to the jobs"
     },
     "carriers": {
       "tab": "Available carriers",
@@ -4871,7 +4871,7 @@
     "requesting": "Requesting…",
     "requested": "Withdrawal requested",
     "belowMinimum": "The minimum withdrawal is {minimum}. Your balance stays and grows with the next delivery.",
-    "footnote": "Payments are collected by Expeditop. A withdrawal is a request an operator approves and transfers by hand — it is not instant.",
+    "footnote": "Payments are collected by Expeditop. Without automatic transfers, a withdrawal is a request an operator approves and transfers by hand — it is not instant.",
     "historyTitle": "Past withdrawals",
     "status": {
       "requested": "Requested",
@@ -4938,7 +4938,36 @@
     },
     "payTo": "Transfer to IBAN •••• {iban} · BIC •••• {bic} — check it against the RIB in the driver’s file.",
     "payToMissing": "No IBAN on file: ask the driver for it before any transfer.",
-    "held": "{amount} held: a problem was reported on {count, plural, one {# delivery} other {# deliveries}}. It becomes available as soon as support resolves it."
+    "held": "{amount} held: a problem was reported on {count, plural, one {# delivery} other {# deliveries}}. It becomes available as soon as support resolves it.",
+    "footnoteAuto": "This balance includes deliveries waiting for their automatic transfer. What does not go that way — a job passed on by Expedion, for example — is withdrawn on request: an operator approves it and transfers by hand.",
+    "auto": {
+      "title": "Automatic transfer",
+      "status": {
+        "pending": "To finish",
+        "active": "On"
+      },
+      "body": {
+        "off": "Connect your bank account once, with Stripe, our payment provider. Each delivery paid on Expeditop is then transferred to you {hours} h after delivery, with no minimum and no request.",
+        "pending": "Your Stripe payment account is open, but some information is missing. Until it is validated, your earnings stay in your balance.",
+        "active": "Each delivery paid on Expeditop is transferred to you {hours} h after delivery, if no problem was reported. Stripe then pays the money into your bank account."
+      },
+      "cta": {
+        "off": "Turn on automatic transfers",
+        "pending": "Finish the activation",
+        "active": "Manage my payment account"
+      },
+      "opening": "Opening Stripe…",
+      "returned": {
+        "active": "Automatic transfers are on.",
+        "pending": "Stripe is still checking your information. Come back in a few minutes, or finish the activation.",
+        "error": "The activation could not be opened. Try again."
+      },
+      "errors": {
+        "CARRIER_NOT_APPROVED": "Automatic transfers can be turned on once your carrier application is approved.",
+        "STRIPE_ACCOUNT_NOT_READY": "Finish activating your payment account first.",
+        "generic": "Stripe did not answer. Try again in a moment."
+      }
+    }
   },
   "platformSettings": {
     "title": "Settings",
@@ -5091,6 +5120,7 @@
         "publish-scheduled-listings": "Publishing scheduled requests",
         "expedion-escalate": "Auto-publishing paid quotes",
         "expire-listings": "Expiring requests",
+        "release-payouts": "Automatic transfers",
         "carrier-documents": "Drivers' documents",
         "cleanup-images": "Image clean-up"
       },
@@ -5098,6 +5128,7 @@
         "publish-scheduled-listings": "every 5 min",
         "expedion-escalate": "every 10 min",
         "expire-listings": "every 15 min",
+        "release-payouts": "hourly",
         "carrier-documents": "daily",
         "cleanup-images": "weekly"
       }

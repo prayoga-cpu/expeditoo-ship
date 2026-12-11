@@ -906,7 +906,16 @@ every `dev` and production Vercel build before anything migrates (`AGENTS.md` §
 - **Commission split on Expedion-origin jobs is undecided** (`ROADMAP.md` §10).
   `budgetCents` is what the client already paid; the margin is whatever the driver
   bids below it. Payouts cannot go live until this is named.
-- **Payouts are recorded, never sent.** A payout goes `scheduled` (written at
+- **Automatic payouts are built (2.123.0) and wait for a launch decision.**
+  `GET /api/cron/release-payouts` runs hourly from `scheduled-jobs.yml` and
+  sends real Connect transfers, 48 h after delivery, to drivers who turned the
+  automatic transfer on in « Mes gains » (`AutoPayoutCard`; approved carriers
+  only, `CARRIER_NOT_APPROVED`). It reverses the « payouts stay manual »
+  decision of 30 October on the client's request of 10 December; the lawyer's
+  answer, the first real transfer and the Stripe onboarding itself are
+  unchecked (`automatic_payouts_spec.md` §6, STATUS K1). Expedion-origin
+  payouts stay on the manual lane.
+- **The manual lane: payouts recorded, never sent.** A payout goes `scheduled` (written at
   delivery) → `processing` (claimed by a withdrawal) → `paid` once an operator
   records a bank transfer made by hand outside the app. How a driver should
   really be paid — a plain SEPA transfer from the platform's own bank, or a
@@ -1006,8 +1015,9 @@ every `dev` and production Vercel build before anything migrates (`AGENTS.md` §
    (`payout_safety_spec.md`). Since 2.69.0 an unresolved goods incident from
    the client or staff **holds** the payout (`DISPUTED`, `withdrawals.dal.ts`)
    and the release sweep (`payout-release.service.ts`) sends it 48 h after
-   delivery through Connect — **not scheduled** since 2.71.0 — and a refused
-   transfer goes back to `scheduled`, never `failed`.
+   delivery through Connect — scheduled again since 2.123.0, hourly, for
+   drivers whose Stripe account is `active` (`automatic_payouts_spec.md`) —
+   and a refused transfer goes back to `scheduled`, never `failed`.
 23. **A JS `Date` inside a raw drizzle `sql` template fails on postgres.js**
    (`ERR_INVALID_ARG_TYPE`), and a mocked DAL test cannot see it. Compare
    with a typed operator (`lte(col, date)`) or pass `date.toISOString()` with

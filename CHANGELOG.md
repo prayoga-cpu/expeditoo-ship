@@ -14,6 +14,18 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.123.0] - 2026-12-11 · feat
+
+A driver can be paid automatically through Stripe, and four layout problems reported on a tablet and a phone are fixed.
+
+- **Automatic transfer for drivers:** « Mes gains » has a new card. An approved driver connects a bank account once, with Stripe; each delivery paid by card on Expeditop is then transferred 48 hours after delivery, with no minimum and nothing to request, unless a problem was reported on it.
+- **The withdrawal request stays:** a driver who has not turned the automatic transfer on, and jobs passed on by Expedion, are still paid on request by an operator, from 20 €.
+- **Request form on a tablet:** « Retour » and « Suivant » now stay above the bottom menu instead of being covered by it.
+- **A request's page:** the bottom menu is shown there too, and an arrow at the top leads back to « Mes demandes » or to the jobs.
+- **Pickup and delivery on a phone:** the two addresses are shown one under the other, both in full, instead of side by side with the second one cut off.
+- **Making an offer:** the line « Au-dessus du budget du client. C'est autorisé. » under the price is removed. An offer above the budget is still allowed.
+- **Header on a tablet:** between 768 and 1023 px, « Demander un transport » is an icon and your account shows your initials only. Their text ran under the other buttons.
+
 ## [2.122.2] - 2026-12-10 · infra
 
 The feedback record is brought up to date after the launch. Nothing changes in the app.

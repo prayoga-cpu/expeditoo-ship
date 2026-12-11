@@ -52,7 +52,10 @@ export function HeaderAccount({ profileHref, className }: HeaderAccountProps) {
           {initialsOf(user.name, user.email)}
         </AvatarFallback>
       </Avatar>
-      <span className="hidden max-w-40 truncate md:inline">{name}</span>
+      {/* The name from `lg`; the initials alone below. From 768 to 1023 px the
+          bar was 38px too full with it and its buttons sat on each other
+          (STATUS K2, 2026-12-11). */}
+      <span className="hidden max-w-40 truncate lg:inline">{name}</span>
     </Link>
   );
 }

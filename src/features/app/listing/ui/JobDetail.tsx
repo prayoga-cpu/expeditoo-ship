@@ -10,6 +10,7 @@ import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { format } from "date-fns";
 import { enUS, fr } from "date-fns/locale";
 import {
+  ChevronLeft,
   Package,
   MapPin,
   CalendarClock,
@@ -182,7 +183,7 @@ export function JobDetail({
     >
       {/* A direct child of the page, not of a tab: a sticky element only
           sticks while its parent is on screen. */}
-      <JobIdentityBar job={job} />
+      <JobIdentityBar job={job} back={isShipper ? "requests" : "board"} />
       <div
         className={cn(
           "pt-4",
@@ -428,7 +429,7 @@ function JobHeader({ job }: { job: Job }) {
  * towns and the pickup dates, which every audience of the view reads. It
  * wraps too, rather than hiding the dates behind a long town name.
  */
-function JobIdentityBar({ job }: { job: Job }) {
+function JobIdentityBar({ job, back }: { job: Job; back: "requests" | "board" }) {
   const t = useTranslations("myJobs.detail");
   const format = useFormatter();
   const requester = job.origin === "direct" ? job.shipper?.name : null;
@@ -443,8 +444,21 @@ function JobIdentityBar({ job }: { job: Job }) {
       data-testid="job-identity-bar"
       className="sticky top-0 z-20 -mx-2 border-b bg-background px-3 py-2 sm:-mx-6 sm:px-6 sm:py-2.5"
     >
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0 space-y-0.5">
+      <div className="flex items-start justify-between gap-2 sm:gap-3">
+        {/* The way back to the list this job was opened from. The page had
+            none: below `lg` there is no sidebar, and the bottom bar was hidden
+            here, so a requester reading their published request could only
+            leave with the browser's own button (STATUS K3, 2026-12-10). A
+            32px target, the arrow alone. */}
+        <Link
+          href={back === "requests" ? "/listings/me" : "/expedion"}
+          aria-label={t(back === "requests" ? "backToRequests" : "backToBoard")}
+          data-testid="job-back"
+          className="-ml-1.5 flex size-8 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
+        >
+          <ChevronLeft className="h-5 w-5" aria-hidden />
+        </Link>
+        <div className="min-w-0 flex-1 space-y-0.5">
           <h1 className="line-clamp-2 text-lg leading-snug font-semibold tracking-tight break-words sm:text-2xl">
             {job.title}
           </h1>
@@ -692,14 +706,14 @@ function JobRoute({ job, canEdit }: { job: Job; canEdit: boolean }) {
       </h2>
       <Separator className="hidden sm:block" />
 
-      {/* On a phone the two ends are cards side by side that scroll
-          sideways, each almost a screen wide, rather than one long column
-          (client feedback 2026-10-21, §D3: « des cartes qu'on fait défiler »).
-          From `sm` up they sit in two columns, as before. */}
-      <p className="text-xs text-muted-foreground sm:hidden">{t("swipeHint")}</p>
+      {/* On a phone the two ends are two cards, one under the other, both
+          whole. They were a sideways carousel (2026-10-21, §D3) whose second
+          card showed as a cut-off edge: on an iPhone 15 Plus the client read
+          the delivery address as broken (STATUS K4, 2026-12-10). From `sm`
+          up they sit in two columns, as before. */}
       <div
         data-testid="route-endpoints"
-        className="-mx-2 flex snap-x snap-mandatory gap-3 overflow-x-auto px-2 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0"
+        className="flex flex-col gap-2 sm:grid sm:grid-cols-2 sm:gap-4"
       >
         <EndpointSlide>
           <Endpoint
@@ -753,7 +767,7 @@ function JobRoute({ job, canEdit }: { job: Job; canEdit: boolean }) {
 /** One end of the route: a swipeable card on a phone, a plain column above. */
 function EndpointSlide({ children }: { children: ReactNode }) {
   return (
-    <div className="w-[85%] shrink-0 snap-start rounded-lg border bg-muted/30 p-3 sm:w-auto sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0">
+    <div className="min-w-0 rounded-lg border bg-muted/30 p-3 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0">
       {children}
     </div>
   );

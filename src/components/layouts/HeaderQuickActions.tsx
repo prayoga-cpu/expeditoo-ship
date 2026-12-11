@@ -72,7 +72,7 @@ export function HeaderQuickActions() {
             <Link
               key={href}
               href={href}
-              // The label is the accessible name in both layouts — below `md`
+              // The label is the accessible name in both layouts — below `lg`
               // the button is the icon alone, and an icon with no name is a
               // button nobody can find by voice or by screen reader.
               aria-label={t(labelKey)}
@@ -86,7 +86,12 @@ export function HeaderQuickActions() {
               )}
             >
               <Icon className="h-4 w-4 shrink-0" />
-              <span className="hidden truncate md:inline">{t(labelKey)}</span>
+              {/* The words from `lg`. From 768 to 1023 px the bar also carries
+                  the access switcher, the version, the toolbox, the envelope,
+                  the bell and the account's name: the label ran under the
+                  toolbox's icons and neither could be read (seen at 820 px
+                  while checking STATUS K2, 2026-12-11). */}
+              <span className="hidden truncate lg:inline">{t(labelKey)}</span>
             </Link>
           );
         })}

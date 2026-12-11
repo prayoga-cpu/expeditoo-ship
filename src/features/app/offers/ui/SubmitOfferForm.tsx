@@ -105,7 +105,6 @@ export function SubmitOfferForm({ job }: SubmitOfferFormProps) {
 
   // Read on the digits, so « 40,05 » is 4005 cents and a blank box is none.
   const priceCents = parseCents(priceEuros);
-  const overBudget = priceCents !== null && priceCents > job.budgetCents;
   // A driver with one vehicle that fits has nothing to choose: pick it for
   // them, or the button stays dark behind a dropdown they never opened
   // (client feedback 2026-11-06, B01).
@@ -178,12 +177,6 @@ export function SubmitOfferForm({ job }: SubmitOfferFormProps) {
           value={priceEuros}
           onChange={(e) => setPriceEuros(e.target.value)}
         />
-        {overBudget && (
-          <p className="mt-1 flex items-center gap-1.5 text-sm text-warning">
-            <TriangleAlert className="h-3.5 w-3.5" />
-            {t("overBudget")}
-          </p>
-        )}
       </div>
 
       {pickupPreference && (
