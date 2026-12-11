@@ -1008,7 +1008,6 @@
         "vehicleTooSmall": "trop petit pour ce chargement",
         "vehicleInactive": "inactif",
         "price": "Votre prix (€)",
-        "overBudget": "Au-dessus du budget du client. C'est autorisé.",
         "pickupPreference": "Préférence du client pour l'enlèvement : {value}",
         "message": "Message (facultatif)",
         "messagePlaceholder": "Dites au client pourquoi vous êtes le bon transporteur pour cette course.",
@@ -1796,7 +1795,6 @@
       },
       "requester": "Demandeur : {name}",
       "budgetLabel": "Budget",
-      "swipeHint": "Faites glisser pour voir la livraison →",
       "noOffersCarriers": "Voir les transporteurs sur ce trajet",
       "moving": "Déménagement",
       "noPackaging": "Ni protection ni emballage",
@@ -1814,7 +1812,9 @@
       "map": {
         "label": "Itinéraire de {from} à {to}"
       },
-      "awaitsChoice": "Offres closes · à choisir"
+      "awaitsChoice": "Offres closes · à choisir",
+      "backToRequests": "Retour à mes demandes",
+      "backToBoard": "Retour aux missions"
     },
     "carriers": {
       "tab": "Transporteurs disponibles",
@@ -4871,7 +4871,7 @@
     "requesting": "Envoi…",
     "requested": "Demande de retrait envoyée",
     "belowMinimum": "Le retrait minimum est de {minimum}. Votre solde est conservé et augmente à la prochaine livraison.",
-    "footnote": "Les paiements sont encaissés par Expeditop. Un retrait est une demande qu’un opérateur approuve puis vire manuellement — ce n’est pas immédiat.",
+    "footnote": "Les paiements sont encaissés par Expeditop. Sans virement automatique, un retrait est une demande qu’un opérateur approuve puis vire manuellement — ce n’est pas immédiat.",
     "historyTitle": "Retraits passés",
     "status": {
       "requested": "Demandé",
@@ -4938,7 +4938,36 @@
     },
     "payTo": "Virement vers l’IBAN •••• {iban} · BIC •••• {bic} — vérifiez-le sur le RIB du dossier du chauffeur.",
     "payToMissing": "Aucun IBAN renseigné : demandez-le au chauffeur avant tout virement.",
-    "held": "{amount} retenus : un problème a été signalé sur {count, plural, one {# livraison} other {# livraisons}}. Ce montant sera disponible dès que le support l'aura résolu."
+    "held": "{amount} retenus : un problème a été signalé sur {count, plural, one {# livraison} other {# livraisons}}. Ce montant sera disponible dès que le support l'aura résolu.",
+    "footnoteAuto": "Ce solde comprend les courses en attente de leur virement automatique. Ce qui n’y passe pas — une course confiée par Expedion, par exemple — se retire sur demande : un opérateur approuve puis vire manuellement.",
+    "auto": {
+      "title": "Virement automatique",
+      "status": {
+        "pending": "À terminer",
+        "active": "Actif"
+      },
+      "body": {
+        "off": "Reliez votre compte bancaire une fois, avec Stripe, notre prestataire de paiement. Chaque course payée sur Expeditop vous est ensuite virée {hours} h après la livraison, sans minimum et sans demande.",
+        "pending": "Votre compte de paiement Stripe est ouvert, mais il manque des informations. Tant qu’il n’est pas validé, vos gains restent dans votre solde.",
+        "active": "Chaque course payée sur Expeditop vous est virée {hours} h après la livraison, si aucun problème n’a été signalé. Stripe verse ensuite l’argent sur votre compte bancaire."
+      },
+      "cta": {
+        "off": "Activer le virement automatique",
+        "pending": "Terminer l’activation",
+        "active": "Gérer mon compte de paiement"
+      },
+      "opening": "Ouverture de Stripe…",
+      "returned": {
+        "active": "Virement automatique activé.",
+        "pending": "Stripe vérifie encore vos informations. Revenez dans quelques minutes, ou terminez l’activation.",
+        "error": "L’activation n’a pas pu s’ouvrir. Réessayez."
+      },
+      "errors": {
+        "CARRIER_NOT_APPROVED": "Le virement automatique s’active une fois votre dossier de transporteur approuvé.",
+        "STRIPE_ACCOUNT_NOT_READY": "Terminez d’abord l’activation de votre compte de paiement.",
+        "generic": "Stripe n’a pas répondu. Réessayez dans un instant."
+      }
+    }
   },
   "platformSettings": {
     "title": "Paramètres",
@@ -5091,6 +5120,7 @@
         "publish-scheduled-listings": "Publication des demandes programmées",
         "expedion-escalate": "Publication automatique des devis payés",
         "expire-listings": "Expiration des demandes",
+        "release-payouts": "Virements automatiques",
         "carrier-documents": "Documents des chauffeurs",
         "cleanup-images": "Nettoyage des images"
       },
@@ -5098,6 +5128,7 @@
         "publish-scheduled-listings": "toutes les 5 min",
         "expedion-escalate": "toutes les 10 min",
         "expire-listings": "toutes les 15 min",
+        "release-payouts": "chaque heure",
         "carrier-documents": "chaque jour",
         "cleanup-images": "chaque semaine"
       }

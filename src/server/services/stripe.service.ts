@@ -4,6 +4,7 @@ import { expedionService } from "@/server/services/expedion.service";
 import { user } from "@/db/schema/users";
 import { stripe } from "@/lib/stripe";
 import { stripeWebhookHeartbeatDal } from "@/server/dal/stripe-webhook-heartbeat.dal";
+import { carriersDal } from "@/server/dal/carriers.dal";
 import { appUrl } from "@/lib/app-url";
 import { eq } from "drizzle-orm";
 import type { Stripe } from "stripe";
@@ -119,6 +120,14 @@ export const stripeService = {
 
     if (userRecord.stripeAccountId) {
       return userRecord.stripeAccountId;
+    }
+
+    // A payout account is for someone who is paid here: an approved carrier.
+    // The route takes any session, so without this any account could open an
+    // Express account in the platform's name (automatic_payouts_spec.md §2).
+    const carrier = await carriersDal.getByUserId(userId);
+    if (carrier?.status !== "approved") {
+      throw err("CARRIER_NOT_APPROVED", 403, "Only an approved carrier can be paid");
     }
 
     // Create Express account (simplest for platforms)

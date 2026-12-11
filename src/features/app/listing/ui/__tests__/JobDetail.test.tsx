@@ -331,12 +331,27 @@ describe("JobDetail, as the client asked on 21 October", () => {
     expect(screen.getByText(tr("myJobs.status.expired"))).toBeInTheDocument();
   });
 
-  it("lays the two ends out as swipeable cards on a phone", () => {
+  // STATUS K4 (2026-12-10): the sideways carousel showed the delivery as a
+  // cut-off edge. Both ends are whole, one under the other, on a phone.
+  it("stacks the two ends on a phone, with nothing to scroll sideways", () => {
     render();
 
     const ends = screen.getByTestId("route-endpoints");
-    expect(ends.className).toContain("snap-x");
+    expect(ends.className).toContain("flex-col");
+    expect(ends.className).not.toMatch(/overflow-x|snap-/);
     expect(ends.className).toContain("sm:grid-cols-2");
     expect(ends.children).toHaveLength(2);
+    for (const end of Array.from(ends.children)) {
+      expect(end.className).not.toMatch(/w-\[85%\]|shrink-0/);
+    }
+  });
+
+  // STATUS K3 (2026-12-10): the page had no way back below `lg`.
+  it("leads back to the board for someone who does not own the job", () => {
+    render();
+
+    const back = screen.getByTestId("job-back");
+    expect(back).toHaveAttribute("href", "/expedion");
+    expect(back).toHaveAccessibleName(fr.myJobs.detail.backToBoard);
   });
 });

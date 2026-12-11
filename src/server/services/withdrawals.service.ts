@@ -5,6 +5,7 @@ import { db } from "@/db";
 import type { PaymentStatus, PayoutStatus } from "@/db/schema/payments";
 import type { ShipmentStatusType } from "@/db/schema/shipments";
 import type { Withdrawal } from "@/db/schema/withdrawals";
+import { PAYOUT_HOLD_HOURS } from "@/lib/payout-hold";
 import { carriersDal } from "@/server/dal/carriers.dal";
 import { withdrawalsDal, type Executor } from "@/server/dal/withdrawals.dal";
 import { userHasRole } from "@/server/dal/users.dal";
@@ -116,7 +117,7 @@ export const withdrawalsService = {
    * route answers for any session, including one with no carrier record.
    */
   async getBalance(carrierUserId: string) {
-    const [available, held, open, history, hasEverEarned, carrier] =
+    const [available, held, open, history, hasEverEarned, carrier, account] =
       await Promise.all([
         withdrawalsDal.availableFor(carrierUserId),
         withdrawalsDal.heldFor(carrierUserId),
@@ -124,9 +125,19 @@ export const withdrawalsService = {
         withdrawalsDal.listForCarrier(carrierUserId),
         withdrawalsDal.hasAnyPayout(carrierUserId),
         carriersDal.getByUserId(carrierUserId),
+        withdrawalsDal.payoutAccountOf(carrierUserId),
       ]);
 
     return {
+      // Whether the hourly release pays this driver by itself: `active` is
+      // the one state `withdrawalsDal.releasable` accepts; an account that is
+      // opened and not finished is `pending` (automatic_payouts_spec.md §2).
+      autoPayout: !account?.accountId
+        ? ("off" as const)
+        : account.status === "active"
+          ? ("active" as const)
+          : ("pending" as const),
+      autoPayoutHoldHours: PAYOUT_HOLD_HOURS,
       availableCents: available.amountCents,
       deliveries: available.deliveries,
       // Earned, held by an open problem report (§N4).

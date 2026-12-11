@@ -42,6 +42,28 @@ export function useRequestWithdrawal() {
   });
 }
 
+/**
+ * Both of these leave for Stripe: the onboarding in this tab, so its return
+ * lands back on « Mes gains »; the dashboard too, since a tab opened after an
+ * awaited request is blocked as a pop-up on iOS.
+ */
+function useStripeRedirect(open: () => Promise<{ url: string }>) {
+  const t = useTranslations("withdrawals.auto");
+
+  return useMutation({
+    mutationFn: open,
+    onSuccess: ({ url }) => window.location.assign(url),
+    onError: (error) => {
+      const code = error instanceof ApiError ? error.code : "";
+      const known = ["CARRIER_NOT_APPROVED", "STRIPE_ACCOUNT_NOT_READY"];
+      toast.error(known.includes(code) ? t(`errors.${code}`) : t("errors.generic"));
+    },
+  });
+}
+
+export const useStartAutoPayout = () => useStripeRedirect(withdrawalsApi.startAutoPayout);
+export const usePayoutDashboard = () => useStripeRedirect(withdrawalsApi.payoutDashboard);
+
 export function useWithdrawalQueue(status?: string) {
   return useQuery({
     queryKey: ["withdrawals", "review", status ?? "all"],

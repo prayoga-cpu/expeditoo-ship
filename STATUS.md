@@ -1,6 +1,6 @@
 # STATUS.md
 
-## Client feedback portal: every open point, one list (as of 2026-12-10, on 2.122.2)
+## Client feedback portal: every open point, one list (as of 2026-12-11, on 2.123.0)
 
 _Owner: this section is for you, and it is the one place to follow client feedback. It merges every source into one list. **Only open
 points are listed**, except the December spreadsheet, which is here in full. Closed rows of the two WhatsApp batches were cleared on your
@@ -24,6 +24,7 @@ and by route on the live site); `dev` holds nothing production does not, apart f
 | Found in the code while checking the above (2026-12-07) | `X1` … `X8` | 8 | all 8 |
 | Left open by the phone-density work (2.111.0) | `L1`, `L2` | 2 | both |
 | WhatsApp, passed on 10 December (Nicolas; the screenshot shows times, not a date) | `W1`, `W2` | 2 | both |
+| WhatsApp, evening of 10 December, passed on 11 December (Evan 22:35–22:41, Nicolas 22:47–23:04; `client_feedback_2026_12_10_evening_spec.md`) | `K1` … `K5` | 5 | all 5, built in 2.123.0 on `dev` |
 
 Two IDs joined by « = » are one point raised twice; they share a row. « Linked » names a related row that is not the same point.
 
@@ -39,29 +40,29 @@ column of §4: recount it when a state changes.
 
 ### At a glance
 
-**119 rows** (a row may carry two or three IDs of the same point). **90 are built or closed by decision, and live in production since 2026-12-10**; they wait only for the client's eyes. **Nothing is left that can be built without an answer.** Of the 29 open rows, 21 wait on the client (11 questions ❓, 8 built rows he should look at 🟠, and two features whose shape is his to give: R15 file import, U7 status categories), 7 on a real device or one check by hand (6 🔍, and R1: a dictation on production), and one on a photo (S1: no usable public-domain picture exists; a photo from the client, or your OK for a free non-CC0 licence). Most urgent now, all by hand (§6): two paid runs, 100024 and 100025, still sit at `PENDING` in production; the questions of §3 have not been sent; and one dictation on www.expeditop.fr would confirm the assistant now answers through Groq.
+**124 rows** (a row may carry two or three IDs of the same point). **94 are built or closed by decision**: 90 live in production since 2026-12-10, and K2 to K5 on `dev` in 2.123.0, not launched. They wait only for the client's eyes. **K1, automatic payouts through Stripe Connect, is built on `dev` and moves no money until it is launched to `main`: that launch is your decision, and it reverses the « payouts stay manual » decision of 30 October (§2).** **Nothing else is left that can be built without an answer.** Of the 30 open rows, one is K1, 21 wait on the client (11 questions ❓, 8 built rows he should look at 🟠, and two features whose shape is his to give: R15 file import, U7 status categories), 7 on a real device or one check by hand (6 🔍, and R1: a dictation on production), and one on a photo (S1: no usable public-domain picture exists; a photo from the client, or your OK for a free non-CC0 licence). Most urgent now, all by hand (§6): two paid runs, 100024 and 100025, still sit at `PENDING` in production; the questions of §3 have not been sent; and one dictation on www.expeditop.fr would confirm the assistant now answers through Groq.
 
 | Area | Rows | 🐞 | ✏️ | 🆕 | 📝 | 🟠 | ⚖️ | ❓ | 🔍 | ✅ |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 4.1 Public site and home page | 14 | – | – | – | – | 1 | – | 2 | – | 11 |
 | 4.2 Sign-up, sign-in and the driver application | 10 | – | 1 | – | – | 2 | – | 2 | – | 5 |
-| 4.3 Request form (`/create`) and the assistant | 24 | – | – | 1 | – | 2 | – | 3 | 1 | 17 |
-| 4.4 Requester: « Mes demandes », the job page, offers and payment | 15 | – | – | – | – | – | – | – | – | 15 |
+| 4.3 Request form (`/create`) and the assistant | 25 | – | – | 1 | – | 2 | – | 3 | 1 | 18 |
+| 4.4 Requester: « Mes demandes », the job page, offers and payment | 17 | – | – | – | – | – | – | – | – | 17 |
 | 4.5 Messages and notifications | 18 | – | – | 1 | – | 1 | – | 2 | 1 | 13 |
-| 4.6 Driver: board, dashboard, offers, trips and runs | 26 | – | – | – | – | 1 | – | 2 | 1 | 22 |
+| 4.6 Driver: board, dashboard, offers, trips and runs | 28 | – | – | – | – | 2 | – | 2 | 1 | 23 |
 | 4.7 Admin | 5 | – | – | – | – | – | – | – | – | 5 |
 | 4.8 Phone layout and device checks | 7 | – | – | – | – | 2 | – | – | 3 | 2 |
-| **Total** | **119** | **0** | **1** | **2** | **0** | **9** | **0** | **11** | **6** | **90** |
+| **Total** | **124** | **0** | **1** | **2** | **0** | **10** | **0** | **11** | **6** | **94** |
 
 | What a row waits on | Where | Rows |
 |---|---|---|
 | Nothing: it can be built now | §1a | 0 |
 | One word from you or the client, then a small change | §1b | 1 (S1) |
-| Your decision | §2 | 0: all taken on 2026-12-10, except what only the client knows |
+| Your decision | §2 | 1: launching K1 (automatic payouts) to production |
 | The client's answer | §3 | 28 questions |
 | A real device | §5 step 2 | 6 |
 | A spec or a design brief | §5 step 3 | 0 rows marked 📝; R15, A3, I1 and U7 need one once the client answers |
-| The client's eyes on something already built | ✅ rows in §4 | 90 |
+| The client's eyes on something already built | ✅ rows in §4 | 94 (K2 to K5 once 2.123.0 is launched) |
 | A human hand outside the code | §6 | 12 open tasks |
 
 ### 1. Ready to build
@@ -91,6 +92,15 @@ Each of these is a small change once one question is answered. The question is a
 | **S1** | Approval of one CC0 handover photo for the sign-in page | You | S |
 
 ### 2. Decisions waiting on you
+
+**Open since 2026-12-11 — K1, launching automatic payouts.** Evan asked on 10 December: « we need to automatize this payment with
+stripe connect / payout ». It is built in 2.123.0 (`automatic_payouts_spec.md`) and sits on `dev`, where nothing is scheduled. The
+launch to `main` starts an hourly job that sends **real transfers** to every driver whose Stripe account is active, 48 h after each
+delivery paid by card. On 30 October you decided payouts stay manual until the lawyer clears Stripe Connect; Evan's message asks for
+the feature and does not say the lawyer answered. Before the pull request `dev → main`: the five points of the spec's §6 (the lawyer
+or the client's written choice, the Stripe Dashboard, `/privacy`, whose the one active Connect account in production is, and
+watching the first transfer). To launch K2–K5 without K1, take the `20 * * * *` line out of `scheduled-jobs.yml` first: with no
+schedule the route is never called.
 
 **Decided on 2026-12-10.** *The owner: « go ahead for all of the decision suggested, then still take decision for me and client pass it
 to your suggestion if it's still can ».* Every point below, and every client question in §3 that has a proposal, is settled as proposed
@@ -243,6 +253,7 @@ of T11 / N30, and every « confirm on the current build » row.
 | N22 | 19 Nov | No « whenever » on a precise date | ❓ | Confirm « that day, any time » | — | — |
 | C16 | 1 Dec | Registration at the end of the transport request | ✅ 2.120.0 | **Built in 2.120.0**: `/create` opens without a session; « Créer mon compte et publier » keeps the request on the device (`guest-request.ts`), sign-up carries `callbackUrl=/create` through verification, and the form restores it once on the next signed-in visit. Nothing is written server-side before the account exists. `guest_request_spec.md`. **To walk in a browser.** | L | C7, C8 |
 | #QUJEPRMT | Console · OPEN | `/create`: redo the design, minimal, organised, clear (Evan, 6 Dec) | ✅ 2.121.0 | **Built in 2.121.0**: built to the brief's ten targets (`create_redesign_spec.md`, `scripts/measure-create.mjs`): one « Plus de détails » per step, « Suivant » pinned above the bottom bar, « Étape 2 sur 4 — Quand », circles that go back. Quoi 1 600 → 912 px, Où 1 286 → 620 px (1 076 as a guest), 8 taps to « Publier » with an address book and 12 without. Desktop unchanged. Check on a real phone | L | R4–R13 |
+| K2 | WhatsApp, 10 Dec 22:47 (Nicolas) | « Probleme de positionnement »: on a tablet the bottom bar sits on « Retour » and « Suivant » of the request form | ✅ 2.123.0 | **Built in 2.123.0**: the action row was pinned above the bar on phones only (`max-sm:`); from 640 to 1023 px the bar, which returns on the first scroll up, covered it. It is now pinned above the bar at every width where the bar shows (`max-lg:`, `JobForm.tsx`). Measured in Chromium at 390, 430 and 820 px at five scroll positions. Found beside it at 820 px: the header's « Demander un transport » label ran under the toolbox icons; the label and the account's name now show from 1024 px, the icon and the initials alone below. Not seen on his tablet | XS | D3 |
 
 #### 4.4 Requester: « Mes demandes », the job page, offers and payment
 
@@ -263,6 +274,8 @@ of T11 / N30, and every « confirm on the current build » row.
 | U17 | Sheet · user | « créer un bouton pour VALIDER LA LIVRAISON SANS PHOTO » | ✅ 2.117.0 | **Built in 2.117.0**: a photo is still required, a position is not. When the phone gives no position the driver may send the same photo without one (« Envoyer sans position »); it is stored with no coordinates (`0052`), stamped « Position indisponible », written on the timeline as « … ajoutée sans position » and badged « Sans position » in every gallery (`photo_without_location_spec.md`). **Left**: the Flutter tracking screen must print the same when the coordinates are null | S–M | #ZFTICMKE |
 | B9 | 1 Dec | Same-day job with a precise hour: 30 minutes of bidding | ✅ 2.117.0 | **Built in 2.117.0**: answered by the expiry rule rather than a longer window: the 30 minutes is the time to bid; the time to choose now runs to the end of the pickup window (`expiry_rule_spec.md` §2) | S | P1, #HSNKRU1M |
 | #NCBCGEFJ | Console · OPEN | Job page: the mission on the left, a map with the route on the right (Evan, 6 Dec) | ✅ 2.111.2 | **Built**: from `lg` the job page is two columns, the mission left and a sticky map right (`JobRouteMap`: both pins, a dashed line, the viewer's own pin precision); one map, above the details on a phone; no map for a job with no pin | M | A2 |
+| K3 | WhatsApp, 10 Dec 22:47–22:48 (Nicolas) | « Buttons missing for back up to menu (page details of the add when published) » | ✅ 2.123.0 | **Built in 2.123.0**: `MainLayout` hid the bottom bar on every `/listing/…` path (a leftover of the goods-auction page), and below 1024 px there is no sidebar: the job page had no menu and no way back. The bar now shows there, and the pinned identity bar starts with a back arrow: « Mes demandes » for the owner, the board for anyone else. The floating « Faire une offre » stands above the bar | S | — |
+| K4 | WhatsApp, 10 Dec 23:02 (Nicolas) | « On iphone 15plus, screen size problem (shipping adress is cut) » | ✅ 2.123.0 | **Built in 2.123.0**: the two ends were the sideways carousel he asked for on 21 October (§D3); the second card showed as a cut-off edge. On a phone they are now two whole cards, one under the other; two columns from 640 px as before. **This takes back the carousel**: tell him | XS | — |
 
 #### 4.5 Messages and notifications
 
@@ -317,6 +330,8 @@ of T11 / N30, and every « confirm on the current build » row.
 | T20 | Sheet · chauffeur | « créer un bouton pour donner un avis et la notation 5 étoiles » | ✅ 2.115.0 | **Built in 2.115.0**: no rating on an escalated job: `reviewsService` answers `REVIEW_NOT_AVAILABLE` when the client is the Expedion system account, on the button's check and on the write. Direct jobs since 2.114.0 | S | U9 |
 | X5 | Code | A carrier who also posts requests sees them under « Terminés » | ✅ 2.111.3 | **Built**: « Terminés » keeps only the runs the user carried (`useCompletedTrips`) | XS | — |
 | N35 | 19 Nov | Bottom bar: requests instead of « Devenir chauffeur » | 🟠 | The entry lives in the access badge's menu and on the profile. Confirm | — | — |
+| K1 | WhatsApp, 10 Dec 22:35–22:41 (Evan) | « As a driver, if I want to get my incomes, from where I receive my money ? » · « we need to automatize this payment with stripe connect / payout » | 🟠 2.123.0 | **Built in 2.123.0, on `dev`; launching it is your decision (§2).** « Mes gains » has a « Virement automatique » card: an approved driver gives Stripe their bank account once (`POST /api/stripe/connect`, approved carriers only), and the hourly `release-payouts` job sends each delivery paid by card 48 h after delivery, with no minimum. The withdrawal request stays for everyone and for Expedion jobs. **Left**: the launch, the first real transfer, and the onboarding itself, which was not walked through against Stripe (`automatic_payouts_spec.md` §6) | M | Q1, Q2, A4, U12 |
+| K5 | WhatsApp, 10 Dec 23:04 (Nicolas) | « Message in red below is not necessary » (« Au-dessus du budget du client. C'est autorisé. » under the price of an offer) | ✅ 2.123.0 | **Built in 2.123.0**: removed from the offer form and from the offer dialog in a conversation. An offer above the budget is still accepted; the requester still sees the difference on the offer card | XS | — |
 
 #### 4.7 Admin
 
@@ -383,7 +398,11 @@ Everything that needed no outside answer is built and launched (2.115.0 to 2.122
       `https://www.expeditop.fr/sitemap.xml`, and request indexing of `/` (`seo_aeo_geo_spec.md` §6).
 - [ ] **PayPal**: switch it on in the Stripe Dashboard (Q3; supported since 2.77.0).
 - [ ] **Reply to Nicolas** (Q1): the client pays Expeditop in full, the driver's share is the price less 10 %, and payouts are made by
-      hand. **Tell Evan** (Q2) that a payout is recorded but no money moves until an operator pays it.
+      hand. **Tell Evan** (Q2, K1) that a payout is recorded but no money moves until an operator pays it, and that the automatic
+      transfer he asked for on 10 December is built and waits for the launch (§2).
+- [ ] **Reply to Nicolas** (K2–K5, after the launch of 2.123.0): the form's buttons stay above the bar on his tablet; the job page
+      has the menu and a back arrow; the two addresses are one under the other on a phone, which replaces the cards to swipe he
+      asked for in October; the over-budget line is gone.
 - [ ] One real pass in production: sign up → French mail → verify → welcome mail; then an unverified sign-in → `/verify-email`.
 - [ ] Open the app on an iPhone on iOS 15 (N29, N36), and on a real iPhone for D3.
 - [ ] When a row ships, resolve its console ticket in `/admin/feedback` too: the console is production's own record.
@@ -533,7 +552,11 @@ than leaving it in a chat message.
       Vercel Production (`vercel env add … production`) and redeploy. A French
       alphanumeric sender or a French number; until then every text answers
       `TWILIO_NOT_CONFIGURED` and nothing is sent.
-- [ ] **Automatic payouts (2.69.0, N3) — parked on 30 October; when the lawyer clears Connect, three switches plus re-adding the route (spec §N3).**
+- [ ] **Automatic payouts, built again in 2.123.0 (K1): before the launch to `main`, `automatic_payouts_spec.md` §6** — the lawyer's
+      answer or the client's written choice; Stripe Dashboard live (Connect, Express for France); `/privacy` names Stripe for
+      drivers' bank details; check whose the one `active` Connect account in production is, because its owner's card-paid
+      deliveries older than 48 h are sent at the first run; then watch the first transfer. The older note follows.
+- [ ] *(superseded by the line above)* **Automatic payouts (2.69.0, N3) — parked on 30 October; when the lawyer clears Connect, three switches plus re-adding the route (spec §N3).**
       (1) The lawyer's OK on paying drivers through Stripe Connect.
       (2) Stripe dashboard: clear the restriction on creating connected
       accounts (the payout onboarding has answered « temporarily restricted »)
@@ -1028,6 +1051,54 @@ than leaving it in a chat message.
       Until then its application page says driver access is off.
 
 ---
+
+## ✅ 2026-12-11 — Automatic payouts, and four layout points from the evening of 10 December (2.123.0)
+
+**Why.** Five WhatsApp messages of 10 December, passed on by the owner as screenshots: « write these feedbacks then solve ». Recorded
+as K1–K5 in the portal. Specs: `docs/specs/client_feedback_2026_12_10_evening_spec.md`, `docs/specs/automatic_payouts_spec.md`;
+plan `docs/plans/plan_feedback_2026_12_10_evening.md`.
+
+**K1 moves real money once launched, and reverses a decision.** On 30 October payouts were kept manual until the lawyer cleared
+Stripe Connect. Evan now asks for the automation. The release builds it and leaves the switch where it already was: the schedule
+runs from `main` against production only, so `dev` sends nothing. Nothing here records a lawyer's answer (portal §2).
+
+**What changed.**
+- **K1.** `GET /api/cron/release-payouts` is back (calls `payoutReleaseService.releaseDue`, records its heartbeat), with its
+  `CRON_JOBS` entry (hourly) and `20 * * * *` in `scheduled-jobs.yml`. The transfer code itself is untouched. A driver can open
+  a Stripe account again, from « Mes gains » only: `AutoPayoutCard` (off / à terminer / actif), fed by `autoPayout` on the balance
+  payload (`withdrawalsDal.payoutAccountOf`). `createConnectAccount` now refuses anyone who is not an approved carrier
+  (`CARRIER_NOT_APPROVED`): the route took any session. The onboarding returns to `/carrier/withdrawals?stripe=…`, not to
+  `/profile`, which stopped reading the parameter in 2.60.0. `PAYOUT_HOLD_HOURS` moved to `src/lib/payout-hold.ts` so the screen
+  can name the 48 h without importing the Stripe client. The withdrawal request, its minimum and the operator queue are unchanged.
+- **K2.** The `/create` action row is `sticky` above the bar below `lg`, not below `sm` only. The bar's auto-hide brought it
+  back over « Retour » and « Suivant » on the first scroll up at tablet widths.
+- **K3.** `MainLayout` no longer hides `BottomNav` on `/listing/…` (dating from the baseline commit, for a bid bar that no
+  longer exists). `JobIdentityBar` starts with a back link (`job-back`): `/listings/me` for the owner, `/expedion` otherwise.
+  The floating « Faire une offre » sits on `--bottom-bar-reserve`.
+- **K4.** The two ends stack below `sm` (`flex-col`); the carousel of 2.65.0 and `myJobs.detail.swipeHint` are gone.
+- **K5.** `listing.bid.form.overBudget` and its two renderings are gone. `OfferCard` still shows the difference to the requester.
+- **Found while checking K2 at 820 px:** `HeaderQuickActions` showed its label from `md`, where the header has no room for it; it
+  overlapped the toolbox. The label shows from `lg`, and so does the account's name in `HeaderAccount` (shared by the three
+  shells): the bar was 38 px too full at 768. A legibility fix from 768 to 1023 px; no two header controls overlap at 768, 820,
+  1000, 1024 or 1280 px (measured).
+
+**Checked.** tsc, eslint, the full unit suite, `changelog:check`, `next build`. In Chromium against the demo seed on a scratch
+database, 390, 430 and 820 px, light and dark, 110 assertions: the bar and the back link on the job page; both ends whole and
+stacked on a phone, side by side at 820; no horizontal overflow on the job page, `/create` and « Mes gains »; « Suivant » above
+the bar at five scroll positions; the floating offer button above the bar; no over-budget line with a price of 99 999 €; the card
+on « Mes gains », its button posting once, the notice and the cleaned URL on return. Phone standard applied to the new card
+(`p-3`, body 14 px, title 14 px semibold).
+
+**Not checked, not done.**
+- **The Stripe onboarding and a real transfer.** The button was answered by a stub in the browser pass; no Connect account was
+  opened, on test or live keys, and `releaseDue` ran only in its unit tests. The first real one is the owner's check (spec §6).
+- Nicolas's tablet and iPhone 15 Plus: Chromium at their widths, not the devices. If the shell is still short on iPad Safari,
+  the next suspect is `h-screen` on the three shells (`100vh`, where `VisitorFrame` already uses `h-dvh`); left alone here
+  because it could not be reproduced.
+- The Connect account still requests card payments beside transfers; a transfers-only account would ask a driver for less.
+- `/privacy` and `/terms` are not updated for Stripe holding drivers' bank details (Operator to-do).
+- Expedion-origin payouts stay manual: their commission split is still undecided (`ROADMAP.md` §10).
+- `DriverLayout` and `AdminLayout` were not looked at for the header overlap.
 
 ## ✅ 2026-12-10 — The portal after the launch (2.122.2)
 

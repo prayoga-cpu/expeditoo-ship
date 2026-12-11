@@ -18,6 +18,18 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.123.0] - 2026-12-11 · feat
+
+Un transporteur peut être payé automatiquement par Stripe, et quatre problèmes d'affichage signalés sur tablette et sur téléphone sont corrigés.
+
+- **Virement automatique pour les transporteurs:** « Mes gains » comporte une nouvelle carte. Un transporteur approuvé relie son compte bancaire une seule fois, avec Stripe ; chaque course payée par carte sur Expeditop lui est ensuite virée 48 heures après la livraison, sans minimum et sans demande, sauf si un problème a été signalé.
+- **La demande de retrait reste en place:** un transporteur qui n'a pas activé le virement automatique, ainsi que les courses confiées par Expedion, restent payés sur demande par un opérateur, à partir de 20 €.
+- **Formulaire de demande sur tablette:** « Retour » et « Suivant » restent maintenant au-dessus du menu du bas au lieu d'être recouverts par lui.
+- **La page d'une demande:** le menu du bas y est affiché aussi, et une flèche en haut ramène à « Mes demandes » ou aux missions.
+- **Retrait et livraison sur téléphone:** les deux adresses sont affichées l'une sous l'autre, en entier, au lieu d'être côte à côte avec la seconde coupée.
+- **Faire une offre:** la ligne « Au-dessus du budget du client. C'est autorisé. » sous le prix est supprimée. Une offre au-dessus du budget reste autorisée.
+- **En-tête sur tablette:** entre 768 et 1023 px, « Demander un transport » devient une icône et votre compte n'affiche que vos initiales. Leur texte passait sous les autres boutons.
+
 ## [2.122.2] - 2026-12-10 · infra
 
 Le suivi des retours est mis à jour après la mise en production. Rien ne change dans l'application.

@@ -264,8 +264,6 @@ export function MainLayout({ children }: MainLayoutProps) {
   if (mode === "admin") return <PageLoader />;
 
 
-  const hideBottomNav = pathname?.includes("/listing/");
-
   return (
     <div 
       className="group/shell flex h-screen bg-background"
@@ -343,17 +341,17 @@ export function MainLayout({ children }: MainLayoutProps) {
             scrollbar appears that slides the whole shell up over blank space. */}
         <main
           ref={chrome.mainRef}
-          className={cn(
-            "relative flex-1 min-h-0 overflow-y-auto overflow-x-hidden lg:pb-0",
-            !hideBottomNav && "pb-[var(--bottom-bar-reserve)]"
-          )}
+          className="relative flex-1 min-h-0 overflow-y-auto overflow-x-hidden pb-[var(--bottom-bar-reserve)] lg:pb-0"
           style={{ scrollbarGutter: "stable" }}
         >
           <div className="p-2 md:p-6">{children}</div>
         </main>
 
-        {/* Mobile Bottom Nav - Moved inside flex column */}
-        {!hideBottomNav && <BottomNav />}
+        {/* The bar of phones and tablets, on every page of this shell. It was
+            hidden on `/listing/…`, a leftover of the goods-auction page whose
+            bid bar sat there: with no sidebar below `lg`, the job page had no
+            menu at all (STATUS K3, 2026-12-10). */}
+        <BottomNav />
       </div>
 
       <DriverOnboardingDialog open={onboardingOpen} onOpenChange={setOnboardingOpen} />

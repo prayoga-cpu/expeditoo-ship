@@ -292,6 +292,8 @@ after booking is not built (§0 L).
   driver's « paid » email. A refused transfer → `releaseClaim` (back to
   `scheduled`, reason kept) — **never `failed`**, which would drop earned money
   out of the balance.
+- **Scheduled again in 2.123.0** on the client's request of 10 December: `automatic_payouts_spec.md`. What follows is
+  the state from 30 October to then.
 - **Not scheduled** (§0 R). `payoutReleaseService` and its tests stay; the
   cron route, its `CRON_JOBS` entry and its hourly line were removed on 30
   October. To switch on once the lawyer clears Connect: a route

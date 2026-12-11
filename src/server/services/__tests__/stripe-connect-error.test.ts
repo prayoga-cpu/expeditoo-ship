@@ -28,8 +28,13 @@ const harness = vi.hoisted(() => ({
       stripeAccountId: null,
     } as UserRow,
   },
+  carrier: { status: "approved" } as { status: string } | null,
   accountsCreate: vi.fn(),
   accountLinksCreate: vi.fn(),
+}));
+
+vi.mock("@/server/dal/carriers.dal", () => ({
+  carriersDal: { getByUserId: vi.fn(async () => harness.carrier) },
 }));
 
 vi.mock("@/db", () => ({
@@ -77,6 +82,7 @@ beforeEach(() => {
     name: "U",
     stripeAccountId: null,
   };
+  harness.carrier = { status: "approved" };
   logged = [];
   vi.spyOn(console, "error").mockImplementation((...args: unknown[]) => {
     logged.push(args);
@@ -153,6 +159,23 @@ describe("createConnectAccount", () => {
     expect(error).toBe(outage);
     expect(error).not.toBeInstanceOf(StripeConnectError);
   });
+
+  // automatic_payouts_spec.md §2: the route takes any session.
+  it.each([null, { status: "submitted" }, { status: "suspended" }])(
+    "opens no account for someone who is not an approved carrier (%j)",
+    async (carrier) => {
+      harness.carrier = carrier;
+
+      const error = await stripeService
+        .createConnectAccount("user-1")
+        .catch((e: unknown) => e);
+
+      expect(error).toBeInstanceOf(StripeConnectError);
+      expect((error as StripeConnectError).code).toBe("CARRIER_NOT_APPROVED");
+      expect((error as StripeConnectError).status).toBe(403);
+      expect(harness.accountsCreate).not.toHaveBeenCalled();
+    }
+  );
 
   it("answers 404 for a user who does not exist", async () => {
     harness.state.user = null;

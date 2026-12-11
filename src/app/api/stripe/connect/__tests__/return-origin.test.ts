@@ -36,7 +36,7 @@ describe("GET /api/stripe/connect/return — the address it sends the driver bac
 
     const response = await GET();
 
-    expect(response.headers.get("location")).toBe("https://www.expeditop.fr/profile?stripe=success");
+    expect(response.headers.get("location")).toBe("https://www.expeditop.fr/carrier/withdrawals?stripe=return");
   });
 
   it("goes to the deployment's own origin when it is set, without a doubled slash", async () => {
@@ -44,6 +44,6 @@ describe("GET /api/stripe/connect/return — the address it sends the driver bac
 
     const response = await GET();
 
-    expect(response.headers.get("location")).toBe("https://dev.expeditop.fr/profile?stripe=success");
+    expect(response.headers.get("location")).toBe("https://dev.expeditop.fr/carrier/withdrawals?stripe=return");
   });
 });

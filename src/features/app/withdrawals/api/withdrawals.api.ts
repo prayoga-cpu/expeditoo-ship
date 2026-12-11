@@ -32,6 +32,13 @@ export interface WithdrawalBalance {
   hasEverEarned: boolean;
   /** Their application state, or `null` if they never made one. */
   carrierStatus: CarrierStatus | null;
+  /**
+   * The automatic transfer to the driver's own Stripe account: not set up,
+   * opened and not finished, or on (automatic_payouts_spec.md §2).
+   */
+  autoPayout: "off" | "pending" | "active";
+  /** Hours between a delivery and its automatic transfer. */
+  autoPayoutHoldHours: number;
 }
 
 export interface ReviewRow extends Withdrawal {
@@ -54,6 +61,12 @@ export const withdrawalsApi = {
 
   /** No body: a request always claims the whole available balance. */
   request: () => api.post<Withdrawal>("/api/carrier/withdrawals"),
+
+  /** Opens (or re-opens) Stripe's onboarding; the answer is where to go. */
+  startAutoPayout: () => api.post<{ url: string }>("/api/stripe/connect"),
+
+  /** A one-time link to the driver's own Stripe dashboard. */
+  payoutDashboard: () => api.get<{ url: string }>("/api/stripe/connect/dashboard"),
 
   review: (status?: string) =>
     api.get<ReviewRow[]>(`/api/admin/withdrawals${toQuery({ status })}`),

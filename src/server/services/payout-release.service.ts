@@ -1,6 +1,7 @@
 import { stripe } from "@/lib/stripe";
 import { withdrawalsDal } from "@/server/dal/withdrawals.dal";
 import { payoutNoticesService } from "@/server/services/payout-notices.service";
+import { PAYOUT_HOLD_HOURS } from "@/lib/payout-hold";
 
 /**
  * « Automatic payout when the status becomes Delivered », « held if a problem
@@ -13,20 +14,17 @@ import { payoutNoticesService } from "@/server/services/payout-notices.service";
  * Stripe Connect to the driver's own account — Stripe holds their IBAN; this
  * platform never does.
  *
- * **Not scheduled** (decision of 30 October, client_feedback_2026_10_29_spec.md
- * §0 R): payouts stay request → approve → paid by hand until the lawyer clears
- * Stripe Connect. Production already holds one active Connect account, so a
- * scheduled sweep would have moved real money. Switching on is the transfer
- * step only: a `GET /api/cron/release-payouts` route that calls `releaseDue`
- * and records its heartbeat, a `CRON_JOBS` entry, and an hourly line in
- * `scheduled-jobs.yml` (spec §N3 has the route as it was).
+ * **Scheduled again since 2.123.0** (automatic_payouts_spec.md): hourly, from
+ * `GET /api/cron/release-payouts`. It had been taken off the schedule on 30
+ * October, pending the lawyer; the client asked for it on 10 December. Only a
+ * driver who finished Stripe's onboarding from « Mes gains » is paid by it.
  *
  * Every write is conditional on the state it moves from (gotcha 17): a payout
  * a withdrawal request claimed meanwhile is skipped, and a transfer Stripe
  * refuses puts the payout back in the balance rather than marking it failed.
  */
 
-export const PAYOUT_HOLD_HOURS = 48;
+export { PAYOUT_HOLD_HOURS };
 const BATCH = 50;
 
 export interface ReleaseResult {

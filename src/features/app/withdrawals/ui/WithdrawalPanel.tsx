@@ -17,6 +17,7 @@ import {
   useWithdrawalBalance,
 } from "../hooks/useWithdrawals";
 import type { WithdrawalBalance, Withdrawal } from "../api/withdrawals.api";
+import { AutoPayoutCard } from "./AutoPayoutCard";
 
 /** Theme tokens, so the badge reads in light and dark alike. */
 const TONE: Record<Withdrawal["status"], string> = {
@@ -49,11 +50,14 @@ const NEXT_STEP: Record<
 };
 
 /**
- * What the driver has earned, and the one button that asks for it.
+ * What the driver has earned, and the two ways it reaches them.
  *
- * The money is not sent automatically — every payment is captured into the
- * platform's account, so a withdrawal is a request an operator answers. The
- * copy says so rather than implying an instant transfer.
+ * Every payment is captured into the platform's account. A driver who
+ * switched the automatic transfer on (`AutoPayoutCard`) is sent each delivery
+ * paid on Expeditop by the hourly release; anything else — and everything,
+ * for a driver who has not — is a withdrawal request an operator answers by
+ * hand. The copy says which of the two applies rather than implying an
+ * instant transfer (automatic_payouts_spec.md §4).
  */
 export function WithdrawalPanel() {
   const t = useTranslations("withdrawals");
@@ -92,6 +96,13 @@ export function WithdrawalPanel() {
   }
 
   const open = data.openRequest;
+  const autoPayout = (
+    <AutoPayoutCard
+      state={data.autoPayout}
+      holdHours={data.autoPayoutHoldHours}
+      approved={data.carrierStatus === "approved"}
+    />
+  );
 
   // Nothing has ever landed here. The card would say "€0.00 — from no
   // deliveries" over a greyed-out button, which is a fact and a dead end; say
@@ -102,21 +113,26 @@ export function WithdrawalPanel() {
     const step = NEXT_STEP[data.carrierStatus ?? "none"];
 
     return (
-      <CenteredEmptyState
-        icon={PiggyBank}
-        title={t("emptyTitle")}
-        description={t(`empty.${step.key}`)}
-        variant="page"
-      >
-        <Button asChild>
-          <Link href={step.href}>{t(`emptyCta.${step.key}`)}</Link>
-        </Button>
-      </CenteredEmptyState>
+      <div className="space-y-6">
+        <CenteredEmptyState
+          icon={PiggyBank}
+          title={t("emptyTitle")}
+          description={t(`empty.${step.key}`)}
+          variant="page"
+        >
+          <Button asChild>
+            <Link href={step.href}>{t(`emptyCta.${step.key}`)}</Link>
+          </Button>
+        </CenteredEmptyState>
+        {/* Before the first delivery too: the bank account is best given
+            while there is nothing waiting on it. */}
+        {autoPayout}
+      </div>
     );
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-3 sm:space-y-6">
       <Card className="p-3 sm:p-6">
         <div className="flex flex-col gap-5">
           <div className="flex items-start gap-3">
@@ -180,9 +196,13 @@ export function WithdrawalPanel() {
             </p>
           )}
 
-          <p className="text-xs text-muted-foreground">{t("footnote")}</p>
+          <p className="text-xs text-muted-foreground">
+            {t(data.autoPayout === "active" ? "footnoteAuto" : "footnote")}
+          </p>
         </div>
       </Card>
+
+      {autoPayout}
 
       {data.history.length > 0 && (
         <section className="space-y-3">

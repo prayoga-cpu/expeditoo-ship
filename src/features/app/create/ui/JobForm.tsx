@@ -179,15 +179,18 @@ export function JobForm(props: JobFormApi) {
         )}
       </Card>
 
-      {/* Pinned above the bottom navigation on a phone, so « Suivant » never
-          has to be scrolled to (create_redesign_spec.md §3.3): one row, the
-          way back as an arrow and the draft under a short name. From `sm` it
-          is the row under the form it always was. */}
+      {/* Pinned above the bottom navigation wherever that bar shows (below
+          `lg`), so « Suivant » never has to be scrolled to and never sits
+          under the bar (create_redesign_spec.md §3.3). It was pinned on a
+          phone only: on a tablet the bar came back over « Retour » and
+          « Suivant » on the first scroll up (STATUS K2, 2026-12-10). On a
+          phone it is one compact row, the way back as an arrow and the draft
+          under a short name; from `lg` it is the row under the form. */}
       <div
         data-action-bar
         className={cn(
           "flex items-center justify-between gap-2 sm:flex-wrap sm:gap-3",
-          "max-sm:sticky max-sm:bottom-[var(--bottom-bar-reserve)] max-sm:z-20 max-sm:-mx-2 max-sm:border-t max-sm:border-border max-sm:bg-background max-sm:px-2 max-sm:py-2"
+          "max-lg:sticky max-lg:bottom-[var(--bottom-bar-reserve)] max-lg:z-20 max-lg:border-t max-lg:border-border max-lg:bg-background max-lg:py-2 max-sm:-mx-2 max-sm:px-2"
         )}
       >
         <Button

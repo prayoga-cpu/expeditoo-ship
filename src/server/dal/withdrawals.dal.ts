@@ -125,6 +125,23 @@ export const withdrawalsDal = {
   },
 
   /**
+   * The driver's own Stripe account, as the release reads it: the id, and
+   * the status the webhook and the onboarding return keep
+   * (automatic_payouts_spec.md §2).
+   */
+  async payoutAccountOf(userId: string, tx: Executor = db) {
+    const [row] = await tx
+      .select({
+        accountId: user.stripeAccountId,
+        status: user.stripeAccountStatus,
+      })
+      .from(user)
+      .where(eq(user.id, userId))
+      .limit(1);
+    return row ?? null;
+  },
+
+  /**
    * Takes one payout for the release, or answers undefined when a withdrawal
    * request or another run got there first. `processing` with no
    * `withdrawalId` is the release's own claim.
