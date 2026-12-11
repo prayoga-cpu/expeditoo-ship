@@ -24,6 +24,9 @@ const replace = vi.fn();
 let application: CarrierApplication | null = null;
 let applicationLoading = false;
 
+vi.mock("@/features/app/profile/ui/RequiredContactDialog", () => ({
+  RequiredContactDialog: () => null,
+}));
 vi.mock("@/lib/auth-context", () => ({ useAuth: () => auth }));
 vi.mock("next/navigation", () => ({
   usePathname: () => "/home",

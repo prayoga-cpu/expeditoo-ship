@@ -46,3 +46,21 @@ export interface UserContactView {
   relativePhone: string | null;
   relativePhone2: string | null;
 }
+
+/**
+ * What staff read on an account (staff_contact_spec.md §2): the owner's view,
+ * plus the e-mail, the driver file's own phone and address, and a saved
+ * address. `phone` stays the account's; the file's is beside it so a reader
+ * can tell which is which.
+ */
+export interface StaffContactView extends UserContactView {
+  email: string;
+  driverFile: {
+    status: string;
+    kind: string;
+    phone: string;
+    address: string;
+  } | null;
+  /** The default saved address, or the most recent; null when there is none. */
+  savedAddress: string | null;
+}

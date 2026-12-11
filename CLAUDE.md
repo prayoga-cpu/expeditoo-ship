@@ -870,6 +870,11 @@ every `dev` and production Vercel build before anything migrates (`AGENTS.md` §
   envelope**, `is_flexible` still means the pickup, and an offer's slot must overlap one of
   `pickupIntervals(listing)` (`timing_per_end_spec.md`). The offer's delivery is still a lead in days (T6, spec §5).
 
+- **A phone and an address are required of every account** (2.124.0, `required_contact_spec.md`). `RequiredContactDialog`,
+  mounted in `MainLayout` and `DriverLayout`, holds the app until both are given; staff and a borrowed session are never
+  asked, and it never opens while its status is loading or failed. `PUT /api/users/me/required-contact` only fills what is
+  missing. A suite that renders a shell stubs the dialog. This amends `phones_spec.md` §1.
+
 - **`/help` is a page of the site** (2.122.1, `public_help_spec.md`): `(marketing)/help`, no session needed; the
   app's help (request card, chat) is `/profile/help`. `(main)/layout.tsx` reads the session on the server and gives
   a visitor `VisitorFrame`, never `MainLayout` — the only `(main)` page a visitor reaches is `/listing/:id`. A new

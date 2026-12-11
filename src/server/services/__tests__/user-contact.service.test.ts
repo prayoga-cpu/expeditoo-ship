@@ -25,12 +25,26 @@ const row = (over: Record<string, unknown> = {}) => ({
   ...over,
 });
 
+const extra = (over: Record<string, unknown> = {}) => ({
+  email: "jean@example.test",
+  carrierStatus: null,
+  carrierKind: null,
+  carrierPhone: null,
+  carrierAddressLine: null,
+  carrierPostalCode: null,
+  carrierCity: null,
+  saved: null,
+  ...over,
+});
+
 beforeEach(() => {
   vi.clearAllMocks();
   Object.assign(userContactDal, {
     get: vi.fn().mockResolvedValue(row()),
     updateNames: vi.fn(),
     upsertDetails: vi.fn(),
+    phoneOf: vi.fn().mockResolvedValue(null),
+    getForStaff: vi.fn().mockResolvedValue(extra()),
   });
 });
 
@@ -132,5 +146,61 @@ describe("userContactService.getForStaff", () => {
         userContactService.getForStaff({ userId: "a", isAdmin: true, isOperator: false }, "x")
       )
     ).toBe("USER_NOT_FOUND");
+  });
+
+  it("carries the e-mail, and says there is no driver file or address", async () => {
+    const view = await userContactService.getForStaff(
+      { userId: "a", isAdmin: true, isOperator: false },
+      "user-1"
+    );
+    expect(view.email).toBe("jean@example.test");
+    expect(view.driverFile).toBeNull();
+    expect(view.savedAddress).toBeNull();
+  });
+
+  it("shows the driver file's own phone and address, and a saved address", async () => {
+    vi.mocked(userContactDal.getForStaff).mockResolvedValue(
+      extra({
+        carrierStatus: "pending",
+        carrierKind: "private",
+        carrierPhone: "+33612345678",
+        carrierAddressLine: "12 rue des Lilas",
+        carrierPostalCode: "69003",
+        carrierCity: "Lyon",
+        saved: { street: "3 quai Sud", zip: "13002", city: "Marseille", country: "France" },
+      }) as never
+    );
+
+    const view = await userContactService.getForStaff(
+      { userId: "a", isAdmin: true, isOperator: false },
+      "user-1"
+    );
+    expect(view.driverFile).toEqual({
+      status: "pending",
+      kind: "private",
+      phone: "+33612345678",
+      address: "12 rue des Lilas, 69003 Lyon",
+    });
+    expect(view.savedAddress).toBe("3 quai Sud, 13002 Marseille, France");
+  });
+});
+
+describe("userContactService.adoptPhone", () => {
+  it("gives the account the driver file's phone when it has none", async () => {
+    await userContactService.adoptPhone("user-1", "+33612345678");
+    expect(userContactDal.upsertDetails).toHaveBeenCalledWith("user-1", { phone: "+33612345678" });
+  });
+
+  it("never overwrites a phone the person gave", async () => {
+    vi.mocked(userContactDal.phoneOf).mockResolvedValue("+33698765432");
+    await userContactService.adoptPhone("user-1", "+33612345678");
+    expect(userContactDal.upsertDetails).not.toHaveBeenCalled();
+  });
+
+  it("contains its own failure", async () => {
+    const spy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    vi.mocked(userContactDal.phoneOf).mockRejectedValue(new Error("db down"));
+    await expect(userContactService.adoptPhone("user-1", "+33612345678")).resolves.toBeUndefined();
+    spy.mockRestore();
   });
 });

@@ -18,6 +18,15 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.124.0] - 2026-12-11 · feat
+
+Un numéro de téléphone et une adresse sont désormais obligatoires pour utiliser Expeditop, et l'équipe voit les coordonnées complètes d'une personne au même endroit.
+
+- **Téléphone et adresse obligatoires :** un compte sans numéro de téléphone ou sans adresse se les voit demander à l'ouverture de l'application, et il faut les renseigner pour continuer. Cela vaut pour les comptes déjà créés : la demande leur est faite à leur prochaine visite. Seul ce qui manque est demandé, et « Se déconnecter » reste la porte de sortie.
+- **Demandé une seule fois :** un chauffeur dont le dossier contient déjà un téléphone et une adresse n'est pas sollicité de nouveau, et l'adresse saisie est enregistrée dans « Mes adresses » pour préremplir une demande.
+- **Pour l'équipe, sur la page d'un compte :** « Coordonnées personnelles » affiche aussi l'e-mail, l'adresse et l'existence d'un dossier chauffeur, avec son type et son statut. La carte indiquait « Non renseigné » pour un téléphone que le dossier chauffeur contenait.
+- **Le téléphone d'un chauffeur sur son compte :** le téléphone saisi dans un dossier chauffeur devient aussi celui du compte quand celui-ci n'en avait pas.
+
 ## [2.123.0] - 2026-12-11 · feat
 
 Un transporteur peut être payé automatiquement par Stripe, et quatre problèmes d'affichage signalés sur tablette et sur téléphone sont corrigés.

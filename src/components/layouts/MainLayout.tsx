@@ -47,6 +47,7 @@ import {
   Navigation,
 } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
+import { RequiredContactDialog } from "@/features/app/profile/ui/RequiredContactDialog";
 import { hasAdminAccess, modeLanding } from "@/lib/active-access";
 import { useActiveAccessMode } from "@/lib/use-active-access-mode";
 import { useApplicationNav } from "@/lib/use-application-nav";
@@ -355,6 +356,8 @@ export function MainLayout({ children }: MainLayoutProps) {
       </div>
 
       <DriverOnboardingDialog open={onboardingOpen} onOpenChange={setOnboardingOpen} />
+      {/* A phone and an address are required to use the app (required_contact_spec.md). */}
+      <RequiredContactDialog />
     </div>
   );
 }

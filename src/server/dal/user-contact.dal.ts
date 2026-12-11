@@ -2,6 +2,9 @@ import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { user } from "@/db/schema/users";
 import { userContactDetails } from "@/db/schema/user-contact-details";
+import { carriers } from "@/db/schema/carriers";
+import { addresses } from "@/db/schema/addresses";
+import { desc } from "drizzle-orm";
 
 type Executor = typeof db | Parameters<Parameters<typeof db.transaction>[0]>[0];
 
@@ -24,6 +27,42 @@ export const userContactDal = {
       .leftJoin(userContactDetails, eq(userContactDetails.userId, user.id))
       .where(eq(user.id, userId));
     return row;
+  },
+
+  /**
+   * What staff read beside the names and phones: the account's e-mail, the
+   * driver file if one was saved, and the address the person keeps by default
+   * (staff_contact_spec.md §2). Two reads; undefined when the account is gone.
+   */
+  async getForStaff(userId: string, tx: Executor = db) {
+    const [row] = await tx
+      .select({
+        email: user.email,
+        carrierStatus: carriers.status,
+        carrierKind: carriers.kind,
+        carrierPhone: carriers.contactPhone,
+        carrierAddressLine: carriers.addressLine,
+        carrierPostalCode: carriers.postalCode,
+        carrierCity: carriers.city,
+      })
+      .from(user)
+      .leftJoin(carriers, eq(carriers.userId, user.id))
+      .where(eq(user.id, userId));
+    if (!row) return undefined;
+
+    const [saved] = await tx
+      .select({
+        street: addresses.street,
+        zip: addresses.zip,
+        city: addresses.city,
+        country: addresses.country,
+      })
+      .from(addresses)
+      .where(eq(addresses.userId, userId))
+      .orderBy(desc(addresses.isDefault), desc(addresses.updatedAt))
+      .limit(1);
+
+    return { ...row, saved: saved ?? null };
   },
 
   async updateNames(

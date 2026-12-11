@@ -1,3 +1,4 @@
+import { userContactService } from "@/server/services/user-contact.service";
 import { appUrl } from "@/lib/app-url";
 import { nanoid } from "nanoid";
 import { db } from "@/db";
@@ -258,6 +259,10 @@ export const carrierService = {
       throw err("SIRET_ALREADY_REGISTERED", 409);
     }
 
+    // The phone a driver gives here is the one the team calls: it becomes the
+    // account's own when the account has none (staff_contact_spec.md §3).
+    await userContactService.adoptPhone(userId, fields.contactPhone);
+
     if (!existing) {
       return await carriersDal.create({ id: nanoid(), userId, ...fields });
     }
@@ -415,6 +420,7 @@ export const carrierService = {
       throw error;
     }
 
+    await userContactService.adoptPhone(userId, data.contactPhone);
     if (!existing) await sendInvitationEmail(data.email);
 
     return {

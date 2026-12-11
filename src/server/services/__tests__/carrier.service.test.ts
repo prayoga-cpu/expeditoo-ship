@@ -5,6 +5,9 @@ vi.mock("@/db", () => ({
 }));
 vi.mock("@/server/dal/carriers.dal", () => ({ carriersDal: {} }));
 vi.mock("@/server/dal/offers.dal", () => ({ offersDal: {} }));
+vi.mock("@/server/services/user-contact.service", () => ({
+  userContactService: { adoptPhone: vi.fn() },
+}));
 vi.mock("@/server/dal/shipments.dal", () => ({ shipmentsDal: {} }));
 vi.mock("@/server/dal/users.dal", () => ({
   assignRoleIfMissing: vi.fn(),

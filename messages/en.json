@@ -649,12 +649,37 @@
         "aliasTooLong": "40 characters at most",
         "invalidPhone": "This phone number is not valid"
       },
-      "relativePhone2": "Their other phone"
+      "relativePhone2": "Their other phone",
+      "email": "Email",
+      "address": "Address",
+      "driverFile": "Driver application",
+      "noDriverFile": "No application saved: the phone and the address are asked in the application.",
+      "driverFilePhone": "Phone on the driver application"
     },
     "activity": {
       "posted": "Requests published",
       "taken": "Taken by a carrier",
       "viewDetails": "See the requests and messages"
+    },
+    "requiredContact": {
+      "title": "Complete your contact details",
+      "description": "A phone number and an address are needed to use Expeditop. Fill them in to continue.",
+      "phone": "Phone",
+      "phonePlaceholder": "06 12 34 56 78",
+      "phoneInvalid": "Enter a valid phone number.",
+      "street": "Address (number and street)",
+      "streetInvalid": "Enter the number and the street.",
+      "zip": "Postal code",
+      "city": "Town",
+      "townInvalid": "Enter the postal code and the town.",
+      "country": "Country",
+      "countryDefault": "France",
+      "privacy": "These details are read by the Expeditop team, and your phone by the person you carry out a paid transport with. You can change them in your profile.",
+      "save": "Save and continue",
+      "saving": "Saving…",
+      "saved": "Contact details saved.",
+      "saveFailed": "Saving failed. Try again.",
+      "signOut": "Sign out"
     }
   },
   "settings": {
