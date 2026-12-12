@@ -727,11 +727,22 @@
       "deleteAccount": "Supprimer mon compte",
       "deleteDialog": {
         "title": "Supprimer le compte",
-        "description": "La suppression touche vos paiements, vos factures et vos demandes en cours : notre équipe la fait après une vérification. Le bouton ouvre un e-mail prêt à envoyer.",
+        "description": "La suppression est définitive et prend effet tout de suite.",
         "cancel": "Annuler",
-        "delete": "Écrire à l'équipe",
-        "mailSubject": "Demande de suppression de mon compte",
-        "mailBody": "Bonjour, je souhaite supprimer mon compte EXPEDITOP. Merci de me confirmer la marche à suivre."
+        "delete": "Supprimer mon compte",
+        "erased": "Votre nom, votre téléphone, vos adresses et vos moyens de connexion sont effacés.",
+        "cancelled": "Vos demandes encore ouvertes sont annulées et vos offres en attente retirées.",
+        "kept": "Vos transports réalisés, leurs paiements et leurs factures sont conservés sous le nom « Compte supprimé », comme la loi l'exige.",
+        "mail": "Un e-mail de confirmation vous est envoyé.",
+        "prompt": "Saisissez {email} pour confirmer",
+        "deleting": "Suppression…",
+        "seeRuns": "Voir mes transports en cours",
+        "errors": {
+          "ACCOUNT_HAS_LIVE_RUNS": "Vous avez un transport en cours. Terminez-le ou annulez-le avant de supprimer votre compte.",
+          "CANNOT_DELETE_ADMIN": "Un compte administrateur ne peut pas être supprimé ici.",
+          "CONFIRMATION_MISMATCH": "L'adresse saisie n'est pas celle de votre compte.",
+          "generic": "La suppression a échoué. Réessayez, ou écrivez-nous à {support}."
+        }
       }
     },
     "updated": "Paramètres enregistrés",
@@ -763,7 +774,10 @@
       "unknown": "Inconnu",
       "you": "Vous",
       "backToInbox": "Retour aux messages",
-      "openListing": "Voir l'annonce"
+      "openListing": "Voir l'annonce",
+      "deletedAccount": "Compte supprimé",
+      "accountDeletedNotice": "Ce compte a été supprimé. Vous pouvez relire la conversation, mais plus lui écrire.",
+      "backToMessages": "Retour aux messages"
     },
     "offer": {
       "button": "Faire une offre",
@@ -900,7 +914,8 @@
       "noActive": "Aucune livraison en cours",
       "noActiveDesc": "Vos expéditions en cours apparaîtront ici dès qu'un transporteur sera sélectionné.",
       "noPast": "Aucune livraison passée",
-      "noPastDesc": "Vos expéditions livrées ou annulées apparaîtront ici."
+      "noPastDesc": "Vos expéditions livrées ou annulées apparaîtront ici.",
+      "calendar": "Calendrier"
     },
     "card": {
       "scheduled": "Prévue : {date}",
@@ -990,6 +1005,21 @@
       "afterPayment": "Son téléphone s'affiche ici une fois la course payée.",
       "carrier": "Téléphone du transporteur",
       "requester": "Téléphone du demandeur"
+    },
+    "calendar": {
+      "today": "Aujourd'hui",
+      "previous": "Mois précédent",
+      "next": "Mois suivant",
+      "pickup": "Enlèvement",
+      "delivery": "Livraison",
+      "done": "fait",
+      "nothing": "Aucun enlèvement ni livraison prévu ce jour.",
+      "newRequest": "Demander un transport",
+      "loadFailed": "Le calendrier n'a pas pu être chargé",
+      "untitled": "Transport",
+      "reference": "Réf. {ref}",
+      "dayHeading": "Rendez-vous du {date}",
+      "dayLabel": "{date}, {count, plural, =0 {aucun rendez-vous} one {# rendez-vous} other {# rendez-vous}}"
     }
   },
   "listing": {
@@ -3145,7 +3175,8 @@
       "status": {
         "active": "actif",
         "suspended": "suspendu",
-        "pending": "en attente"
+        "pending": "en attente",
+        "deleted": "Supprimé"
       },
       "actions": {
         "manageRoles": "Gérer les rôles",
@@ -3196,8 +3227,8 @@
       },
       "deleteDialog": {
         "title": "Supprimer le compte",
-        "description": "Cette action supprime définitivement {name}. Elle est irréversible.",
-        "cascade": "Ses annonces, offres, expéditions, paiements, messages, avis et son profil chauffeur sont supprimés avec le compte.",
+        "description": "Cette action supprime le compte de {name}. Elle est irréversible, et la personne en est informée par e-mail.",
+        "cascade": "Son nom, son téléphone, ses adresses et ses moyens de connexion sont effacés, ses demandes ouvertes annulées et ses offres en attente retirées. Ses transports réalisés, paiements, factures et messages sont conservés sous le nom « Compte supprimé ».",
         "prompt": "Saisissez {email} pour confirmer",
         "cancel": "Annuler",
         "confirm": "Supprimer définitivement",
@@ -3213,17 +3244,19 @@
         "resetSent": "E-mail de réinitialisation envoyé",
         "resetSentDesc": "Un lien de réinitialisation part vers {email}",
         "deleted": "Compte supprimé",
-        "deletedDesc": "{name} et toutes ses données ont été supprimés",
+        "deletedDesc": "{name} ne peut plus se connecter et a reçu un e-mail de confirmation",
         "idCopied": "Identifiant copié",
         "error": "Erreur",
-        "errorDesc": "L'action n'a pas pu être effectuée"
+        "errorDesc": "L'action n'a pas pu être effectuée",
+        "deleteHasLiveRuns": "Ce compte a un transport en cours. Terminez-le ou annulez-le depuis « Expéditions », puis supprimez le compte."
       },
       "blocked": {
         "CANNOT_IMPERSONATE_SELF": "Vous êtes connecté avec ce compte",
         "SELF_BAN_NOT_ALLOWED": "Vous ne pouvez pas suspendre votre propre compte",
         "SELF_DELETE_NOT_ALLOWED": "Vous ne pouvez pas supprimer votre propre compte",
         "CANNOT_DELETE_ADMIN": "Les comptes admin ne peuvent pas être supprimés ici",
-        "CANNOT_DELETE_SYSTEM_USER": "Le compte système Expedion ne peut pas être supprimé"
+        "CANNOT_DELETE_SYSTEM_USER": "Le compte système Expedion ne peut pas être supprimé",
+        "ACCOUNT_DELETED": "Ce compte a été supprimé"
       },
       "origin": {
         "expeditoo": "Expeditop",

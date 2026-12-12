@@ -13,6 +13,7 @@ import { WithdrawalError } from "@/server/services/withdrawals.service";
 import { InvoiceError } from "@/server/services/invoices.service";
 import { ReviewError } from "@/server/services/reviews.service";
 import { AdminError } from "@/server/services/admin.service";
+import { AccountClosureError } from "@/server/services/account-closure.service";
 import { ContactError } from "@/server/services/contact.service";
 import { ExpedionClientError } from "@/server/services/expedion-clients.service";
 import { ThreadOfferError } from "@/server/services/thread-offers.service";
@@ -70,6 +71,7 @@ export function handleError(error: unknown, context: string) {
     error instanceof InvoiceError ||
     error instanceof ReviewError ||
     error instanceof AdminError ||
+    error instanceof AccountClosureError ||
     error instanceof ContactError ||
     error instanceof ExpedionClientError ||
     error instanceof ThreadOfferError ||

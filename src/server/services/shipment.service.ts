@@ -362,6 +362,32 @@ export const shipmentService = {
     };
   },
 
+  /**
+   * The caller's runs as calendar entries (delivery_calendar_spec.md §2): when
+   * each is collected and delivered, and nothing a driver may not read — no
+   * price, no address, no counterpart. A done step shows when it happened.
+   */
+  async getCalendar(viewer: Viewer, range: { from: Date; to: Date }) {
+    const rows = await shipmentsDal.getForUserBetween(viewer.userId, range.from, range.to);
+
+    return rows.map((row) => ({
+      id: row.id,
+      status: row.status,
+      role:
+        row.shipperId === viewer.userId
+          ? ("shipper" as const)
+          : row.carrierId === viewer.userId
+            ? ("carrier" as const)
+            : ("driver" as const),
+      reference: row.reference,
+      title: row.title,
+      pickupTown: row.pickupCity,
+      dropoffTown: row.dropoffCity,
+      pickupAt: row.pickedUpAt ?? row.scheduledPickup,
+      deliveryAt: row.deliveredAt ?? row.scheduledDelivery,
+    }));
+  },
+
   /** The carrier nominates one of its own drivers. */
   async assignDriver(shipmentId: string, driverId: string, viewer: Viewer) {
     const ownership = await shipmentsDal.getOwnership(shipmentId);

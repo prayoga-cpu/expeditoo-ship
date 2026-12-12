@@ -144,6 +144,8 @@ export const messagesDAL = {
                     // there is one (client feedback 2026-11-19, #32). Nothing
                     // else of `user` belongs in a message payload.
                     alias: true,
+                    // Set once the account is deleted: the thread says so and closes.
+                    deletedAt: true,
                     image: true,
                   },
                 },
@@ -284,6 +286,8 @@ export const messagesDAL = {
             firstName: true,
             lastName: true,
             alias: true,
+            // Set once the account is deleted: the thread says so and closes.
+            deletedAt: true,
             image: true,
           }
         },
@@ -337,6 +341,8 @@ export const messagesDAL = {
                 firstName: true,
                 lastName: true,
                 alias: true,
+                // Set once the account is deleted: the thread says so and closes.
+                deletedAt: true,
                 image: true,
               }
             }

@@ -134,6 +134,11 @@ look at a suspended account — which is usually exactly when they need to.
 
 ### 2.3 Delete
 
+> **Superseded on 2026-12-12 (2.125.0) by `account_deletion_spec.md`.** The
+> row is no longer removed: the account is deleted in place, the person is
+> told by e-mail, and a run under way refuses it. What follows is the
+> behaviour before that release.
+
 Hard delete of the `user` row. Every foreign key into `user` is
 `ON DELETE CASCADE` or `SET NULL`, so listings, offers, shipments, payments,
 messages, reviews, addresses, carrier profile and documents go with it.

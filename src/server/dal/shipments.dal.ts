@@ -12,8 +12,9 @@ import {
   type ShipmentCancellationSide,
   type ShipmentCancellationCategory,
 } from "@/db/schema/shipments";
-import { and, desc, eq, inArray, or, sql, count } from "drizzle-orm";
+import { and, desc, eq, gte, inArray, lte, ne, or, sql, count } from "drizzle-orm";
 import { user } from "@/db/schema/users";
+import { listings } from "@/db/schema/listings";
 
 type Executor = typeof db | Parameters<Parameters<typeof db.transaction>[0]>[0];
 
@@ -133,6 +134,54 @@ export const shipmentsDal = {
       .where(where);
 
     return { items, total: Number(totals?.total ?? 0) };
+  },
+
+  /**
+   * The caller's runs with a pickup or a delivery inside `[from, to]`, for the
+   * calendar (delivery_calendar_spec.md §2). Cancelled runs are left out: a
+   * calendar shows what is going to happen or did. Typed comparisons only — a
+   * `Date` inside a raw `sql` template fails on postgres.js (gotcha 23).
+   */
+  async getForUserBetween(userId: string, from: Date, to: Date, tx: Executor = db) {
+    const inRange = (column: Parameters<typeof gte>[0]) =>
+      and(gte(column, from), lte(column, to));
+
+    return await tx
+      .select({
+        id: shipments.id,
+        status: shipments.status,
+        shipperId: shipments.shipperId,
+        carrierId: shipments.carrierId,
+        driverId: shipments.driverId,
+        scheduledPickup: shipments.scheduledPickup,
+        scheduledDelivery: shipments.scheduledDelivery,
+        pickedUpAt: shipments.pickedUpAt,
+        deliveredAt: shipments.deliveredAt,
+        reference: listings.reference,
+        title: listings.title,
+        pickupCity: listings.pickupCity,
+        dropoffCity: listings.dropoffCity,
+      })
+      .from(shipments)
+      .leftJoin(listings, eq(listings.id, shipments.listingId))
+      .where(
+        and(
+          or(
+            eq(shipments.shipperId, userId),
+            eq(shipments.carrierId, userId),
+            eq(shipments.driverId, userId)
+          ),
+          ne(shipments.status, "CANCELLED"),
+          or(
+            inRange(shipments.scheduledPickup),
+            inRange(shipments.scheduledDelivery),
+            inRange(shipments.pickedUpAt),
+            inRange(shipments.deliveredAt)
+          )
+        )
+      )
+      .orderBy(shipments.scheduledPickup)
+      .limit(300);
   },
 
   async getByShipperId(shipperId: string, tx: Executor = db) {

@@ -205,7 +205,9 @@ function StatusBadge({ status }: { status: User["status"] }) {
           ? "tone-success"
           : status === "suspended"
             ? "tone-warning"
-            : "bg-muted text-muted-foreground"
+            : status === "deleted"
+              ? "tone-danger"
+              : "bg-muted text-muted-foreground"
       }`}
     >
       {t(status)}
@@ -575,7 +577,15 @@ export function UsersTable({
         onUserUpdated?.(user);
         setDeleteTarget(null);
       },
-      onError: notifyError,
+      // The one refusal an admin can act on: finish or cancel the runs first.
+      onError: (error) =>
+        error instanceof Error && error.message === "ACCOUNT_HAS_LIVE_RUNS"
+          ? toast({
+              title: tMessages("error"),
+              description: tMessages("deleteHasLiveRuns"),
+              variant: "destructive",
+            })
+          : notifyError(),
     });
   };
 

@@ -44,7 +44,8 @@ export interface User {
   /** Every role the account holds, in `user_roles` order. */
   roles: string[];
   /** `pending` is an account that has never verified its email address. */
-  status: "active" | "suspended" | "pending";
+  /** `deleted`: the account was deleted and its row kept (account_deletion_spec.md). */
+  status: "active" | "suspended" | "pending" | "deleted";
   joinDate: string;
   /** ISO timestamp of the last real sign-in; null when there has never been one. */
   lastLoginAt: string | null;

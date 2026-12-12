@@ -12,6 +12,7 @@ export interface ApiUser {
   roles?: string[];
   emailVerified?: boolean;
   banned?: boolean;
+  deletedAt?: string | null;
   createdAt?: string;
   lastLoginAt?: string | null;
   alias?: string | null;
@@ -31,6 +32,8 @@ export interface ApiUser {
  * which is every suspended user worth suspending -- displayed as "active".
  */
 function status(user: ApiUser): User["status"] {
+  // A deleted account is also `banned`, so this comes first.
+  if (user.deletedAt) return "deleted";
   if (user.banned) return "suspended";
   if (!user.emailVerified) return "pending";
   return "active";

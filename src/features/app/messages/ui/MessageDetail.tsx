@@ -288,6 +288,18 @@ export function MessageDetail({
       )}
 
       {/* Message Composer */}
+      {conversation.recipient.deleted ? (
+        // The other account was deleted: the thread stays readable and closes.
+        <div
+          className="border-t border-border bg-background sticky bottom-0 z-10 flex flex-col items-center gap-2 p-4 text-center"
+          data-testid="thread-closed"
+        >
+          <p className="text-sm text-muted-foreground">{t("accountDeletedNotice")}</p>
+          <Button asChild variant="outline" size="sm">
+            <Link href={backLink ?? "/messages"}>{t("backToMessages")}</Link>
+          </Button>
+        </div>
+      ) : (
       <div className="border-t border-border bg-background sticky bottom-0 z-10">
         <ThreadOfferNotice context={offerContext} refused={refusedLiveBid} />
         <div className="flex gap-2 p-4 md:p-6">
@@ -322,6 +334,7 @@ export function MessageDetail({
           </Button>
         </div>
       </div>
+      )}
     </div>
   );
 }

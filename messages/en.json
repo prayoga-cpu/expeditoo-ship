@@ -727,11 +727,22 @@
       "deleteAccount": "Delete my account",
       "deleteDialog": {
         "title": "Delete account",
-        "description": "Deleting touches your payments, invoices and open requests, so our team does it after a check. The button opens an email ready to send.",
+        "description": "Deletion is permanent and takes effect at once.",
         "cancel": "Cancel",
-        "delete": "Write to the team",
-        "mailSubject": "Request to delete my account",
-        "mailBody": "Hello, I would like to delete my EXPEDITOP account. Please confirm what to do next."
+        "delete": "Delete my account",
+        "erased": "Your name, phone, addresses and sign-in methods are erased.",
+        "cancelled": "Your open requests are cancelled and your pending offers withdrawn.",
+        "kept": "Your completed transports, their payments and their invoices are kept under the name « Deleted account », as the law requires.",
+        "mail": "A confirmation e-mail is sent to you.",
+        "prompt": "Type {email} to confirm",
+        "deleting": "Deleting…",
+        "seeRuns": "See my transports under way",
+        "errors": {
+          "ACCOUNT_HAS_LIVE_RUNS": "You have a transport under way. Finish or cancel it before deleting your account.",
+          "CANNOT_DELETE_ADMIN": "An administrator account cannot be deleted here.",
+          "CONFIRMATION_MISMATCH": "The address typed is not your account's.",
+          "generic": "Deletion failed. Try again, or write to us at {support}."
+        }
       }
     },
     "updated": "Settings saved",
@@ -763,7 +774,10 @@
       "unknown": "Unknown",
       "you": "You",
       "backToInbox": "Back to messages",
-      "openListing": "View the job"
+      "openListing": "View the job",
+      "deletedAccount": "Deleted account",
+      "accountDeletedNotice": "This account has been deleted. You can still read the conversation, but no longer write to it.",
+      "backToMessages": "Back to messages"
     },
     "offer": {
       "button": "Make an offer",
@@ -900,7 +914,8 @@
       "noActive": "No active deliveries",
       "noActiveDesc": "Shipments in progress will appear here once a carrier is selected.",
       "noPast": "No past deliveries",
-      "noPastDesc": "Delivered and cancelled shipments will appear here."
+      "noPastDesc": "Delivered and cancelled shipments will appear here.",
+      "calendar": "Calendar"
     },
     "card": {
       "scheduled": "Scheduled: {date}",
@@ -990,6 +1005,21 @@
       "afterPayment": "Their phone appears here once the job is paid.",
       "carrier": "The carrier's phone",
       "requester": "The requester's phone"
+    },
+    "calendar": {
+      "today": "Today",
+      "previous": "Previous month",
+      "next": "Next month",
+      "pickup": "Pickup",
+      "delivery": "Delivery",
+      "done": "done",
+      "nothing": "No pickup or delivery planned on this day.",
+      "newRequest": "Request a transport",
+      "loadFailed": "The calendar could not be loaded",
+      "untitled": "Transport",
+      "reference": "Ref. {ref}",
+      "dayHeading": "Appointments on {date}",
+      "dayLabel": "{date}, {count, plural, =0 {no appointment} one {# appointment} other {# appointments}}"
     }
   },
   "listing": {
@@ -3145,7 +3175,8 @@
       "status": {
         "active": "active",
         "suspended": "suspended",
-        "pending": "pending"
+        "pending": "pending",
+        "deleted": "Deleted"
       },
       "actions": {
         "manageRoles": "Manage roles",
@@ -3196,8 +3227,8 @@
       },
       "deleteDialog": {
         "title": "Delete account",
-        "description": "This permanently deletes {name}. It cannot be undone.",
-        "cascade": "Their listings, offers, shipments, payments, messages, reviews and driver profile are deleted with the account.",
+        "description": "This deletes {name}'s account. It cannot be undone, and the person is told by e-mail.",
+        "cascade": "Their name, phone, addresses and sign-in methods are erased, their open requests cancelled and their pending offers withdrawn. Their completed transports, payments, invoices and messages are kept under the name « Deleted account ».",
         "prompt": "Type {email} to confirm",
         "cancel": "Cancel",
         "confirm": "Delete permanently",
@@ -3213,17 +3244,19 @@
         "resetSent": "Reset email sent",
         "resetSentDesc": "A password reset link is on its way to {email}",
         "deleted": "Account deleted",
-        "deletedDesc": "{name} and all their data have been deleted",
+        "deletedDesc": "{name} can no longer sign in and was sent a confirmation e-mail",
         "idCopied": "User ID copied",
         "error": "Error",
-        "errorDesc": "The action could not be completed"
+        "errorDesc": "The action could not be completed",
+        "deleteHasLiveRuns": "This account has a transport under way. Finish or cancel it from « Shipments », then delete the account."
       },
       "blocked": {
         "CANNOT_IMPERSONATE_SELF": "You are signed in as this account",
         "SELF_BAN_NOT_ALLOWED": "You cannot suspend your own account",
         "SELF_DELETE_NOT_ALLOWED": "You cannot delete your own account",
         "CANNOT_DELETE_ADMIN": "Admin accounts cannot be deleted from here",
-        "CANNOT_DELETE_SYSTEM_USER": "The Expedion system account cannot be deleted"
+        "CANNOT_DELETE_SYSTEM_USER": "The Expedion system account cannot be deleted",
+        "ACCOUNT_DELETED": "This account has been deleted"
       },
       "origin": {
         "expeditoo": "Expeditop",

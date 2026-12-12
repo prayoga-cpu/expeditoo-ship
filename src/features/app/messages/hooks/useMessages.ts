@@ -220,7 +220,9 @@ export function useMessages() {
         id: conv.id,
         // « @pseudo » when they chose one, their name otherwise (#32). The
         // initials below stay the real ones.
-        name: displayNameOf(conv.otherParticipant) || t("detail.unknown"),
+        name: conv.otherParticipant?.deletedAt
+          ? t("detail.deletedAccount")
+          : displayNameOf(conv.otherParticipant) || t("detail.unknown"),
         initials: conv.otherParticipant
           ? initialsOf(conv.otherParticipant)
           : undefined,

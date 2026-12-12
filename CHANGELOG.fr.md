@@ -18,6 +18,18 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.125.0] - 2026-12-12 · feat
+
+La suppression d'un compte est confirmée par e-mail et affichée partout, chacun peut supprimer son propre compte, et « Suivi » a un calendrier.
+
+- **Supprimer son propre compte :** « Paramètres » → « Supprimer le compte » le supprime désormais tout de suite, après la saisie de votre adresse e-mail. Le bouton ouvrait auparavant un e-mail à l'équipe.
+- **Un e-mail de confirmation :** que la suppression vienne de vous ou de notre équipe, un e-mail la confirme à l'adresse qu'avait le compte.
+- **Ce qui est effacé et ce qui est conservé :** le nom, le téléphone, les adresses et les moyens de connexion sont effacés, les demandes ouvertes annulées et les offres en attente retirées. Les transports réalisés, leurs paiements et leurs factures sont conservés, sous le nom « Compte supprimé ».
+- **Pas pendant un transport en cours :** un compte qui a un transport en cours ne peut pas être supprimé tant que celui-ci n'est pas terminé ou annulé, et le message indique où aller.
+- **Affiché comme supprimé partout :** dans les conversations, sur les offres et les transports, dans les avis et dans les listes de l'équipe, la personne apparaît sous « Compte supprimé ». La conversation reste lisible et on ne peut plus y écrire.
+- **Pour l'équipe :** supprimer un compte n'emporte plus les transports, les factures et les messages de l'autre personne. Un compte supprimé porte le statut « Supprimé » dans les listes d'utilisateurs et de chauffeurs.
+- **Un calendrier dans « Suivi » :** un nouvel onglet « Calendrier » affiche le mois avec les jours où vous avez un enlèvement ou une livraison. Choisissez un jour pour voir ses rendez-vous, avec l'heure, le trajet et un lien vers le transport.
+
 ## [2.124.0] - 2026-12-11 · feat
 
 Un numéro de téléphone et une adresse sont désormais obligatoires pour utiliser Expeditop, et l'équipe voit les coordonnées complètes d'une personne au même endroit.

@@ -1,3 +1,4 @@
+import { accountClosureService } from "@/server/services/account-closure.service";
 import * as adminDal from "@/server/dal/admin.dal";
 import * as usersDal from "@/server/dal/users.dal";
 import * as sessionsDal from "@/server/dal/sessions.dal";
@@ -333,28 +334,17 @@ export async function revokeUserSessions(
 }
 
 /**
- * Delete a user and everything that hangs off them.
+ * Delete a user's account.
  *
- * Irreversible: every foreign key into `user` is ON DELETE CASCADE or SET
- * NULL, so listings, offers, shipments, payments, messages, reviews and the
- * carrier profile go with the row.
+ * The row is kept and stripped (account_deletion_spec.md): removing it used
+ * to cascade through the other party's runs, payments, invoices and messages.
+ * The person is told by e-mail.
  */
 export async function deleteUserAccount(
   userId: string,
   adminId: string
-): Promise<{ id: string; email: string }> {
-  await assertAdmin(adminId);
-
-  const target = await loadTarget(userId);
-  const refusal = deletionRefusal(adminId, target);
-
-  if (refusal) {
-    throw new AdminError(refusal.code, refusal.message, refusal.status);
-  }
-
-  await usersDal.deleteUser(userId);
-
-  return { id: target.id, email: target.email };
+): Promise<{ id: string; email: string; emailed: boolean }> {
+  return accountClosureService.closeByAdmin(adminId, userId);
 }
 
 /**

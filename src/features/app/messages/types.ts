@@ -152,6 +152,8 @@ export interface Conversation {
     avatar?: string;
     rating?: number;
     reviewsCount?: number;
+    /** The account was deleted: no more messages can be sent to it. */
+    deleted?: boolean;
   };
   listing: string;
   /** The job's « Réf. », when the thread is about one. */

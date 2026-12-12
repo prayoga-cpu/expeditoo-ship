@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 /**
@@ -27,6 +27,9 @@ vi.mock("../../hooks/useSettings", () => ({
   }),
 }));
 
+// Its own suite covers it; it needs a session and a query client.
+vi.mock("../DeleteAccountDialog", () => ({ DeleteAccountDialog: () => null }));
+
 import { Settings } from "../Settings";
 
 describe("Settings — account and security mail", () => {
@@ -37,18 +40,6 @@ describe("Settings — account and security mail", () => {
     expect(row.querySelector("[role='checkbox'], input")).toBeNull();
     expect(row).toHaveTextContent("settings.notifications.channels.email");
     expect(row).toHaveTextContent("settings.notifications.accountSecurity.locked");
-  });
-
-  it("asks the team to delete the account, since nothing deletes it by itself", () => {
-    render(<Settings />);
-    // Radix opens on pointerdown, which jsdom here cannot dispatch; a click
-    // on the trigger is enough for the controlled alert dialog.
-    fireEvent.click(screen.getByText("settings.dangerZone.deleteAccount"));
-
-    const action = screen.getByText("settings.dangerZone.deleteDialog.delete");
-    const link = action.closest("a");
-    expect(link).not.toBeNull();
-    expect(link!.getAttribute("href")).toMatch(/^mailto:[^?]+\?subject=/);
   });
 
   it("leaves no disabled checkbox on the page", () => {

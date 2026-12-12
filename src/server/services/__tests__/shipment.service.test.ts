@@ -884,3 +884,60 @@ describe("shipmentService.updateStatus — the review invitation (T20)", () => {
     expect(reminders()).toHaveLength(0);
   });
 });
+
+describe("shipmentService.getCalendar", () => {
+  const row = (over: Record<string, unknown> = {}) => ({
+    id: "s1",
+    status: "IN_TRANSIT",
+    shipperId: "client",
+    carrierId: "carrier",
+    driverId: "driver",
+    scheduledPickup: new Date("2026-12-14T08:00:00Z"),
+    scheduledDelivery: new Date("2026-12-15T17:00:00Z"),
+    pickedUpAt: new Date("2026-12-14T09:12:00Z"),
+    deliveredAt: null,
+    reference: 100042,
+    title: "Canapé",
+    pickupCity: "Lyon",
+    dropoffCity: "Paris",
+    ...over,
+  });
+  const range = { from: new Date("2026-11-30T00:00:00Z"), to: new Date("2027-01-03T23:59:59Z") };
+
+  it("reads the caller's own runs in the range, and says which seat they hold", async () => {
+    const read = vi.fn().mockResolvedValue([row()]);
+    Object.assign(shipmentsDal, { getForUserBetween: read });
+
+    for (const [userId, role] of [["client", "shipper"], ["carrier", "carrier"], ["driver", "driver"]]) {
+      const [entry] = await shipmentService.getCalendar(
+        { userId, isAdmin: false, isOperator: false },
+        range
+      );
+      expect(entry.role).toBe(role);
+    }
+    expect(read).toHaveBeenCalledWith("client", range.from, range.to);
+  });
+
+  it("shows when a step happened once it has, and carries no price or address", async () => {
+    Object.assign(shipmentsDal, { getForUserBetween: vi.fn().mockResolvedValue([row()]) });
+
+    const [entry] = await shipmentService.getCalendar(
+      { userId: "driver", isAdmin: false, isOperator: false },
+      range
+    );
+    expect(entry.pickupAt).toEqual(new Date("2026-12-14T09:12:00Z"));
+    expect(entry.deliveryAt).toEqual(new Date("2026-12-15T17:00:00Z"));
+    expect(Object.keys(entry).sort()).toEqual([
+      "deliveryAt",
+      "dropoffTown",
+      "id",
+      "pickupAt",
+      "pickupTown",
+      "reference",
+      "role",
+      "status",
+      "title",
+    ]);
+  });
+});
+

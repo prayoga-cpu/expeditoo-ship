@@ -14,6 +14,18 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.125.0] - 2026-12-12 · feat
+
+Deleting an account is confirmed by e-mail and shown everywhere as deleted, a user can delete their own account, and « Suivi » has a calendar.
+
+- **Delete your own account:** « Paramètres » → « Supprimer le compte » now deletes it at once, after you type your e-mail address. It used to open an e-mail to the team.
+- **A confirmation e-mail:** whoever deletes the account, you or our team, an e-mail confirms it at the address the account had.
+- **What is erased and what is kept:** the name, phone, addresses and sign-in methods are erased, open requests are cancelled and pending offers withdrawn. Completed transports, their payments and their invoices are kept, under the name « Compte supprimé ».
+- **Not while a transport is under way:** an account with a transport in progress cannot be deleted until it is finished or cancelled, and the message says where to go.
+- **Shown as deleted everywhere:** in conversations, on offers and transports, in reviews and in the team's lists, the person reads « Compte supprimé ». The conversation stays readable and can no longer be written in.
+- **For the team:** deleting an account no longer removes the other person's transports, invoices and messages with it. A deleted account shows the status « Supprimé » in the user and driver lists.
+- **A calendar on « Suivi »:** a new « Calendrier » tab shows a month with the days you have a pickup or a delivery. Choose a day to see its appointments, with the time, the route and a link to the transport.
+
 ## [2.124.0] - 2026-12-11 · feat
 
 A phone number and an address are now required to use Expeditop, and the team sees a person's full contact details in one place.

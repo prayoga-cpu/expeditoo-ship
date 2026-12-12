@@ -17,7 +17,16 @@ export interface Refusal {
 interface Account {
   id: string;
   roles: readonly { role: string }[];
+  /** Set once the account is deleted (account_deletion_spec.md). */
+  deletedAt?: Date | string | null;
 }
+
+/** Nothing is done to an account that no longer exists. */
+const DELETED: Refusal = {
+  code: "ACCOUNT_DELETED",
+  message: "This account has been deleted",
+  status: 409,
+};
 
 export function holdsAdmin(roles: readonly { role: string }[]): boolean {
   return roles.some((r) => r.role === "admin");
@@ -50,6 +59,8 @@ export function impersonationRefusal(
   actorId: string,
   target: Account
 ): Refusal | null {
+  if (target.deletedAt) return DELETED;
+
   if (actorId === target.id) {
     return {
       code: "CANNOT_IMPERSONATE_SELF",
@@ -71,6 +82,8 @@ export function suspensionRefusal(
   actorId: string,
   target: Account
 ): Refusal | null {
+  if (target.deletedAt) return DELETED;
+
   if (actorId === target.id) {
     return {
       code: "SELF_BAN_NOT_ALLOWED",
@@ -87,6 +100,8 @@ export function deletionRefusal(
   actorId: string,
   target: Account
 ): Refusal | null {
+  if (target.deletedAt) return DELETED;
+
   if (actorId === target.id) {
     return {
       code: "SELF_DELETE_NOT_ALLOWED",

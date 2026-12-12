@@ -3,22 +3,12 @@
 import { LoadErrorState } from "@/components/ui/load-error-state";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
 import { Globe, Bell, Lock, Trash2, ArrowLeft, SunMoon } from "lucide-react";
 
 import Link from "next/link";
 import { useSettings } from "../hooks/useSettings";
 import { useTranslations } from "next-intl";
-import { mailbox } from "@/lib/app-url";
+import { DeleteAccountDialog } from "./DeleteAccountDialog";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { locales, localeNames } from "@/i18n/config";
 import { FlagComponents } from "@/components/ui/flags";
@@ -295,46 +285,7 @@ export function Settings() {
           <Trash2 className="w-5 h-5" />
           {t("dangerZone.title")}
         </h2>
-        <AlertDialog>
-          <AlertDialogTrigger asChild>
-            <Button
-              variant="destructive"
-              className="w-full rounded-lg font-medium"
-            >
-              {t("dangerZone.deleteAccount")}
-            </Button>
-          </AlertDialogTrigger>
-          <AlertDialogContent className="rounded-xl">
-            <AlertDialogHeader>
-              <AlertDialogTitle>
-                {t("dangerZone.deleteDialog.title")}
-              </AlertDialogTitle>
-              <AlertDialogDescription>
-                {t("dangerZone.deleteDialog.description")}
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <div className="flex gap-3 justify-end">
-              <AlertDialogCancel className="rounded-lg">
-                {t("dangerZone.deleteDialog.cancel")}
-              </AlertDialogCancel>
-              <AlertDialogAction
-                asChild
-                className="rounded-lg bg-destructive hover:bg-destructive/90"
-              >
-                {/* There is no self-service deletion: it touches payments,
-                    invoices and open jobs, so the team does it after a check.
-                    The button used to close the dialog and delete nothing. */}
-                <a
-                  href={`mailto:${mailbox("support")}?subject=${encodeURIComponent(
-                    t("dangerZone.deleteDialog.mailSubject")
-                  )}&body=${encodeURIComponent(t("dangerZone.deleteDialog.mailBody"))}`}
-                >
-                  {t("dangerZone.deleteDialog.delete")}
-                </a>
-              </AlertDialogAction>
-            </div>
-          </AlertDialogContent>
-        </AlertDialog>
+        <DeleteAccountDialog />
       </div>
     </div>
   );

@@ -1,3 +1,5 @@
+import { mailbox } from "@/lib/app-url";
+import { AccountDeletedEmail, type AccountDeletedEmailProps } from "@/server/emails/AccountDeletedEmail";
 import { resend, sendViaResend, EMAIL_FROM } from "@/lib/email";
 import { SendEmailSchema, type SendEmailInput } from "@/server/dto/email.dto";
 import { WelcomeEmail } from "@/server/emails/WelcomeEmail";
@@ -160,6 +162,21 @@ export const emailService = {
     return this.sendEmail({
       to,
       subject: `Un transporteur vous a écrit au sujet de « ${params.jobTitle} »`,
+      html: emailHtml,
+    });
+  },
+
+  /** The last mail of a deleted account (account_deletion_spec.md §4). */
+  async sendAccountDeletedEmail(
+    to: string,
+    params: Omit<AccountDeletedEmailProps, "supportEmail">
+  ) {
+    const emailHtml = await render(
+      AccountDeletedEmail({ ...params, supportEmail: mailbox("support") })
+    );
+    return this.sendEmail({
+      to,
+      subject: "Votre compte Expeditop a été supprimé",
       html: emailHtml,
     });
   },

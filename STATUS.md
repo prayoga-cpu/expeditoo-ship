@@ -1,6 +1,6 @@
 # STATUS.md
 
-## Client feedback portal: every open point, one list (as of 2026-12-11, on 2.124.0)
+## Client feedback portal: every open point, one list (as of 2026-12-12, on 2.125.0)
 
 _Owner: this section is for you, and it is the one place to follow client feedback. It merges every source into one list. **Only open
 points are listed**, except the December spreadsheet, which is here in full. Closed rows of the two WhatsApp batches were cleared on your
@@ -25,7 +25,8 @@ and by route on the live site); `dev` holds nothing production does not, apart f
 | Left open by the phone-density work (2.111.0) | `L1`, `L2` | 2 | both |
 | WhatsApp, passed on 10 December (Nicolas; the screenshot shows times, not a date) | `W1`, `W2` | 2 | both |
 | WhatsApp, evening of 10 December, passed on 11 December (Evan 22:35–22:41, Nicolas 22:47–23:04; `client_feedback_2026_12_10_evening_spec.md`) | `K1` … `K5` | 5 | all 5, built in 2.123.0, launched to production on 2026-12-11 |
-| WhatsApp, 11 December, passed on the same day (Nicolas; `required_contact_spec.md`) | `L1` | 1 | built in 2.124.0 |
+| WhatsApp, 11 December, passed on the same day (Nicolas; `required_contact_spec.md`) | `L1` | 1 | built in 2.124.0, live since 2026-12-11 |
+| WhatsApp, 11 December 21:38 and 12 December 01:06 (Nicolas; `account_deletion_spec.md`, `delivery_calendar_spec.md`) | `M1`, `M2` | 2 | both built in 2.125.0 |
 
 Two IDs joined by « = » are one point raised twice; they share a row. « Linked » names a related row that is not the same point.
 
@@ -41,7 +42,7 @@ column of §4: recount it when a state changes.
 
 ### At a glance
 
-**125 rows** (a row may carry two or three IDs of the same point). **95 are built or closed by decision**: 90 live in production since 2026-12-10, K2 to K5 since 2026-12-11 (2.123.0), and L1 (a phone and an address required, 2.124.0). They wait only for the client's eyes. **K1, automatic payouts through Stripe Connect, was launched to production with 2.123.0 on 2026-12-11 on your instruction: the hourly job now sends real transfers to drivers with an active Stripe account, and the checks of `automatic_payouts_spec.md` §6 are still yours to make (§2).** **Nothing else is left that can be built without an answer.** Of the 30 open rows, one is K1, 21 wait on the client (11 questions ❓, 8 built rows he should look at 🟠, and two features whose shape is his to give: R15 file import, U7 status categories), 7 on a real device or one check by hand (6 🔍, and R1: a dictation on production), and one on a photo (S1: no usable public-domain picture exists; a photo from the client, or your OK for a free non-CC0 licence). Most urgent now, all by hand (§6): two paid runs, 100024 and 100025, still sit at `PENDING` in production; the questions of §3 have not been sent; and one dictation on www.expeditop.fr would confirm the assistant now answers through Groq.
+**127 rows** (a row may carry two or three IDs of the same point). **97 are built or closed by decision**: 90 live in production since 2026-12-10, K2 to K5 since 2026-12-11 (2.123.0), L1 (a phone and an address required, 2.124.0), and M1 and M2 (account deletion, a calendar; 2.125.0). They wait only for the client's eyes. **K1, automatic payouts through Stripe Connect, was launched to production with 2.123.0 on 2026-12-11 on your instruction: the hourly job now sends real transfers to drivers with an active Stripe account, and the checks of `automatic_payouts_spec.md` §6 are still yours to make (§2).** **Nothing else is left that can be built without an answer.** Of the 30 open rows, one is K1, 21 wait on the client (11 questions ❓, 8 built rows he should look at 🟠, and two features whose shape is his to give: R15 file import, U7 status categories), 7 on a real device or one check by hand (6 🔍, and R1: a dictation on production), and one on a photo (S1: no usable public-domain picture exists; a photo from the client, or your OK for a free non-CC0 licence). Most urgent now, all by hand (§6): two paid runs, 100024 and 100025, still sit at `PENDING` in production; the questions of §3 have not been sent; and one dictation on www.expeditop.fr would confirm the assistant now answers through Groq.
 
 | Area | Rows | 🐞 | ✏️ | 🆕 | 📝 | 🟠 | ⚖️ | ❓ | 🔍 | ✅ |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -63,7 +64,7 @@ column of §4: recount it when a state changes.
 | The client's answer | §3 | 28 questions |
 | A real device | §5 step 2 | 6 |
 | A spec or a design brief | §5 step 3 | 0 rows marked 📝; R15, A3, I1 and U7 need one once the client answers |
-| The client's eyes on something already built | ✅ rows in §4 | 95 |
+| The client's eyes on something already built | ✅ rows in §4 | 97 |
 | A human hand outside the code | §6 | 12 open tasks |
 
 ### 1. Ready to build
@@ -336,6 +337,8 @@ of T11 / N30, and every « confirm on the current build » row.
 | K1 | WhatsApp, 10 Dec 22:35–22:41 (Evan) | « As a driver, if I want to get my incomes, from where I receive my money ? » · « we need to automatize this payment with stripe connect / payout » | 🟠 2.123.0 | **Built in 2.123.0 and live in production since 2026-12-11.** « Mes gains » has a « Virement automatique » card: an approved driver gives Stripe their bank account once (`POST /api/stripe/connect`, approved carriers only), and the hourly `release-payouts` job sends each delivery paid by card 48 h after delivery, with no minimum. The withdrawal request stays for everyone and for Expedion jobs. **Left**: the first real transfer, and the onboarding itself, which was not walked through against Stripe (`automatic_payouts_spec.md` §6) | M | Q1, Q2, A4, U12 |
 | K5 | WhatsApp, 10 Dec 23:04 (Nicolas) | « Message in red below is not necessary » (« Au-dessus du budget du client. C'est autorisé. » under the price of an offer) | ✅ 2.123.0 | **Built in 2.123.0**: removed from the offer form and from the offer dialog in a conversation. An offer above the budget is still accepted; the requester still sees the difference on the offer card | XS | — |
 | L1 | WhatsApp, 11 Dec (Nicolas) | « a driver tried to register yesterday as particular driver » · « Driver's Number phone must be filled necessary. we need also an email and adress. » | ✅ 2.124.0 | **Built in 2.124.0.** The owner's rule the same day: « email, address, and phone is required »; an account without them gets a dialog it must answer to continue (`RequiredContactDialog`, `GET\|PUT /api/users/me/required-contact`). Existing accounts are asked at their next visit; staff and borrowed sessions are not. The admin card now shows e-mail, address and the driver file. Amends the 10 December decision to ask for the phone at publication (`phones_spec.md`). `required_contact_spec.md` | S | C13, U8 |
+| M1 | WhatsApp, 11 Dec 21:38 (Nicolas) | « About deleting of the account by admin or by user, it should be sent a confirmation email about it (and also mentioned in all parts of website (chat with users and drivers listing)) » | ✅ 2.125.0 | **Built in 2.125.0.** An account is deleted **in place** (`user.deleted_at`, `0056`): the row stays, stripped, named « Compte supprimé », so the other party's runs, invoices and chats survive; before, the delete cascaded through them. The owner deletes from « Paramètres » (`DELETE /api/users/me`), an admin from the users table; both send `AccountDeletedEmail`. Refused while a run is under way. Threads close with a notice; admin lists say « Supprimé ». **Open for the lawyer**: KYC documents and Stripe objects are kept (`account_deletion_spec.md` §6) | M | L1, A4 |
+| M2 | WhatsApp, 12 Dec 01:06 (Nicolas) | « Possible to have a calendar about reservation/appointment dates? » | ✅ 2.125.0 | **Built in 2.125.0.** « Suivi » has a « Calendrier » tab: a month grid of the reader's booked pickups and deliveries, the chosen day's appointments under it (`GET /api/shipments/calendar`, nine fields, no price). Booked runs only; a request's wished window and an offer's proposed slots are not on it. **Question for him**: is that the calendar he meant, or also dates not yet booked? `delivery_calendar_spec.md` | S | U6 |
 
 #### 4.7 Admin
 
@@ -404,6 +407,8 @@ Everything that needed no outside answer is built and launched (2.115.0 to 2.122
 - [ ] **Reply to Nicolas** (Q1): the client pays Expeditop in full, the driver's share is the price less 10 %, and payouts are made by
       hand. **Tell Evan** (Q2, K1) that a payout is recorded but no money moves until an operator pays it, and that the automatic
       transfer he asked for on 10 December is built and waits for the launch (§2).
+- [ ] **Reply to Nicolas** (M1, M2): deleting an account now sends a confirmation e-mail, whoever deletes it; a user can delete their own from « Paramètres »; the person then reads « Compte supprimé » in chats and lists. « Suivi » has a « Calendrier » tab with the booked pickups and deliveries. Ask whether he also wants dates that are not booked yet (wished windows, proposed slots).
+- [ ] **Ask the lawyer** (M1): how long a deleted driver's identity documents may be kept, and whether the Stripe customer and Connect account should be closed too (`account_deletion_spec.md` §6).
 - [ ] **Reply to Nicolas** (L1): a phone and an address are now required of every account, asked by a dialog at the first page of the app; the account page in the admin shows the e-mail, the address and the driver file. The driver he photographed had created an account and never saved a driver file; they will be asked at their next visit.
 - [ ] **Reply to Nicolas** (K2–K5, live since 2026-12-11): the form's buttons stay above the bar on his tablet; the job page
       has the menu and a back arrow; the two addresses are one under the other on a phone, which replaces the cards to swipe he
@@ -1056,6 +1061,38 @@ than leaving it in a chat message.
       Until then its application page says driver access is off.
 
 ---
+
+## ✅ 2026-12-12 — An account is deleted in place and confirmed by e-mail; a calendar on « Suivi » (2.125.0)
+
+**Why.** Two WhatsApp messages from Nicolas, 11 December 21:38 and 12 December 01:06, passed on by the owner: « write, analyze then
+implement right away ». Portal rows M1 and M2. Specs `docs/specs/account_deletion_spec.md`, `docs/specs/delivery_calendar_spec.md`;
+plan `docs/plans/plan_feedback_2026_12_11_night.md`.
+
+**M1 was not a mail to add: the delete itself was wrong.** `deleteUserAccount` removed the `user` row, and every foreign key into
+`user` cascades. Deleting a requester took the carrier's shipments, payouts and the invoices with it; deleting anyone took the other
+party's conversation. Nothing could say « deleted » about a row that no longer existed. So an account is now deleted **in place**:
+`user.deleted_at` (`0056`, nullable, add-only), the row stripped of name, pseudo, picture and e-mail, every way in removed.
+
+- **One service, two doors**: `accountClosureService.closeOwn` (`DELETE /api/users/me`, the typed e-mail must match, a borrowed
+  session is refused) and `closeByAdmin` (the admin route, unchanged for its caller). `usersDal.deleteUser` has one caller left,
+  the rollback of a failed in-house driver creation.
+- **A run under way refuses it** (`ACCOUNT_HAS_LIVE_RUNS`), asked before anything is cancelled and again inside the write's
+  transaction. This is new for admins too: a test account with a live run must have it cancelled first.
+- **The stored name is « Compte supprimé »**, which is what makes every surface say it without touching forty projections. Messages
+  also carry `deletedAt` so the thread can be named in the reader's language and closed; the server refuses a write to a deleted
+  account whatever the client shows.
+- **The e-mail is parked on `deleted-<id>@deleted.expeditop.invalid`**, so the address is free for a new sign-up and no mail can
+  reach the old account. The confirmation is sent to the address read *before* the strip.
+- A deleted account is also `banned`, so `session.create.before` refuses it; the admin mapper checks `deletedAt` first.
+- `api.delete` takes an optional body.
+- **Not decided here** (spec §6, operator to-do): KYC documents, the driver file and Stripe objects are kept.
+
+**M2.** `GET /api/shipments/calendar` returns the caller's runs in a range as nine fields with no price, address or counterpart, so
+it is the same for a `driver`. « Suivi » gains « Calendrier »: `deliveries/calendar.ts` holds the grid and the grouping as pure
+functions. Booked runs only; whether Nicolas also meant unbooked dates is a question for him.
+
+**Not checked:** a real phone; the confirmation e-mail through Resend (the send is mocked in tests and the local run has no key);
+the deletion on production data.
 
 ## ✅ 2026-12-11 — A phone and an address are required; staff read the whole contact (2.124.0)
 

@@ -55,6 +55,8 @@ export interface ConversationResponse {
     /** The pseudo shown as « @pseudo » in place of the name; null without one. */
     alias?: string | null;
     image: string | null;
+    /** Set once the account is deleted: the thread says so and closes. */
+    deletedAt?: string | null;
   } | null;
   /** Absent on a payload cached before the field existed. */
   type?: "LISTING" | "SUPPORT";
@@ -93,6 +95,8 @@ export interface MessageResponse {
     /** The pseudo shown as « @pseudo » in place of the name; null without one. */
     alias?: string | null;
     image: string | null;
+    /** Set once the account is deleted: the thread says so and closes. */
+    deletedAt?: string | null;
   };
   /** Present when this message carries a formal price. */
   threadOffer?: ThreadOfferView | null;
@@ -132,6 +136,8 @@ export interface ThreadResponse {
     /** The pseudo shown as « @pseudo » in place of the name; null without one. */
     alias?: string | null;
     image: string | null;
+    /** Set once the account is deleted: the thread says so and closes. */
+    deletedAt?: string | null;
     rating?: number;
     reviewsCount?: number;
   } | null;

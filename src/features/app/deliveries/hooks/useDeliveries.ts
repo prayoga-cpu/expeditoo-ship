@@ -11,7 +11,7 @@ import { deliveriesApi, type Shipment } from "../api/deliveries.api";
 import type { DeliveryTab, DeliverySummaryView } from "../types";
 
 /** Comma-separated for the route's `status` filter (split server-side). */
-const TAB_STATUSES: Record<DeliveryTab, string> = {
+const TAB_STATUSES: Record<Exclude<DeliveryTab, "calendar">, string> = {
   active: "PENDING,ASSIGNED,PICKED_UP,IN_TRANSIT",
   past: "DELIVERED,CANCELLED",
 };
@@ -19,6 +19,7 @@ const TAB_STATUSES: Record<DeliveryTab, string> = {
 export const deliveryKeys = {
   list: (tab: DeliveryTab) => ["deliveries", "list", tab] as const,
   detail: (id: string) => ["deliveries", "detail", id] as const,
+  calendar: (from: string) => ["deliveries", "calendar", from] as const,
 };
 
 /**
@@ -36,7 +37,12 @@ export function useDeliveries() {
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: deliveryKeys.list(activeTab),
     queryFn: () =>
-      deliveriesApi.list({ status: TAB_STATUSES[activeTab], limit: 50 }),
+      deliveriesApi.list({
+        status: TAB_STATUSES[activeTab === "calendar" ? "active" : activeTab],
+        limit: 50,
+      }),
+    // The calendar reads its own month (`useDeliveryCalendar`).
+    enabled: activeTab !== "calendar",
   });
 
   const deliveries: DeliverySummaryView[] = (data?.items ?? []).map(
