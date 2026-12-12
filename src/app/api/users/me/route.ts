@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import * as userService from "@/server/services/user.service";
+import { z } from "zod";
+import { handleError, ok, unauthorised } from "@/lib/api-response";
+import { isImpersonated } from "@/lib/impersonation-guard";
+import { accountClosureService } from "@/server/services/account-closure.service";
 
 /**
  * GET /api/users/me
@@ -108,5 +112,34 @@ export async function PATCH(req: NextRequest) {
       },
       { status: 500 }
     );
+  }
+}
+
+/**
+ * DELETE /api/users/me — the owner deletes their own account
+ * (account_deletion_spec.md §3). The body repeats the account's e-mail, typed
+ * in the dialog. A borrowed session is refused.
+ */
+export async function DELETE(req: NextRequest) {
+  try {
+    const session = await auth.api.getSession({ headers: req.headers });
+    if (!session) return unauthorised();
+
+    const body = z
+      .object({ confirmEmail: z.string().trim().min(3).max(320) })
+      .strict()
+      .parse(await req.json().catch(() => ({})));
+
+    const result = await accountClosureService.closeOwn(
+      {
+        userId: session.user.id,
+        email: session.user.email,
+        borrowed: isImpersonated(session),
+      },
+      body.confirmEmail
+    );
+    return ok({ deleted: true, emailed: result.emailed });
+  } catch (error) {
+    return handleError(error, "Delete own account");
   }
 }

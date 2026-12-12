@@ -42,7 +42,8 @@ vi.mock("@/db", () => ({
 
 import { messagesDAL } from "../messages.dal";
 
-const USER_COLUMNS = ["alias", "firstName", "id", "image", "lastName", "name"];
+// `deletedAt` says the account is gone, so the thread can close (2.125.0).
+const USER_COLUMNS = ["alias", "deletedAt", "firstName", "id", "image", "lastName", "name"];
 
 type UserSelection = { columns: Record<string, boolean> };
 

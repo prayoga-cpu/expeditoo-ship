@@ -25,6 +25,21 @@ vi.mock('@/server/dal/users.dal', () => ({
     deleteUser: vi.fn(),
 }));
 
+// Deleting an account goes through account-closure.service, whose own suite
+// covers what it does; here it is only asked to run on mocks.
+const closureDal = vi.hoisted(() => ({
+    liveRunIds: vi.fn(async () => [] as string[]),
+    unawardedListingIds: vi.fn(async () => [] as string[]),
+    strip: vi.fn(),
+}));
+vi.mock('@/db', () => ({ db: { transaction: vi.fn(async (fn: (tx: unknown) => unknown) => fn('tx')) } }));
+vi.mock('@/server/dal/account-closure.dal', () => ({ accountClosureDal: closureDal }));
+vi.mock('@/server/dal/offers.dal', () => ({ offersDal: { withdrawAllPendingForCarrier: vi.fn() } }));
+vi.mock('@/server/services/listings.service', () => ({ listingsService: { cancelListing: vi.fn() } }));
+vi.mock('@/server/services/email.service', () => ({
+    emailService: { sendAccountDeletedEmail: vi.fn(async () => true) },
+}));
+
 vi.mock('@/server/dal/sessions.dal', () => ({
     deleteUserSessions: vi.fn(),
 }));
@@ -195,12 +210,15 @@ describe('adminService', () => {
                 .rejects.toMatchObject({ code: 'USER_NOT_FOUND', status: 404 });
         });
 
-        it('should delete an ordinary user', async () => {
+        it('should delete an ordinary user in place, never the row', async () => {
             mockActorAndTarget();
 
             await expect(adminService.deleteUserAccount('target', 'admin'))
-                .resolves.toEqual({ id: 'target', email: 'driver@expeditoo.test' });
-            expect(usersDal.deleteUser).toHaveBeenCalledWith('target');
+                .resolves.toEqual({ id: 'target', email: 'driver@expeditoo.test', emailed: true });
+            // The row stays: removing it cascades through the other party's
+            // runs, payments, invoices and messages.
+            expect(usersDal.deleteUser).not.toHaveBeenCalled();
+            expect(closureDal.strip).toHaveBeenCalledWith('target', 'driver@expeditoo.test', 'tx');
         });
     });
 });

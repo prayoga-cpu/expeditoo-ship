@@ -1,3 +1,4 @@
+import { accountClosureDal } from "@/server/dal/account-closure.dal";
 import { messagesDAL } from "@/server/dal/messages.dal";
 import { reviewsService } from "./reviews.service";
 import * as userService from "./user.service";
@@ -100,6 +101,15 @@ export const messagesService = {
         }
         await messagesDAL.addParticipant(conversationId, senderId);
       }
+    }
+
+    // Nobody reads a deleted account's inbox (account_deletion_spec.md §5).
+    if (recipientId && (await accountClosureDal.get(recipientId))?.deletedAt) {
+      throw new MessageError(
+        "RECIPIENT_ACCOUNT_DELETED",
+        "This account has been deleted",
+        409
+      );
     }
 
     // Create the message

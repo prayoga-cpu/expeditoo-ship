@@ -143,6 +143,10 @@ export const user = pgTable(
     emailVerified: boolean("email_verified").default(false).notNull(),
     image: text("image"),
     banned: boolean("banned").default(false).notNull(),
+    // Set when the account is deleted, by its owner or an admin. The row is
+    // kept, without what identifies the person, so the other party's runs,
+    // invoices and conversations survive (account_deletion_spec.md §2).
+    deletedAt: timestamp("deleted_at"),
     rating: doublePrecision("rating").default(0).notNull(),
     reputationScore: integer("reputation_score").default(0).notNull(),
 

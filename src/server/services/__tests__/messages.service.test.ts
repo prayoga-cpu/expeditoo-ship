@@ -69,6 +69,9 @@ vi.mock('@/server/services/driver-alerts.service', () => ({
   driverAlertsService: { onNewMessage: vi.fn().mockResolvedValue({ sms: false, email: false }) },
 }));
 
+const closure = vi.hoisted(() => ({ get: vi.fn() }));
+vi.mock('@/server/dal/account-closure.dal', () => ({ accountClosureDal: closure }));
+
 vi.mock('nanoid', () => ({
   nanoid: () => 'nano-id',
 }));
@@ -127,6 +130,16 @@ describe('messagesService', () => {
 
              expect(messagesDAL.createConversation).not.toHaveBeenCalled();
              expect(result.conversationId).toBe('conv-exist');
+        });
+
+        it('refuses to write to a deleted account, and stores nothing', async () => {
+             vi.mocked(messagesDAL.findConversation).mockResolvedValue({ id: 'conv-exist' } as any);
+             closure.get.mockResolvedValueOnce({ id: 'user-2', deletedAt: new Date() });
+
+             await expect(
+                 messagesService.sendMessage('user-1', { recipientId: 'user-2', content: 'Hello', conversationId: undefined })
+             ).rejects.toMatchObject({ code: 'RECIPIENT_ACCOUNT_DELETED', status: 409 });
+             expect(messagesDAL.createMessage).not.toHaveBeenCalled();
         });
 
         it('should allow admin to join support chat', async () => {

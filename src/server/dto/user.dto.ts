@@ -50,6 +50,8 @@ export const userListItemSchema = z.object({
   emailVerified: z.boolean(),
   isVerified: z.boolean(),
   banned: z.boolean(),
+  // Set once the account is deleted; the row is kept (account_deletion_spec.md).
+  deletedAt: z.date().nullable().optional(),
   roles: z.array(userRoleSchema),
   createdAt: z.date(),
   // Null until the user has actually signed in once; the admin table renders

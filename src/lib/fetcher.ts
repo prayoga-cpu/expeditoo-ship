@@ -73,7 +73,12 @@ export const api = {
   post: withBody("POST"),
   put: withBody("PUT"),
   patch: withBody("PATCH"),
-  delete: <T,>(url: string) => request<T>(url, { method: "DELETE" }),
+  /** `body` only where the route asks for one (deleting one's own account). */
+  delete: <T,>(url: string, body?: unknown) =>
+    request<T>(url, {
+      method: "DELETE",
+      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+    }),
 };
 
 /** Serialises a filter object into a query string, dropping empty values. */

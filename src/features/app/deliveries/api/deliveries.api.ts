@@ -160,7 +160,27 @@ export type ShipmentContact =
   | { available: true; counterpart: "carrier" | "requester"; name: string; phone: string }
   | { available: false; reason: "not_paid" | "cancelled" | "not_applicable" | "not_on_file" };
 
+/** One run on the calendar (delivery_calendar_spec.md §2). */
+export interface CalendarRun {
+  id: string;
+  status: ShipmentStatus;
+  role: "shipper" | "carrier" | "driver";
+  reference: number | null;
+  title: string | null;
+  pickupTown: string | null;
+  dropoffTown: string | null;
+  /** When it is, or was, collected; null if no date is set. */
+  pickupAt: string | null;
+  deliveryAt: string | null;
+}
+
 export const deliveriesApi = {
+  /** The caller's pickups and deliveries between two instants. */
+  calendar: (from: Date, to: Date) =>
+    api.get<CalendarRun[]>(
+      `/api/shipments/calendar${toQuery({ from: from.toISOString(), to: to.toISOString() })}`
+    ),
+
   contact: (id: string) => api.get<ShipmentContact>(`/api/shipments/${id}/contact`),
 
   list: (params: ListShipmentsParams = {}) =>

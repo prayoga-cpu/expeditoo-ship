@@ -9,6 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PageLoader } from "@/components/ui/page-loader";
 import { CenteredEmptyState } from "@/components/ui/centered-empty-state";
 import { useTranslations } from "next-intl";
+import { DeliveriesCalendar } from "./DeliveriesCalendar";
 import { DeliveryCard } from "./DeliveryCard";
 import type { DeliverySummaryView, DeliveryTab } from "../types";
 
@@ -45,10 +46,13 @@ export function Deliveries({
         <TabsList>
           <TabsTrigger value="active">{t("tabs.active")}</TabsTrigger>
           <TabsTrigger value="past">{t("tabs.past")}</TabsTrigger>
+          <TabsTrigger value="calendar">{t("tabs.calendar")}</TabsTrigger>
         </TabsList>
 
         <TabsContent value={activeTab} className="flex flex-1 flex-col gap-3 pt-4">
-          {isLoading ? (
+          {activeTab === "calendar" ? (
+            <DeliveriesCalendar />
+          ) : isLoading ? (
             <PageLoader />
           ) : error ? (
             <LoadErrorState

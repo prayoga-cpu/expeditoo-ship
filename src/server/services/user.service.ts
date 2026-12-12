@@ -301,6 +301,7 @@ export async function getUsers(query: unknown, adminId: string): Promise<UserLis
       emailVerified: user.emailVerified,
       isVerified: user.isVerified,
       banned: user.banned,
+      deletedAt: user.deletedAt ?? null,
       // Cast to the canonical role union rather than a restated v1 list. The
       // rows come from `user_roles`, whose column is that enum already.
       roles: user.roles.map((r: { role: string }) => r.role as UserRole),

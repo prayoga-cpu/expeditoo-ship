@@ -9,9 +9,10 @@ interface RouteParams {
 /**
  * DELETE /api/admin/users/:id
  *
- * Hard delete. Everything keyed to the user cascades away with the row --
- * see docs/specs/admin_user_management_spec.md §2.2 for what survives (nothing)
- * and who cannot be deleted (admins, the acting admin, the system account).
+ * Deletes the account in place: the row stays, stripped of what identifies
+ * the person, and they are told by e-mail (docs/specs/account_deletion_spec.md).
+ * Refused for admins, the acting admin, the system account, an account
+ * already deleted, and one with a run still under way.
  */
 export async function DELETE(_req: Request, { params }: RouteParams) {
   try {

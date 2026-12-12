@@ -6,7 +6,8 @@ import type {
 
 /** View models for the shipper-side tracking surface. */
 
-export type DeliveryTab = "active" | "past";
+/** `calendar` is the month view of the same runs (delivery_calendar_spec.md). */
+export type DeliveryTab = "active" | "past" | "calendar";
 
 /** What the viewer is to this shipment; drives labels and actions. */
 export type DeliveryRole = "shipper" | "carrier" | "driver";

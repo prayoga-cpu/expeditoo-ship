@@ -200,16 +200,20 @@ export function useMessageDetail(conversationId: string) {
     // Use otherParticipant from API response (already filtered by backend)
     const other = threadData.otherParticipant;
     const listing = threadData.conversation.listing;
+    const gone = Boolean(other?.deletedAt);
 
     return {
       id: threadData.conversation.id,
       recipient: {
         // The header keeps the full name and shows the pseudo beside it;
         // the bubbles are named by `displayName` (#32).
-        name: other?.name || t("unknown"),
-        pseudo: pseudoOf(other) ?? undefined,
-        displayName: displayNameOf(other) || t("unknown"),
-        initials: other ? initialsOf(other) : undefined,
+        // A deleted account is named in the reader's language, not by the
+        // French the server stored (account_deletion_spec.md §5).
+        name: gone ? t("deletedAccount") : other?.name || t("unknown"),
+        pseudo: gone ? undefined : (pseudoOf(other) ?? undefined),
+        displayName: gone ? t("deletedAccount") : displayNameOf(other) || t("unknown"),
+        initials: other && !gone ? initialsOf(other) : undefined,
+        deleted: gone,
         avatar: other?.image || undefined,
         rating: other?.rating,
         reviewsCount: other?.reviewsCount,

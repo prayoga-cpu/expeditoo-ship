@@ -875,6 +875,12 @@ every `dev` and production Vercel build before anything migrates (`AGENTS.md` §
   asked, and it never opens while its status is loading or failed. `PUT /api/users/me/required-contact` only fills what is
   missing. A suite that renders a shell stubs the dialog. This amends `phones_spec.md` §1.
 
+- **An account is deleted in place, never removed** (2.125.0, `account_deletion_spec.md`). Every foreign key into `user`
+  cascades, so removing the row took the other party's runs, invoices and chats. `accountClosureService` strips the row
+  (`deleted_at`, name « Compte supprimé », e-mail parked on `.invalid`), refuses while a run is under way, and mails the
+  person. Never call `usersDal.deleteUser` for a real account. « Suivi » has a « Calendrier » tab
+  (`GET /api/shipments/calendar`, nine fields, no price; `delivery_calendar_spec.md`).
+
 - **`/help` is a page of the site** (2.122.1, `public_help_spec.md`): `(marketing)/help`, no session needed; the
   app's help (request card, chat) is `/profile/help`. `(main)/layout.tsx` reads the session on the server and gives
   a visitor `VisitorFrame`, never `MainLayout` — the only `(main)` page a visitor reaches is `/listing/:id`. A new
