@@ -178,6 +178,18 @@ function asSeenByRequester<T extends { carrier?: unknown; vehicle?: unknown }>(o
 }
 
 /**
+ * A carrier's own offer: their vehicle as they entered it, and of their
+ * account only what any party reads — never the whole `user` row, which
+ * carries provider ids even when it is their own.
+ */
+function asSeenByCarrier<T extends { carrier?: unknown }>(offer: T) {
+  return withoutProposer({
+    ...offer,
+    carrier: project(offer.carrier, PARTY_FIELDS),
+  });
+}
+
+/**
  * Drops `proposedBy`: which staff account recommended an offer is the back
  * office's business. `proposedAt` is what the screens read (§B1).
  */
@@ -1178,7 +1190,7 @@ export const offersService = {
         const detailed = await offersDal.getById(own.id);
         return {
           scope: "own" as const,
-          offers: detailed ? [withoutProposer(detailed)] : [],
+          offers: detailed ? [asSeenByCarrier(detailed)] : [],
         };
       }
     }

@@ -25,17 +25,22 @@ export const USER_ADDITIONAL_FIELDS = {
     defaultValue: false,
     input: false,
   },
-  // Expose Stripe fields to the client
+  // Server-only, both ways. A comment here used to read « Expose Stripe fields
+  // to the client », and every session answer carried the account id. No
+  // screen reads either; `returned: false` keeps them out of every response
+  // Better Auth writes (stripe_connect_removed_spec.md §7).
   stripeAccountId: {
     type: "string",
     required: false,
     input: false,
+    returned: false,
   },
   stripeAccountStatus: {
     type: "string",
     required: false,
     defaultValue: "pending",
     input: false,
+    returned: false,
   },
   firstName: {
     type: "string",

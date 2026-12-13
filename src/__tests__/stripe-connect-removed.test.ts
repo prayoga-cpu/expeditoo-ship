@@ -1,5 +1,5 @@
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
 
 /**
@@ -34,5 +34,33 @@ describe("Stripe Connect is not on the site", () => {
       expect(catalogue.withdrawals.auto).toBeUndefined();
       expect(JSON.stringify(catalogue.withdrawals)).not.toMatch(/Stripe/i);
     }
+  });
+});
+
+/**
+ * A provider's identifier is the server's (spec §7). Nothing that runs in a
+ * browser may name one: not a component, not a hook, not a client API type.
+ * The admin payments table is the one reader, for refunds, and it is staff-only.
+ */
+const CLIENT_ROOTS = ["src/features", "src/components"];
+const ALLOWED = new Set<string>();
+const PROVIDER_ID = /stripeAccountId|stripeCustomerId|stripeAccountStatus|stripeTransferId|\bacct_[A-Za-z0-9]/;
+
+function sources(dir: string): string[] {
+  return readdirSync(dir).flatMap((name) => {
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) return name === "__tests__" ? [] : sources(path);
+    return /\.(ts|tsx)$/.test(name) && !/\.test\./.test(name) ? [path] : [];
+  });
+}
+
+describe("provider identifiers stay on the server", () => {
+  it("no client code names a Stripe account, customer or transfer id", () => {
+    const naming = CLIENT_ROOTS.flatMap((dir) => sources(join(root, dir)))
+      .map((path) => relative(root, path))
+      .filter((path) => !ALLOWED.has(path))
+      .filter((path) => PROVIDER_ID.test(readFileSync(join(root, path), "utf8")));
+
+    expect(naming).toEqual([]);
   });
 });

@@ -225,7 +225,7 @@ without an `sk_live_` key, so an accept there takes real money.
 Every mock carries a `TODO(EXPEDITOO-TESTING)` marker; `grep -rn` it before shipping.
 
 **Gates — all green.** `npx tsc --noEmit` 0 errors · `pnpm lint` 0 errors ·
-5,640 unit tests pass (2.126.1) · `pnpm build` succeeds. The same gate runs inside
+5,645 unit tests pass (2.126.2) · `pnpm build` succeeds. The same gate runs inside
 every `dev` and production Vercel build before anything migrates (`AGENTS.md` §4a).
 
 **Done**
@@ -1094,3 +1094,11 @@ every `dev` and production Vercel build before anything migrates (`AGENTS.md` §
    (notifications, event notes, chat lines) is French.
 28. **A picture published on the site comes from the demo seed, never from a
    database with real people in it** (`landing_app_tour_spec.md` §3–4).
+29. **A provider's identifier never leaves the server.** A Stripe account,
+   customer or transfer id is `returned: false` in `auth-user-fields.ts`, is
+   named by no file under `src/features` or `src/components`, and `ok()` drops
+   it (`NEVER_SENT`, `src/lib/api-response.ts`). The net is not the
+   projection: a service still hands a party as named fields
+   (`PARTY_FIELDS`), never a `user` row, and a route answers through `ok()`.
+   A screen that links an account at a third party needs the client's word
+   and a spec first (`stripe_connect_removed_spec.md` §7).

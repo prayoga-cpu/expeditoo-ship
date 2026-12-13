@@ -47,3 +47,24 @@ review of the team list, and rolling the API keys if a password may have leaked 
 `src/__tests__/stripe-connect-removed.test.ts` fails if a door comes back (the paths, the schedule, the labels).
 `WithdrawalPanel.test.tsx`: no Stripe card or word for an approved, a suspended or a new carrier.
 `withdrawals.service.test.ts`: the balance carries no Stripe state.
+
+## 7. Provider identifiers stay on the server (2.126.2)
+
+The owner asked, the same day, that nothing sensitive of this kind be exposed again.
+
+1. `stripeAccountId` and `stripeAccountStatus` are `input: false` **and** `returned: false` in `USER_ADDITIONAL_FIELDS`. A new
+   additional field whose name reads stripe, iban, bic, secret, token, password or customer must be `returned: false`.
+2. No file under `src/features` or `src/components` names `stripeAccountId`, `stripeCustomerId`, `stripeAccountStatus`,
+   `stripeTransferId` or an `acct_` literal. `stripePaymentIntentId` is allowed: the accept dialog and the staff payments
+   table need it, and it grants nothing without the secret key.
+3. `ok()` removes the `NEVER_SENT` keys from plain objects and arrays at any depth. `Date` and class instances pass
+   untouched. This is a net, not the projection: services still answer with named fields.
+4. A carrier reading their own offer gets `PARTY_FIELDS` of their account, and their vehicle unchanged.
+5. A screen or route that creates, links or displays an account at a third-party provider is not built without the client's
+   word and this spec changed first.
+
+Not covered: handlers that answer with `NextResponse.json` directly; the Stripe account's own security (2FA, team, keys),
+which only its owner can do.
+
+Tests: `src/lib/__tests__/auth-user-fields.test.ts`, `src/lib/__tests__/api-response-secrets.test.ts`,
+`src/__tests__/stripe-connect-removed.test.ts`.

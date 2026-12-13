@@ -18,6 +18,14 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.126.2] - 2026-12-13 · fix
+
+Les identifiants du prestataire de paiement ne quittent plus le serveur.
+
+- **Plus rien sur un compte Stripe dans votre session :** en vous connectant, votre navigateur recevait l'identifiant et l'état d'un compte Stripe lié. Aucun des deux n'est plus envoyé.
+- **Un filet de sécurité sur les réponses :** le site retire désormais les identifiants du prestataire de paiement et les secrets de connexion des réponses qu'il envoie, même si un écran est construit sans précaution plus tard.
+- **Votre propre offre montre moins de votre compte :** quand un transporteur lit sa propre offre, seuls son nom, son pseudo et sa photo l'accompagnent.
+
 ## [2.126.1] - 2026-12-13 · fix
 
 Le lien vers un compte Stripe est retiré de « Mes gains », à la demande du client.
