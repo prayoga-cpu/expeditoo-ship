@@ -14,6 +14,14 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.126.1] - 2026-12-13 · fix
+
+The link to a Stripe account is removed from « Mes gains », at the client's request.
+
+- **No Stripe account for drivers:** the « Virement automatique » card is gone from « Mes gains ». The site no longer opens a Stripe account for a driver, links to one or shows anything about one.
+- **Payouts by request again:** what a driver has earned is paid as before the change of 11 December: a withdrawal request, approved and transferred by our team. Nothing is sent automatically any more.
+- **Card payments are unchanged:** paying for a transport, saved cards and refunds work as before.
+
 ## [2.126.0] - 2026-12-13 · feat
 
 A trip can name the towns it passes through, and six faults found while answering the client's questions are fixed.

@@ -225,7 +225,7 @@ without an `sk_live_` key, so an accept there takes real money.
 Every mock carries a `TODO(EXPEDITOO-TESTING)` marker; `grep -rn` it before shipping.
 
 **Gates — all green.** `npx tsc --noEmit` 0 errors · `pnpm lint` 0 errors ·
-5,647 unit tests pass (2.126.0) · `pnpm build` succeeds. The same gate runs inside
+5,640 unit tests pass (2.126.1) · `pnpm build` succeeds. The same gate runs inside
 every `dev` and production Vercel build before anything migrates (`AGENTS.md` §4a).
 
 **Done**
@@ -923,15 +923,11 @@ every `dev` and production Vercel build before anything migrates (`AGENTS.md` §
 - **Commission split on Expedion-origin jobs is undecided** (`ROADMAP.md` §10).
   `budgetCents` is what the client already paid; the margin is whatever the driver
   bids below it. Payouts cannot go live until this is named.
-- **Automatic payouts are built (2.123.0) and wait for a launch decision.**
-  `GET /api/cron/release-payouts` runs hourly from `scheduled-jobs.yml` and
-  sends real Connect transfers, 48 h after delivery, to drivers who turned the
-  automatic transfer on in « Mes gains » (`AutoPayoutCard`; approved carriers
-  only, `CARRIER_NOT_APPROVED`). It reverses the « payouts stay manual »
-  decision of 30 October on the client's request of 10 December; the lawyer's
-  answer, the first real transfer and the Stripe onboarding itself are
-  unchecked (`automatic_payouts_spec.md` §6, STATUS K1). Expedion-origin
-  payouts stay on the manual lane.
+- **Stripe Connect is off the site (2.126.1, `stripe_connect_removed_spec.md`).** The client asked on 13 December, after an
+  account of his was compromised. No card on « Mes gains », no `/api/stripe/connect*`, no `release-payouts` route or schedule;
+  `payoutReleaseService` and the Connect methods of `stripeService` are kept unreachable. **Do not bring a door back** without
+  the client's word and the spec changed first — `src/__tests__/stripe-connect-removed.test.ts` fails if one returns. Card
+  payments are untouched. Payouts are the manual lane below.
 - **The manual lane: payouts recorded, never sent.** A payout goes `scheduled` (written at
   delivery) → `processing` (claimed by a withdrawal) → `paid` once an operator
   records a bank transfer made by hand outside the app. How a driver should
@@ -1031,10 +1027,9 @@ every `dev` and production Vercel build before anything migrates (`AGENTS.md` §
    transaction; and every payout status write names the status it moves from
    (`payout_safety_spec.md`). Since 2.69.0 an unresolved goods incident from
    the client or staff **holds** the payout (`DISPUTED`, `withdrawals.dal.ts`)
-   and the release sweep (`payout-release.service.ts`) sends it 48 h after
-   delivery through Connect — scheduled again since 2.123.0, hourly, for
-   drivers whose Stripe account is `active` (`automatic_payouts_spec.md`) —
-   and a refused transfer goes back to `scheduled`, never `failed`.
+   and the release sweep (`payout-release.service.ts`) would send it 48 h
+   after delivery through Connect — **unreachable since 2.126.1**, no route and
+   no schedule (`stripe_connect_removed_spec.md`).
 23. **A JS `Date` inside a raw drizzle `sql` template fails on postgres.js**
    (`ERR_INVALID_ARG_TYPE`), and a mocked DAL test cannot see it. Compare
    with a typed operator (`lte(col, date)`) or pass `date.toISOString()` with

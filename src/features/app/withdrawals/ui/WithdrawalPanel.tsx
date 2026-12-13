@@ -17,7 +17,6 @@ import {
   useWithdrawalBalance,
 } from "../hooks/useWithdrawals";
 import type { WithdrawalBalance, Withdrawal } from "../api/withdrawals.api";
-import { AutoPayoutCard } from "./AutoPayoutCard";
 
 /** Theme tokens, so the badge reads in light and dark alike. */
 const TONE: Record<Withdrawal["status"], string> = {
@@ -50,14 +49,13 @@ const NEXT_STEP: Record<
 };
 
 /**
- * What the driver has earned, and the two ways it reaches them.
+ * What the driver has earned, and how it reaches them.
  *
- * Every payment is captured into the platform's account. A driver who
- * switched the automatic transfer on (`AutoPayoutCard`) is sent each delivery
- * paid on Expeditop by the hourly release; anything else — and everything,
- * for a driver who has not — is a withdrawal request an operator answers by
- * hand. The copy says which of the two applies rather than implying an
- * instant transfer (automatic_payouts_spec.md §4).
+ * Every payment is captured into the platform's account, and a payout is a
+ * withdrawal request an operator answers by hand. The automatic transfer to a
+ * driver's own Stripe account (2.123.0) was taken off the site on 13 December
+ * at the client's request (stripe_connect_removed_spec.md): nothing here opens
+ * or names a Stripe account any more.
  */
 export function WithdrawalPanel() {
   const t = useTranslations("withdrawals");
@@ -96,14 +94,6 @@ export function WithdrawalPanel() {
   }
 
   const open = data.openRequest;
-  const autoPayout = (
-    <AutoPayoutCard
-      state={data.autoPayout}
-      holdHours={data.autoPayoutHoldHours}
-      approved={data.carrierStatus === "approved"}
-    />
-  );
-
   // Nothing has ever landed here. The card would say "€0.00 — from no
   // deliveries" over a greyed-out button, which is a fact and a dead end; say
   // instead what would put money in it. `hasEverEarned` rather than
@@ -124,9 +114,6 @@ export function WithdrawalPanel() {
             <Link href={step.href}>{t(`emptyCta.${step.key}`)}</Link>
           </Button>
         </CenteredEmptyState>
-        {/* Before the first delivery too: the bank account is best given
-            while there is nothing waiting on it. */}
-        {autoPayout}
       </div>
     );
   }
@@ -197,12 +184,10 @@ export function WithdrawalPanel() {
           )}
 
           <p className="text-xs text-muted-foreground">
-            {t(data.autoPayout === "active" ? "footnoteAuto" : "footnote")}
+            {t("footnote")}
           </p>
         </div>
       </Card>
-
-      {autoPayout}
 
       {data.history.length > 0 && (
         <section className="space-y-3">
