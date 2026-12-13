@@ -14,6 +14,14 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.126.2] - 2026-12-13 · fix
+
+Payment-provider identifiers no longer leave the server.
+
+- **Nothing about a Stripe account in your session:** signing in used to send your browser the identifier and status of a linked Stripe account. Neither is sent any more.
+- **A safety net on answers:** the site now strips payment-provider identifiers and sign-in secrets from the answers it sends, even if a screen is later built carelessly.
+- **Your own offer shows less of your account:** when a carrier reads their own offer, only their name, pseudo and picture come with it.
+
 ## [2.126.1] - 2026-12-13 · fix
 
 The link to a Stripe account is removed from « Mes gains », at the client's request.

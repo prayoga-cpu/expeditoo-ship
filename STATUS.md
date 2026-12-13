@@ -1062,6 +1062,31 @@ than leaving it in a chat message.
 
 ---
 
+## ✅ 2026-12-13 — Provider identifiers stay on the server (2.126.2)
+
+**Why.** The owner, right after 2.126.1: « also prevent any issue or something sensitive like this forward ». Spec
+`docs/specs/stripe_connect_removed_spec.md` §7.
+
+**What was found.** One live exposure: `USER_ADDITIONAL_FIELDS` declared `stripeAccountId` and `stripeAccountStatus` under a
+comment reading « Expose Stripe fields to the client », so every session answer carried them to the browser. No screen read
+either. `stripeCustomerId` was never sent (undeclared, and the Better Auth adapter maps declared fields only). A carrier's
+**own** offer (`listForListing`, scope `own`) left with their whole `user` row. Read and found already projected: shipments
+(`DRIVER_PARTY_FIELDS`), the requester's offer list (`asSeenByRequester`), listings (`listing-view.ts`), `/api/users/me`
+(`userOutputSchema`). `shipmentService.getEvents` joins `actor: true` and is reachable from no route.
+
+**What changed.** Both fields are `returned: false`. `ok()` runs `withoutSecrets`, which drops `NEVER_SENT` keys (Stripe
+account, status, customer and transfer ids; password and OAuth/session tokens) at any depth from plain objects and arrays.
+The own-offer lane goes through `asSeenByCarrier` (party fields, vehicle untouched).
+
+**Guards.** `auth-user-fields.test.ts` runs Better Auth's own `parseUserOutput` and fails on any additional field whose name
+reads stripe/iban/bic/secret/token/password/customer without `returned: false`. `stripe-connect-removed.test.ts` fails when a
+file under `src/features` or `src/components` names a Stripe account, customer or transfer id. `api-response-secrets.test.ts`
+holds the net. CLAUDE.md gotcha 29.
+
+**Limits.** The net covers `ok()` only: about 260 handlers still answer with `NextResponse.json` directly and rely on their
+own projection. Checked by reading and by unit tests; no answer was captured from a running server. Securing the Stripe
+account itself (2FA, team list, rolled keys) is still on the operator list of 2.126.1.
+
 ## ✅ 2026-12-13 — Stripe Connect is taken off the site (2.126.1)
 
 **Why.** Nicolas, WhatsApp, 13 December 16:45: « Please take out direct stripe connect informations on website because i wil be

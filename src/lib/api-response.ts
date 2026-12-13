@@ -39,8 +39,41 @@ import { FavouriteError } from "@/server/services/favourites.service";
  * each of the route handlers.
  */
 
+/**
+ * Keys no answer carries, whatever row a service handed back: a payment
+ * provider's account, customer or transfer id, and anything that signs a
+ * person in. A projection is still each service's job — this is the net under
+ * it, for the day a join grows a column (stripe_connect_removed_spec.md §7).
+ */
+export const NEVER_SENT = new Set([
+  "stripeAccountId",
+  "stripeAccountStatus",
+  "stripeCustomerId",
+  "stripeTransferId",
+  "password",
+  "accessToken",
+  "refreshToken",
+  "idToken",
+  "sessionToken",
+]);
+
+export function withoutSecrets<T>(value: T): T {
+  if (Array.isArray(value)) return value.map(withoutSecrets) as T;
+  if (value === null || typeof value !== "object") return value;
+  const proto = Object.getPrototypeOf(value);
+  if (proto !== Object.prototype && proto !== null) return value;
+  const kept: Record<string, unknown> = {};
+  for (const [key, inner] of Object.entries(value)) {
+    if (!NEVER_SENT.has(key)) kept[key] = withoutSecrets(inner);
+  }
+  return kept as T;
+}
+
 export function ok<T>(data: T, status = 200) {
-  return NextResponse.json({ success: true, data }, { status });
+  return NextResponse.json(
+    { success: true, data: withoutSecrets(data) },
+    { status }
+  );
 }
 
 export function fail(code: string, message: string, status: number) {

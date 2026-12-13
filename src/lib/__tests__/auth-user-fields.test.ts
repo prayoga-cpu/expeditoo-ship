@@ -1,4 +1,4 @@
-import { parseUserInput } from "better-auth/db";
+import { parseUserInput, parseUserOutput } from "better-auth/db";
 import { describe, expect, it } from "vitest";
 
 import { USER_ADDITIONAL_FIELDS } from "../auth-user-fields";
@@ -48,5 +48,33 @@ describe("the name parts a client may set", () => {
     expect(() => create({ firstName: "   " })).toThrow();
     expect(() => create({ lastName: "x".repeat(81) })).toThrow();
     expect(() => create({ alias: "x".repeat(41) })).toThrow();
+  });
+});
+
+/** stripe_connect_removed_spec.md §7 — what a session answer may carry. */
+describe("the account fields a browser never receives", () => {
+  const SENSITIVE = /stripe|iban|bic|secret|token|password|customer/i;
+
+  it("drops the Stripe account id and status from what Better Auth returns", () => {
+    const returned = parseUserOutput(options, {
+      id: "user-1",
+      ...base,
+      stripeAccountId: "acct_123",
+      stripeAccountStatus: "active",
+      alias: "Jeannot",
+    } as never) as Record<string, unknown>;
+
+    expect(returned.stripeAccountId).toBeUndefined();
+    expect(returned.stripeAccountStatus).toBeUndefined();
+    expect(returned.alias).toBe("Jeannot");
+  });
+
+  it("marks every provider or banking field server-only, a new one included", () => {
+    const leaking = Object.entries(USER_ADDITIONAL_FIELDS)
+      .filter(([name]) => SENSITIVE.test(name))
+      .filter(([, field]) => (field as { returned?: boolean }).returned !== false)
+      .map(([name]) => name);
+
+    expect(leaking).toEqual([]);
   });
 });
