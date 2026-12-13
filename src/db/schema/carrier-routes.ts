@@ -36,6 +36,13 @@ export const carrierRouteKindEnum = pgEnum("carrier_route_kind", [
 // Carrier Routes Table
 // ========================================
 
+/** A stop on a trajet: the town as the carrier picked it, and its pin. */
+export interface RouteWaypoint {
+  label: string;
+  lat: number;
+  lng: number;
+}
+
 export const carrierRoutes = pgTable(
   "carrier_routes",
   {
@@ -68,6 +75,12 @@ export const carrierRoutes = pgTable(
     destinationCountry: text("destination_country").default("France").notNull(),
     destinationLat: doublePrecision("destination_lat").notNull(),
     destinationLng: doublePrecision("destination_lng").notNull(),
+
+    // ---- Stops between the two, in driving order ----
+    // Up to `MAX_PATH_POINTS - 2`. A stop bends the corridor: jobs are matched
+    // along origin → stops → destination (client_answers_2026_12_13_spec.md §3).
+    // Private like the street lines: a requester only ever reads the two ends.
+    waypoints: jsonb("waypoints").$type<RouteWaypoint[]>().default([]).notNull(),
 
     // How far off this trajet the carrier will still take a job: the corridor's
     // half-width, applied to both of a job's endpoints. The board has read it

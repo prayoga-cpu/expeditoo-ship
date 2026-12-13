@@ -137,6 +137,8 @@ const withinPaddedBox = (point: LatLng): SQL => {
   )`;
 };
 
+const hasWaypoints = sql`jsonb_array_length(${carrierRoutes.waypoints}) > 0`;
+
 /**
  * Conditions every consumer needs regardless of which consent flag gates it:
  * an approved, un-banned carrier; capacity; a run inside the job's window;
@@ -171,8 +173,10 @@ const sharedCandidateConditions = (job: MatchCandidateQuery) => [
         )
     )
   ),
-  withinPaddedBox(job.pickup),
-  withinPaddedBox(job.dropoff),
+  // The box is drawn on the two ends. A trajet with stops can leave it, and a
+  // prefilter may narrow but never decide, so such a trajet is admitted here
+  // and decided by `matchRoute` (client_answers_2026_12_13_spec.md §3).
+  or(hasWaypoints, and(withinPaddedBox(job.pickup), withinPaddedBox(job.dropoff))),
 ];
 
 const matchCandidateWhere = (job: MatchCandidateQuery) =>
@@ -223,6 +227,8 @@ const matchCandidateColumns = {
   destinationCity: carrierRoutes.destinationCity,
   destinationLat: carrierRoutes.destinationLat,
   destinationLng: carrierRoutes.destinationLng,
+  // Read by `matchRoute` only; never projected to a requester.
+  waypoints: carrierRoutes.waypoints,
   radiusKm: carrierRoutes.radiusKm,
   capacityKg: carrierRoutes.capacityKg,
   capacitySize: carrierRoutes.capacitySize,

@@ -8,6 +8,8 @@ const mocks = vi.hoisted(() => {
     execute: vi.fn().mockResolvedValue([]),
     welcome: vi.fn().mockResolvedValue(true),
     issueCode: vi.fn().mockResolvedValue('482913'),
+    snapshot: vi.fn().mockResolvedValue({ id: 'old', value: '{}', expiresAt: new Date(Date.now() + 60_000) }),
+    restore: vi.fn().mockResolvedValue(undefined),
   }
 })
 
@@ -16,6 +18,8 @@ const mocks = vi.hoisted(() => {
 // the code, never the mail.
 vi.mock('@/server/services/email-code.service', () => ({
   issueVerificationCode: mocks.issueCode,
+  snapshotVerificationCode: mocks.snapshot,
+  restoreVerificationCode: mocks.restore,
 }));
 
 // The welcome's own rendering and send are email.service's business; what is
@@ -474,6 +478,27 @@ describe('authService', () => {
             expect(body).toContain(link.split('?')[0]);
             expect(body).not.toContain('Votre code de confirmation');
             consoleError.mockRestore();
+        });
+
+        // A mail that never left must not kill the code in the last one that did.
+        it('should put the previous code back when the mail does not leave', async () => {
+            const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+            vi.mocked(usersDAL.getUserByEmail).mockResolvedValue(namedUser('Jean Dupont'));
+            mocks.send.mockRejectedValueOnce(new Error('Resend is down'));
+
+            await expect(authService.sendVerificationEmail('jean@mail.com', link)).resolves.toBe(false);
+
+            expect(mocks.restore).toHaveBeenCalledWith('jean@mail.com', expect.objectContaining({ id: 'old' }));
+            consoleError.mockRestore();
+        });
+
+        it('should leave the codes alone when the mail left', async () => {
+            vi.mocked(usersDAL.getUserByEmail).mockResolvedValue(namedUser('Jean Dupont'));
+            mocks.restore.mockClear();
+
+            await expect(authService.sendVerificationEmail('jean@mail.com', link)).resolves.toBe(true);
+
+            expect(mocks.restore).not.toHaveBeenCalled();
         });
 
         // The sign-in form is filled in, and a link that failed reaches a

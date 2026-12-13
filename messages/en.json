@@ -777,7 +777,8 @@
       "openListing": "View the job",
       "deletedAccount": "Deleted account",
       "accountDeletedNotice": "This account has been deleted. You can still read the conversation, but no longer write to it.",
-      "backToMessages": "Back to messages"
+      "backToMessages": "Back to messages",
+      "scrollToLatest": "Go to the latest message"
     },
     "offer": {
       "button": "Make an offer",
@@ -4283,7 +4284,9 @@
             "body": "Company, registration number, documents and bank details. You make offers on jobs."
           },
           "locked": "The type can no longer change once the file is approved. To change it, contact support."
-        }
+        },
+        "siretNearMiss": "You typed {count} digits; a SIRET has 14. Check the number if this is a French company.",
+        "phoneSavedAs": "Will be saved as {phone}. For a number outside France, start with the country code (+32, +41, +31…)."
       },
       "banner": {
         "reasonLabel": "Reason",
@@ -4335,7 +4338,8 @@
         "siret": "SIRET",
         "phone": "Phone",
         "address": "Address",
-        "type": "Type"
+        "type": "Type",
+        "about": "About"
       },
       "documents": {
         "title": "Documents",
@@ -4631,7 +4635,12 @@
         "create": "Add trip",
         "save": "Save",
         "capacitySize": "Space available",
-        "capacitySizeHint": "The largest size you can still take on this trip. Optional."
+        "capacitySizeHint": "The largest size you can still take on this trip. Optional.",
+        "stops": "Stops",
+        "stopsHint": "The towns you drive through, in order. Three at most. Only you see them.",
+        "stopPlaceholder": "Stop {n}",
+        "addStop": "Add a stop",
+        "removeStop": "Remove stop {n}"
       },
       "completed": {
         "searchPlaceholder": "Search by title, reference, city…",
@@ -4716,7 +4725,8 @@
           "description": "As soon as one of your offers is accepted, the job appears here until it is delivered."
         }
       },
-      "capacitySizeUpTo": "Up to {size}"
+      "capacitySizeUpTo": "Up to {size}",
+      "via": "Via {stops}"
     },
     "planner": {
       "title": "Route planner",

@@ -111,6 +111,7 @@ function ApplicationSummary({ application }: { application: CarrierApplication }
       t("address"),
       `${application.addressLine}, ${application.postalCode} ${application.city}`,
     ],
+    ...(application.bio ? ([[t("about"), application.bio]] as [string, string][]) : []),
   ];
 
   return (
@@ -119,7 +120,7 @@ function ApplicationSummary({ application }: { application: CarrierApplication }
         {rows.map(([label, value]) => (
           <div key={label}>
             <dt className="text-xs text-muted-foreground">{label}</dt>
-            <dd className="text-sm font-medium">{value}</dd>
+            <dd className="whitespace-pre-line break-words text-sm font-medium">{value}</dd>
           </div>
         ))}
       </dl>

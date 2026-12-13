@@ -75,6 +75,7 @@ export const corridorsDal = {
         originLng: carrierRoutes.originLng,
         destinationLat: carrierRoutes.destinationLat,
         destinationLng: carrierRoutes.destinationLng,
+        waypoints: carrierRoutes.waypoints,
         radiusKm: carrierRoutes.radiusKm,
       })
       .from(carrierRoutes)

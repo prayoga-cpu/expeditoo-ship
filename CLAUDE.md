@@ -225,7 +225,7 @@ without an `sk_live_` key, so an accept there takes real money.
 Every mock carries a `TODO(EXPEDITOO-TESTING)` marker; `grep -rn` it before shipping.
 
 **Gates — all green.** `npx tsc --noEmit` 0 errors · `pnpm lint` 0 errors ·
-4,892 unit tests pass (2.99.3) · `pnpm build` succeeds. The same gate runs inside
+5,647 unit tests pass (2.126.0) · `pnpm build` succeeds. The same gate runs inside
 every `dev` and production Vercel build before anything migrates (`AGENTS.md` §4a).
 
 **Done**
@@ -794,8 +794,9 @@ every `dev` and production Vercel build before anything migrates (`AGENTS.md` §
   `JOB_COUNTRIES` is all 249 ISO codes in two tiers; `rule()` no longer falls
   back to France, and a generic country's postal code may be `''` — print it
   guarded. The board search is one card that applies on « Rechercher »; `q`
-  matches the title and reference only. Messages show `alias`. Below `lg`
-  the root font is 17 px, so size things in rem.
+  matches the title and reference only. Messages show `alias`. The
+  root font is 16 px at every width (the 17 px step below `lg` went with the
+  mobile density pass); still size things in rem.
   `docs/site_pages_actions.csv` is the client's page-and-action sheet.
 
 - **An access code, the theme, first paint, the home page** (2.96.0). The
@@ -880,6 +881,11 @@ every `dev` and production Vercel build before anything migrates (`AGENTS.md` §
   (`deleted_at`, name « Compte supprimé », e-mail parked on `.invalid`), refuses while a run is under way, and mails the
   person. Never call `usersDal.deleteUser` for a real account. « Suivi » has a « Calendrier » tab
   (`GET /api/shipments/calendar`, nine fields, no price; `delivery_calendar_spec.md`).
+
+- **A trajet with stops, and the thread's real scroller** (2.126.0, `client_answers_2026_12_13_spec.md`).
+  `carrier_routes.waypoints` (`0057`) holds up to three stops; **assemble a trajet's path with `trajetPoints` only**
+  (`src/lib/route-match.ts`), and a trajet with stops skips the SQL bounding box. In a conversation the shell's `<main>`
+  scrolls, not the message list: read the position through `scrollerOf` (`MessageDetail`), never the list alone.
 
 - **`/help` is a page of the site** (2.122.1, `public_help_spec.md`): `(marketing)/help`, no session needed; the
   app's help (request card, chat) is `/profile/help`. `(main)/layout.tsx` reads the session on the server and gives

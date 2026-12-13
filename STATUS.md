@@ -1,6 +1,6 @@
 # STATUS.md
 
-## Client feedback portal: every open point, one list (as of 2026-12-12, on 2.125.0)
+## Client feedback portal: every open point, one list (as of 2026-12-13, on 2.126.0)
 
 _Owner: this section is for you, and it is the one place to follow client feedback. It merges every source into one list. **Only open
 points are listed**, except the December spreadsheet, which is here in full. Closed rows of the two WhatsApp batches were cleared on your
@@ -42,19 +42,19 @@ column of §4: recount it when a state changes.
 
 ### At a glance
 
-**127 rows** (a row may carry two or three IDs of the same point). **97 are built or closed by decision**: 90 live in production since 2026-12-10, K2 to K5 since 2026-12-11 (2.123.0), L1 (a phone and an address required, 2.124.0), and M1 and M2 (account deletion, a calendar; 2.125.0). They wait only for the client's eyes. **K1, automatic payouts through Stripe Connect, was launched to production with 2.123.0 on 2026-12-11 on your instruction: the hourly job now sends real transfers to drivers with an active Stripe account, and the checks of `automatic_payouts_spec.md` §6 are still yours to make (§2).** **Nothing else is left that can be built without an answer.** Of the 30 open rows, one is K1, 21 wait on the client (11 questions ❓, 8 built rows he should look at 🟠, and two features whose shape is his to give: R15 file import, U7 status categories), 7 on a real device or one check by hand (6 🔍, and R1: a dictation on production), and one on a photo (S1: no usable public-domain picture exists; a photo from the client, or your OK for a free non-CC0 licence). Most urgent now, all by hand (§6): two paid runs, 100024 and 100025, still sit at `PENDING` in production; the questions of §3 have not been sent; and one dictation on www.expeditop.fr would confirm the assistant now answers through Groq.
+**127 rows** (a row may carry two or three IDs of the same point). **100 are built or closed by decision**: 90 live in production since 2026-12-10, K2 to K5 since 2026-12-11 (2.123.0), L1 (a phone and an address required, 2.124.0), and M1 and M2 (account deletion, a calendar; 2.125.0). They wait only for the client's eyes. **K1, automatic payouts through Stripe Connect, was launched to production with 2.123.0 on 2026-12-11 on your instruction: the hourly job now sends real transfers to drivers with an active Stripe account, and the checks of `automatic_payouts_spec.md` §6 are still yours to make (§2).** **Nothing else is left that can be built without an answer.** Of the 30 open rows, one is K1, 21 wait on the client (11 questions ❓, 8 built rows he should look at 🟠, and two features whose shape is his to give: R15 file import, U7 status categories), 7 on a real device or one check by hand (6 🔍, and R1: a dictation on production), and one on a photo (S1: no usable public-domain picture exists; a photo from the client, or your OK for a free non-CC0 licence). Most urgent now, all by hand (§6): two paid runs, 100024 and 100025, still sit at `PENDING` in production; the questions of §3 have not been sent; and one dictation on www.expeditop.fr would confirm the assistant now answers through Groq.
 
 | Area | Rows | 🐞 | ✏️ | 🆕 | 📝 | 🟠 | ⚖️ | ❓ | 🔍 | ✅ |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 4.1 Public site and home page | 14 | – | – | – | – | 1 | – | 2 | – | 11 |
-| 4.2 Sign-up, sign-in and the driver application | 10 | – | 1 | – | – | 2 | – | 2 | – | 5 |
-| 4.3 Request form (`/create`) and the assistant | 25 | – | – | 1 | – | 2 | – | 3 | 1 | 18 |
+| 4.1 Public site and home page | 14 | – | – | – | – | 1 | 1 | – | – | 12 |
+| 4.2 Sign-up, sign-in and the driver application | 10 | – | 1 | – | – | 2 | – | 1 | – | 6 |
+| 4.3 Request form (`/create`) and the assistant | 25 | – | – | 1 | – | 2 | – | 2 | 1 | 19 |
 | 4.4 Requester: « Mes demandes », the job page, offers and payment | 17 | – | – | – | – | – | – | – | – | 17 |
 | 4.5 Messages and notifications | 18 | – | – | 1 | – | 1 | – | 2 | 1 | 13 |
 | 4.6 Driver: board, dashboard, offers, trips and runs | 28 | – | – | – | – | 2 | – | 2 | 1 | 23 |
 | 4.7 Admin | 5 | – | – | – | – | – | – | – | – | 5 |
 | 4.8 Phone layout and device checks | 7 | – | – | – | – | 2 | – | – | 3 | 2 |
-| **Total** | **124** | **0** | **1** | **2** | **0** | **10** | **0** | **11** | **6** | **94** |
+| **Total** | **124** | **0** | **1** | **2** | **0** | **10** | **1** | **7** | **6** | **97** |
 
 | What a row waits on | Where | Rows |
 |---|---|---|
@@ -201,7 +201,7 @@ of T11 / N30, and every « confirm on the current build » row.
 |---|---|---|---|---|---|---|
 | A1 | Sheet · Accueil | « revoir la mise en page du texte sous le slogan » | ✅ 2.115.0 | **Built in 2.115.0**: the line under the slogan is 15 px on a phone (was 16.8), balanced across its lines, with a tighter line height; unchanged from `sm` up (`LandingHero.tsx`). For the client to look at | S | — |
 | A2 | Sheet · Accueil | « afficher la carte en petite taille des trajets proposés » | ✅ 2.119.0 | **Built in 2.119.0**: `LandingRequestsMap` under the six cards, loaded when scrolled to. The public DTO gained `pickupPoint` / `dropoffPoint`, rounded to 0.1° (~10 km) by `toTownPoint` in the service; the field list is still pinned by a test. To check in a browser. | M | #NCBCGEFJ |
-| A3 | Sheet · Accueil | « proposer les trajets de plusieurs étapes » | ❓ | A request has one pickup and one delivery, and everything downstream assumes it; a carrier trip has one origin and one destination. `isOnPath` already matches along a multi-point path. Carrier trips with stops: M + mig. Requests with stops: L + mig. (shipment, photos, confirmations, price, Expedion write-back) | M–L | — |
+| A3 | Sheet · Accueil | « proposer les trajets de plusieurs étapes » | ✅ 2.126.0 | **Built in 2.126.0 for carrier trips** (up to three stops, matched along the path; `client_answers_2026_12_13_spec.md` §3). Requests with stops are not built and were not what he asked. A request has one pickup and one delivery, and everything downstream assumes it; a carrier trip has one origin and one destination. `isOnPath` already matches along a multi-point path. Carrier trips with stops: M + mig. Requests with stops: L + mig. (shipment, photos, confirmations, price, Expedion write-back) | M–L | — |
 | A4 | Sheet · Accueil | « slogan : des paiements rapides / des frais de commission et de service réduits » + « (20 à 25% Concurrence) ou 1ER Mois » | ✅ 2.117.0 | **Closed by decision in 2.117.0, nothing built**: no « paiements rapides » while payouts are paid by hand, and no comparison with competitors' fees. The home page already says what is true: posting is free, the price and the service fee are shown before paying (`marketing.faq.cost`). A « first month » offer would be a pricing feature; ask for it as one | XS copy · M first month | Q1 |
 | A5 | Sheet · Accueil | « manque de contact direct avec le demandeur compensé par un système de validation automatique selon les critères (offre sur frais liés) » | ✅ 2.117.0 | **Closed by decision in 2.117.0, nothing built**: no automatic acceptance: lowest price never wins by itself (gotcha 3), and contact before award goes through the thread, « Transporteurs disponibles » and, since 2.116.0, saved messages | L + mig. | — |
 | H2 | Sheet · home | « Revoir une page d'accueil spécifique chauffeur (avantages, inscription) » + « masson » | ✅ 2.119.0 | **Built in 2.119.0**: `/devenir-transporteur`, a public page (what a carrier does, what the file asks, how it is checked, one button). The site menu and footer point to it; it is in the sitemap and `llms.txt`. Copy states only what the app does. To check in a browser; « masson » stays unexplained (Q5). | M | — |
@@ -210,7 +210,7 @@ of T11 / N30, and every « confirm on the current build » row.
 | C7 | 1 Dec | Home form: add photos of the items | ✅ 2.120.0 | **Closed by decision in 2.120.0, nothing built**: a file cannot ride the card's GET link and has nowhere to live before an account. Photos are asked in the form once the account exists; the guest's form says so. Say if a photo box on the card itself is still wanted. | L | C8, C16 |
 | C8 | 1 Dec | Home form: size and weight as dropdowns | ✅ 2.120.0 | **Built in 2.120.0**: Two lists on the home card, « Poids » and « Taille », in the form's own vocabulary; `/create?weight=&size=` fills them and marks them as chosen by hand. | S | C7 |
 | N3 | 19 Nov | Design: coly2go is clearer | 🟠 | Home page rebuilt on its structure (2.96.0–2.97.0). Needs his eyes | — | — |
-| Q5 | 1 Dec | « L'image est à revoir » | ❓ | Which image? The sign-in picture (S1) is the likeliest | — | S1 |
+| Q5 | 1 Dec | « L'image est à revoir » | ⚖️ | **Same picture as S1** (`hero.webp`, also on « Nos engagements »): waits on the owner choosing a photo (spec §4). Which image? The sign-in picture (S1) is the likeliest | — | S1 |
 | Q6 | 1 Dec | « Transporteurs professionnels seulement contrôlés » | ✅ 2.115.0 | **Built in 2.115.0**: `marketing.trust.verified.desc` reads « Chaque transporteur est vérifié à la main par notre équipe avant sa première offre. »: every carrier, not only professionals | XS | — |
 | M1 | Sheet · comment marche | « Ajoutez des photos si vous le souhaitez » → « Ajoutez des photos pour aider le transporteur » | ✅ 2.111.3 | **Built**: « Ajoutez des photos pour aider le transporteur » in `marketing.howItWorks.step1.desc`, and the same in `marketing.services.parcels.desc` | XS | — |
 
@@ -221,7 +221,7 @@ of T11 / N30, and every « confirm on the current build » row.
 | U1 = C13 | Sheet · user; 1 Dec | « rendre les téléphones obligatoires dans le formulaire inscription » | ✅ 2.118.0 | **Built in 2.118.0**: asked at the first publication, not on the sign-up form a Google account never sees: publishing a request from an account with no phone answers `PHONE_REQUIRED`, and `/create` shows « Votre téléphone » on the Budget step until one is saved; a draft is never refused. Carriers already give one in their file (`carriers.contact_phone`). Existing accounts are asked at their next publication (`phones_spec.md` §1) | M | C14, U8, P2 |
 | C14 | 1 Dec | Person to contact: a second phone | ✅ 2.118.0 | **Built in 2.118.0**: `user_contact_details.relative_phone_2` (`0053`), « Autre téléphone du proche » on « Coordonnées personnelles ». Owner and staff only | S + mig. | U1 |
 | N8 | 19 Nov | Sign-up says nothing about the role | 🟠 | A note, not a role field. Enough? | — | — |
-| N30 | 19 Nov | « Error of access code » at login | ❓ | The 6-digit code is built (2.96.0). Ask for the screenshot | — | — |
+| N30 | 19 Nov | « Error of access code » at login | ✅ 2.126.0 | **Closed on 2026-12-13**: his report predates the 6-digit code; 2.126.0 keeps the previous code alive when a resend fails. Screenshot only if it recurs. The 6-digit code is built (2.96.0). Ask for the screenshot | — | — |
 | S1 | Sheet · Connexion | « modifier l'image de l'étiquette avec ficelle » → « image de user remettant un colis à un chauffeur » | ✏️ | **Searched on 2026-12-10, nothing usable found**: about 25 Openverse queries over CC0 and public-domain sources (StockSnap, rawpixel, Flickr, Wikimedia) returned no photo of a parcel changing hands without a face; the nearest are ribboned gift boxes. The image stays. Unblocked by a photo from the client, or by the owner allowing a free non-CC0 licence (Unsplash, Pexels). Then: give `AuthShell.tsx:27,53` its own key (it shares `hero.webp` with « Nos engagements »), ≤ 250 KB, FR + EN alt text, a credits row | S | Q5 |
 | S2 | Sheet · Connexion | « msg s'inscrire » → « rajouter gratuitement » (+ « rn.cosococolissimo ») | ✅ 2.111.3 | **Built**: « S'inscrire gratuitement » on the sign-in page; the header button is unchanged | XS | — |
 | I1 | Sheet · inscription transporteur | « créer les rubriques complémentaires » | ❓ | Today: type, company (professionals), phone and address, documents, bank (IBAN last 4), availability once approved; vehicle and trips sit outside the form. Nowhere: services offered, areas served, photo and bio, languages, insurance amount, emergency contact | S–M each, mostly + mig. | C15 |
@@ -253,7 +253,7 @@ of T11 / N30, and every « confirm on the current build » row.
 | R14 | Sheet · demander | « rajouter la possibilité de mettre plusieurs dates en enlèvement sous la rubrique date précise » | ✅ 2.122.0 | **Built in 2.122.0**: « Ajouter une autre date possible » under the pickup's precise date, up to six days at the same time of day (`pickup_windows`, `0055`, spec §3). The carrier's calendar opens those days only and the server refuses a day between two of them; offers are taken until six hours before the last date. Check: post one, then open it as a carrier | L + mig. | R12, T6 |
 | R15 | Sheet · demander | « créer une commande pour importer un fichier de demandes » | 🆕 | Only CSV export exists; no parser. Import as **drafts** (gotcha 19), each row through `createListingSchema` (budget required) and geocoding | L | — |
 | N19 | 19 Nov | Every country and territory | 🟠 | 249 codes (2.94.0). Customs and escalated quotes abroad are not handled | — | #RZVALKCR |
-| N21 | 19 Nov | 5–30 kg shown as 100 kg | ❓ | Did he pick a title suggestion or use the assistant? | — | — |
+| N21 | 19 Nov | 5–30 kg shown as 100 kg | ✅ 2.91.0 | **Closed on 2026-12-13**: answered in the 19 Nov spec, the title suggestion overwrote the weight; fixed in 2.91.0. Did he pick a title suggestion or use the assistant? | — | — |
 | N22 | 19 Nov | No « whenever » on a precise date | ❓ | Confirm « that day, any time » | — | — |
 | C16 | 1 Dec | Registration at the end of the transport request | ✅ 2.120.0 | **Built in 2.120.0**: `/create` opens without a session; « Créer mon compte et publier » keeps the request on the device (`guest-request.ts`), sign-up carries `callbackUrl=/create` through verification, and the form restores it once on the next signed-in visit. Nothing is written server-side before the account exists. `guest_request_spec.md`. **To walk in a browser.** | L | C7, C8 |
 | #QUJEPRMT | Console · OPEN | `/create`: redo the design, minimal, organised, clear (Evan, 6 Dec) | ✅ 2.121.0 | **Built in 2.121.0**: built to the brief's ten targets (`create_redesign_spec.md`, `scripts/measure-create.mjs`): one « Plus de détails » per step, « Suivant » pinned above the bottom bar, « Étape 2 sur 4 — Quand », circles that go back. Quoi 1 600 → 912 px, Où 1 286 → 620 px (1 076 as a guest), 8 taps to « Publier » with an address book and 12 without. Desktop unchanged. Check on a real phone | L | R4–R13 |
@@ -1059,6 +1059,41 @@ than leaving it in a chat message.
       after approval (the 2.61.0 entry, "What was wrong" item 4). To restore them, open
       `/admin/users`, then the roles dialog for that account, and add both.
       Until then its application page says driver access is off.
+
+---
+
+## ✅ 2026-12-13 — A trajet with stops; six defects from the client's 22 questions (2.126.0)
+
+**Why.** The 22 questions drafted for the client on 10 December were researched from the project on 13 December, and the owner
+asked to build what the answers imply, auto-confirming the points that only needed a « yes ». Spec
+`docs/specs/client_answers_2026_12_13_spec.md`, plan `docs/plans/plan_client_answers_2026_12_13.md`.
+
+**What was built.**
+- **A3, carrier trips with stops.** `carrier_routes.waypoints` (`0057`, jsonb, additive), 0–3 `{label, lat, lng}`. `trajetPoints`
+  (`src/lib/route-match.ts`) is the one place the path is assembled; `matchRoute`, the alerts and the corridor pages read it. A
+  trajet with stops skips the SQL bounding box (it may leave it) and is decided in TypeScript. The card's board link carries the
+  board's own `via` / `viaLabels`. Requests with stops are **not** built (L + mig., and nobody asked for them: « trajet » in the
+  client's sheet is always the carrier's trip).
+- **Defects.** (1) `SwipeableItem` swallowed a tap after 5 px of drift. (2) `sendVerificationEmail` replaced the code before the
+  mail left; the previous row is now restored when the send throws. (3) `switchTimingMode` pushed a same-day delivery to the next
+  day (`dropoffNotBefore`). (4) `ThreadOfferSlotField` offered periods already over; it now asks `offerablePeriods`. (5) The
+  application form never loaded `bio` back. (6) **The thread read the wrong scroller**: the list is as tall as its messages and
+  `<main>` scrolls, so « at the bottom » was always true, every message pulled the reader down and the pill sat off screen.
+- **Item 20** hints, refusing nothing: `siretNearMiss`, `readsAsFrenchNational`. **Item 17**: the thread header leads with the pseudo.
+- `CLAUDE.md`: the « 17 px below `lg` » line was stale; the root is 16 px at every width.
+
+**Not built, and why.**
+- **R3 sizes on the Cocolis scale**: proposed to the client, not applied. It is not a confirm-only point: it relabels every live
+  request (`cargo-size.ts` labels by the box) and every trip's `capacity_size`, and an old XL or XXL would fall off the scale.
+- **S1 / Q5 photo**: Unsplash and Pexels refuse an automated search and Openverse returned nothing usable. The owner picks one
+  (spec §4 says where it goes).
+- **R15 import**: waits on a sample file from the client.
+
+**Checks.** `tsc` 0 errors; eslint clean on the changed files; the full unit suite passes; Chromium on a production build with the
+demo seed: a 7 px drifting tap opens the conversation, the header reads pseudo then name, the arrow shows when scrolled up and not
+at the bottom, a stop is added to a trajet, shown on its card and carried into the board's « étapes ». **Not checked:** a message
+arriving live while scrolled up (no realtime between two local sessions; the arrival branch is unchanged and unit-level), the
+chat-offer periods and the application form in a browser, any real phone.
 
 ---
 

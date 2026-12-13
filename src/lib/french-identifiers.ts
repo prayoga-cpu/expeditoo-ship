@@ -40,6 +40,18 @@ export const normalizeCompanyNumber = (raw: string) =>
 export const isValidCompanyNumber = (raw: string) =>
   /^[A-Z0-9]{5,20}$/.test(normalizeCompanyNumber(raw));
 
+/**
+ * A number that is one digit off a SIRET: 13 or 15 digits and nothing else.
+ * It is a valid foreign number too (no two registries agree on a length), so
+ * the form says what it counted and refuses nothing
+ * (client_answers_2026_12_13_spec.md §2.6). Returns the count, or null.
+ */
+export function siretNearMiss(raw: string): 13 | 15 | null {
+  const compact = normalizeCompanyNumber(raw);
+  if (!/^\d+$/.test(compact)) return null;
+  return compact.length === 13 || compact.length === 15 ? compact.length : null;
+}
+
 /** A SIRET is printed 3-3-3-5; any other number is shown as it was typed. */
 export function formatCompanyNumber(raw: string): string {
   const compact = normalizeCompanyNumber(raw);
@@ -114,6 +126,17 @@ export function normalizeContactPhone(raw: string): string {
   if (!FRENCH_PREFIX.test(phone)) return phone;
   const national = phone.replace(FRENCH_PREFIX, "");
   return `+33 ${national[0]} ${national.slice(1).match(/\d{2}/g)?.join(" ") ?? ""}`;
+}
+
+/**
+ * True for a number typed in national format (a leading 0) that is saved as a
+ * French one. A Belgian, Swiss or Dutch mobile typed the same way has the same
+ * shape, so the form shows what will be stored and how to give another country
+ * (client_answers_2026_12_13_spec.md §2.6).
+ */
+export function readsAsFrenchNational(raw: string): boolean {
+  const phone = raw.replace(/[\s.()-]/g, "");
+  return phone.startsWith("0") && isValidFrenchPhone(phone);
 }
 
 /** A VAT number as stored: no spaces or dots, upper case. */

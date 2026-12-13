@@ -140,6 +140,7 @@ const candidate = (
 ): MatchCandidateRow => ({
   userId: `${over.carrierId}-user`,
   userName: "Faissal B.",
+  waypoints: [],
   userImage: null,
   averageRating: 4,
   totalRatings: 3,

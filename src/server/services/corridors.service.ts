@@ -9,6 +9,7 @@ import {
   type RequestFact,
 } from "@/lib/corridors";
 import { corridorPath, isOnPath } from "@/lib/route-corridor";
+import { trajetPoints } from "@/lib/route-match";
 import {
   corridorDetailSchema,
   corridorRequestSchema,
@@ -72,10 +73,7 @@ async function countCarriers(corridor: CorridorAggregate, now: Date): Promise<nu
   const trajets = await corridorsDal.discoverableTrajets(now);
   const covering = new Set<string>();
   for (const trajet of trajets) {
-    const path = corridorPath([
-      { lat: trajet.originLat, lng: trajet.originLng },
-      { lat: trajet.destinationLat, lng: trajet.destinationLng },
-    ]);
+    const path = corridorPath(trajetPoints(trajet));
     if (isOnPath(path, corridor.fromPin, corridor.toPin, trajet.radiusKm)) {
       covering.add(trajet.carrierId);
     }

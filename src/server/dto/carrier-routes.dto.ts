@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { SIZE_PRESET_IDS } from "@/lib/cargo-size";
 import { countryCodeFrom, isValidPostalCode } from "@/lib/countries";
+import { MAX_PATH_POINTS } from "@/lib/route-corridor";
 import { carrierRouteKindEnum } from "@/db/schema/carrier-routes";
 
 // ========================================
@@ -50,6 +51,21 @@ const countrySchema = z
     return code;
   });
 
+/** Stops between the two ends; the path's cap counts the ends too. */
+export const MAX_ROUTE_WAYPOINTS = MAX_PATH_POINTS - 2;
+
+/** A stop always has a pin: it is picked from the place search, never typed. */
+const waypointSchema = z.object({
+  label: z.string().trim().min(1).max(120),
+  lat: z.number().min(-90).max(90),
+  lng: z.number().min(-180).max(180),
+});
+
+/** Two points closer than this are the same stop (≈ 100 m). */
+const SAME_PLACE_DEGREES = 0.001;
+const samePlace = (a: { lat: number; lng: number }, b: { lat: number; lng: number }) =>
+  Math.abs(a.lat - b.lat) < SAME_PLACE_DEGREES && Math.abs(a.lng - b.lng) < SAME_PLACE_DEGREES;
+
 const dayOfWeekSchema = z.number().int().min(1).max(7);
 
 const noDuplicates = <T>(values: T[]) => new Set(values).size === values.length;
@@ -63,6 +79,8 @@ const baseRouteSchema = z.object({
   originCountry: countrySchema.default("FR"),
   destination: endpointSchema,
   destinationCountry: countrySchema.default("FR"),
+  /** Stops in driving order (client_answers_2026_12_13_spec.md §3). */
+  waypoints: z.array(waypointSchema).max(MAX_ROUTE_WAYPOINTS).default([]),
   radiusKm: z.number().int().min(1).max(500).default(50),
   /** ISO weekdays; recurring trips only. */
   daysOfWeek: z.array(dayOfWeekSchema).max(7).optional(),
@@ -188,9 +206,40 @@ function refineEndpointPostalCodes(
   }
 }
 
+/**
+ * A stop that repeats the one before it, or an end whose pin is known, adds
+ * nothing to the path and is refused rather than silently dropped.
+ */
+function refineWaypoints(
+  value: {
+    waypoints?: { lat: number; lng: number }[];
+    origin: { lat?: number; lng?: number };
+    destination: { lat?: number; lng?: number };
+  },
+  ctx: z.RefinementCtx
+) {
+  const pinned = (end: { lat?: number; lng?: number }) =>
+    end.lat !== undefined && end.lng !== undefined ? { lat: end.lat, lng: end.lng } : null;
+  const stops = value.waypoints ?? [];
+  const ends = [pinned(value.origin), pinned(value.destination)];
+  stops.forEach((stop, index) => {
+    const repeats =
+      (index > 0 && samePlace(stop, stops[index - 1])) ||
+      ends.some((end) => end !== null && samePlace(stop, end));
+    if (repeats) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["waypoints", index],
+        message: "WAYPOINT_DUPLICATE",
+      });
+    }
+  });
+}
+
 export const createCarrierRouteSchema = baseRouteSchema
   .superRefine(refineKindConsistency)
-  .superRefine(refineEndpointPostalCodes);
+  .superRefine(refineEndpointPostalCodes)
+  .superRefine(refineWaypoints);
 
 /**
  * Every field optional, but the merged row still has to satisfy the kind rules.

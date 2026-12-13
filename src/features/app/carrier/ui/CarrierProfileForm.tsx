@@ -14,6 +14,8 @@ import {
   normalizeCompanyNumber,
   normalizeContactPhone,
   normalizeVat,
+  readsAsFrenchNational,
+  siretNearMiss,
 } from "@/lib/french-identifiers";
 import { CARRIER_KINDS, type CarrierKind } from "@/lib/carrier-kind";
 import { cn } from "@/lib/utils";
@@ -40,7 +42,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useSaveCarrierProfile } from "../hooks/useCarrier";
 import type { CarrierApplication } from "../api/carrier.api";
 
-type Translate = (key: string) => string;
+type Translate = (key: string, values?: Record<string, string | number>) => string;
 
 /**
  * Client-side mirror of `upsertCarrierSchema` with translated messages.
@@ -106,7 +108,7 @@ export function CarrierProfileForm({ application }: CarrierProfileFormProps) {
       addressLine: application?.addressLine ?? "",
       city: application?.city ?? "",
       postalCode: application?.postalCode ?? "",
-      bio: "",
+      bio: application?.bio ?? "",
     },
   });
 
@@ -215,6 +217,11 @@ function CompanyNumberField({ control, t }: FieldGroupProps) {
             />
           </FormControl>
           <FormDescription>{t("siretHelp")}</FormDescription>
+          {siretNearMiss(field.value ?? "") !== null && (
+            <p role="status" className="text-xs font-medium text-foreground">
+              {t("siretNearMiss", { count: siretNearMiss(field.value ?? "") ?? 0 })}
+            </p>
+          )}
           <FormMessage />
         </FormItem>
       )}
@@ -250,6 +257,11 @@ function PhoneField({ control, t }: FieldGroupProps) {
             />
           </FormControl>
           <FormDescription>{t("phoneHelp")}</FormDescription>
+          {readsAsFrenchNational(field.value ?? "") && (
+            <p role="status" className="text-xs font-medium text-foreground">
+              {t("phoneSavedAs", { phone: normalizeContactPhone(field.value ?? "") })}
+            </p>
+          )}
           <FormMessage />
         </FormItem>
       )}

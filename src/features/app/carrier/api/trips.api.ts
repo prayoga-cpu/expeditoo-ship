@@ -31,6 +31,13 @@ export interface CarrierRouteVehicle {
   maxWeightKg: number;
 }
 
+/** A stop between the two ends: the town as picked, and its pin. */
+export interface CarrierRouteWaypoint {
+  label: string;
+  lat: number;
+  lng: number;
+}
+
 export interface CarrierRoute {
   id: string;
   label: string | null;
@@ -47,6 +54,8 @@ export interface CarrierRoute {
   destinationCountry: string;
   destinationLat: number;
   destinationLng: number;
+  /** Stops in driving order. Absent on a row read before 2.126.0. */
+  waypoints?: CarrierRouteWaypoint[];
   radiusKm: number;
   daysOfWeek: number[];
   validFrom: string | null;
@@ -71,6 +80,7 @@ export interface CarrierRouteInput {
   originCountry: string;
   destination: CarrierRouteEndpointInput;
   destinationCountry: string;
+  waypoints: CarrierRouteWaypoint[];
   radiusKm: number;
   daysOfWeek?: number[];
   /** ISO strings; the server coerces them to dates. */

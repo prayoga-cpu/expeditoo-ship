@@ -526,16 +526,34 @@ export function switchTimingMode(
     };
   }
 
-  if (stamp(dropoff) < stamp(pickup)) {
-    const next = addDays(pickup.date, 1);
-    dropoff = {
-      ...dropoff,
-      date: next,
-      dateUntil: dropoff.dateUntil < next ? next : dropoff.dateUntil,
-    };
-  }
+  dropoff = dropoffNotBefore(pickup, dropoff);
 
   return { ...timing, mode, pickup, dropoff };
+}
+
+/**
+ * A precise delivery that would fall before its pickup, moved as little as
+ * possible. It used to jump to the next day whatever the case, so a same-day
+ * delivery silently became tomorrow's the moment « Date précise » was pressed
+ * (client_answers_2026_12_13_spec.md §2.3). Now: an earlier day comes up to
+ * the pickup's day, and an hour that is already behind the pickup's becomes
+ * « N'importe quand » that day, which the resolver starts after the pickup.
+ * Only a pickup in the evening, with no day left after it, moves to tomorrow.
+ */
+function dropoffNotBefore(pickup: EndpointTiming, dropoff: EndpointTiming): EndpointTiming {
+  const stamp = (endpoint: EndpointTiming) => `${endpoint.date}T${endpoint.hour}`;
+  const wholeDay = dropoff.slot === ANY_PERIOD;
+  const before = wholeDay ? dropoff.date < pickup.date : stamp(dropoff) < stamp(pickup);
+  if (!before) return dropoff;
+
+  const onDay = (date: string): EndpointTiming => ({
+    ...dropoff,
+    date,
+    dateUntil: dropoff.dateUntil < date ? date : dropoff.dateUntil,
+  });
+  const pickupIsEvening = pickup.slot !== ANY_PERIOD && pickup.hour >= `${pad(SLOT_HOURS.evening.start)}:00`;
+  if (pickupIsEvening) return onDay(addDays(pickup.date, 1));
+  return { ...onDay(pickup.date), slot: ANY_PERIOD };
 }
 
 /**

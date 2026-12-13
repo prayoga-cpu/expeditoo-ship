@@ -42,11 +42,19 @@ import {
   type LocationPickerValue,
 } from "@/components/ui/location-picker-field";
 import type { Vehicle } from "../api/carrier.api";
+import { CityField, type CityValue } from "@/components/ui/city-field";
+import { MAX_PATH_POINTS } from "@/lib/route-corridor";
 import type {
   CarrierRoute,
   CarrierRouteInput,
   CarrierRouteKind,
 } from "../api/trips.api";
+
+/** Stops between the two ends; the path's cap counts the ends too. */
+const MAX_WAYPOINTS = MAX_PATH_POINTS - 2;
+
+/** A stop row the carrier has added and not picked a town for yet. */
+const PENDING_STOP: CityValue | null = null;
 
 const EMPTY_POINT: LocationPickerValue = {
   address: "",
@@ -66,6 +74,8 @@ export interface FormState {
   originCountry: JobCountry;
   destination: LocationPickerValue;
   destinationCountry: JobCountry;
+  /** Stops in driving order; a `null` row is one still being typed. */
+  waypoints: (CityValue | null)[];
   radiusKm: number;
   daysOfWeek: number[];
   /** `yyyy-mm-dd`, the value a native date input produces. */
@@ -86,6 +96,7 @@ export const blankForm = (): FormState => ({
   originCountry: DEFAULT_COUNTRY,
   destination: EMPTY_POINT,
   destinationCountry: DEFAULT_COUNTRY,
+  waypoints: [],
   radiusKm: 50,
   daysOfWeek: [],
   dates: [],
@@ -117,6 +128,7 @@ function formFromRoute(route: CarrierRoute): FormState {
       lng: route.destinationLng,
     },
     destinationCountry: countryCodeFrom(route.destinationCountry) ?? DEFAULT_COUNTRY,
+    waypoints: (route.waypoints ?? []).map((stop) => ({ ...stop })),
     radiusKm: route.radiusKm,
     daysOfWeek: route.daysOfWeek,
     dates: route.dates.map((d) => d.date.slice(0, 10)),
@@ -166,6 +178,11 @@ export function toInput(form: FormState): CarrierRouteInput {
     originCountry: form.originCountry,
     destination: point(form.destination),
     destinationCountry: form.destinationCountry,
+    // A row left empty names no town and is not a stop.
+    waypoints: form.waypoints
+      .filter((stop): stop is CityValue => stop !== null)
+      // The search names a town with its region and country; the schema keeps 120.
+      .map(({ label, lat, lng }) => ({ label: label.slice(0, 120).trim(), lat, lng })),
     radiusKm: form.radiusKm,
     // Only the field the kind allows travels; the server rejects the other.
     daysOfWeek: form.kind === "recurring" ? form.daysOfWeek : undefined,
@@ -310,6 +327,11 @@ export function TripRouteFormDialog({
               />
             </div>
           </div>
+
+          <StopList
+            stops={form.waypoints}
+            onChange={(waypoints) => patch({ waypoints })}
+          />
 
           {form.kind === "recurring" ? (
             <WeekdayPicker
@@ -555,6 +577,67 @@ export function CapacitySizeField({
           ? `${sizes("sizeUpTo", chosen)} · ${sizes(`sizePresets.${value}.example`)}`
           : t("capacitySizeHint")}
       </p>
+    </div>
+  );
+}
+
+/**
+ * The towns the trip passes through, in driving order. The same « étapes » the
+ * board search has, kept on the trajet so matching follows the road actually
+ * driven (client_answers_2026_12_13_spec.md §3). A stop is picked from the
+ * suggestions, never typed: only a picked town has a pin.
+ */
+function StopList({
+  stops,
+  onChange,
+}: {
+  stops: (CityValue | null)[];
+  onChange: (stops: (CityValue | null)[]) => void;
+}) {
+  const t = useTranslations("carrier.trips.form");
+  const setStop = (index: number) => (place: CityValue | null) => {
+    const next = [...stops];
+    next[index] = place;
+    onChange(next);
+  };
+
+  return (
+    <div className="space-y-2">
+      <Label>{t("stops")}</Label>
+      <p className="text-xs text-muted-foreground">{t("stopsHint")}</p>
+      {stops.map((stop, index) => (
+        // Keyed by position: a key that moves with the value remounts the
+        // field mid-typing and takes the focus with it.
+        <div key={index} className="flex items-center gap-2">
+          <CityField
+            id={`trip-stop-${index}`}
+            value={stop}
+            onChange={setStop(index)}
+            placeholder={t("stopPlaceholder", { n: index + 1 })}
+            className="min-w-0 flex-1"
+          />
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            className="shrink-0"
+            aria-label={t("removeStop", { n: index + 1 })}
+            onClick={() => onChange(stops.filter((_, at) => at !== index))}
+          >
+            <X className="h-4 w-4" />
+          </Button>
+        </div>
+      ))}
+      <Button
+        type="button"
+        variant="outline"
+        size="sm"
+        disabled={stops.length >= MAX_WAYPOINTS}
+        onClick={() => onChange([...stops, PENDING_STOP])}
+      >
+        <Plus className="h-4 w-4" />
+        {t("addStop")}
+      </Button>
     </div>
   );
 }

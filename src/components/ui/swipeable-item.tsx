@@ -69,10 +69,12 @@ export function SwipeableItem({
         }
       }
 
-      // Only consider it a drag if moved more than slight jitter
-      if (Math.abs(diffX) > 5) {
-        hasDraggedRef.current = true;
-      }
+      // A tap is not a drag. A thumb pressing a row slides a few pixels, and
+      // counting 5 px of sideways drift as a swipe swallowed the tap: the row
+      // did nothing (reported 1 Dec, « clicking a message does nothing »).
+      // Only a gesture decided as horizontal moves the row or cancels the click.
+      if (!isHorizontalSwipe.current) return;
+      hasDraggedRef.current = true;
 
       // Calculate new position
       const newTranslate = Math.max(

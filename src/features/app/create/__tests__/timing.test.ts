@@ -531,6 +531,29 @@ describe("switching to « Date précise »", () => {
     expect(switchTimingMode(state, "exact", early).pickup).toEqual(state.pickup);
   });
 
+  // client_answers_2026_12_13_spec.md §2.3 — a same-day delivery used to jump to tomorrow.
+  it("keeps a same-day delivery on the pickup's day", () => {
+    const state = flexible(
+      { date: "2030-01-10", dateUntil: "2030-01-10", slot: "afternoon", hour: "13:00" },
+      { date: "2030-01-10", dateUntil: "2030-01-10", slot: "morning", hour: "09:00" }
+    );
+    const exact = switchTimingMode(state, "exact", NOON);
+    const resolved = resolveTimingWindows(exact, NOON);
+
+    expect(exact.dropoff.date).toBe("2030-01-10");
+    expect(resolved.dropoffFrom >= resolved.pickupFrom).toBe(true);
+    expect(resolved.dropoffFrom.slice(0, 10)).toBe("2030-01-10");
+  });
+
+  it("moves the delivery to the next day only after an evening pickup", () => {
+    const state = flexible(
+      { date: "2030-01-10", dateUntil: "2030-01-10", slot: "evening", hour: "19:00" },
+      { date: "2030-01-10", dateUntil: "2030-01-10", slot: "morning", hour: "09:00" }
+    );
+
+    expect(switchTimingMode(state, "exact", NOON).dropoff.date).toBe("2030-01-11");
+  });
+
   it("leaves a day the requester set in the future alone, and goes back untouched", () => {
     const state = flexible({ date: "2030-01-10", dateUntil: "2030-01-12" });
     const exact = switchTimingMode(state, "exact", NOON);
