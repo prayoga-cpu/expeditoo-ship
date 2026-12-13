@@ -22,14 +22,9 @@ const balance: {
   refetch: vi.fn(),
 };
 
-const startAutoPayout = vi.fn();
-const openDashboard = vi.fn();
-
 vi.mock("../../hooks/useWithdrawals", () => ({
   useWithdrawalBalance: () => balance,
   useRequestWithdrawal: () => ({ mutate: vi.fn(), isPending: false }),
-  useStartAutoPayout: () => ({ mutate: startAutoPayout, isPending: false, isSuccess: false }),
-  usePayoutDashboard: () => ({ mutate: openDashboard, isPending: false, isSuccess: false }),
 }));
 
 const BALANCE: WithdrawalBalance = {
@@ -43,8 +38,6 @@ const BALANCE: WithdrawalBalance = {
   history: [],
   hasEverEarned: true,
   carrierStatus: "approved",
-  autoPayout: "off",
-  autoPayoutHoldHours: 48,
 };
 
 /** Nothing has ever landed: the state the empty screen is written for. */
@@ -313,57 +306,13 @@ describe("WithdrawalPanel · held payouts", () => {
   });
 });
 
-/** automatic_payouts_spec.md §4 — STATUS K1, 2026-12-10. */
-describe("WithdrawalPanel · automatic transfer", () => {
-  it("offers an approved carrier the activation, naming the 48 h", () => {
+/** stripe_connect_removed_spec.md — nothing on « Mes gains » opens or names a Stripe account. */
+describe("WithdrawalPanel · no Stripe account", () => {
+  it.each(["approved", "suspended", null] as const)("shows no Stripe card to a %s carrier", (carrierStatus) => {
+    balance.data = { ...BALANCE, carrierStatus };
     renderWith();
 
-    const card = screen.getByTestId("auto-payout");
-    expect(card).toHaveAttribute("data-state", "off");
-    expect(card.textContent).toContain("48 h after delivery");
-    screen.getByRole("button", { name: "Turn on automatic transfers" }).click();
-    expect(startAutoPayout).toHaveBeenCalledTimes(1);
-  });
-
-  it("offers it before the first delivery too", () => {
-    balance.data = NOTHING;
-    renderWith();
-
-    expect(screen.getByText("Nothing earned yet")).toBeInTheDocument();
-    expect(screen.getByTestId("auto-payout")).toBeInTheDocument();
-  });
-
-  it("does not offer it to someone who is not approved", () => {
-    balance.data = { ...BALANCE, carrierStatus: "under_review" };
-    renderWith();
-
-    expect(screen.queryByTestId("auto-payout")).toBeNull();
-  });
-
-  it("asks to finish an account that is opened and not validated", () => {
-    balance.data = { ...BALANCE, autoPayout: "pending" };
-    renderWith();
-
-    expect(screen.getByText("To finish")).toBeInTheDocument();
-    screen.getByRole("button", { name: "Finish the activation" }).click();
-    expect(startAutoPayout).toHaveBeenCalledTimes(1);
-  });
-
-  it("once on, leads to Stripe's dashboard and says what the balance holds", () => {
-    balance.data = { ...BALANCE, autoPayout: "active" };
-    renderWith();
-
-    expect(screen.getByText("On")).toBeInTheDocument();
-    expect(screen.getByText(/waiting for their automatic transfer/)).toBeInTheDocument();
-    screen.getByRole("button", { name: "Manage my payment account" }).click();
-    expect(openDashboard).toHaveBeenCalledTimes(1);
-    expect(startAutoPayout).not.toHaveBeenCalled();
-  });
-
-  it("keeps the card for an account opened before a suspension", () => {
-    balance.data = { ...BALANCE, carrierStatus: "suspended", autoPayout: "active" };
-    renderWith();
-
-    expect(screen.getByTestId("auto-payout")).toHaveAttribute("data-state", "active");
+    expect(screen.queryByTestId("auto-payout")).not.toBeInTheDocument();
+    expect(screen.queryByText(/Stripe/i)).not.toBeInTheDocument();
   });
 });

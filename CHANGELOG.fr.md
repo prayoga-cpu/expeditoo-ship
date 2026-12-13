@@ -18,6 +18,14 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.126.1] - 2026-12-13 · fix
+
+Le lien vers un compte Stripe est retiré de « Mes gains », à la demande du client.
+
+- **Plus de compte Stripe pour les chauffeurs :** la carte « Virement automatique » a disparu de « Mes gains ». Le site n'ouvre plus de compte Stripe pour un chauffeur, n'y renvoie plus et n'en affiche plus rien.
+- **Les gains de nouveau sur demande :** ce qu'un chauffeur a gagné est versé comme avant le changement du 11 décembre : une demande de retrait, approuvée et virée par notre équipe. Plus rien n'est envoyé automatiquement.
+- **Les paiements par carte ne changent pas :** payer un transport, les cartes enregistrées et les remboursements fonctionnent comme avant.
+
 ## [2.126.0] - 2026-12-13 · feat
 
 Un trajet peut indiquer les villes par lesquelles il passe, et six défauts trouvés en répondant aux questions du client sont corrigés.

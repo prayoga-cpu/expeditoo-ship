@@ -1,6 +1,6 @@
 # STATUS.md
 
-## Client feedback portal: every open point, one list (as of 2026-12-13, on 2.126.0)
+## Client feedback portal: every open point, one list (as of 2026-12-13, on 2.126.1)
 
 _Owner: this section is for you, and it is the one place to follow client feedback. It merges every source into one list. **Only open
 points are listed**, except the December spreadsheet, which is here in full. Closed rows of the two WhatsApp batches were cleared on your
@@ -60,7 +60,7 @@ column of §4: recount it when a state changes.
 |---|---|---|
 | Nothing: it can be built now | §1a | 0 |
 | One word from you or the client, then a small change | §1b | 1 (S1) |
-| Your checks after a launch | §2 | 1: K1 (automatic payouts) is live; the five checks of its spec §6 |
+| Your checks after a launch | §2 | 0: K1 (automatic payouts) was withdrawn in 2.126.1 |
 | The client's answer | §3 | 28 questions |
 | A real device | §5 step 2 | 6 |
 | A spec or a design brief | §5 step 3 | 0 rows marked 📝; R15, A3, I1 and U7 need one once the client answers |
@@ -95,7 +95,7 @@ Each of these is a small change once one question is answered. The question is a
 
 ### 2. Decisions waiting on you
 
-**K1 was launched on 2026-12-11 (pull request #25, on the owner's instruction); the five checks below are still open.** What follows is the decision as it stood before the launch.
+**K1 was withdrawn on 2026-12-13 (2.126.1): the client asked for Stripe Connect to be taken off the site (`stripe_connect_removed_spec.md`). Nothing below is live any more; it is kept as the record.** **K1 was launched on 2026-12-11 (pull request #25, on the owner's instruction); the five checks below are still open.** What follows is the decision as it stood before the launch.
 
 **Open since 2026-12-11 — K1, launching automatic payouts.** Evan asked on 10 December: « we need to automatize this payment with
 stripe connect / payout ». It is built in 2.123.0 (`automatic_payouts_spec.md`) and sits on `dev`, where nothing is scheduled. The
@@ -1059,6 +1059,34 @@ than leaving it in a chat message.
       after approval (the 2.61.0 entry, "What was wrong" item 4). To restore them, open
       `/admin/users`, then the roles dialog for that account, and add both.
       Until then its application page says driver access is off.
+
+---
+
+## ✅ 2026-12-13 — Stripe Connect is taken off the site (2.126.1)
+
+**Why.** Nicolas, WhatsApp, 13 December 16:45: « Please take out direct stripe connect informations on website because i wil be
+hacked. i've already been one. » The owner passed it on to be handled and launched. Spec
+`docs/specs/stripe_connect_removed_spec.md`. This withdraws K1 (2.123.0, `automatic_payouts_spec.md`), which he had asked for on
+10 December.
+
+**What was removed.** The « Virement automatique » card on « Mes gains » with its hooks, API methods and labels;
+`/api/stripe/connect` and its `dashboard`, `refresh` and `return` routes; `GET /api/users/me/stripe-status`, which answered the
+caller's Stripe account id and was used by no screen; `GET /api/cron/release-payouts`, its schedule, its `CRON_JOBS` entry and
+its admin labels. The balance no longer carries `autoPayout`.
+
+**What was kept.** `payoutReleaseService` and the three Connect methods of `stripeService`, unreachable, with their tests, and
+the two `user.stripe_account_*` columns (dropping them is a destructive migration for a later launch, if ever). Card payments,
+the webhook and the admin « Paiements Stripe » check are untouched.
+
+**For drivers.** The manual lane, as before 11 December. A `scheduled` payout stays in the balance for the next withdrawal
+request. An account a driver already opened stays at Stripe; the site no longer reads it or pays into it.
+
+**Operator to-do (Stripe's side, not the code's).** This release does not secure the Stripe account. In the Stripe Dashboard:
+turn on two-step authentication for every team member, remove anyone who should not be there, and roll the API keys and the
+webhook secret if a password may have leaked (then update them in Vercel). Ask Nicolas what was compromised.
+
+**Checks.** `tsc` 0 errors; the full unit suite passes (5,640 tests); `src/__tests__/stripe-connect-removed.test.ts` holds the
+removal. **Not checked:** « Mes gains » in a browser.
 
 ---
 

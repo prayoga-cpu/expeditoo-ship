@@ -1,5 +1,8 @@
 # Automatic payouts to drivers (2.123.0)
 
+> **Withdrawn in 2.126.1 (2026-12-13).** The client asked for Stripe Connect to be taken off the site. Nothing below is
+> reachable any more: see `stripe_connect_removed_spec.md`. Kept as the record of what was built.
+
 **Source.** Evan, WhatsApp, 10 December 2026, 22:35–22:41: « As a driver, if I want to get my incomes, from where I receive my
 money ? », a screenshot of « Mes gains » (2,97 € from 2 deliveries, under the 20 € minimum, « a withdrawal is a request an
 operator approves and transfers by hand »), then « we need to automatize this payment with stripe connect / payout ».

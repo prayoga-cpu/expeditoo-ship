@@ -71,7 +71,6 @@ beforeEach(() => {
     releasePayouts: vi.fn(),
     voidClaimedPayouts: vi.fn(),
     hasAnyPayout: vi.fn().mockResolvedValue(true),
-    payoutAccountOf: vi.fn().mockResolvedValue(null),
   });
   Object.assign(carriersDal, {
     getByUserId: vi.fn().mockResolvedValue({ id: "c-1", status: "approved" }),
@@ -206,18 +205,10 @@ describe("withdrawalsService.request", () => {
 // ========================================
 
 describe("withdrawalsService.getBalance", () => {
-  // automatic_payouts_spec.md §2
-  it.each([
-    [null, "off"],
-    [{ accountId: null, status: null }, "off"],
-    [{ accountId: "acct_1", status: "pending" }, "pending"],
-    [{ accountId: "acct_1", status: "restricted" }, "pending"],
-    [{ accountId: "acct_1", status: "active" }, "active"],
-  ] as const)("reads the automatic transfer of %j as %s", async (account, expected) => {
-    vi.mocked(withdrawalsDal.payoutAccountOf).mockResolvedValue(account as never);
+  // stripe_connect_removed_spec.md — the balance says nothing about a Stripe account.
+  it("carries no Stripe account state", async () => {
     const balance = await withdrawalsService.getBalance("carrier-1");
-    expect(balance.autoPayout).toBe(expected);
-    expect(balance.autoPayoutHoldHours).toBe(48);
+    expect(Object.keys(balance).filter((key) => /stripe|autoPayout/i.test(key))).toEqual([]);
   });
 
   it("says how much is held by an open problem report (§N4)", async () => {

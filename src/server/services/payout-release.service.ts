@@ -14,10 +14,11 @@ import { PAYOUT_HOLD_HOURS } from "@/lib/payout-hold";
  * Stripe Connect to the driver's own account — Stripe holds their IBAN; this
  * platform never does.
  *
- * **Scheduled again since 2.123.0** (automatic_payouts_spec.md): hourly, from
- * `GET /api/cron/release-payouts`. It had been taken off the schedule on 30
- * October, pending the lawyer; the client asked for it on 10 December. Only a
- * driver who finished Stripe's onboarding from « Mes gains » is paid by it.
+ * **Not reachable since 2.126.1** (stripe_connect_removed_spec.md): it has no
+ * route and no schedule, and nothing on the site opens a Stripe account for a
+ * driver. It was scheduled from 2.123.0 on the client's request of 10 December
+ * and taken off on 13 December on his request, after an account of his was
+ * compromised. Kept, with its tests, for the day he decides otherwise.
  *
  * Every write is conditional on the state it moves from (gotcha 17): a payout
  * a withdrawal request claimed meanwhile is skipped, and a transfer Stripe
