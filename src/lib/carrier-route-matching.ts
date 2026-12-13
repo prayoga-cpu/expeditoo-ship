@@ -40,6 +40,8 @@ export interface MatchableRoute {
   destinationLat: number;
   destinationLng: number;
   radiusKm: number;
+  /** Stops in driving order (client_answers_2026_12_13_spec.md §3). */
+  waypoints?: readonly { label: string; lat: number; lng: number }[] | null;
   capacityKg: number | null;
   /** « Jusqu'à M » — a `/create` size preset, or null (T15). */
   capacitySize?: SizePresetId | null;
@@ -174,6 +176,13 @@ export function routeMatchQuery(
     radiusKm: String(route.radiusKm),
     sort: "distance_asc",
   };
+
+  // The board's own « étapes »: `via` is what filters, `viaLabels` what it shows.
+  const stops = route.waypoints ?? [];
+  if (stops.length > 0) {
+    query.via = stops.map((stop) => `${stop.lat},${stop.lng}`).join(";");
+    query.viaLabels = stops.map((stop) => stop.label.replace(/\|/g, " ")).join("|");
+  }
 
   if (route.capacityKg !== null && route.capacityKg !== undefined) {
     query.maxWeightKg = String(route.capacityKg);

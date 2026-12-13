@@ -45,6 +45,8 @@ export interface CarrierApplication {
   addressLine: string;
   city: string;
   postalCode: string;
+  /** « À propos » — the applicant's own words; read back into the form. */
+  bio?: string | null;
   status: CarrierStatus;
   ibanLast4: string | null;
   bicLast4: string | null;

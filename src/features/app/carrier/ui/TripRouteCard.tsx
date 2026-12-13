@@ -106,6 +106,12 @@ export function TripRouteCard({
           </div>
         </div>
 
+        {(route.waypoints?.length ?? 0) > 0 && (
+          <p className="truncate text-xs text-muted-foreground">
+            {t("via", { stops: (route.waypoints ?? []).map((stop) => stop.label.split(",")[0]).join(" · ") })}
+          </p>
+        )}
+
         {route.kind === "recurring" ? (
           <WeekdayStrip days={route.daysOfWeek} />
         ) : (

@@ -193,3 +193,24 @@ describe("plate", () => {
     expect(isValidPlate(value)).toBe(false);
   });
 });
+
+// client_answers_2026_12_13_spec.md §2.6
+describe("hints on a driver's file", () => {
+  it("names a number one digit off a SIRET, and nothing else", async () => {
+    const { siretNearMiss } = await import("../french-identifiers");
+    expect(siretNearMiss("732 829 320 0007")).toBe(13);
+    expect(siretNearMiss("732 829 320 000745")).toBe(15);
+    expect(siretNearMiss("732 829 320 00074")).toBeNull();
+    expect(siretNearMiss("BE 0123.456.789")).toBeNull();
+    expect(siretNearMiss("")).toBeNull();
+  });
+
+  it("flags a national-format number that will be saved as French", async () => {
+    const { readsAsFrenchNational } = await import("../french-identifiers");
+    expect(readsAsFrenchNational("0470 12 34 56")).toBe(true);
+    expect(readsAsFrenchNational("06 12 34 56 78")).toBe(true);
+    expect(readsAsFrenchNational("+32 470 12 34 56")).toBe(false);
+    expect(readsAsFrenchNational("+33 6 12 34 56 78")).toBe(false);
+    expect(readsAsFrenchNational("0470")).toBe(false);
+  });
+});

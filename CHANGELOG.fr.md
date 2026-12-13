@@ -18,6 +18,19 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.126.0] - 2026-12-13 · feat
+
+Un trajet peut indiquer les villes par lesquelles il passe, et six défauts trouvés en répondant aux questions du client sont corrigés.
+
+- **Des étapes sur un trajet :** dans « Mes trajets », un transporteur peut ajouter jusqu'à trois villes par lesquelles il passe, dans l'ordre. Les demandes sont alors rapprochées le long de la route réellement suivie, et « Voir les demandes » ouvre le tableau avec les mêmes étapes. Seul le transporteur les voit.
+- **Toucher une conversation l'ouvre :** sur téléphone, un appui dont le doigt glissait de quelques pixels était pris pour un balayage et ne faisait rien.
+- **Relire une conversation :** un nouveau message ne vous ramène plus en bas pendant que vous relisez les anciens. Un bouton « Nouveau message » apparaît à la place, et une flèche vous ramène en bas.
+- **Le même nom partout dans les messages :** le haut d'une conversation affiche maintenant le pseudo en premier, comme la liste, avec le nom complet à côté.
+- **Une livraison le jour même reste le jour même :** choisir « Date précise » ne repousse plus au lendemain une livraison prévue le jour du retrait.
+- **Une offre dans une conversation, pour aujourd'hui :** un moment de la journée déjà passé ne peut plus être choisi, l'offre n'est donc plus refusée après coup.
+- **Code d'accès :** si l'e-mail d'un nouveau code ne peut pas être envoyé, le code déjà reçu continue de fonctionner.
+- **Candidature chauffeur :** votre texte « À propos » s'affiche de nouveau à la réouverture du formulaire, et dans le récapitulatif. Un numéro d'entreprise à un chiffre près d'un SIRET est signalé, et un téléphone saisi sans indicatif montre comment il sera enregistré.
+
 ## [2.125.0] - 2026-12-12 · feat
 
 La suppression d'un compte est confirmée par e-mail et affichée partout, chacun peut supprimer son propre compte, et « Suivi » a un calendrier.

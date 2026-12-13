@@ -6,7 +6,11 @@ import * as sessionsDAL from "@/server/dal/sessions.dal";
 import { sendViaResend, EMAIL_FROM, assertSent } from "@/lib/email";
 import { expedionOrigins, type AppOrigin } from "@/lib/app-origins";
 import { emailService } from "@/server/services/email.service";
-import { issueVerificationCode } from "@/server/services/email-code.service";
+import {
+  issueVerificationCode,
+  restoreVerificationCode,
+  snapshotVerificationCode,
+} from "@/server/services/email-code.service";
 
 import { VerificationEmail } from "@/server/emails/VerificationEmail";
 import { PasswordResetEmail } from "@/server/emails/PasswordResetEmail";
@@ -240,6 +244,9 @@ export async function sendVerificationEmail(
   email: string,
   verificationUrl: string
 ): Promise<boolean> {
+  // The code in force before this mail, put back if this mail never leaves.
+  let previousCode: Awaited<ReturnType<typeof snapshotVerificationCode>>;
+  let replaced = false;
   try {
     // Get user name for personalization, and the product this account belongs
     // to -- both come off the same row, so branding costs no extra query.
@@ -255,7 +262,11 @@ export async function sendVerificationEmail(
 
     // A code the person can type where they signed up, for when the link
     // opens somewhere else (email_access_code_spec.md §4).
+    if (brand.hasCodeScreen) {
+      previousCode = await snapshotVerificationCode(email).catch(() => undefined);
+    }
     const code = brand.hasCodeScreen ? await codeFor(email) : undefined;
+    replaced = code !== undefined;
 
     const sent = await sendViaResend({
       from: EMAIL_FROM,
@@ -272,6 +283,13 @@ export async function sendVerificationEmail(
     return true;
   } catch (error) {
     console.error("[Auth Service] Failed to send verification email:", error);
+    // The new code reached nobody: the one in the last mail that did arrive
+    // must go on working (client_answers_2026_12_13_spec.md §2.2).
+    if (replaced) {
+      await restoreVerificationCode(email, previousCode).catch((restoreError) =>
+        console.error("[Auth Service] Restoring the previous code failed:", restoreError)
+      );
+    }
     return false;
   }
 }

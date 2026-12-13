@@ -297,3 +297,31 @@ describe("matchRoute — runs", () => {
     expect(match!.runs.map((run) => run.getDate())).toEqual([3, 6, 9]);
   });
 });
+
+// client_answers_2026_12_13_spec.md §3 — a trajet with stops follows the road driven.
+describe("matchRoute — stops", () => {
+  // Bordeaux → Paris through Toulouse and Lyon: a detour far off the straight line.
+  const withStops = () =>
+    trajet({ waypoints: [{ ...TOULOUSE }, { ...LYON }], radiusKm: 40 });
+
+  it("takes a job between two stops, which the straight trajet refuses", () => {
+    const toulouseToLyon = job({ pickup: TOULOUSE, dropoff: LYON });
+
+    expect(matchRoute(trajet({ radiusKm: 40 }), toulouseToLyon, NOW)).toBeNull();
+    expect(matchRoute(withStops(), toulouseToLyon, NOW)).not.toBeNull();
+  });
+
+  it("still refuses a job running against the order of the stops", () => {
+    expect(matchRoute(withStops(), job({ pickup: LYON, dropoff: TOULOUSE }), NOW)).toBeNull();
+  });
+
+  it("no longer covers the straight line it left", () => {
+    // Angoulême → Orléans sits on Bordeaux → Paris direct, not on the detour.
+    expect(matchRoute(withStops(), job(), NOW)).toBeNull();
+  });
+
+  it("reads an empty or missing list as the straight trajet", () => {
+    expect(matchRoute(trajet({ waypoints: [] }), job(), NOW)).not.toBeNull();
+    expect(matchRoute(trajet({ waypoints: null }), job(), NOW)).not.toBeNull();
+  });
+});

@@ -135,6 +135,26 @@ export async function issueVerificationCode(email: string): Promise<string> {
   return code;
 }
 
+/**
+ * The code that works right now for `email`, to put back if the mail carrying
+ * its replacement never leaves. Without this a failed send left the person
+ * holding a mail whose code had just been killed, and nothing that replaced it.
+ */
+export async function snapshotVerificationCode(
+  email: string
+): Promise<codesDAL.CodeRow | undefined> {
+  return codesDAL.findLatestCode(codeIdentifier(email));
+}
+
+/** Puts a snapshot back in force. Nothing to do when there was none. */
+export async function restoreVerificationCode(
+  email: string,
+  snapshot: codesDAL.CodeRow | undefined
+): Promise<void> {
+  if (!snapshot || snapshot.expiresAt.getTime() <= Date.now()) return;
+  await codesDAL.replaceCode(codeIdentifier(email), snapshot);
+}
+
 export interface EmailCodeVerified {
   email: string;
   /** False when the address was already verified (by the link, say). */

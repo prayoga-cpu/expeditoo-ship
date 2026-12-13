@@ -4,6 +4,7 @@ import { CalendarIcon } from "lucide-react";
 import { format } from "date-fns";
 import { enUS, fr } from "date-fns/locale";
 import { useLocale, useTranslations } from "next-intl";
+import { useEffect } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
@@ -21,6 +22,10 @@ import {
   toDayString,
   type TimeSlot,
 } from "@/lib/availability-window";
+import { offerablePeriods, type PickupWindow } from "@/lib/offer-slots";
+
+/** A thread with no job: any day, any period that is not over yet. */
+const ANY_WINDOW: PickupWindow = { from: new Date(0), until: new Date(0), isFlexible: true };
 
 /** What the form offers. The schema allows a week; nobody needs it. */
 const DELIVERY_LEADS = [0, 1, 2, 3];
@@ -77,6 +82,21 @@ export function ThreadOfferSlotField({
     const spans = window.windows && window.windows.length > 1 ? window.windows : [window];
     return !spans.some((span) => date >= startOfDay(span.from) && date <= endOfDay(span.until));
   };
+  // A day with no period left (today, late in the evening) cannot be picked.
+  const closed = (date: Date) => disabled(date) || periodsOf(toDayString(date)).length === 0;
+
+  // The periods of the chosen day that can still be proposed: the service
+  // refuses a slot that is over (`SLOT_IN_PAST`), and « Matin » used to stay
+  // selected for today in the afternoon — an offer sent, then refused whole
+  // (client_answers_2026_12_13_spec.md §2.4).
+  const periodsOf = (value: string) =>
+    offerablePeriods(value, window ?? ANY_WINDOW, new Date(), new Date().getTimezoneOffset());
+  const open = day ? periodsOf(day) : [...TIME_SLOTS];
+  const firstOpen = open[0];
+  const slotIsOpen = open.includes(slot);
+  useEffect(() => {
+    if (day && firstOpen && !slotIsOpen) onSlotChange(firstOpen);
+  }, [day, firstOpen, slotIsOpen, onSlotChange]);
 
   return (
     <div className="space-y-4">
@@ -102,7 +122,7 @@ export function ThreadOfferSlotField({
               mode="single"
               selected={day ? parseDayString(day) : undefined}
               onSelect={(next) => next && onDayChange(toDayString(next))}
-              disabled={disabled}
+              disabled={closed}
               locale={dateLocale}
               autoFocus
             />
@@ -124,6 +144,7 @@ export function ThreadOfferSlotField({
               key={period}
               value={period}
               className="flex-1"
+              disabled={!open.includes(period)}
               aria-label={t(`slot.${period}`)}
             >
               {t(`slot.${period}`)}

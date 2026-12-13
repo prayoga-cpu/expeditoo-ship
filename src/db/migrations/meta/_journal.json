@@ -393,6 +393,13 @@
       "when": 1789560000000,
       "tag": "0056_account_closure",
       "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "7",
+      "when": 1789650000000,
+      "tag": "0057_carrier_route_waypoints",
+      "breakpoints": true
     }
   ]
 }

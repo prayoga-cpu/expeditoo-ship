@@ -14,6 +14,19 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.126.0] - 2026-12-13 · feat
+
+A trip can name the towns it passes through, and six faults found while answering the client's questions are fixed.
+
+- **Stops on a trip:** in « Mes trajets », a carrier can add up to three towns the trip passes through, in order. Requests are then matched along the road actually driven, and « Voir les demandes » opens the board with the same stops. Only the carrier sees them.
+- **Tapping a conversation opens it:** on a phone, a tap whose finger slid a few pixels was taken for a swipe and did nothing.
+- **Reading back in a conversation:** a new message no longer pulls you to the bottom while you read older ones. A « Nouveau message » button appears instead, and an arrow takes you back down.
+- **The same name everywhere in messages:** the top of a conversation now shows the pseudo first, like the inbox, with the full name beside it.
+- **Same-day delivery stays same-day:** choosing « Date précise » no longer moves a delivery planned for the pickup day to the next day.
+- **An offer in a conversation, for today:** a time of day that is already over can no longer be chosen, so the offer is not refused afterwards.
+- **Access code:** if the e-mail with a new code cannot be sent, the code you already received keeps working.
+- **Driver application:** your « À propos » text is shown again when you reopen the form, and in the summary. A company number one digit off a SIRET is pointed out, and a phone typed without a country code shows how it will be saved.
+
 ## [2.125.0] - 2026-12-12 · feat
 
 Deleting an account is confirmed by e-mail and shown everywhere as deleted, a user can delete their own account, and « Suivi » has a calendar.

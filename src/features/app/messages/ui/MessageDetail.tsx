@@ -91,16 +91,30 @@ export function MessageDetail({
     setHasNewMessage(false);
   }, []);
 
+  /**
+   * What actually scrolls. The list is only height-bound in some layouts; in
+   * the app shells it grows with its messages and the shell's <main> scrolls
+   * (gotcha 14). Reading the list alone always answered « at the bottom », so
+   * every incoming message pulled the reader down and the « Nouveau message »
+   * pill never showed (client_answers_2026_12_13_spec.md §2.8).
+   */
+  const scrollerOf = useCallback((): HTMLElement | null => {
+    const list = messagesContainerRef.current;
+    if (!list) return null;
+    if (list.scrollHeight > list.clientHeight + 1) return list;
+    return list.closest("main") ?? list;
+  }, []);
+
   // Check if user is at bottom of chat
   const checkIfAtBottom = useCallback(() => {
-    const container = messagesContainerRef.current;
-    if (!container) return true;
+    const scroller = scrollerOf();
+    if (!scroller) return true;
     const threshold = 100; // pixels from bottom
     return (
-      container.scrollHeight - container.scrollTop - container.clientHeight <
+      scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight <
       threshold
     );
-  }, []);
+  }, [scrollerOf]);
 
   // Handle scroll event
   const handleScroll = useCallback(() => {
@@ -110,6 +124,15 @@ export function MessageDetail({
       setHasNewMessage(false);
     }
   }, [checkIfAtBottom]);
+
+  // The shell's <main> is not this component's element, so its scroll is
+  // listened to here; the list's own `onScroll` covers a height-bound layout.
+  useEffect(() => {
+    const main = messagesContainerRef.current?.closest("main");
+    if (!main) return;
+    main.addEventListener("scroll", handleScroll, { passive: true });
+    return () => main.removeEventListener("scroll", handleScroll);
+  }, [handleScroll]);
 
   // Auto-scroll to bottom on initial load
   useEffect(() => {
@@ -183,16 +206,19 @@ export function MessageDetail({
             </AvatarFallback>
           </Avatar>
           <div className="flex-1 min-w-0">
-            {/* The full name stays here, with the pseudo beside it: this is a
-                conversation with a person, and staff need the name (#32). */}
+            {/* The pseudo leads, as it does in the inbox row and on the
+                bubbles, so one person reads the same on all three; the full
+                name stays beside it, because this is a conversation with a
+                person and staff need the name (#32,
+                client_answers_2026_12_13_spec.md §2.7). */}
             <h1 className="flex items-baseline gap-2 min-w-0 font-bold text-foreground">
-              <span className="truncate">{conversation.recipient.name}</span>
+              <span className="truncate">{recipientLabel}</span>
               {conversation.recipient.pseudo && (
                 <span
-                  data-testid="recipient-pseudo"
+                  data-testid="recipient-name"
                   className="shrink-0 max-w-[45%] truncate text-sm font-normal text-muted-foreground"
                 >
-                  {conversation.recipient.pseudo}
+                  {conversation.recipient.name}
                 </span>
               )}
             </h1>
@@ -272,15 +298,15 @@ export function MessageDetail({
 
       {/* New Message Indicator & Scroll to Bottom Button */}
       {(!isAtBottom || hasNewMessage) && (
-        <div className="absolute bottom-24 left-1/2 -translate-x-1/2 z-20">
+        // Sticky, not absolute: the thread is as tall as its messages, so a
+        // pill pinned to its bottom edge sat far below the screen.
+        <div className="sticky bottom-24 z-20 flex h-0 justify-center">
           <Button
             onClick={() => scrollToBottom("smooth")}
             size={hasNewMessage ? "sm" : "icon"}
-            className="rounded-full shadow-lg gap-2 animate-in fade-in slide-in-from-bottom-2"
+            aria-label={hasNewMessage ? undefined : t("scrollToLatest")}
+            className="-translate-y-full rounded-full shadow-lg gap-2 animate-in fade-in slide-in-from-bottom-2"
           >
-            {hasNewMessage && (
-              <span className="flex h-2 w-2 rounded-full bg-white animate-pulse" />
-            )}
             {hasNewMessage ? t("newMessage") : ""}
             <ArrowDown className="w-4 h-4" />
           </Button>

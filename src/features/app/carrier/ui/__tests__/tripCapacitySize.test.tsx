@@ -72,6 +72,21 @@ describe("the trip's free space as a size (T15)", () => {
     expect(input.capacityKg).toBe(45.5);
   });
 
+  // client_answers_2026_12_13_spec.md §3
+  it("sends the picked stops in order and drops a row left empty", () => {
+    const input = toInput({
+      ...blankForm(),
+      origin: place,
+      destination: place,
+      waypoints: [{ label: "Limoges", lat: 45.83, lng: 1.26 }, null, { label: "Orléans", lat: 47.9, lng: 1.9 }],
+    });
+
+    expect(input.waypoints).toEqual([
+      { label: "Limoges", lat: 45.83, lng: 1.26 },
+      { label: "Orléans", lat: 47.9, lng: 1.9 },
+    ]);
+  });
+
   it("sends null for a size or a weight left empty", () => {
     const input = toInput({ ...blankForm(), origin: place, destination: place });
 

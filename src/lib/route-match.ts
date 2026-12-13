@@ -74,10 +74,32 @@ export type MatchableTrajet = Pick<
   | "radiusKm"
   | "capacityKg"
   | "capacitySize"
->;
+> & {
+  /** Stops in driving order; absent or empty is the straight trajet. */
+  waypoints?: readonly LatLng[] | null;
+};
 
 const asDate = (value: DateLike) =>
   value instanceof Date ? value : new Date(value);
+
+/**
+ * The trajet as the points it is driven through: its origin, its stops in
+ * order, its destination (client_answers_2026_12_13_spec.md §3). Written once
+ * so the requester's match, the alerts and the corridor pages bend the same way.
+ */
+export function trajetPoints(route: {
+  originLat: number;
+  originLng: number;
+  destinationLat: number;
+  destinationLng: number;
+  waypoints?: readonly LatLng[] | null;
+}): LatLng[] {
+  return [
+    { lat: route.originLat, lng: route.originLng },
+    ...(route.waypoints ?? []).map(({ lat, lng }) => ({ lat, lng })),
+    { lat: route.destinationLat, lng: route.destinationLng },
+  ];
+}
 
 /**
  * Does this trajet cover this job, and when?
@@ -97,10 +119,7 @@ export function matchRoute(
     return null;
   }
 
-  const path = corridorPath([
-    { lat: route.originLat, lng: route.originLng },
-    { lat: route.destinationLat, lng: route.destinationLng },
-  ]);
+  const path = corridorPath(trajetPoints(route));
 
   // Both ends within the carrier's own declared tolerance, and the load
   // travelling their way. `isOnPath` owns that rule; this file does not repeat it.
