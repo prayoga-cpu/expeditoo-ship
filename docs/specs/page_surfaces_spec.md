@@ -20,7 +20,7 @@ Source of truth is `oklch`; the hex is what it resolves to.
 | Token | Light | Dark |
 |---|---|---|
 | `--background` | `oklch(0.965 0.008 250)` `#F0F4F9` | `oklch(0.19 0.006 250)` `#121416` |
-| `--card`, `--sidebar` | `oklch(1 0 0)` `#FFFFFF` (unchanged) | `oklch(0.235 0.008 250)` `#1B1E22` |
+| `--card` | `oklch(1 0 0)` `#FFFFFF` (unchanged) | `oklch(0.235 0.008 250)` `#1B1E22` |
 | `--popover` | `#FFFFFF` (unchanged) | `oklch(0.255 0.008 250)` `#202327` |
 | `--muted` | `oklch(0.93 0.008 250)` `#E4E8ED` | unchanged |
 | `--muted-foreground` | `oklch(0.5 0.02 250)` `#5B646F` | unchanged |
@@ -36,17 +36,26 @@ The site's inner pages (`.lp`: changelog, help, legal, guides) follow:
 header glass, glow, input and stripe grounds derived from the same two. The
 install splash (`manifest.ts` `background_color`) is `#f0f4f9`.
 
-## 3. What does not change
+## 3. The shell chrome
+
+The top bar and the sidebar of the three shells (`MainLayout`, `DriverLayout`,
+`AdminLayout`, `SidebarRail`) are `bg-background`: the same tint as the page,
+as on Google's dashboards, so the white cards are the only white on screen.
+Their hairlines stay (`border-b`, `border-r`): content scrolls under a sticky
+bar and needs an edge. The phone's floating bottom bar was already the page
+colour behind glass.
+
+## 4. What does not change
 
 - The home page (`.home`, `landing.module.css`): its dark look is deep navy on
   purpose and its light sections already alternate white and `#f3f6fb`.
-- The shell chrome: the top bar and the sidebar stay on `--card`.
 - Status tones, the primary and every foreground.
 - This is a legibility and colour change, so it applies at every width.
 
-## 4. Checks
+## 5. Checks
 
 - Chromium at 390 px and 1280 px, light and dark, on the demo seed: a list
-  screen, a form, a dialog, the admin shell, `/changelog`.
+  screen, a form, `/changelog`, and each of the three shells (also at 820 px,
+  where the sidebar is hidden and the bottom bar shows).
 - Secondary text ≥ 4.5:1 on the page, on a card and on `--muted`.
 - `ROADMAP.md` §7's hex table agrees with the tokens.

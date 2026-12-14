@@ -35,7 +35,7 @@ export function AppSidebar({
       id={SIDEBAR_ID}
       data-rail={state}
       className={cn(
-        "group/sidebar hidden shrink-0 flex-col overflow-hidden border-r bg-card lg:flex",
+        "group/sidebar hidden shrink-0 flex-col overflow-hidden border-r bg-background lg:flex",
         "transition-[width] duration-200 motion-reduce:transition-none",
         RAIL.aside
       )}

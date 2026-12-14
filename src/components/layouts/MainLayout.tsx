@@ -364,7 +364,7 @@ export function MainLayout({ children }: MainLayoutProps) {
 
 function Header({ rail }: { rail: SidebarRail }) {
   return (
-    <header className="border-b border-border bg-card sticky top-0 z-40">
+    <header className="border-b border-border bg-background sticky top-0 z-40">
       <div className="flex items-center justify-between px-2 md:px-6 py-2 h-12">
         {/* Mobile logo. Uses the shared lockup so the mark is present here too
             — this used to be a bare heading, which is why mobile showed the

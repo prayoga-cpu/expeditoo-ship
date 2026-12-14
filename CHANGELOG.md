@@ -18,7 +18,7 @@ the first release below is the commit that began the transport pivot.
 
 The pages no longer sit on plain white, or on black in dark mode.
 
-- **Light mode:** the page is a soft blue-grey and cards, tables, menus and the side bar are white on top of it, so each block stands out by its ground.
+- **Light mode:** the page is a soft blue-grey and cards, tables and menus are white on top of it, so each block stands out by its ground. The top bar and the side menu take the page's own tint.
 - **Dark mode:** the page is a dark grey instead of near-black, and cards and menus are each one step lighter.
 - **The site's pages** (journal, help, legal, guides) use the same two grounds, and secondary text is slightly darker in light mode so it stays easy to read.
 

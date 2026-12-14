@@ -1156,9 +1156,11 @@ than leaving it in a chat message.
 
 **What.** Tokens only, in `src/app/globals.css`: `--background` is `oklch(0.965 0.008 250)` (`#F0F4F9`) in light and `oklch(0.19 0.006 250)` (`#121416`) in dark; a dark card is `#1B1E22` and a dark popover `#202327`; a light card stays white. `--muted`, `--border` and `--muted-foreground` moved with the page, because the old `--muted` was the new page colour (secondary text: 5.4:1 on the page, 4.9:1 on `--muted`). The `.lp` palette of the site's inner pages follows (`--lp-bg`, `--lp-bg2`, header glass, glow, input, stripe). The `Table` primitive's container is `bg-card rounded-[inherit]`: an admin table used to stand on the page itself. `manifest.ts` `background_color` is `#f0f4f9`. `ROADMAP.md` §7's hex table was stale (`#FCFCFC` / `#010408`) and now matches.
 
-**Not changed.** The home page (`.home`: navy dark on purpose), the shell's top bar and sidebar (still `--card`), status tones, `opengraph-image.tsx`. Applies at every width: it is colour, not layout.
+**Chrome.** The owner then asked for the top bar and the sidebar tinted too: the three shells' `<header>` and `SidebarRail` are `bg-background` instead of `bg-card`, hairlines kept.
 
-**Checked.** Chromium at 390 px and 1280 px, light and dark, on a production build against a scratch database with the demo seed: 12 screens × 4 (site pages, sign-in, « Mes demandes », `/create`, profile, board, earnings, messages, admin users and settings): the tokens resolve as specified, no horizontal overflow, no page error. Screenshots in `~/Desktop/expeditop-check-2.129/`. Not looked at one by one: all 48 pictures (seven were), dialogs and menus open.
+**Not changed.** The home page (`.home`: navy dark on purpose), status tones, `opengraph-image.tsx`. Applies at every width: it is colour, not layout.
+
+**Checked.** Chromium at 390 px and 1280 px, light and dark, on a production build against a scratch database with the demo seed: 12 screens × 4 (site pages, sign-in, « Mes demandes », `/create`, profile, board, earnings, messages, admin users and settings): the tokens resolve as specified, no horizontal overflow, no page error. Screenshots in `~/Desktop/expeditop-check-2.129/`. Not looked at one by one: all 48 pictures (seven were), dialogs and menus open. Chrome pass: the three shells (app, driver, admin), two screens each, at 390, 820 and 1280 px in both themes: header and sidebar compute to the page colour on all 36, no overflow, no page error.
 
 ---
 

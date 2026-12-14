@@ -22,7 +22,7 @@ lancé le virage vers le transport.
 
 Les pages ne sont plus sur un blanc uni, ni sur du noir en mode sombre.
 
-- **Mode clair :** la page est d'un gris-bleu doux et les cartes, tableaux, menus et la barre latérale sont blancs par-dessus, de sorte que chaque bloc se détache par son fond.
+- **Mode clair :** la page est d'un gris-bleu doux et les cartes, tableaux et menus sont blancs par-dessus, de sorte que chaque bloc se détache par son fond. La barre du haut et le menu latéral prennent la teinte de la page.
 - **Mode sombre :** la page est d'un gris foncé au lieu d'un quasi-noir, et les cartes et menus sont chacun un cran plus clairs.
 - **Les pages du site** (journal, aide, pages légales, guides) utilisent les deux mêmes fonds, et le texte secondaire est un peu plus foncé en mode clair pour rester facile à lire.
 
