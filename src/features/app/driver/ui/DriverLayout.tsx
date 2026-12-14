@@ -5,7 +5,7 @@ import { NotificationBell } from "@/components/NotificationBell";
 import { MessagesMenu } from "@/components/MessagesMenu";
 import { HeaderToolbox } from "@/components/layouts/HeaderToolbox";
 import { usePathname, useRouter } from "next/navigation";
-import { ChromeCollapse, useScrollChrome } from "@/components/layouts/use-scroll-chrome";
+import { CHROME_BAR, ChromeCollapse, useScrollChrome } from "@/components/layouts/use-scroll-chrome";
 import {
   LayoutDashboard,
   Package,
@@ -134,7 +134,7 @@ export function DriverLayout({ children }: DriverLayoutProps) {
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Header - Always visible like MainLayout */}
         <ChromeCollapse hidden={chrome.hidden}>
-        <header className="border-b border-border bg-background sticky top-0 z-40">
+        <header className={cn(CHROME_BAR, "sticky top-0 z-40")}>
           <div className="flex items-center justify-between px-2 md:px-6 py-2 h-12">
             <div className="flex min-w-0 items-center gap-3">
               <SidebarToggle rail={rail} />

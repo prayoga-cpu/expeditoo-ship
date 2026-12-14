@@ -8,6 +8,15 @@ vi.mock("next/navigation", () => ({ usePathname: () => "/listing/abc" }));
 
 import { VisitorFrame } from "../VisitorFrame";
 
+// The frame listens to its scroller for the top bar's lift; jsdom has no
+// matchMedia.
+window.matchMedia = ((query: string) => ({
+  matches: false,
+  media: query,
+  addEventListener: () => undefined,
+  removeEventListener: () => undefined,
+})) as unknown as typeof window.matchMedia;
+
 /** public_help_spec.md §4: a visitor is offered only what a visitor can open. */
 describe("VisitorFrame", () => {
   it("links to the site, sign-in and sign-up, and nowhere behind a session", () => {

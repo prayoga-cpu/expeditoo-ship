@@ -19,7 +19,9 @@ export function GuestRequestFrame({ children }: { children: ReactNode }) {
   // edge (create_redesign_spec.md §3.3).
   return (
     <div className="min-h-dvh bg-background text-foreground [--bottom-bar-reserve:env(safe-area-inset-bottom,0px)]">
-      <header className="border-b border-border">
+      {/* No line under it (page_surfaces_spec.md §3): this bar scrolls away
+          with the page, so it needs no edge at all. */}
+      <header>
         <div className="mx-auto flex h-14 w-full max-w-4xl items-center justify-between gap-3 px-3 sm:px-6">
           <Link href="/" aria-label={t("home")} className="flex min-h-11 items-center">
             <BrandWordmark size={28} />

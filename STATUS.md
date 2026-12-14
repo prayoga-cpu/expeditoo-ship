@@ -1,6 +1,6 @@
 # STATUS.md
 
-## Client feedback portal: every open point, one list (as of 2026-12-14, on 2.129.0)
+## Client feedback portal: every open point, one list (as of 2026-12-14, on 2.130.0)
 
 _Owner: this section is for you, and it is the one place to follow client feedback. It merges every source into one list. **Only open
 points are listed**, except the December spreadsheet, which is here in full. Closed rows of the two WhatsApp batches were cleared on your
@@ -1147,6 +1147,22 @@ than leaving it in a chat message.
       after approval (the 2.61.0 entry, "What was wrong" item 4). To restore them, open
       `/admin/users`, then the roles dialog for that account, and add both.
       Until then its application page says driver access is off.
+
+---
+
+## ✅ 2026-12-14 — A shell with no lines: the bar lifts on scroll (2.130.0)
+
+**Why.** The owner asked to remove the thin lines under the top bar and beside the sidebar, with a UX plan first. `docs/plans/plan_shell_chrome_lines.md`, `docs/specs/page_surfaces_spec.md` §3.
+
+**What.** No `border-b` on the `<header>` of the three shells, `VisitorFrame` and `GuestRequestFrame`; no `border-r` on `SidebarRail`. The line under the bar did one job, saying content is passing under it, so the bar now **lifts** only then: `useScrollChrome` sets `data-lifted` on the shell root (`scrolled && !hidden`, past 4 px, at every width) and `CHROME_LIFT` (a shadow on `ChromeCollapse`'s unclipped wrapper) and `CHROME_BAR` (page tint; in dark mode the popover tone when lifted, since a shadow barely shows there) read it. Never a hairline in either theme. A hidden phone bar is never lifted: the attribute carries that, because a `dark:` shadow rule outranks a `max-lg:` `shadow-none` by specificity. The sidebar needs no replacement. The current row is `tone-info font-semibold` instead of `bg-primary`: with no lines left, a solid block was the heaviest thing on screen. `NavBadge` followed (a count on the current row was white on translucent white).
+
+**Found on the way: a page opened from the phone menu showed its middle.** The shells keep one `<main>`. Next scrolls it only when the new page's first node is out of view, which a `PageLoader` a few pixels taller than the screen is not; Chromium's scroll anchoring then restored the previous page's offset when content replaced the loader (admin on a phone opened at 339 px). `useScrollChrome` now sets `scrollTop = 0` in a layout effect when the pathname changes: after Next's own handler, before any passive effect, so a conversation still opens on its last message; skipped for a `#fragment` and on the first page of a visit. `overflow-anchor: none` was rejected: it would let loading content shift every page.
+
+**Left alone.** The 1 px group dividers of the *collapsed* rail (they stand in for the hidden group headings); lines inside pages, including the job page's pinned identity bar and the conversation header; the phone bottom bar; the site header and `AuthShell`. The universal 200 ms colour transition in `globals.css` means the bar's tone change and a theme switch fade with the page.
+
+**Checked.** Chromium, production build, scratch database with the demo seed, 390 / 820 / 1280 px, light and dark: app, driver, admin and visitor frames, 24 of 24 — no line, not lifted at the top, lifted when scrolled, never lifted while hidden, no overflow, no page error; 18 of 18 navigations from a scrolled page open at 0; conversations still open on their last message; `/demande` has no line; no sidebar label wraps at weight 600 in FR or EN. Screenshots in `~/Desktop/expeditop-check-2.130/`. A four-agent review was started and cut off by the usage limit before returning anything, so the review is mine alone. Not checked: production in a browser, Safari, menus and dialogs open.
+
+**Gates.** `npx tsc --noEmit` 0 errors · `pnpm lint` 0 errors · 5,802 unit tests pass · `pnpm changelog:check` ok.
 
 ---
 

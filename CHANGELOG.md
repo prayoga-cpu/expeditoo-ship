@@ -14,6 +14,14 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.130.0] - 2026-12-14 · ux
+
+The app's frame has no thin lines left: nothing under the top bar, nothing beside the side menu.
+
+- **Top bar:** the line under it is gone. At the top of a page the bar and the page are one surface; once the page scrolls under it, the bar lifts on a soft shadow (in dark mode it also turns one shade lighter).
+- **Side menu:** the line beside it is gone, and the current page is a pale blue pill with dark blue text instead of a solid blue block.
+- **A page opened from a scrolled page starts at its top.** On a phone, a page opened from the menu could show its middle.
+
 ## [2.129.0] - 2026-12-14 · ux
 
 The pages no longer sit on plain white, or on black in dark mode.

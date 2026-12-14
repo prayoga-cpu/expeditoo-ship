@@ -6,7 +6,7 @@ import { MessagesMenu } from "@/components/MessagesMenu";
 import { HeaderToolbox } from "@/components/layouts/HeaderToolbox";
 import { AppVersionLink } from "@/components/ui/app-version";
 import { usePathname, useRouter } from "next/navigation";
-import { ChromeCollapse, useScrollChrome } from "@/components/layouts/use-scroll-chrome";
+import { CHROME_BAR, ChromeCollapse, useScrollChrome } from "@/components/layouts/use-scroll-chrome";
 import { ArrowLeft } from "lucide-react";
 import { badgeFor } from "../nav";
 import { cn } from "@/lib/utils";
@@ -170,7 +170,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Header - Always visible like MainLayout */}
         <ChromeCollapse hidden={chrome.hidden}>
-        <header className="border-b border-border bg-background shrink-0 z-40">
+        <header className={cn(CHROME_BAR, "shrink-0 z-40")}>
           <div className="flex items-center justify-between px-2 md:px-6 py-2 h-12">
             <div className="flex min-w-0 items-center gap-3">
               <SidebarToggle rail={rail} />
@@ -252,10 +252,14 @@ function NavBadge({
         aria-hidden
         className={cn(
           "min-w-5 rounded-full px-1.5 py-0.5 text-center text-[10px] font-semibold tabular-nums",
-          active
-            ? "bg-primary-foreground/20 text-primary-foreground"
-            : tone === "attention"
-              ? "bg-destructive text-white"
+          // A queue that needs someone stays red on the current row too: the
+          // row is a pale pill now, not a solid block that swallowed it. A
+          // plain count there is a cut-out in the page's colour, in the pill's
+          // own ink (it inherits it), since grey on pale blue reads poorly.
+          tone === "attention"
+            ? "bg-destructive text-white"
+            : active
+              ? "bg-background"
               : "bg-muted-foreground/15 text-muted-foreground"
         )}
       >

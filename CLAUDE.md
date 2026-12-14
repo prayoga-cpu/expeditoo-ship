@@ -225,7 +225,7 @@ without an `sk_live_` key, so an accept there takes real money.
 Every mock carries a `TODO(EXPEDITOO-TESTING)` marker; `grep -rn` it before shipping.
 
 **Gates — all green.** `npx tsc --noEmit` 0 errors · `pnpm lint` 0 errors ·
-5,787 unit tests pass (2.128.0) · `pnpm build` succeeds. The same gate runs inside
+5,802 unit tests pass (2.130.0) · `pnpm build` succeeds. The same gate runs inside
 every `dev` and production Vercel build before anything migrates (`AGENTS.md` §4a).
 
 **Done**
@@ -908,6 +908,12 @@ every `dev` and production Vercel build before anything migrates (`AGENTS.md` §
   by synonyms then by the model (headers and three sample rows only, never values) and creates drafts from our own rewritten
   file only** — never published, never from a foreign file. « Je transporte » / « J'expédie » replace « Chauffeur » /
   « Utilisateur » on the switcher and the site menu.
+
+- **A tinted page and a shell with no lines** (2.129.0–2.130.0, `page_surfaces_spec.md`). The page is `#F0F4F9` / `#121416`,
+  cards one step lighter; the top bar and sidebar take the page tint and carry **no border**. The bar's edge is the lift:
+  `data-lifted` from `useScrollChrome`, read by `CHROME_LIFT` / `CHROME_BAR` — use those on a new frame, never a hairline. The
+  hook also sets `<main>` to its top on a pathname change (layout effect; a page that places itself must do so in a passive
+  effect, as `MessageDetail` does). `src/__tests__/page-surfaces.test.ts` holds it.
 
 **Not done**
 - **`EXPEDION_APP_ORIGINS` is set in Vercel Production but not in `.env.local`**,
