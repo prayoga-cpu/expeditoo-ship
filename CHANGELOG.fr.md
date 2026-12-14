@@ -18,6 +18,14 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.130.0] - 2026-12-14 · ux
+
+Le cadre de l'application n'a plus de traits fins : rien sous la barre du haut, rien le long du menu latéral.
+
+- **Barre du haut :** le trait en dessous a disparu. En haut d'une page, la barre et la page forment une seule surface ; dès que la page défile dessous, la barre se détache par une ombre douce (en mode sombre, elle s'éclaircit aussi d'un ton).
+- **Menu latéral :** le trait sur son bord a disparu, et la page en cours est une pastille bleu pâle au texte bleu foncé, au lieu d'un bloc bleu plein.
+- **Une page ouverte depuis une page défilée commence en haut.** Sur téléphone, une page ouverte depuis le menu pouvait s'afficher en son milieu.
+
 ## [2.129.0] - 2026-12-14 · ux
 
 Les pages ne sont plus sur un blanc uni, ni sur du noir en mode sombre.

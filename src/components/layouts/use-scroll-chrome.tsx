@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FocusEvent, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FocusEvent, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 
 /**
@@ -30,6 +30,23 @@ import { usePathname } from "next/navigation";
  *  - **Keyboard focus on a hidden bar** reveals it (`onFocusCapture`), and the
  *    collapsed top bar is `inert` so a Tab never lands on something invisible.
  *    Focus on a field in the page does *not* — typing must not move the page.
+ *
+ * The same listener says whether the page has left its top (`scrolled`), at
+ * every width. The top bar has no line under it since 2.130.0: it **lifts**
+ * once content is under it — `data-lifted` on the root, read by `CHROME_LIFT`
+ * (a shadow) and `CHROME_BAR` (in dark mode, one tone lighter). A bar that is
+ * hidden is never lifted, so nothing is cast by a collapsed box
+ * (page_surfaces_spec.md §3).
+ *
+ * And **a new page starts at its top.** The shells keep one `<main>` across
+ * pages, and Next only scrolls it when the new page's first node is out of
+ * view — which a loader a few pixels taller than the screen is not. Chromium's
+ * scroll anchoring then pulls the scroller back to where the *previous* page
+ * was the moment the loader gives way to content: a page opened from the phone
+ * menu showed its middle. Setting the offset to 0 ourselves ends it (anchoring
+ * never acts at offset 0). In the layout phase, so a page that places itself —
+ * a conversation opening on its last message, in a passive effect — still
+ * wins; and never over a `#fragment`, which is Next's to honour.
  */
 const COMPACT = "(max-width: 1023.98px)";
 const HIDE_AFTER = 64;
@@ -37,6 +54,23 @@ const HIDE_TRAVEL = 10;
 const SHOW_TRAVEL = 8;
 const MIN_SCROLLABLE = 200;
 const SETTLE_MS = 380;
+const SCROLLED_AFTER = 4;
+
+/**
+ * The top bar's edge, drawn only while content is under it: a soft shadow, on
+ * the wrapper that is not clipped. No line, in either theme.
+ */
+export const CHROME_LIFT =
+  "relative z-40 group-data-[lifted=true]/shell:shadow-[0_1px_2px_rgba(15,23,40,0.08),0_6px_12px_-8px_rgba(15,23,40,0.22)] dark:group-data-[lifted=true]/shell:shadow-[0_8px_16px_-8px_rgba(0,0,0,0.8)]";
+
+/**
+ * The top bar's ground: the page's own tint. A shadow barely shows on a dark
+ * page, so in dark mode a lifted bar also goes to the popover tone — one step
+ * above a card, so it reads against the page *and* against a card passing
+ * under it.
+ */
+export const CHROME_BAR =
+  "bg-background motion-safe:transition-[background-color] motion-safe:duration-200 dark:group-data-[lifted=true]/shell:bg-popover";
 
 export function useScrollChrome() {
   // A callback ref held in state, not a ref object: `MainLayout` shows a loader
@@ -51,6 +85,23 @@ export function useScrollChrome() {
     hidden: false,
   });
   const hidden = state.path === pathname && state.hidden;
+  const [depth, setDepth] = useState<{ path: string | null; scrolled: boolean }>({
+    path: pathname,
+    scrolled: false,
+  });
+  const scrolled = depth.path === pathname && depth.scrolled;
+
+  // A new page starts at its top (see above). Not on the first page of a
+  // visit, whose position is the browser's.
+  const arrivedAt = useRef<string | null>(null);
+  useLayoutEffect(() => {
+    if (!main) return;
+    const from = arrivedAt.current;
+    arrivedAt.current = pathname;
+    if (from === null || from === pathname) return;
+    if (window.location.hash) return;
+    main.scrollTop = 0;
+  }, [main, pathname]);
 
   useEffect(() => {
     const el = main;
@@ -74,6 +125,10 @@ export function useScrollChrome() {
       frame = 0;
       const max = Math.max(0, el.scrollHeight - el.clientHeight);
       const top = Math.min(Math.max(0, el.scrollTop), max);
+      const past = top > SCROLLED_AFTER;
+      setDepth((prev) =>
+        prev.path === pathname && prev.scrolled === past ? prev : { path: pathname, scrolled: past }
+      );
       if (!query.matches || max < MIN_SCROLLABLE || top <= SHOW_TRAVEL) {
         set(false);
         last = anchor = top;
@@ -111,6 +166,7 @@ export function useScrollChrome() {
 
   const rootProps = {
     "data-chrome": hidden ? "hidden" : "shown",
+    "data-lifted": scrolled && !hidden ? "true" : "false",
     onFocusCapture: (event: FocusEvent<HTMLElement>) => {
       if (hidden && (event.target as HTMLElement).closest("header, nav")) {
         setState({ path: pathname, hidden: false });
@@ -118,7 +174,7 @@ export function useScrollChrome() {
     },
   } as const;
 
-  return { mainRef, hidden, rootProps };
+  return { mainRef, hidden, scrolled, rootProps };
 }
 
 /**
@@ -129,7 +185,7 @@ export function useScrollChrome() {
 export function ChromeCollapse({ hidden, children }: { hidden: boolean; children: ReactNode }) {
   return (
     <div
-      className="grid grid-rows-[1fr] motion-safe:transition-[grid-template-rows] motion-safe:duration-300 motion-safe:ease-out max-lg:group-data-[chrome=hidden]/shell:grid-rows-[0fr]"
+      className={`${CHROME_LIFT} grid grid-rows-[1fr] motion-safe:transition-[grid-template-rows,box-shadow] motion-safe:duration-300 motion-safe:ease-out max-lg:group-data-[chrome=hidden]/shell:grid-rows-[0fr]`}
     >
       <div className="min-h-0 overflow-hidden" inert={hidden || undefined}>
         {children}

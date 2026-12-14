@@ -35,7 +35,7 @@ export function AppSidebar({
       id={SIDEBAR_ID}
       data-rail={state}
       className={cn(
-        "group/sidebar hidden shrink-0 flex-col overflow-hidden border-r bg-background lg:flex",
+        "group/sidebar hidden shrink-0 flex-col overflow-hidden bg-background lg:flex",
         "transition-[width] duration-200 motion-reduce:transition-none",
         RAIL.aside
       )}
@@ -68,7 +68,9 @@ export function SidebarToggle({ rail }: { rail: SidebarRail }) {
 }
 
 const DEFAULT_TONE = {
-  active: "bg-primary text-primary-foreground",
+  // A tonal pill, not a solid block: with no lines left in the shell a filled
+  // row was the heaviest thing on screen (plan_shell_chrome_lines.md §1).
+  active: "tone-info font-semibold",
   idle: "text-muted-foreground hover:bg-muted hover:text-foreground",
 };
 
