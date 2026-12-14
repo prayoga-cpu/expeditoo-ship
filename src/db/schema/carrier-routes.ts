@@ -3,6 +3,8 @@ import {
   text,
   timestamp,
   integer,
+  smallint,
+  numeric,
   doublePrecision,
   boolean,
   jsonb,
@@ -13,6 +15,7 @@ import {
 import { relations } from "drizzle-orm";
 import { carriers, vehicles } from "./carriers";
 import { SIZE_PRESET_IDS } from "@/lib/cargo-size";
+import { TRIP_VEHICLE_TYPES } from "@/lib/trip-vehicle";
 
 // ========================================
 // Enums
@@ -104,6 +107,15 @@ export const carrierRoutes = pgTable(
     // The free space as a `/create` size preset (T15, 0050). Null excludes
     // nothing, like a null weight (carrier_trip_capacity_size_spec.md).
     capacitySize: text("capacity_size", { enum: SIZE_PRESET_IDS }),
+    // What the trip is driven in, and whether it has a tail lift (V15, 0061).
+    // Both are shown to the requester on the carrier card; neither locates or
+    // names anyone (carriers_on_route_spec.md §4.3).
+    vehicleType: text("vehicle_type", { enum: TRIP_VEHICLE_TYPES }),
+    tailLift: boolean("tail_lift").default(false).notNull(),
+    // Private to the carrier and to the board filter (V19, 0061): how many people
+    // run the trip and the largest load in m³. Never projected to a requester.
+    driverCount: smallint("driver_count").default(1).notNull(),
+    maxVolumeM3: numeric("max_volume_m3", { precision: 6, scale: 2, mode: "number" }),
 
     // Stored now, consumed by a later cron (carrier_trips_spec.md §9).
     notifyOnMatch: boolean("notify_on_match").default(true).notNull(),

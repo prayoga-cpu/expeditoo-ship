@@ -225,7 +225,7 @@ without an `sk_live_` key, so an accept there takes real money.
 Every mock carries a `TODO(EXPEDITOO-TESTING)` marker; `grep -rn` it before shipping.
 
 **Gates — all green.** `npx tsc --noEmit` 0 errors · `pnpm lint` 0 errors ·
-5,645 unit tests pass (2.126.2) · `pnpm build` succeeds. The same gate runs inside
+5,787 unit tests pass (2.128.0) · `pnpm build` succeeds. The same gate runs inside
 every `dev` and production Vercel build before anything migrates (`AGENTS.md` §4a).
 
 **Done**
@@ -892,6 +892,23 @@ every `dev` and production Vercel build before anything migrates (`AGENTS.md` §
   a visitor `VisitorFrame`, never `MainLayout` — the only `(main)` page a visitor reaches is `/listing/:id`. A new
   app route that must not be public goes in the proxy's `protectedRoutes`.
 
+- **A carrier search, bank details, a file history** (2.127.0, `carrier_search_spec.md`, `bank_details_spec.md`,
+  `carrier_file_history_spec.md`). `/carriers` asks the job tab's question without a job (two towns, a day): signed-in,
+  opted-in trips only, the same nine public fields, contact authorised by re-running the search. **A driver's full IBAN
+  and BIC are now kept** — AES-256-GCM, `BANK_DATA_KEY`, own table `carrier_bank_accounts`, readable by admin and finance
+  only through `carrierBankService.reveal`, which logs a `bank_viewed` event; **this amends gotcha 5**, and with no key
+  nothing new is stored. `carrier_file_events` records every transition of a driver file, read in a « Dossier » tab that
+  keeps the activity service read-only. A service error must be a typed class registered in `handleError`, or it answers 500.
+
+- **The rest of the 13 December list** (2.128.0, `listing_import_spec.md`, `change_email_spec.md`, `board_chips_spec.md`,
+  `client_feedback_2026_12_13_spec.md`). A trip carries a vehicle type, tail lift, drivers and volume (`0061`); type and tail
+  lift are public, so the carrier projection is **twelve** fields. A withdrawal needs an IBAN on file (`BANK_ACCOUNT_REQUIRED`;
+  in-house drivers exempt). The board has five URL-held chips. An e-mail changes by a code to the new address, with a notice to
+  the old one. The application takes four optional extras (`0062`). **« Importer » on « Mes demandes » reads a CSV, maps columns
+  by synonyms then by the model (headers and three sample rows only, never values) and creates drafts from our own rewritten
+  file only** — never published, never from a foreign file. « Je transporte » / « J'expédie » replace « Chauffeur » /
+  « Utilisateur » on the switcher and the site menu.
+
 **Not done**
 - **`EXPEDION_APP_ORIGINS` is set in Vercel Production but not in `.env.local`**,
   so `user.origin` reads `expedion` on the deployment and never locally — an
@@ -963,8 +980,9 @@ every `dev` and production Vercel build before anything migrates (`AGENTS.md` §
    on an escalated job nobody is charged here at all, because that client paid
    in Expedion. `payments.source` records which of the two happened; it is not
    `listings.origin` under another name.
-5. KYC documents are private. Never serve them by direct URL, and never persist
-   a typed IBAN in full — only the last 4. (The RIB a driver uploads carries
+5. KYC documents are private. Never serve them by direct URL. A typed IBAN is
+   kept in full **only** encrypted in `carrier_bank_accounts` (2.127.0, readable by
+   admin and finance alone) and otherwise as its last 4. (The RIB a driver uploads carries
    the full IBAN; it is a KYC document like the others, in private storage.)
 6. No feature flags, no backwards-compatibility shims. Make changes directly.
 7. Docs under `docs/specs/` and `docs/plans/` written for the v1 goods

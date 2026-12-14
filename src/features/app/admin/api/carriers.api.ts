@@ -74,6 +74,12 @@ export interface CarrierApplication {
     /** Null for an in-house driver. */
     siret: string | null;
     vatNumber: string | null;
+    /** I1: optional extras the reviewer reads (0062). */
+    languages?: string[];
+    areasServed?: string | null;
+    experienceYears?: number | null;
+    insured?: boolean | null;
+    insuranceAmountEur?: number | null;
     legalForm: string | null;
     contactPhone: string;
     addressLine: string;

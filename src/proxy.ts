@@ -138,6 +138,9 @@ export async function proxy(req: NextRequest) {
     // is public and does not start with `/listings`.
     "/listings",
     "/driver",
+    // The search by two towns (carrier_search_spec.md); a driver's reviews page
+    // under it was never a visitor's.
+    "/carriers",
   ];
 
   // Admin-only routes

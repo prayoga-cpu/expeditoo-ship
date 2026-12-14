@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { REQUIRED_DOCUMENT_KINDS } from "@/lib/carrier-constants";
 import { carrierKindLabel } from "@/lib/carrier-kind";
+import { profileExtraRows } from "../lib/profile-extras";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -85,6 +86,9 @@ function ApplicationFunnel({ application }: { application: CarrierApplication })
 
       {editable && <SubmitSection application={application} />}
       {status === "submitted" && <WithdrawSection />}
+      {(status === "submitted" || status === "under_review" || status === "approved") && (
+        <TripsHint />
+      )}
       {status === "approved" && <ApprovedActions />}
       {(status === "approved" || status === "suspended") && (
         <AvailabilitySection application={application} />
@@ -95,6 +99,8 @@ function ApplicationFunnel({ application }: { application: CarrierApplication })
 
 function ApplicationSummary({ application }: { application: CarrierApplication }) {
   const t = useTranslations("carrier.application.summary");
+  const extras = useTranslations("carrier.application.extras");
+  const languageNames = useTranslations("carrier.application.extras.languageNames");
   const locale = useLocale();
 
   const inHouse = application.kind === "private";
@@ -112,6 +118,11 @@ function ApplicationSummary({ application }: { application: CarrierApplication }
       `${application.addressLine}, ${application.postalCode} ${application.city}`,
     ],
     ...(application.bio ? ([[t("about"), application.bio]] as [string, string][]) : []),
+    ...profileExtraRows(application, {
+      t: (key, values) => extras(key, values),
+      languageName: (code) => languageNames(code),
+      formatEuros: (euros) => euros.toLocaleString(locale, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }),
+    }),
   ];
 
   return (
@@ -210,6 +221,26 @@ function WithdrawSection() {
         {withdraw.isPending ? t("withdrawing") : t("withdraw")}
       </Button>
     </div>
+  );
+}
+
+/**
+ * After the file is sent the screen used to stop at its status. The client
+ * asked (V17, 13 Dec) that the driver be told to keep their information up to
+ * date and be sent to « Mes trajets », where the declared trips are what get
+ * them alerted to matching requests.
+ */
+function TripsHint() {
+  const t = useTranslations("carrier.application");
+
+  return (
+    <Card className="space-y-2 p-3 sm:p-6">
+      <p className="text-sm font-medium">{t("updateHint")}</p>
+      <p className="text-sm text-muted-foreground">{t("tripsHint")}</p>
+      <Button asChild variant="outline">
+        <Link href="/carrier/trips">{t("declareTrips")}</Link>
+      </Button>
+    </Card>
   );
 }
 

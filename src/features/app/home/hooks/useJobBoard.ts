@@ -61,7 +61,9 @@ export function useJobBoard(options: { origin?: "direct" | "expedion" } = {}) {
       // « Titre de l'annonce ». Committed by the card's « Rechercher », so
       // there is no keystroke to debounce (board_route_search_spec.md §12).
       q: filters.q.trim() || undefined,
-      origin: options.origin,
+      // « Résa instantanée » is the take-at-budget lane, which exists on
+      // escalated jobs only (take_job_spec.md, gotcha 3).
+      origin: filters.instant ? ("expedion" as const) : options.origin,
       categoryId: filters.categoryId ?? undefined,
       minBudget: filters.minBudget != null ? filters.minBudget * 100 : undefined,
       maxBudget: filters.maxBudget != null ? filters.maxBudget * 100 : undefined,
@@ -87,6 +89,7 @@ export function useJobBoard(options: { origin?: "direct" | "expedion" } = {}) {
       tzOffset:
         filters.days.length > 0 ? new Date().getTimezoneOffset() : undefined,
       mine: filters.mine ? ("1" as const) : undefined,
+      urgent: filters.urgent ? ("1" as const) : undefined,
       sort: filters.sort,
       page,
       limit: 20,
@@ -137,6 +140,8 @@ export function useJobBoard(options: { origin?: "direct" | "expedion" } = {}) {
     filters.from,
     filters.days.length > 0 ? filters.days : null,
     filters.mine ? true : null,
+    filters.urgent ? true : null,
+    filters.instant ? true : null,
   ].filter((value) => value !== null).length;
 
   return {
@@ -244,6 +249,8 @@ export function filtersFromParams(params: URLSearchParams): JobFilters {
         TIME_SLOTS.includes(slot as TimeSlot)
       ),
     mine: params.get("mine") === "1",
+    urgent: params.get("urgent") === "1",
+    instant: params.get("instant") === "1",
     sort: SORTS.includes(sort as JobSort) ? (sort as JobSort) : "created_desc",
   };
 }
@@ -289,6 +296,8 @@ export function paramsFromFilters(filters: JobFilters): URLSearchParams {
   }
 
   if (filters.mine) set("mine", "1");
+  if (filters.urgent) set("urgent", "1");
+  if (filters.instant) set("instant", "1");
   if (filters.sort !== "created_desc") set("sort", filters.sort);
 
   return params;

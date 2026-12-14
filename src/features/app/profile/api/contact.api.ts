@@ -11,6 +11,7 @@ export interface ContactDetails {
   lastName: string | null;
   alias: string | null;
   phone: string | null;
+  phone2: string | null;
   relativeName: string | null;
   relativePhone: string | null;
   relativePhone2: string | null;
@@ -29,6 +30,7 @@ export interface ContactDetailsInput {
   lastName: string;
   alias: string;
   phone: string;
+  phone2: string;
   relativeName: string;
   relativePhone: string;
   relativePhone2: string;

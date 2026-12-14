@@ -111,3 +111,15 @@ describe("browseListingsQuerySchema", () => {
     expect(parsed.slots).toBeUndefined();
   });
 });
+
+// V22 — « Urgentes », decided on the server so paging stays right.
+describe("browseListingsQuerySchema, urgent", () => {
+  it("reads 1 as on and anything absent as off", () => {
+    expect(parse({ urgent: "1" }).urgent).toBe(true);
+    expect(parse({}).urgent).toBe(false);
+  });
+
+  it("refuses a value that is not 1", () => {
+    expect(() => parse({ urgent: "yes" })).toThrow();
+  });
+});

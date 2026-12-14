@@ -73,7 +73,12 @@ beforeEach(() => {
     hasAnyPayout: vi.fn().mockResolvedValue(true),
   });
   Object.assign(carriersDal, {
-    getByUserId: vi.fn().mockResolvedValue({ id: "c-1", status: "approved" }),
+    getByUserId: vi.fn().mockResolvedValue({
+      id: "c-1",
+      status: "approved",
+      kind: "professional",
+      ibanLast4: "1234",
+    }),
   });
   vi.mocked(userHasRole).mockResolvedValue(true);
 });
@@ -123,6 +128,44 @@ describe("payoutStanding", () => {
 // ========================================
 // Asking
 // ========================================
+
+// Evan, 13 December: a driver must set up their IBAN to receive their earnings.
+describe("a withdrawal needs an IBAN on file", () => {
+  const withCarrier = (carrier: Record<string, unknown>) =>
+    Object.assign(carriersDal, { getByUserId: vi.fn().mockResolvedValue(carrier) });
+
+  it("is refused before anything is claimed when no IBAN is on file", async () => {
+    withCarrier({ id: "c-1", status: "approved", kind: "professional", ibanLast4: null });
+
+    expect(await codeFrom(() => withdrawalsService.request("carrier-1"))).toBe(
+      "BANK_ACCOUNT_REQUIRED"
+    );
+    expect(withdrawalsDal.create).not.toHaveBeenCalled();
+    expect(withdrawalsDal.claimPayouts).not.toHaveBeenCalled();
+  });
+
+  it("tells the screen to ask for one, and keeps the button shut", async () => {
+    withCarrier({ id: "c-1", status: "approved", kind: "professional", ibanLast4: null });
+
+    const balance = await withdrawalsService.getBalance("carrier-1");
+    expect(balance.needsBankAccount).toBe(true);
+    expect(balance.canRequest).toBe(false);
+  });
+
+  it("does not ask an in-house driver, who has no bank form", async () => {
+    withCarrier({ id: "c-1", status: "approved", kind: "private", ibanLast4: null });
+
+    const balance = await withdrawalsService.getBalance("carrier-1");
+    expect(balance.needsBankAccount).toBe(false);
+    expect(balance.canRequest).toBe(true);
+  });
+
+  it("lets a driver with an IBAN on file ask", async () => {
+    const balance = await withdrawalsService.getBalance("carrier-1");
+    expect(balance.needsBankAccount).toBe(false);
+    expect(balance.canRequest).toBe(true);
+  });
+});
 
 describe("withdrawalsService.request", () => {
   it("claims every available payout and freezes the total", async () => {

@@ -92,6 +92,8 @@ beforeEach(() => {
     ]),
     messageCounts: vi.fn().mockResolvedValue([{ conversationId: "c1", value: 2 }]),
     countMessages: vi.fn().mockResolvedValue(2),
+    countFileEvents: vi.fn().mockResolvedValue(0),
+    listFileEvents: vi.fn().mockResolvedValue([]),
     listMessages: vi.fn().mockResolvedValue([
       {
         id: "m2",
@@ -183,7 +185,7 @@ describe("what is read", () => {
   it("summarises the account, its counts and what was awarded or accepted", async () => {
     expect(await service.summary("viewer", "u1")).toEqual({
       user: { id: "u1", name: "Nicolas Denis", email: "n@example.com" },
-      counts: { requests: 1, offers: 1, conversations: 1, contacts: 1 },
+      counts: { requests: 1, offers: 1, conversations: 1, contacts: 1, file: 0 },
       outcomes: { requestsAwarded: 1, offersAccepted: 0 },
     });
   });

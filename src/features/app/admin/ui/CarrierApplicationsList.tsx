@@ -11,7 +11,7 @@ import { Check, Eye, Inbox } from "lucide-react";
 import { CarrierApplicationDetail } from "./CarrierApplicationDetail";
 import { CarrierStatusBadge } from "./CarrierStatusBadge";
 import { isAbsent } from "@/lib/carrier-availability";
-import { CARRIER_KINDS, carrierKindLabel } from "@/lib/carrier-kind";
+import { CARRIER_KINDS, carrierKindLabel, kindChip } from "@/lib/carrier-kind";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { format } from "date-fns";
 import { enUS, fr } from "date-fns/locale";
@@ -128,7 +128,14 @@ export function CarrierApplicationsList({
         ),
         cell: ({ row }) => (
           <div>
-            <div className="font-medium">{row.original.user.name}</div>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="font-medium">{row.original.user.name}</span>
+              {/* V11 (13 Dec): the client looked for « a sign about professional
+                  shipper » beside the name; the kind column was past the edge. */}
+              <Badge variant="outline" className="text-xs font-normal">
+                {kindChip(row.original.kind, locale)}
+              </Badge>
+            </div>
             <div className="text-xs text-muted-foreground">
               {row.original.user.email}
             </div>

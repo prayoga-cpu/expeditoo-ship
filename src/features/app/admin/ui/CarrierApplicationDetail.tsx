@@ -25,6 +25,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { actionsFor, type DriverAction } from "../lib/carrier-actions";
+import { profileExtraRows } from "@/features/app/carrier/lib/profile-extras";
 import { isAbsent } from "@/lib/carrier-availability";
 import { carrierKindLabel } from "@/lib/carrier-kind";
 import { parseLocalISO, todayLocalISO, addDaysLocalISO } from "@/lib/utils/date-range";
@@ -250,6 +251,14 @@ export function CarrierApplicationDetail({
   // or an application started and never finished. Staff can fill it in.
   const incomplete = application.contactPhone === "" || application.vehicles.length === 0;
   const notProvided = t("notProvided");
+  const extras = useTranslations("carrier.application.extras");
+  const languageNames = useTranslations("carrier.application.extras.languageNames");
+  const extraRows = profileExtraRows(application, {
+    t: (key, values) => extras(key, values),
+    languageName: (code) => languageNames(code),
+    formatEuros: (euros) =>
+      euros.toLocaleString(locale, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }),
+  });
 
   const runAction = async (action: () => Promise<unknown>) => {
     try {
@@ -509,6 +518,10 @@ export function CarrierApplicationDetail({
               label={t("address")}
               value={`${application.addressLine}, ${application.postalCode} ${application.city}`}
             />
+            {/* I1: what the applicant chose to add. Only answered ones show. */}
+            {extraRows.map(([label, value]) => (
+              <Field key={label} label={label} value={value} />
+            ))}
           </div>
         </div>
 

@@ -34,7 +34,7 @@
         "home": "Home",
         "requestTransport": "Request",
         "myRequests": "Requests",
-        "shipments": "Tracking",
+        "shipments": "Deliveries",
         "messages": "Messages",
         "jobs": "Jobs",
         "myOffers": "My offers",
@@ -97,8 +97,8 @@
     },
     "roles": {
       "admin": "Admin",
-      "carrier": "Driver",
-      "user": "User",
+      "carrier": "I carry",
+      "user": "I ship",
       "hint": "Your access level"
     },
     "cityField": {
@@ -398,7 +398,9 @@
       "driverApplication": "My driver application",
       "becomeDriver": "Become a driver",
       "myInvoices": "Transaction history",
-      "myFavourites": "My favourites"
+      "myFavourites": "My favourites",
+      "myInfo": "My details",
+      "findCarrier": "Find a carrier"
     },
     "address": {
       "title": "Addresses",
@@ -486,12 +488,12 @@
     },
     "paymentMethods": {
       "title": "Payment methods",
-      "description": "Manage your saved cards to pay faster.",
+      "description": "Manage your saved cards to pay for your next shipments easily and safely.",
       "addNew": "Add a card",
       "expires": "Expires",
       "savedCards": "Saved cards",
       "emptyTitle": "No cards saved yet",
-      "emptyDesc": "Add a card to pay faster.",
+      "emptyDesc": "Add a card to pay for your next shipments easily and safely.",
       "addFirst": "Add a card",
       "confirmDelete": "Are you sure you want to remove this card?",
       "deleteSuccess": "Card removed",
@@ -654,7 +656,8 @@
       "address": "Address",
       "driverFile": "Driver application",
       "noDriverFile": "No application saved: the phone and the address are asked in the application.",
-      "driverFilePhone": "Phone on the driver application"
+      "driverFilePhone": "Phone on the driver application",
+      "phone2": "Other phone"
     },
     "activity": {
       "posted": "Requests published",
@@ -680,6 +683,34 @@
       "saved": "Contact details saved.",
       "saveFailed": "Saving failed. Try again.",
       "signOut": "Sign out"
+    },
+    "email": {
+      "title": "E-mail address",
+      "change": "Change my e-mail address",
+      "newLabel": "New e-mail address",
+      "hint": "We send a code to this address. Nothing changes until it is typed, and your old address is told.",
+      "sendCode": "Send the code",
+      "sending": "Sending…",
+      "cancel": "Cancel",
+      "back": "Back",
+      "codeSent": "A 6-digit code was just sent to {email}.",
+      "codeLabel": "Code received",
+      "confirm": "Confirm the change",
+      "confirming": "Checking…",
+      "done": "Your e-mail address was changed. Your other devices were signed out.",
+      "errors": {
+        "generic": "The change could not be made. Try again in a moment.",
+        "SAME_EMAIL": "That is already your account's address.",
+        "GOOGLE_ONLY": "Your account signs in with Google: change the address in your Google account.",
+        "EMAIL_TAKEN": "That address is already used by another account.",
+        "BORROWED_SESSION": "A borrowed session cannot change an account's address.",
+        "SEND_FAILED": "The code could not be sent. Check the address and try again.",
+        "CODE_EXPIRED": "That code has expired. Ask for a new one.",
+        "INVALID_CODE": "Wrong code. Check the 6 digits.",
+        "TOO_MANY_ATTEMPTS": "Too many wrong codes. Ask for a new one.",
+        "INVALID_EMAIL": "That e-mail address is not valid.",
+        "CHANGE_EMAIL_RATE_LIMITED": "Too many tries. Try again in an hour."
+      }
     }
   },
   "settings": {
@@ -908,7 +939,7 @@
     }
   },
   "deliveries": {
-    "title": "Shipments",
+    "title": "Deliveries",
     "tabs": {
       "active": "Active",
       "past": "Past",
@@ -1021,6 +1052,16 @@
       "reference": "Ref. {ref}",
       "dayHeading": "Appointments on {date}",
       "dayLabel": "{date}, {count, plural, =0 {no appointment} one {# appointment} other {# appointments}}"
+    },
+    "filters": {
+      "label": "Delivery stage",
+      "all": "All",
+      "preparing": "Being prepared",
+      "pickedUp": "Pickup done",
+      "inTransit": "On the way",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled",
+      "none": "No delivery at this stage"
     }
   },
   "listing": {
@@ -1897,7 +1938,8 @@
         "contactFailed": "Could not contact this carrier.",
         "listingNotFound": "This request could not be found."
       },
-      "truncated": "Showing {shown} carriers out of {total}."
+      "truncated": "Showing {shown} carriers out of {total}.",
+      "tailLift": "Tail lift"
     },
     "summary": {
       "pickup": "Pickup",
@@ -1982,7 +2024,33 @@
     },
     "unread": "{count, plural, one {# unread message} other {# unread messages}}",
     "unreadOpen": "{count, plural, one {Read the unread message} other {Read the # unread messages}}",
-    "awaitsChoice": "Offers closed · your choice"
+    "awaitsChoice": "Offers closed · your choice",
+    "import": {
+      "button": "Import",
+      "title": "Import a file of requests",
+      "description": "Choose a CSV file exported from your software. We read it, show it row by row, then create drafts that you publish yourself.",
+      "pick": "Choose a CSV file",
+      "limits": "CSV, 200 rows and 1 MB at most. Title, weight, towns, pickup date and budget are needed.",
+      "reading": "Reading the file…",
+      "summary": "{valid, plural, =0 {No row ready} one {# row ready} other {# rows ready}} · {invalid, plural, =0 {none to fix} one {# to fix} other {# to fix}}",
+      "ignored": "Columns ignored: {columns}",
+      "line": "Row {n}",
+      "untitled": "Untitled",
+      "more": "… and {n} more rows to fix.",
+      "download": "Download the corrected file",
+      "create": "{n, plural, =0 {Create the drafts} one {Create # draft} other {Create # drafts}}",
+      "fixHint": "Rows to fix are not created. Fix them in the downloaded file (« remarque » column), then import it again.",
+      "done": "{n, plural, =0 {No draft created} one {# draft created} other {# drafts created}}. Open them in « My requests » to check and publish them.",
+      "close": "Close",
+      "errors": {
+        "FILE_TOO_LARGE": "This file is over 1 MB.",
+        "FILE_EMPTY": "This file has no request rows.",
+        "TOO_MANY_ROWS": "This file has more than 200 rows. Split it into several files.",
+        "NOT_OWN_FORMAT": "This file is not in the Expeditop format. Import it first to get the corrected version.",
+        "RATE_LIMITED": "Too many attempts. Try again in a moment.",
+        "generic": "The import failed. Try again."
+      }
+    }
   },
   "driver": {
     "panelTitle": "Driver panel",
@@ -2189,8 +2257,8 @@
       "guides": "Guides",
       "routes": "Popular routes",
       "blog": "Blog & guides",
-      "groupSend": "Send",
-      "groupCarry": "Carry",
+      "groupSend": "I ship",
+      "groupCarry": "I carry",
       "groupResources": "Resources",
       "auctionHouses": "Auction houses",
       "verification": "How carriers are vetted",
@@ -2991,7 +3059,8 @@
       "file": {
         "title": "What to prepare",
         "body": "A SIRET, an identity document, an insurance certificate and the vehicle's papers. Your documents are kept in private storage and are never shown to a requester.",
-        "link": "See how verification works"
+        "link": "See how verification works",
+        "notice": "Registering as a professional carrier requires a specific request and the submission of documents before it is validated."
       },
       "cta": "Submit my file",
       "ctaSecondary": "Read the occasional carrier's guide"
@@ -4101,7 +4170,8 @@
         "requests": "Requests posted ({count})",
         "offers": "Offers made ({count})",
         "conversations": "Conversations ({count})",
-        "contacts": "Contacts ({count})"
+        "contacts": "Contacts ({count})",
+        "file": "Driver file ({count})"
       },
       "requests": {
         "emptyTitle": "No requests posted",
@@ -4157,6 +4227,36 @@
         "loadError": "The contacts could not be loaded.",
         "backToUsers": "Back to users",
         "line": "{conversations, plural, one {# conversation} other {# conversations}} · {jobs, plural, =0 {no linked request} one {# linked request} other {# linked requests}} · {messages, plural, =0 {no message} one {# message} other {# messages}}"
+      },
+      "file": {
+        "emptyTitle": "No history",
+        "emptyDescription": "Nothing is recorded on this account's file. The history starts the day it went live: older events are not in it.",
+        "loadError": "The file's history could not be loaded.",
+        "backToUsers": "Back to users",
+        "change": "{field}: {from} → {to}",
+        "empty": "empty",
+        "types": {
+          "created": "File created",
+          "submitted": "File sent",
+          "resubmitted": "File sent again",
+          "withdrawn": "Submission withdrawn",
+          "approved": "File approved",
+          "rejected": "File refused",
+          "suspended": "Account suspended",
+          "reinstated": "Account reinstated",
+          "deregistered": "Deregistered",
+          "document_uploaded": "Document added",
+          "document_replaced": "Document replaced",
+          "details_changed": "Details changed"
+        },
+        "fields": {
+          "company": "Company",
+          "siret": "SIRET",
+          "phone": "Phone",
+          "address": "Address",
+          "postalCode": "Postal code",
+          "city": "City"
+        }
       }
     }
   },
@@ -4286,7 +4386,8 @@
           "locked": "The type can no longer change once the file is approved. To change it, contact support."
         },
         "siretNearMiss": "You typed {count} digits; a SIRET has 14. Check the number if this is a French company.",
-        "phoneSavedAs": "Will be saved as {phone}. For a number outside France, start with the country code (+32, +41, +31…)."
+        "phoneSavedAs": "Will be saved as {phone}. For a number outside France, start with the country code (+32, +41, +31…).",
+        "proNotice": "Registering as a professional carrier requires a specific request and the submission of documents before it is validated."
       },
       "banner": {
         "reasonLabel": "Reason",
@@ -4368,8 +4469,8 @@
         }
       },
       "banking": {
-        "title": "Payout banking details",
-        "description": "We keep only the last 4 characters of the IBAN and BIC you enter, so you can recognise your account. Your earnings are transferred when you ask for them, to the account on your RIB — if you change banks, upload a new RIB too.",
+        "title": "Bank details to receive the money for completed missions",
+        "description": "Enter the account holder, the IBAN and the BIC. They are encrypted and read only by the team that makes the transfer of your earnings; you then see only the last 4 characters. If you change bank, enter them again and upload a new RIB too.",
         "onFile": "On file: IBAN ····{iban} · BIC ····{bic}",
         "iban": "IBAN",
         "bic": "BIC",
@@ -4378,8 +4479,10 @@
         "saving": "Saving…",
         "errors": {
           "iban": "Enter a valid IBAN",
-          "bic": "Enter a valid BIC"
-        }
+          "bic": "Enter a valid BIC",
+          "holder": "Enter the account holder's name"
+        },
+        "accountHolder": "Account holder"
       },
       "checklist": {
         "title": "Good to add before you start bidding",
@@ -4411,6 +4514,42 @@
         "deregisterReasonLabel": "Why are you leaving? (optional)",
         "confirmDeregister": "Confirm deregistration",
         "cancel": "Cancel"
+      },
+      "updateHint": "Please update your information whenever anything changes.",
+      "tripsHint": "Declare your trips now in « My trips »: you will be notified as soon as possible of transport requests that suit you.",
+      "declareTrips": "Declare my trips",
+      "extras": {
+        "summary": "More details (optional)",
+        "hint": "None of this is required to send your file. It helps the team get to know you; it is not shown to requesters.",
+        "languages": "Languages spoken",
+        "areasServed": "Areas served",
+        "areasPlaceholder": "E.g. Île-de-France, Normandy, Lyon and around",
+        "experienceYears": "Years of experience",
+        "experiencePlaceholder": "E.g. 5",
+        "yearsValue": "{count, plural, =0 {Less than a year} one {# year} other {# years}}",
+        "insured": "Goods-in-transit insurance",
+        "insuredOptions": {
+          "yes": "Yes",
+          "no": "No",
+          "unset": "I'd rather not say"
+        },
+        "insuredAmount": "Yes, up to {amount}",
+        "insuranceAmount": "Amount covered (€)",
+        "insurancePlaceholder": "E.g. 50000",
+        "languageNames": {
+          "fr": "French",
+          "en": "English",
+          "es": "Spanish",
+          "de": "German",
+          "it": "Italian",
+          "pt": "Portuguese",
+          "nl": "Dutch",
+          "ar": "Arabic",
+          "ro": "Romanian",
+          "pl": "Polish",
+          "tr": "Turkish",
+          "zh": "Chinese"
+        }
       }
     },
     "onboarding": {
@@ -4640,7 +4779,15 @@
         "stopsHint": "The towns you drive through, in order. Three at most. Only you see them.",
         "stopPlaceholder": "Stop {n}",
         "addStop": "Add a stop",
-        "removeStop": "Remove stop {n}"
+        "removeStop": "Remove stop {n}",
+        "vehicleType": "Vehicle type",
+        "vehicleTypeUse": "Use “{type}”, like your vehicle",
+        "tailLift": "Tail lift",
+        "driverCount": "Number of drivers",
+        "maxVolume": "Maximum load volume (m³)",
+        "maxVolumePlaceholder": "E.g. 12",
+        "vehicleFieldsHint": "The vehicle type and tail lift are shown to people whose request follows your trip. The number of drivers and the volume stay with you.",
+        "countries": "Country of departure and arrival (France by default)"
       },
       "completed": {
         "searchPlaceholder": "Search by title, reference, city…",
@@ -4726,7 +4873,17 @@
         }
       },
       "capacitySizeUpTo": "Up to {size}",
-      "via": "Via {stops}"
+      "via": "Via {stops}",
+      "vehicleTypes": {
+        "little_car": "Small car",
+        "berline": "Sedan",
+        "break": "Station wagon",
+        "small_van": "Small van",
+        "van": "Van",
+        "truck": "Truck"
+      },
+      "tailLift": "Tail lift",
+      "drivers": "{count} drivers"
     },
     "planner": {
       "title": "Route planner",
@@ -4786,7 +4943,7 @@
       "action": "Open this run"
     },
     "cardNudge": {
-      "title": "Save a card to go faster",
+      "title": "Save a card to make paying for your transport request easier",
       "description": "You pay when you accept an offer, by entering your card. A saved card lets you do it in one tap.",
       "action": "Save a card"
     },
@@ -4865,7 +5022,9 @@
       "clear": "Clear",
       "departureMissing": "Add a departure city: a destination alone does not describe a route.",
       "hintAround": "Around your departure city: jobs to collect nearby. Add a destination to search along your route.",
-      "hintRoute": "Along your route: jobs between the departure and the destination, heading the same way."
+      "hintRoute": "Along your route: jobs between the departure and the destination, heading the same way.",
+      "collapsedPlaceholder": "From, to, date: search for a transport",
+      "collapsedDays": "{count, plural, one {# day} other {# days}}"
     },
     "availability": {
       "empty": "My availability",
@@ -4925,6 +5084,15 @@
       "noTripsDescription": "Declare the trips you make: this filter will show you the jobs that lie on your way.",
       "declare": "Declare a trip",
       "showAll": "See every job"
+    },
+    "lead": "I'm looking for transports",
+    "chips": {
+      "label": "List view",
+      "all": "See all",
+      "mine": "My trips",
+      "urgent": "Urgent",
+      "near": "Around me",
+      "instant": "Instant booking"
     }
   },
   "impersonation": {
@@ -4978,7 +5146,8 @@
       "generic": "Something went wrong. Please try again.",
       "WITHDRAWAL_HAS_INVALID_PAYOUT": "This withdrawal includes a job that was refunded, cancelled or not yet delivered, so it can be neither approved nor recorded as paid. Refuse it: what the carrier is still owed becomes available again, and they can make a new request.",
       "WITHDRAWAL_BALANCE_CHANGED": "Your balance has just changed. Reload the page, then make your request again.",
-      "WITHDRAWAL_STATUS_CHANGED": "This withdrawal changed in the meantime: the list is up to date, check it before deciding."
+      "WITHDRAWAL_STATUS_CHANGED": "This withdrawal changed in the meantime: the list is up to date, check it before deciding.",
+      "BANK_ACCOUNT_REQUIRED": "Add your IBAN and BIC to your driver file first, then ask again."
     },
     "loadFailed": "Earnings unavailable",
     "loadFailedHint": "We could not load your balance. Try again in a moment — if it keeps failing, contact support.",
@@ -5006,7 +5175,17 @@
     },
     "payTo": "Transfer to IBAN •••• {iban} · BIC •••• {bic} — check it against the RIB in the driver’s file.",
     "payToMissing": "No IBAN on file: ask the driver for it before any transfer.",
-    "held": "{amount} held: a problem was reported on {count, plural, one {# delivery} other {# deliveries}}. It becomes available as soon as support resolves it."
+    "held": "{amount} held: a problem was reported on {count, plural, one {# delivery} other {# deliveries}}. It becomes available as soon as support resolves it.",
+    "bank": {
+      "show": "Show the IBAN",
+      "hide": "Hide",
+      "holder": "Holder",
+      "logged": "Every display is written to the file's history.",
+      "missing": "No full account on file: use the RIB in the file.",
+      "failed": "The account could not be read. Try again."
+    },
+    "bankRequired": "To receive your earnings, add your IBAN and BIC first: that is the account we transfer to.",
+    "bankRequiredCta": "Add my IBAN"
   },
   "platformSettings": {
     "title": "Settings",
@@ -5248,13 +5427,13 @@
   },
   "incidents": {
     "section": {
-      "title": "Incidents",
-      "subtitle": "Report a problem with this job, or see what has already been reported."
+      "title": "A problem with this mission?",
+      "subtitle": "Write to support from « I have a problem », or read what has already been reported."
     },
     "report": {
-      "trigger": "Report an incident",
-      "title": "Report an incident",
-      "description": "Tell us what has gone wrong. An operator is notified straight away, and a support conversation opens so you can follow it up.",
+      "trigger": "I have a problem",
+      "title": "I have a problem",
+      "description": "Tell us what is wrong, with photos if you can. An operator is told immediately, and a conversation with support opens to follow up.",
       "submit": "Send report",
       "submitting": "Sending…",
       "cancel": "Cancel"
@@ -5271,7 +5450,7 @@
       "delay": "Delay",
       "access": "Cannot access the site",
       "vehicle": "Vehicle problem",
-      "cargo_mismatch": "Cargo does not match",
+      "cargo_mismatch": "The size or weight does not match the request",
       "safety": "Safety concern",
       "other": "Something else"
     },
@@ -5613,5 +5792,37 @@
         "cta": "See my jobs"
       }
     }
+  },
+  "carrierSearch": {
+    "title": "Find a carrier",
+    "intro": "Give a departure, an arrival and, if you like, a day: you will see the carriers who declared this trip and agreed to be contacted.",
+    "from": "From",
+    "fromPlaceholder": "Departure town",
+    "to": "To",
+    "toPlaceholder": "Arrival town",
+    "date": "Day (optional)",
+    "submit": "Search",
+    "truncated": "{shown} carriers shown out of {total}.",
+    "empty": {
+      "title": "No carrier on this trip for now",
+      "description": "Post your request: carriers passing that way will send you an offer.",
+      "create": "Post a request"
+    },
+    "loadError": {
+      "title": "The search failed",
+      "description": "Try again in a moment.",
+      "retry": "Try again"
+    },
+    "errors": {
+      "fromNotFound": "We cannot find the departure town. Check its name.",
+      "toNotFound": "We cannot find the arrival town. Check its name.",
+      "dateInPast": "That day has passed. Pick today or later.",
+      "matchNotFound": "This carrier no longer makes this trip.",
+      "rateLimited": "Too many requests. Try again in an hour.",
+      "contactFailed": "This carrier could not be contacted."
+    },
+    "vehicleType": "Vehicle type",
+    "anyVehicle": "Any vehicle",
+    "tailLift": "With tail lift"
   }
 }

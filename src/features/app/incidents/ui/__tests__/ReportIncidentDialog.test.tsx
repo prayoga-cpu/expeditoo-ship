@@ -56,7 +56,7 @@ describe("the trigger", () => {
   it("offers the button to whoever is looking at the run", () => {
     renderWith();
     expect(
-      screen.getByRole("button", { name: /report an incident/i })
+      screen.getByRole("button", { name: /i have a problem/i })
     ).toBeInTheDocument();
   });
 
@@ -69,21 +69,21 @@ describe("the trigger", () => {
     // button in the app and proves nothing.
     renderWith();
     expect(
-      screen.getByRole("button", { name: /report an incident/i }).className
+      screen.getByRole("button", { name: /i have a problem/i }).className
     ).not.toMatch(/bg-destructive/);
   });
 
   it("is unavailable once the run is over", () => {
     renderWith("en", en, { disabled: true });
     expect(
-      screen.getByRole("button", { name: /report an incident/i })
+      screen.getByRole("button", { name: /i have a problem/i })
     ).toBeDisabled();
   });
 
   it("renders in French", () => {
     renderWith("fr", fr);
     expect(
-      screen.getByRole("button", { name: /signaler un incident/i })
+      screen.getByRole("button", { name: /j'ai un problème/i })
     ).toBeInTheDocument();
   });
 });
@@ -118,7 +118,8 @@ describe("the form", () => {
     await waitFor(() =>
       expect(mutate).toHaveBeenCalledWith(
         expect.objectContaining({
-          category: "delay",
+          // « The size or weight does not match » is the default (V24, 13 Dec).
+          category: "cargo_mismatch",
           severity: "medium",
           description: "Pallet arrived crushed on one corner.",
           photoUrls: [],

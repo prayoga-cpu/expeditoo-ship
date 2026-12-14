@@ -6,10 +6,10 @@ import { ok, unauthorised, handleError } from "@/lib/api-response";
 
 /**
  * POST /api/carrier/banking
- * The full IBAN/BIC is validated and discarded; only the last 4 characters of
- * each are persisted. Nothing is forwarded anywhere — not to Stripe, not to a
- * bank — so no driver is paid from what this stores
- * (payout_safety_spec.md §6).
+ * The IBAN/BIC and the account holder are validated and kept encrypted in
+ * `carrier_bank_accounts`, with the last 4 on the carrier row. Nothing is
+ * forwarded anywhere — not to Stripe, not to a bank — so no driver is paid
+ * from what this stores (bank_details_spec.md).
  */
 export async function POST(req: Request) {
   try {

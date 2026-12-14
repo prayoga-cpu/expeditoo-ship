@@ -48,6 +48,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import type { User } from "../types";
 import { useLocale, useTranslations } from "next-intl";
+import { kindChip } from "@/lib/carrier-kind";
 import { format, formatDistanceToNow } from "date-fns";
 import { enUS, fr } from "date-fns/locale";
 import { DataTable, DataTableColumnHeader, dateRangeFilterFn } from "./data-table";
@@ -127,12 +128,27 @@ function RoleBadges({
   };
 
   const roles = chipsHeld(user.roles);
+  const locale = useLocale();
+  // V12 (13 Dec): « all askers and particular drivers and professional drivers »
+  // in the role column. `driver` is the in-house (particulier) driver and
+  // `carrier` the outside (professionnel) one, so the chip takes that name.
+  const chipLabel = (role: string) => {
+    if (role === "driver") return kindChip("private", locale);
+    if (role === "carrier") return kindChip("professional", locale);
+    return t.has(role) ? t(role) : role;
+  };
+  const isRequester = user.roles.includes("shipper");
 
   return (
     <div className="flex flex-wrap gap-1">
       <ApplicationChip user={user} />
+      {isRequester && (
+        <Badge variant="outline" className="text-xs">
+          {kindChip("requester", locale)}
+        </Badge>
+      )}
       {roles.map((role) => {
-        const label = t.has(role) ? t(role) : role;
+        const label = chipLabel(role);
         return (
           <Badge key={role} variant="secondary" className="gap-1 text-xs capitalize">
             {label}

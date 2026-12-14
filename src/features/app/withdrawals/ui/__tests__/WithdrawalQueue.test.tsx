@@ -81,6 +81,8 @@ const row = (over: Partial<ReviewRow> = {}): ReviewRow => ({
   carrierEmail: "jean@example.com",
   ibanLast4: "0189",
   bicLast4: "PPXXX",
+  carrierRecordId: null,
+  accountHolder: null,
   ...over,
 });
 

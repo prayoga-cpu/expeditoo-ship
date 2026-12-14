@@ -33,6 +33,10 @@ export interface JobFilters {
   slots: TimeSlot[];
   /** « Sur mes trajets »: only jobs along a trip the viewer declared (T1 / T3). */
   mine: boolean;
+  /** « Urgentes » (V22): collected within 48 h. */
+  urgent: boolean;
+  /** « Résa instantanée » (V22): jobs an approved driver may take at the client's price. */
+  instant: boolean;
   sort: JobSort;
 }
 
@@ -81,5 +85,7 @@ export const DEFAULT_JOB_FILTERS: JobFilters = {
   days: [],
   slots: [],
   mine: false,
+  urgent: false,
+  instant: false,
   sort: "created_desc",
 };

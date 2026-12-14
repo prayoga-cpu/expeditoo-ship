@@ -1,4 +1,5 @@
 import { nanoid } from "nanoid";
+import { URGENT_WITHIN_HOURS } from "@/lib/urgency";
 import { db } from "@/db";
 import {
   categories,
@@ -78,6 +79,8 @@ export interface BrowseFilters {
   routes?: { path: CorridorPath; radiusKm: number }[];
   /** Leaves out this person's own requests: nobody carries their own job. */
   excludeShipperId?: string;
+  /** « Urgentes » (V22): collected within `URGENT_WITHIN_HOURS`, as `isUrgent` reads it. */
+  urgent?: boolean;
   minBudget?: number;
   maxBudget?: number;
   pickupFrom?: Date;
@@ -580,6 +583,15 @@ export const listingsDal = {
     }
     if (filters.excludeShipperId) {
       conditions.push(ne(listings.shipperId, filters.excludeShipperId));
+    }
+    if (filters.urgent) {
+      // « Collected by »: the end of a flexible window, the start of a fixed
+      // one. ISO strings with a cast, never a Date in `sql` (gotcha 23).
+      const now = new Date();
+      const limit = new Date(now.getTime() + URGENT_WITHIN_HOURS * 3_600_000);
+      const collectBy = sql`case when ${listings.isFlexible} then ${listings.pickupUntil} else ${listings.pickupFrom} end`;
+      conditions.push(sql`${collectBy} > ${now.toISOString()}::timestamptz`);
+      conditions.push(sql`${collectBy} <= ${limit.toISOString()}::timestamptz`);
     }
 
     const where = and(...conditions);

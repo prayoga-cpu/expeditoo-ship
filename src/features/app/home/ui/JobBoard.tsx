@@ -40,6 +40,7 @@ import {
   type RequestView,
 } from "@/features/app/listing/ui/RequestViews";
 import { RouteSearchBar } from "./RouteSearchBar";
+import { BoardChips } from "./BoardChips";
 import { BoardMap } from "./BoardMap";
 import { useTranslations } from "next-intl";
 import { useJobBoard } from "../hooks/useJobBoard";
@@ -181,6 +182,7 @@ export function JobBoard({ origin }: { origin?: "direct" | "expedion" } = {}) {
       */}
       <div className="w-full space-y-3 p-0 sm:space-y-4 sm:p-6 lg:max-w-2xl lg:shrink-0 lg:overflow-y-auto lg:pb-6">
       <header className="space-y-1">
+        <p className="text-xs font-medium text-muted-foreground">{t("lead")}</p>
         <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">{t("title")}</h1>
         <p className="text-sm text-muted-foreground">
           {isLoading
@@ -219,23 +221,15 @@ export function JobBoard({ origin }: { origin?: "direct" | "expedion" } = {}) {
       {/* What narrows the answer rather than asks the question: budget,
           weight and the order. They apply as they change. */}
       <div className="flex items-center justify-between gap-2">
-        {/* Only the jobs along a trip the driver declared (T1 / T3). Shown to
-            whoever may bid; someone with no trip is led to declare one. */}
-        {canBid ? (
-          <Button
-            type="button"
-            size="sm"
-            variant={filters.mine ? "default" : "outline"}
-            aria-pressed={filters.mine}
-            className="gap-1.5"
-            onClick={() => updateFilters({ mine: !filters.mine })}
-          >
-            <Route className="h-4 w-4" />
-            {t("mine.toggle")}
-          </Button>
-        ) : (
-          <span />
-        )}
+        {/* « Voir tout · Mes trajets · Urgentes · Autour de moi · Résa instantanée »
+            (V22). « Mes trajets » is the old « Sur mes trajets » switch, kept
+            for whoever may bid (T1 / T3). */}
+        <BoardChips
+          filters={filters}
+          canBid={canBid}
+          onChange={updateFilters}
+          onPlaceChanged={() => setSearchKey((key) => key + 1)}
+        />
         <div className="flex gap-2">
           <Sheet>
             <SheetTrigger asChild>

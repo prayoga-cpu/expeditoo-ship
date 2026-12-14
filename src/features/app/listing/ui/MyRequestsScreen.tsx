@@ -1,11 +1,15 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
+
+import { Button } from "@/components/ui/button";
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { MyRequestsPanel } from "./MyRequestsPanel";
 import { DeliveryHistoryPanel } from "./DeliveryHistoryPanel";
+import { ImportRequestsDialog } from "./ImportRequestsDialog";
 
 type RequestTab = "requests" | "history";
 
@@ -18,6 +22,7 @@ type RequestTab = "requests" | "history";
  */
 export function MyRequestsScreen() {
   const t = useTranslations("myJobs");
+  const tSearch = useTranslations("carrierSearch");
   const router = useRouter();
   const params = useSearchParams();
 
@@ -32,7 +37,15 @@ export function MyRequestsScreen() {
 
   return (
     <div className="mx-auto w-full max-w-3xl space-y-4 p-0 sm:p-6">
-      <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">{t("title")}</h1>
+      <div className="flex items-center justify-between gap-2">
+        <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">{t("title")}</h1>
+        <div className="flex items-center gap-2">
+          <ImportRequestsDialog />
+          <Button asChild variant="outline" size="sm">
+            <Link href="/carriers">{tSearch("title")}</Link>
+          </Button>
+        </div>
+      </div>
 
       <Tabs value={tab} onValueChange={select}>
         <TabsList className="w-full md:w-auto">

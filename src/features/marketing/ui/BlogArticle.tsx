@@ -13,7 +13,7 @@ import { MarketingPageShell } from "./MarketingPageShell";
 const LONG_DATE = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "UTC" });
 export const formatDay = (isoDay: string) => LONG_DATE.format(new Date(`${isoDay}T00:00:00Z`));
 
-const PROSE = "text-[16.5px] leading-[1.75] text-pretty text-[var(--lp-text)]";
+const PROSE = "text-[16.5px] leading-[1.75] font-medium text-pretty text-[var(--lp-text)]";
 const LINK = "text-[var(--lp-bluelink)] underline underline-offset-2";
 
 /** Renders the two inline marks; an external link opens safely, an internal one is a `Link`. */

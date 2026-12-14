@@ -91,7 +91,7 @@ describe("LandingNavbar, signed out", () => {
     // Outlined: « Sign up » stays the bar's one filled button.
     expect(cta.className).toMatch(/\bborder\b/);
     expect(cta.className).not.toMatch(/(^|\s)bg-/);
-    fireEvent.click(screen.getByRole("button", { name: "Carry" }));
+    fireEvent.click(screen.getByRole("button", { name: "I carry" }));
     expect(screen.getAllByRole("link", { name: "Become a carrier" })).toHaveLength(1);
     expect(screen.getByRole("link", { name: "Carriers" })).toHaveAttribute("href", "/devenir-transporteur");
   });
@@ -124,16 +124,16 @@ describe("LandingNavbar, grouped (2.105.0)", () => {
   it("shows three groups, not a row of loose links", () => {
     renderNavbar();
     const bar = screen.getByRole("navigation", { name: "Principal" });
-    expect(within(bar).getAllByRole("button").map((b) => b.textContent)).toEqual(["Send", "Carry", "Resources"]);
+    expect(within(bar).getAllByRole("button").map((b) => b.textContent)).toEqual(["I ship", "I carry", "Resources"]);
     // The one loose link is the carrier's way in.
     expect(within(bar).getAllByRole("link").map((l) => l.textContent)).toEqual(["Become a carrier"]);
-    for (const name of ["Send", "Carry", "Resources"]) expect(group(name)).toHaveAttribute("aria-expanded", "false");
+    for (const name of ["I ship", "I carry", "Resources"]) expect(group(name)).toHaveAttribute("aria-expanded", "false");
   });
 
   it("lists everything in the groups, so nothing has to be in the bar", () => {
     renderNavbar();
     const hrefs: Record<string, string[]> = {};
-    for (const name of ["Send", "Carry", "Resources"]) {
+    for (const name of ["I ship", "I carry", "Resources"]) {
       fireEvent.click(group(name));
       hrefs[name] = within(screen.getByRole("navigation", { name: "Principal" }))
         .getAllByRole("link")
@@ -141,8 +141,8 @@ describe("LandingNavbar, grouped (2.105.0)", () => {
         .filter((href) => href !== "/carrier/application");
       fireEvent.click(group(name));
     }
-    expect(hrefs.Send).toEqual(["/create", "/#how", "/#recent", "/transport", "/auction-houses"]);
-    expect(hrefs.Carry).toEqual(["/devenir-transporteur", "/verification", "/blog/devenir-transporteur-occasionnel"]);
+    expect(hrefs["I ship"]).toEqual(["/create", "/#how", "/#recent", "/transport", "/auction-houses"]);
+    expect(hrefs["I carry"]).toEqual(["/devenir-transporteur", "/verification", "/blog/devenir-transporteur-occasionnel"]);
     expect(hrefs.Resources).toEqual(["/blog", "/help", "/changelog", "/contact"]);
   });
 
@@ -158,11 +158,11 @@ describe("LandingNavbar, grouped (2.105.0)", () => {
 
   it("opens one group at a time on click, and closes it on a second click", () => {
     renderNavbar();
-    fireEvent.click(group("Send"));
-    expect(group("Send")).toHaveAttribute("aria-expanded", "true");
+    fireEvent.click(group("I ship"));
+    expect(group("I ship")).toHaveAttribute("aria-expanded", "true");
     expect(screen.getByRole("link", { name: "Create a request" })).toHaveAttribute("href", "/create");
-    fireEvent.click(group("Send"));
-    expect(group("Send")).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(group("I ship"));
+    expect(group("I ship")).toHaveAttribute("aria-expanded", "false");
   });
 
   it("closes on Escape, on a click outside, and when a link is chosen", () => {
@@ -183,13 +183,13 @@ describe("LandingNavbar, grouped (2.105.0)", () => {
 
   it("opens on a mouse hover and closes when it leaves, but not for a touch", () => {
     renderNavbar();
-    const wrapper = group("Send").parentElement!;
+    const wrapper = group("I ship").parentElement!;
     fireEvent.pointerEnter(wrapper, { pointerType: "touch" });
-    expect(group("Send")).toHaveAttribute("aria-expanded", "false");
+    expect(group("I ship")).toHaveAttribute("aria-expanded", "false");
     fireEvent.pointerEnter(wrapper, { pointerType: "mouse" });
-    expect(group("Send")).toHaveAttribute("aria-expanded", "true");
+    expect(group("I ship")).toHaveAttribute("aria-expanded", "true");
     fireEvent.pointerLeave(wrapper, { pointerType: "mouse" });
-    expect(group("Send")).toHaveAttribute("aria-expanded", "false");
+    expect(group("I ship")).toHaveAttribute("aria-expanded", "false");
   });
 
   it("is a bar from `xl` only: below it the burger menu carries everything", () => {

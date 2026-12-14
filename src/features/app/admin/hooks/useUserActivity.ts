@@ -62,6 +62,15 @@ export function useUserContacts(userId: string) {
   });
 }
 
+/** What happened to the driver file (C18). One page: the list is capped. */
+export function useUserFileHistory(userId: string) {
+  return useQuery({
+    queryKey: key(userId, "file"),
+    queryFn: () => userActivityApi.fileHistory(userId),
+    retry,
+  });
+}
+
 /** Pages run newest first; the view turns them round to read as a thread. */
 export function useUserThread(userId: string, conversationId: string) {
   return useInfiniteQuery({

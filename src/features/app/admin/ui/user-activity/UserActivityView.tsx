@@ -17,6 +17,7 @@ import { useUserActivitySummary } from "../../hooks/useUserActivity";
 import type { ActivitySummaryView } from "../../api/user-activity.api";
 import {
   ContactsSection,
+  FileHistorySection,
   ConversationsSection,
   OffersSection,
   RequestsSection,
@@ -24,7 +25,7 @@ import {
 } from "./ActivitySections";
 import { ConversationThread } from "./ConversationThread";
 
-export const ACTIVITY_TABS = ["requests", "offers", "conversations", "contacts"] as const;
+export const ACTIVITY_TABS = ["requests", "offers", "conversations", "contacts", "file"] as const;
 export type ActivityTab = (typeof ACTIVITY_TABS)[number];
 
 export const isActivityTab = (value: string | null): value is ActivityTab =>
@@ -107,6 +108,9 @@ function ActivityTabs({
       </TabsContent>
       <TabsContent value="contacts">
         <ContactsSection userId={userId} />
+      </TabsContent>
+      <TabsContent value="file">
+        <FileHistorySection userId={userId} />
       </TabsContent>
     </Tabs>
   );

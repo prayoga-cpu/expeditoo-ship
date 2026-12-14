@@ -316,3 +316,25 @@ describe("WithdrawalPanel · no Stripe account", () => {
     expect(screen.queryByText(/Stripe/i)).not.toBeInTheDocument();
   });
 });
+
+/** Evan, 13 December: the driver sets up their IBAN to receive their earnings. */
+describe("WithdrawalPanel · IBAN first", () => {
+  it("sends a driver with no IBAN to their file, and keeps the request shut", () => {
+    balance.data = { ...BALANCE, canRequest: false, needsBankAccount: true };
+    renderWith();
+
+    expect(screen.getByText(en.withdrawals.bankRequired)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: en.withdrawals.bankRequiredCta })).toHaveAttribute(
+      "href",
+      "/carrier/application"
+    );
+    expect(screen.getByRole("button", { name: en.withdrawals.requestCta })).toBeDisabled();
+  });
+
+  it("says nothing about it once an IBAN is on file", () => {
+    balance.data = { ...BALANCE, needsBankAccount: false };
+    renderWith();
+
+    expect(screen.queryByText(en.withdrawals.bankRequired)).not.toBeInTheDocument();
+  });
+});

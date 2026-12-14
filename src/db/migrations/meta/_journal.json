@@ -400,6 +400,41 @@
       "when": 1789650000000,
       "tag": "0057_carrier_route_waypoints",
       "breakpoints": true
+    },
+    {
+      "idx": 57,
+      "version": "7",
+      "when": 1789700000000,
+      "tag": "0058_user_second_phone",
+      "breakpoints": true
+    },
+    {
+      "idx": 58,
+      "version": "7",
+      "when": 1789710000000,
+      "tag": "0059_carrier_file_events",
+      "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "7",
+      "when": 1789720000000,
+      "tag": "0060_carrier_bank_accounts",
+      "breakpoints": true
+    },
+    {
+      "idx": 60,
+      "version": "7",
+      "when": 1789730000000,
+      "tag": "0061_carrier_route_vehicle",
+      "breakpoints": true
+    },
+    {
+      "idx": 61,
+      "version": "7",
+      "when": 1789740000000,
+      "tag": "0062_carrier_profile_extras",
+      "breakpoints": true
     }
   ]
 }

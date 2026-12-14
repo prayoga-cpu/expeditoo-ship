@@ -54,6 +54,7 @@ beforeEach(() => {
     phone: "+33612345678",
     relativeName: null,
     relativePhone: null,
+    phone2: null,
     relativePhone2: null,
   });
   Object.assign(addressesDal, { getDefaultByUserId: vi.fn().mockResolvedValue(HOME) });

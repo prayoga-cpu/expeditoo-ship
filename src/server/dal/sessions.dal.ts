@@ -3,7 +3,7 @@ import {
   session,
   type InsertSession,
 } from "@/db/schema";
-import { eq, lt, gt, and, desc, isNull, sql } from "drizzle-orm";
+import { eq, lt, gt, and, desc, isNull, ne, sql } from "drizzle-orm";
 
 // ========================================
 // Session CRUD Operations
@@ -103,6 +103,22 @@ export async function deleteUserSessions(
         ? and(eq(session.userId, userId), isNull(session.impersonatedBy))
         : eq(session.userId, userId)
     )
+    .returning({ id: session.id });
+
+  return deleted.length;
+}
+
+/**
+ * Sign every other device out, keeping the one that is changing the address
+ * (change_email_spec.md §5). Answers how many sessions went.
+ */
+export async function deleteOtherSessions(
+  userId: string,
+  keepToken: string
+): Promise<number> {
+  const deleted = await db
+    .delete(session)
+    .where(and(eq(session.userId, userId), ne(session.token, keepToken)))
     .returning({ id: session.id });
 
   return deleted.length;

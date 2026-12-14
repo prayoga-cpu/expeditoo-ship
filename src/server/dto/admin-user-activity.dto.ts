@@ -225,6 +225,8 @@ export interface ActivitySummaryView {
     conversations: number;
     /** How many people this account talked with, up to `ACTIVITY_CONTACTS_LIMIT`. */
     contacts: number;
+    /** Events on the driver file (C18); 0 for an account with none. */
+    file: number;
   };
   /** Asked and accepted (C18): requests that found a carrier, offers that won. */
   outcomes: { requestsAwarded: number; offersAccepted: number };
@@ -241,6 +243,19 @@ export interface ActivityContactView {
   jobs: number;
   messages: number;
 }
+
+/** One event of a driver file's history (C18). */
+export interface ActivityFileEventView {
+  id: string;
+  type: string;
+  reason: string | null;
+  changes: { field: string; from: string | null; to: string | null }[];
+  at: string;
+  /** Who acted; null when the account is gone or the system acted. */
+  actor: { id: string; name: string } | null;
+}
+
+export const ACTIVITY_FILE_EVENTS_LIMIT = 200;
 
 export interface ActivityThreadView {
   conversation: ActivityConversationView;

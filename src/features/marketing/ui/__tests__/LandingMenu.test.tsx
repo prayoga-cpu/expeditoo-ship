@@ -140,10 +140,10 @@ describe("the full-screen menu", () => {
 
   it("lists the same three groups as the bar, without repeating the page's own sections", () => {
     const { menu } = openMenu();
-    for (const name of ["Send", "Carry", "Resources"]) {
+    for (const name of ["I ship", "I carry", "Resources"]) {
       expect(within(menu).getByRole("navigation", { name })).toBeInTheDocument();
     }
-    const grouped = ["Send", "Carry", "Resources"].flatMap((name) =>
+    const grouped = ["I ship", "I carry", "Resources"].flatMap((name) =>
       within(within(menu).getByRole("navigation", { name })).getAllByRole("link").map((l) => l.getAttribute("href"))
     );
     expect(grouped).toEqual([

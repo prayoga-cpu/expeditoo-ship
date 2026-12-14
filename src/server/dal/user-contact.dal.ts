@@ -19,6 +19,7 @@ export const userContactDal = {
         lastName: user.lastName,
         alias: user.alias,
         phone: userContactDetails.phone,
+        phone2: userContactDetails.phone2,
         relativeName: userContactDetails.relativeName,
         relativePhone: userContactDetails.relativePhone,
         relativePhone2: userContactDetails.relativePhone2,
@@ -85,7 +86,7 @@ export const userContactDal = {
   /** One row per account, created on the first save. */
   async upsertDetails(
     userId: string,
-    data: Partial<Pick<typeof userContactDetails.$inferInsert, "phone" | "relativeName" | "relativePhone" | "relativePhone2">
+    data: Partial<Pick<typeof userContactDetails.$inferInsert, "phone" | "phone2" | "relativeName" | "relativePhone" | "relativePhone2">
     >,
     tx: Executor = db
   ) {

@@ -1,11 +1,13 @@
 import { z } from "zod";
+import { TRIP_VEHICLE_TYPES } from "@/lib/trip-vehicle";
 
 // ========================================
 // Carrier Discovery DTO
 // ========================================
 // What a requester may learn about a carrier whose declared trajet covers their
-// job: the ten fields of docs/specs/carriers_on_route_spec.md §4.3, and an
-// eleventh is a spec change rather than an implementation detail.
+// job: the twelve fields of docs/specs/carriers_on_route_spec.md §4.3 (the
+// eleventh and twelfth, vehicle type and tail lift, came with V15 on 2026-12-14
+// and are argued in §4.6), and a thirteenth is a spec change rather than an implementation detail.
 //
 // The schema is the privacy boundary, not a formality. The service parses the
 // whole match row through it — geometry, capacity, the carrier row, the user
@@ -79,6 +81,22 @@ export const carrierMatchSchema = z.object({
    *  confirmation payload set (transport_status_confirmation_spec.md). */
   originCity: z.string(),
   destinationCity: z.string(),
+  /**
+   * What the trip is driven in, or `null` when not stated. The eleventh field
+   * (V15): a requester choosing between carriers needs to know a berline from a
+   * van, and a vehicle type locates and addresses nobody. `nullish` for the
+   * same reason as `legalForm`: a read that does not select the column costs a
+   * badge, not the list. The plate, the vehicle id and the vehicle row stay off.
+   */
+  vehicleType: z
+    .enum(TRIP_VEHICLE_TYPES)
+    .nullish()
+    .transform((value) => value ?? null),
+  /** The twelfth (V15): a tail lift changes what a carrier can load. */
+  tailLift: z
+    .boolean()
+    .nullish()
+    .transform((value) => value ?? false),
   /** Runs already clipped to the job's pickup window, soonest first. */
   nextRuns: z.array(z.string()),
   /** Kilometres off the trajet, rounded: the worse of the job's two ends. */

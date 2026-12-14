@@ -232,6 +232,12 @@ const matchCandidateColumns = {
   radiusKm: carrierRoutes.radiusKm,
   capacityKg: carrierRoutes.capacityKg,
   capacitySize: carrierRoutes.capacitySize,
+  // The two the requester may read (V15); `driverCount` and `maxVolumeM3`
+  // stay on the row and off `carrierMatchSchema`.
+  vehicleType: carrierRoutes.vehicleType,
+  tailLift: carrierRoutes.tailLift,
+  driverCount: carrierRoutes.driverCount,
+  maxVolumeM3: carrierRoutes.maxVolumeM3,
 } as const;
 
 /**

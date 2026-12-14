@@ -1,5 +1,11 @@
 import { z } from "zod";
 import {
+  CARRIER_LANGUAGES,
+  MAX_AREAS_CHARS,
+  MAX_EXPERIENCE_YEARS,
+  MAX_INSURANCE_EUR,
+} from "@/lib/carrier-profile-extras";
+import {
   isValidCompanyNumber,
   normalizeCompanyNumber,
   isValidIban,
@@ -47,6 +53,13 @@ const contactFields = {
   city: z.string().trim().min(1).max(120),
   postalCode: z.string().trim().regex(CONTACT_POSTAL_CODE_PATTERN, "INVALID_POSTAL_CODE"),
   bio: z.string().max(2000).optional(),
+  // I1 — optional extras. Absent leaves the stored value alone; the form sends
+  // an empty list or null to clear one.
+  languages: z.array(z.enum(CARRIER_LANGUAGES)).max(CARRIER_LANGUAGES.length).optional(),
+  areasServed: z.string().trim().max(MAX_AREAS_CHARS).nullable().optional(),
+  experienceYears: z.number().int().min(0).max(MAX_EXPERIENCE_YEARS).nullable().optional(),
+  insured: z.boolean().nullable().optional(),
+  insuranceAmountEur: z.number().int().min(0).max(MAX_INSURANCE_EUR).nullable().optional(),
 };
 
 /** The outside carrier: the full file, `carrier` role on approval. */
@@ -90,11 +103,13 @@ export const upsertCarrierSchema = z.preprocess(
 export type UpsertCarrierInput = z.infer<typeof upsertCarrierSchema>;
 
 /**
- * Banking details are validated here and then forwarded to Stripe. Only the
- * last 4 of each are persisted (carrier_kyc_spec.md §4.3), so this input shape
- * deliberately has no counterpart in the carriers table.
+ * Banking details, validated here. The last 4 of each stay on the carrier row
+ * (carrier_kyc_spec.md §4.3); since V5 (13 Dec) the account is also kept in
+ * full, encrypted, in its own table with the holder's name
+ * (`bank_details_spec.md`).
  */
 export const carrierBankingSchema = z.object({
+  accountHolder: z.string().trim().min(2, "INVALID_HOLDER").max(80, "INVALID_HOLDER"),
   iban: z.string().refine(isValidIban, "INVALID_IBAN"),
   bic: z.string().refine(isValidBic, "INVALID_BIC"),
 });

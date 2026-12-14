@@ -14,6 +14,38 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.128.0] - 2026-12-14 · feat
+
+The second half of the client's messages of 13 December: importing a file of requests, vehicles on trips, filter chips on the board, a change of e-mail address and a shorter search.
+
+- **Import a file of requests:** « Importer » on « Mes demandes » reads a CSV from your own system, shows what it understood row by row, and gives you the same rows back in Expeditop's format to correct. Only the rows that are complete become drafts, and you publish each one yourself.
+- **Your vehicle on a trip:** a trip now says which vehicle you drive (small car to truck), whether it has a tail lift, how many drivers and the largest volume. Requesters see the vehicle type and the tail lift when they look for a carrier, and can filter on both.
+- **Filter chips on the board:** « Voir tout », « Mes trajets », « Urgentes », « Autour de moi » and « Résa instantanée » sit above the list of jobs.
+- **Change your e-mail address:** a new card in your profile sends a 6-digit code to the new address; the old address is told, and your other sessions are signed out.
+- **A few more details on your driver application:** languages spoken, areas served, years of experience and insurance, all optional, shown to the team reviewing your file.
+- **A shorter search:** on a phone the search for jobs shrinks to one line after you search, and the trip form hides the country choice until you need it.
+- **Withdrawals need bank details:** a driver who has not given an IBAN is asked for it before requesting a withdrawal, with a link to the form.
+- **Words and reading:** the mode switch and the site menu say « Je transporte » and « J'expédie », and the legal pages and guides are set in a heavier weight with more space between paragraphs.
+
+## [2.127.0] - 2026-12-14 · feat
+
+The first half of the client's messages of 13 December: a carrier search, bank details for payouts, the history of a driver file, and a dozen wording and screen fixes.
+
+- **Find a carrier:** a new « Trouver un transporteur » page, opened from « Mes demandes » and from your profile. Give a departure town, an arrival town and, if you like, a day: you see the drivers who declared that trip and agreed to be contacted, and you can write to one in a tap. It shows the same few public details as a request's own list, never an address.
+- **Bank details for drivers:** the bank form now asks for the account holder's name and keeps the IBAN and BIC in full, encrypted. Only the finance team and administrators can show it, from the withdrawals queue, and each time it is shown is written in the driver's file history.
+- **A driver file's history:** administrators see, on a driver's activity page, every step of the file: sent, approved, refused, suspended, a document replaced, and changes of company, SIRET, phone or address with the old and the new value, plus who looked at the bank details.
+- **Deliveries:** the page, the sidebar and the phone bar all say « Livraisons » now. The list can be narrowed by stage: being prepared, picked up, on the way, delivered or cancelled.
+- **A second phone number:** your details accept another number, kept as private as the first.
+- **« J'ai un problème »:** the button on a run opens with « the size or weight does not match the listing » first, with photos, and opens a conversation with support.
+- **Admin lists:** the drivers list shows the driver's kind beside the name, and the users list says « Demandeur », « Chauffeur particulier » or « Chauffeur professionnel ».
+- **Wording:** « Mes informations » comes first in your profile; the board opens with « Je recherche des transports »; the card reminder and the payment-method text read as the client asked; professional applicants are told their file needs documents before validation; a driver who has sent a file is pointed to « Mes trajets ».
+
+## [2.126.3] - 2026-12-14 · infra
+
+The client's messages of 13 December are recorded. Nothing changes in the app.
+
+- **Feedback portal:** STATUS.md now holds the 26 points raised on 13 December, each with what was found in the code, and the client's six answers to the questions sent that morning. 13 points are ready to build in the next update.
+
 ## [2.126.2] - 2026-12-13 · fix
 
 Payment-provider identifiers no longer leave the server.

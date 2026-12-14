@@ -19,6 +19,25 @@ const LABELS: Record<CarrierKind, { fr: string; en: string }> = {
   professional: { fr: "Professionnel", en: "Professional" },
 };
 
+/**
+ * The short names the client asked for on 13 Dec (V11, V12): a driver is
+ * « Chauffeur particulier » or « Chauffeur professionnel », wherever the two
+ * are told apart in the admin.
+ */
+const CHIPS: Record<CarrierKind | "requester", { fr: string; en: string }> = {
+  private: { fr: "Chauffeur particulier", en: "Private driver" },
+  professional: { fr: "Chauffeur professionnel", en: "Professional driver" },
+  requester: { fr: "Demandeur", en: "Requester" },
+};
+
+export function kindChip(
+  kind: CarrierKind | "requester" | null | undefined,
+  locale: string = "fr"
+): string {
+  const chip = CHIPS[kind ?? "professional"];
+  return locale.startsWith("en") ? chip.en : chip.fr;
+}
+
 /** French unless the locale is English — the same fallback the app has. */
 export function carrierKindLabel(
   kind: CarrierKind | null | undefined,

@@ -3,6 +3,8 @@ import { appUrl } from "@/lib/app-url";
 import { nanoid } from "nanoid";
 import { db } from "@/db";
 import { carriersDal } from "@/server/dal/carriers.dal";
+import { carrierBankService } from "@/server/services/carrier-bank.service";
+import { carrierFileHistory } from "@/server/services/carrier-file-history.service";
 import * as usersDal from "@/server/dal/users.dal";
 import { offersDal } from "@/server/dal/offers.dal";
 import { shipmentsDal } from "@/server/dal/shipments.dal";
@@ -220,7 +222,22 @@ function assertStaff(viewer: Viewer) {
  */
 function carrierFields(data: UpsertCarrierInput) {
   const { kind, contactPhone, addressLine, city, postalCode, bio } = data;
-  const contact = { kind, contactPhone, addressLine, city, postalCode, bio };
+  const contact = {
+    kind,
+    contactPhone,
+    addressLine,
+    city,
+    postalCode,
+    bio,
+    // I1: optional extras. `undefined` leaves a stored value alone; an amount
+    // means nothing without « insured », so « no » or « not said » clears it.
+    languages: data.languages,
+    areasServed: data.areasServed === undefined ? undefined : data.areasServed || null,
+    experienceYears: data.experienceYears,
+    insured: data.insured,
+    insuranceAmountEur:
+      data.insured === undefined ? undefined : data.insured ? (data.insuranceAmountEur ?? null) : null,
+  };
 
   if (data.kind === "private") {
     return {
@@ -264,7 +281,9 @@ export const carrierService = {
     await userContactService.adoptPhone(userId, fields.contactPhone);
 
     if (!existing) {
-      return await carriersDal.create({ id: nanoid(), userId, ...fields });
+      const created = await carriersDal.create({ id: nanoid(), userId, ...fields });
+      await carrierFileHistory.record(created.id, "created", { actorId: userId });
+      return created;
     }
 
     if (existing.status === "submitted" || existing.status === "under_review") {
@@ -282,23 +301,33 @@ export const carrierService = {
     const identityChanged =
       existing.status === "approved" && existing.siret !== fields.siret;
 
-    return await carriersDal.update(existing.id, {
+    const updated = await carriersDal.update(existing.id, {
       ...fields,
       status: identityChanged ? "under_review" : existing.status,
     });
+    // Edits to a draft are not history; what changes once the file is in the
+    // team's hands is (C18).
+    if (existing.status !== "draft") {
+      await carrierFileHistory.recordChanges(existing.id, existing, fields, userId);
+    }
+    return updated;
   },
 
   /**
-   * Persists only the last 4 characters of the IBAN and the BIC. The full IBAN
-   * never reaches our database — and, despite what this comment used to say,
-   * it is not forwarded to Stripe either: nothing is sent anywhere
-   * (payout_safety_spec.md §6).
+   * The last 4 of the IBAN and the BIC stay on the carrier row, as before. The
+   * account itself is kept in full, encrypted, in `carrier_bank_accounts`
+   * (V5, bank_details_spec.md), for the person who makes the transfer by hand.
+   * Nothing is forwarded to Stripe or anywhere else (stripe_connect_removed_spec.md).
+   * Without `BANK_DATA_KEY` only the last 4 are kept, as before 13 Dec.
    */
   async setBanking(userId: string, data: CarrierBankingInput) {
     const carrier = await this.requireOwnCarrier(userId);
 
-    // TODO(WP6/Phase C): forward `data` to Stripe Connect when creating the
-    // external account. Persisting only the redacted form is deliberate.
+    await carrierBankService.save(carrier.id, {
+      holderName: data.accountHolder,
+      iban: data.iban,
+      bic: data.bic,
+    });
     return await carriersDal.update(carrier.id, {
       ibanLast4: last4(data.iban),
       bicLast4: last4(data.bic),
@@ -316,7 +345,8 @@ export const carrierService = {
       throw err("DOCUMENT_ALREADY_EXPIRED", 400);
     }
 
-    return await carriersDal.upsertDocument({
+    const replaced = carrier.documents.some((doc) => doc.kind === data.kind);
+    const saved = await carriersDal.upsertDocument({
       id: nanoid(),
       carrierId: carrier.id,
       kind: data.kind,
@@ -326,6 +356,12 @@ export const carrierService = {
       expiresAt: data.expiresAt ?? null,
       status: "pending",
     });
+    await carrierFileHistory.record(
+      carrier.id,
+      replaced ? "document_replaced" : "document_uploaded",
+      { actorId: userId, reason: data.kind }
+    );
+    return saved;
   },
 
   /**
@@ -350,6 +386,14 @@ export const carrierService = {
         : { status: "submitted" }
     );
 
+    const sentBefore =
+      carrier.approvedAt !== null ||
+      carrier.status === "rejected" ||
+      carrier.status === "deregistered";
+    await carrierFileHistory.record(carrier.id, sentBefore ? "resubmitted" : "submitted", {
+      actorId: userId,
+    });
+
     // Best-effort: a failed alert must not fail the submission (§REQ-07).
     await alertAdminsOfApplication(carrier).catch((e) =>
       console.error("driver application alert failed", e)
@@ -366,7 +410,9 @@ export const carrierService = {
   async withdrawApplication(userId: string) {
     const carrier = await this.requireOwnCarrier(userId);
     if (carrier.status !== "submitted") throw err("NOT_SUBMITTED", 409);
-    return await carriersDal.update(carrier.id, { status: "draft" });
+    const withdrawn = await carriersDal.update(carrier.id, { status: "draft" });
+    await carrierFileHistory.record(carrier.id, "withdrawn", { actorId: userId });
+    return withdrawn;
   },
 
   async getOwnApplication(userId: string) {
@@ -530,7 +576,9 @@ export const carrierService = {
       throw err("KIND_LOCKED", 409);
     }
 
-    return await carriersDal.update(carrierId, fields);
+    const updated = await carriersDal.update(carrierId, fields);
+    await carrierFileHistory.recordChanges(carrierId, carrier, fields, viewer.userId);
+    return updated;
   },
 
   /** A vehicle added to a driver's file by staff — assignment needs one. */
@@ -675,6 +723,7 @@ export const carrierService = {
       return updated;
     });
 
+    await carrierFileHistory.record(carrierId, "approved", { actorId: adminId });
     await congratulateOnApproval(carrier.userId, carrier.kind);
 
     return approved;
@@ -690,6 +739,7 @@ export const carrierService = {
       approvedBy: adminId,
     });
 
+    await carrierFileHistory.record(carrierId, "rejected", { actorId: adminId, reason });
     await notifyCarrier(carrier.userId, "Dossier chauffeur refusé", reason);
 
     return rejected;
@@ -699,7 +749,7 @@ export const carrierService = {
    * Suspension stops new bids. Shipments already under way continue, so a
    * delivery in progress is never stranded (roles_spec.md edge case 4).
    */
-  async suspend(carrierId: string, reason: string) {
+  async suspend(carrierId: string, reason: string, actorId?: string) {
     const carrier = await carriersDal.getById(carrierId);
     if (!carrier) throw err("CARRIER_NOT_FOUND", 404);
 
@@ -708,6 +758,7 @@ export const carrierService = {
       suspensionReason: reason,
     });
 
+    await carrierFileHistory.record(carrierId, "suspended", { actorId, reason });
     await notifyCarrier(carrier.userId, "Compte chauffeur suspendu", reason);
 
     return suspended;
@@ -787,6 +838,10 @@ export const carrierService = {
       );
     });
 
+    await carrierFileHistory.record(carrier.id, "deregistered", {
+      actorId: actor.userId,
+      reason,
+    });
     if (actor.userId !== carrier.userId) {
       await notifyCarrier(
         carrier.userId,
@@ -808,7 +863,7 @@ export const carrierService = {
     // self-enrolment existed (or one whose roles were edited by hand) holds
     // none — and « approved, but driver access is off » is a dead end an admin
     // could not repair from the screen. Both writes are idempotent.
-    return await db.transaction(async (tx) => {
+    const reinstated = await db.transaction(async (tx) => {
       const updated = await carriersDal.update(
         carrierId,
         { status: "approved", suspensionReason: null },
@@ -817,6 +872,8 @@ export const carrierService = {
       await enrolAsOwnDriver(carrier, actor.userId, tx);
       return updated;
     });
+    await carrierFileHistory.record(carrierId, "reinstated", { actorId: actor.userId });
+    return reinstated;
   },
 
   /** Daily cron: warn before expiry, suspend once a required document lapses. */

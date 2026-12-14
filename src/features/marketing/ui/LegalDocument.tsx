@@ -44,7 +44,7 @@ export function LegalDocument({ namespace }: { namespace: string }) {
   const sections = readSections(t.raw("sections"));
 
   return (
-    <div className={`${LP_PROSE_CONTAINER} flex flex-col gap-9 pb-4`}>
+    <div className={`${LP_PROSE_CONTAINER} flex flex-col gap-10 pb-4 font-medium`}>
       <span className="font-mono text-[11px] tracking-[0.14em] text-[var(--lp-faint)]">
         {t("lastUpdated")}
       </span>
@@ -52,7 +52,7 @@ export function LegalDocument({ namespace }: { namespace: string }) {
       {sections.map((section, index) => (
         // Keyed by position, not by text: translators edit this copy, and two
         // sections sharing a title would collide on a text key.
-        <section key={index} className="flex flex-col gap-3">
+        <section key={index} className="flex flex-col gap-4">
           <h2 className={LP_H3}>
             {/* Numbered from position: inserting a clause must not mean
                 renumbering every heading after it in two languages. */}
@@ -69,7 +69,7 @@ export function LegalDocument({ namespace }: { namespace: string }) {
           ))}
 
           {section.items?.length ? (
-            <ul className="m-0 flex list-disc flex-col gap-1.5 pl-5">
+            <ul className="m-0 flex list-disc flex-col gap-2 pl-5">
               {section.items.map((item, position) => (
                 <li key={position} className={LP_BODY}>
                   {item}

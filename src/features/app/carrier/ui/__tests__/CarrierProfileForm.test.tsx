@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -77,7 +77,11 @@ describe("CarrierProfileForm — the kind is a radio", () => {
     const onError = renderForm();
 
     expect(screen.getByRole("radiogroup", { name: "Vous êtes…" })).toBeInTheDocument();
-    expect(screen.getAllByRole("radio")).toHaveLength(2);
+    // The optional insurance question has radios of its own (I1), so the kind
+    // group is counted by itself.
+    expect(
+      within(screen.getByRole("radiogroup", { name: "Vous êtes…" })).getAllByRole("radio")
+    ).toHaveLength(2);
     expect(screen.getByRole("radio", { name: PROFESSIONAL })).toBeChecked();
     expect(screen.getByRole("radio", { name: PRIVATE })).not.toBeChecked();
     expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
@@ -163,7 +167,55 @@ describe("CarrierProfileForm — what is sent", () => {
       city: "Lyon",
       postalCode: "69000",
       bio: undefined,
+      // I1: the optional extras go as blanks, which clear a stored answer.
+      languages: [],
+      areasServed: null,
+      experienceYears: null,
+      insured: null,
+      insuranceAmountEur: null,
     });
+  });
+
+  // I1 — the extras are folded, optional, and sent as typed.
+  it("sends the languages, areas, experience and insurance a driver adds", async () => {
+    renderForm();
+    fireEvent.click(screen.getByRole("radio", { name: PRIVATE }));
+    fillContact();
+
+    fireEvent.click(screen.getByRole("button", { name: "Français" }));
+    fireEvent.click(screen.getByRole("button", { name: "Arabe" }));
+    type("Zones desservies", "Lyon et alentours");
+    type("Années d'expérience", "5");
+    fireEvent.click(screen.getByRole("radio", { name: "Oui" }));
+    type("Montant couvert (€)", "50000");
+    save();
+
+    await waitFor(() => expect(mutate).toHaveBeenCalledTimes(1));
+    expect(mutate).toHaveBeenCalledWith(
+      expect.objectContaining({
+        languages: ["fr", "ar"],
+        areasServed: "Lyon et alentours",
+        experienceYears: 5,
+        insured: true,
+        insuranceAmountEur: 50000,
+      })
+    );
+  });
+
+  it("drops an insurance amount typed before choosing « Non »", async () => {
+    renderForm();
+    fireEvent.click(screen.getByRole("radio", { name: PRIVATE }));
+    fillContact();
+
+    fireEvent.click(screen.getByRole("radio", { name: "Oui" }));
+    type("Montant couvert (€)", "9000");
+    fireEvent.click(screen.getByRole("radio", { name: "Non" }));
+    save();
+
+    await waitFor(() => expect(mutate).toHaveBeenCalledTimes(1));
+    expect(mutate).toHaveBeenCalledWith(
+      expect.objectContaining({ insured: false, insuranceAmountEur: null })
+    );
   });
 
   it("refuses a professional with no company number, and sends nothing", async () => {
