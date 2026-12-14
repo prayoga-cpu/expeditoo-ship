@@ -18,6 +18,7 @@ import {
 } from "../hooks/useWithdrawals";
 import type { ReviewRow } from "../api/withdrawals.api";
 import { RefuseButton } from "./RefuseButton";
+import { RevealBankAccount } from "./RevealBankAccount";
 
 const TONE: Record<ReviewRow["status"], string> = {
   requested: "tone-warning",
@@ -114,7 +115,11 @@ export function WithdrawalQueue() {
                           bic: row.bicLast4 ?? "—",
                         })
                       : t("payToMissing")}
+                    {row.accountHolder ? ` · ${row.accountHolder}` : ""}
                   </p>
+                  {row.carrierRecordId && row.accountHolder && (
+                    <RevealBankAccount carrierRecordId={row.carrierRecordId} />
+                  )}
                   {row.reference && (
                     <p className="mt-1 font-mono text-xs text-muted-foreground">
                       {row.reference}

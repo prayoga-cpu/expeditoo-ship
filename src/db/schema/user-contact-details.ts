@@ -17,6 +17,8 @@ export const userContactDetails = pgTable("user_contact_details", {
     .primaryKey()
     .references(() => user.id, { onDelete: "cascade" }),
   phone: text("phone"),
+  /** A second number for the account itself (V7, 13 Dec 2026). */
+  phone2: text("phone_2"),
   relativeName: text("relative_name"),
   relativePhone: text("relative_phone"),
   /** A second number for the same person (phones_spec.md §2). */

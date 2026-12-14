@@ -92,6 +92,7 @@ describe("ContactDetailsCard", () => {
       lastName: "Dupont",
       alias: "Jeannot",
       phone: "",
+      phone2: "",
       relativeName: "Marie Dupont",
       relativePhone: "",
       relativePhone2: "",

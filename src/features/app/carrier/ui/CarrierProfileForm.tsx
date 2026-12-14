@@ -39,6 +39,14 @@ import {
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Textarea } from "@/components/ui/textarea";
+import {
+  CARRIER_LANGUAGES,
+  MAX_AREAS_CHARS,
+  MAX_EXPERIENCE_YEARS,
+  MAX_INSURANCE_EUR,
+} from "@/lib/carrier-profile-extras";
+import { NumericInput } from "@/components/ui/numeric-input";
+import { NUMERIC_RULES, parseDecimal } from "@/lib/numeric-input";
 import { useSaveCarrierProfile } from "../hooks/useCarrier";
 import type { CarrierApplication } from "../api/carrier.api";
 
@@ -66,6 +74,12 @@ function buildSchema(t: Translate) {
       city: z.string().trim().min(1, t("errors.city")).max(120),
       postalCode: z.string().refine(isValidContactPostalCode, t("errors.postalCode")),
       bio: z.string().max(2000).optional(),
+      // I1: optional extras, held as the form types them.
+      languages: z.array(z.string()),
+      areasServed: z.string().max(MAX_AREAS_CHARS),
+      experienceYears: z.string(),
+      insured: z.enum(["unset", "yes", "no"]),
+      insuranceAmount: z.string(),
     })
     .superRefine((values, ctx) => {
       if (values.kind === "private") return;
@@ -109,6 +123,14 @@ export function CarrierProfileForm({ application }: CarrierProfileFormProps) {
       city: application?.city ?? "",
       postalCode: application?.postalCode ?? "",
       bio: application?.bio ?? "",
+      languages: application?.languages ?? [],
+      areasServed: application?.areasServed ?? "",
+      experienceYears:
+        application?.experienceYears == null ? "" : String(application.experienceYears),
+      insured:
+        application?.insured == null ? "unset" : application.insured ? "yes" : "no",
+      insuranceAmount:
+        application?.insuranceAmountEur == null ? "" : String(application.insuranceAmountEur),
     },
   });
 
@@ -119,6 +141,7 @@ export function CarrierProfileForm({ application }: CarrierProfileFormProps) {
       city: values.city,
       postalCode: values.postalCode.trim(),
       bio: values.bio || undefined,
+      ...extrasFromValues(values),
     };
     save.mutate(
       values.kind === "private"
@@ -155,6 +178,9 @@ export function CarrierProfileForm({ application }: CarrierProfileFormProps) {
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
             <KindChoice control={form.control} t={t} locked={kindLocked} />
+            {!inHouse && (
+              <p className="text-sm text-muted-foreground">{t("proNotice")}</p>
+            )}
             {!inHouse && <CompanyFields control={form.control} t={t} />}
             {inHouse && (
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -162,6 +188,7 @@ export function CarrierProfileForm({ application }: CarrierProfileFormProps) {
               </div>
             )}
             <AddressFields control={form.control} t={t} inHouse={inHouse} />
+            <ExtraFields form={form} application={application} />
             <div className="flex justify-end">
               <Button type="submit" disabled={save.isPending}>
                 {save.isPending ? t("saving") : t("save")}
@@ -401,5 +428,163 @@ function TextField({ control, name, label, placeholder, maxLength, required }: T
         </FormItem>
       )}
     />
+  );
+}
+
+/** The form's text read back as the extras the API takes; blanks clear. */
+function extrasFromValues(values: ProfileFormValues) {
+  const years = parseDecimal(values.experienceYears);
+  const amount = parseDecimal(values.insuranceAmount);
+  return {
+    languages: values.languages,
+    areasServed: values.areasServed.trim() || null,
+    experienceYears:
+      years === null ? null : Math.min(MAX_EXPERIENCE_YEARS, Math.max(0, Math.round(years))),
+    insured: values.insured === "unset" ? null : values.insured === "yes",
+    insuranceAmountEur:
+      values.insured === "yes" && amount !== null
+        ? Math.min(MAX_INSURANCE_EUR, Math.max(0, Math.round(amount)))
+        : null,
+  };
+}
+
+/**
+ * « Plus de détails » (I1): languages, areas served, experience and insurance.
+ * Optional, folded, and open by default when one is already filled so a saved
+ * answer is never hidden. The reviewer reads them; nothing here is shown to a
+ * requester.
+ */
+function ExtraFields({
+  form,
+  application,
+}: {
+  form: ReturnType<typeof useForm<ProfileFormValues>>;
+  application: CarrierApplication | null;
+}) {
+  const t = useTranslations("carrier.application.extras");
+  const languageNames = useTranslations("carrier.application.extras.languageNames");
+  const filled = Boolean(
+    application?.languages?.length ||
+      application?.areasServed ||
+      application?.experienceYears != null ||
+      application?.insured != null
+  );
+  const insured = form.watch("insured");
+  const chosen = form.watch("languages");
+
+  const toggle = (code: string) =>
+    form.setValue(
+      "languages",
+      chosen.includes(code) ? chosen.filter((c) => c !== code) : [...chosen, code],
+      { shouldDirty: true }
+    );
+
+  return (
+    <details className="group rounded-lg border border-border p-3" open={filled}>
+      <summary className="cursor-pointer text-sm font-medium">{t("summary")}</summary>
+      <div className="mt-3 space-y-4">
+        <p className="text-xs text-muted-foreground">{t("hint")}</p>
+
+        <div className="space-y-2">
+          <p className="text-sm font-medium">{t("languages")}</p>
+          <div className="flex flex-wrap gap-2">
+            {CARRIER_LANGUAGES.map((code) => (
+              <button
+                key={code}
+                type="button"
+                aria-pressed={chosen.includes(code)}
+                onClick={() => toggle(code)}
+                className={cn(
+                  "h-8 rounded-full border px-3 text-sm",
+                  chosen.includes(code)
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border bg-background hover:bg-muted"
+                )}
+              >
+                {languageNames(code)}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <FormField
+          control={form.control}
+          name="areasServed"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>{t("areasServed")}</FormLabel>
+              <FormControl>
+                <Input className="text-base" maxLength={MAX_AREAS_CHARS} placeholder={t("areasPlaceholder")} {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <FormField
+            control={form.control}
+            name="experienceYears"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>{t("experienceYears")}</FormLabel>
+                <FormControl>
+                  <NumericInput
+                    rules={NUMERIC_RULES.COUNT}
+                    value={field.value}
+                    onChange={(e) => field.onChange(e.target.value)}
+                    placeholder={t("experiencePlaceholder")}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name="insured"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>{t("insured")}</FormLabel>
+                <RadioGroup
+                  value={field.value}
+                  onValueChange={field.onChange}
+                  className="flex flex-wrap gap-4"
+                >
+                  {(["yes", "no", "unset"] as const).map((value) => (
+                    <label key={value} className="flex items-center gap-2 text-sm">
+                      <RadioGroupItem value={value} />
+                      {t(`insuredOptions.${value}`)}
+                    </label>
+                  ))}
+                </RadioGroup>
+              </FormItem>
+            )}
+          />
+        </div>
+
+        {insured === "yes" && (
+          <FormField
+            control={form.control}
+            name="insuranceAmount"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>{t("insuranceAmount")}</FormLabel>
+                <FormControl>
+                  <NumericInput
+                    rules={{ decimals: 0, integerDigits: 8 }}
+                    value={field.value}
+                    onChange={(e) => field.onChange(e.target.value)}
+                    placeholder={t("insurancePlaceholder")}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        )}
+      </div>
+    </details>
   );
 }

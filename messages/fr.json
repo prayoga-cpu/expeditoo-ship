@@ -34,7 +34,7 @@
         "home": "Accueil",
         "requestTransport": "Demander",
         "myRequests": "Demandes",
-        "shipments": "Suivi",
+        "shipments": "Livraisons",
         "messages": "Messages",
         "jobs": "Missions",
         "myOffers": "Mes offres",
@@ -97,8 +97,8 @@
     },
     "roles": {
       "admin": "Admin",
-      "carrier": "Chauffeur",
-      "user": "Utilisateur",
+      "carrier": "Je transporte",
+      "user": "J'expédie",
       "hint": "Votre niveau d'accès"
     },
     "cityField": {
@@ -398,7 +398,9 @@
       "driverApplication": "Mon dossier chauffeur",
       "becomeDriver": "Devenir chauffeur",
       "myInvoices": "Historique des transactions",
-      "myFavourites": "Mes favoris"
+      "myFavourites": "Mes favoris",
+      "myInfo": "Mes informations",
+      "findCarrier": "Trouver un transporteur"
     },
     "address": {
       "title": "Adresses",
@@ -486,12 +488,12 @@
     },
     "paymentMethods": {
       "title": "Moyens de paiement",
-      "description": "Gérez vos cartes enregistrées pour un paiement plus rapide.",
+      "description": "Gérez vos cartes enregistrées pour payer vos prochains envois facilement et en toute sécurité.",
       "addNew": "Ajouter une carte",
       "expires": "Expiration",
       "savedCards": "Cartes enregistrées",
       "emptyTitle": "Aucune carte enregistrée",
-      "emptyDesc": "Ajoutez une carte pour payer plus rapidement.",
+      "emptyDesc": "Ajoutez une carte pour payer vos prochains envois facilement et en toute sécurité.",
       "addFirst": "Ajouter une carte",
       "confirmDelete": "Êtes-vous sûr de vouloir supprimer cette carte ?",
       "deleteSuccess": "Carte supprimée",
@@ -654,7 +656,8 @@
       "address": "Adresse",
       "driverFile": "Dossier chauffeur",
       "noDriverFile": "Aucun dossier déposé : le téléphone et l'adresse sont demandés dans le dossier.",
-      "driverFilePhone": "Téléphone du dossier chauffeur"
+      "driverFilePhone": "Téléphone du dossier chauffeur",
+      "phone2": "Autre téléphone"
     },
     "activity": {
       "posted": "Demandes publiées",
@@ -680,6 +683,34 @@
       "saved": "Coordonnées enregistrées.",
       "saveFailed": "L'enregistrement a échoué. Réessayez.",
       "signOut": "Se déconnecter"
+    },
+    "email": {
+      "title": "Adresse e-mail",
+      "change": "Changer mon adresse e-mail",
+      "newLabel": "Nouvelle adresse e-mail",
+      "hint": "Nous envoyons un code à cette adresse. Rien ne change tant qu'il n'est pas saisi, et votre ancienne adresse est prévenue.",
+      "sendCode": "Envoyer le code",
+      "sending": "Envoi…",
+      "cancel": "Annuler",
+      "back": "Retour",
+      "codeSent": "Un code à 6 chiffres vient d'être envoyé à {email}.",
+      "codeLabel": "Code reçu",
+      "confirm": "Confirmer le changement",
+      "confirming": "Vérification…",
+      "done": "Votre adresse e-mail a été changée. Vos autres appareils ont été déconnectés.",
+      "errors": {
+        "generic": "Le changement n'a pas pu être fait. Réessayez dans un instant.",
+        "SAME_EMAIL": "C'est déjà l'adresse de votre compte.",
+        "GOOGLE_ONLY": "Votre compte se connecte avec Google : changez d'adresse dans votre compte Google.",
+        "EMAIL_TAKEN": "Cette adresse est déjà utilisée par un autre compte.",
+        "BORROWED_SESSION": "Une session empruntée ne peut pas changer l'adresse d'un compte.",
+        "SEND_FAILED": "Le code n'a pas pu être envoyé. Vérifiez l'adresse et réessayez.",
+        "CODE_EXPIRED": "Ce code a expiré. Demandez-en un nouveau.",
+        "INVALID_CODE": "Code incorrect. Vérifiez les 6 chiffres.",
+        "TOO_MANY_ATTEMPTS": "Trop de codes faux. Demandez-en un nouveau.",
+        "INVALID_EMAIL": "Cette adresse e-mail n'est pas valide.",
+        "CHANGE_EMAIL_RATE_LIMITED": "Trop d'essais. Réessayez dans une heure."
+      }
     }
   },
   "settings": {
@@ -908,14 +939,14 @@
     }
   },
   "deliveries": {
-    "title": "Expéditions",
+    "title": "Livraisons",
     "tabs": {
       "active": "Actives",
       "past": "Historique",
       "noActive": "Aucune livraison en cours",
-      "noActiveDesc": "Vos expéditions en cours apparaîtront ici dès qu'un transporteur sera sélectionné.",
+      "noActiveDesc": "Vos livraisons en cours apparaîtront ici dès qu'un transporteur sera sélectionné.",
       "noPast": "Aucune livraison passée",
-      "noPastDesc": "Vos expéditions livrées ou annulées apparaîtront ici.",
+      "noPastDesc": "Vos livraisons terminées ou annulées apparaîtront ici.",
       "calendar": "Calendrier"
     },
     "card": {
@@ -1021,6 +1052,16 @@
       "reference": "Réf. {ref}",
       "dayHeading": "Rendez-vous du {date}",
       "dayLabel": "{date}, {count, plural, =0 {aucun rendez-vous} one {# rendez-vous} other {# rendez-vous}}"
+    },
+    "filters": {
+      "label": "Étape de la livraison",
+      "all": "Toutes",
+      "preparing": "En préparation",
+      "pickedUp": "Retrait fait",
+      "inTransit": "En livraison",
+      "delivered": "Livraison faite",
+      "cancelled": "Annulées",
+      "none": "Aucune livraison à cette étape"
     }
   },
   "listing": {
@@ -1897,7 +1938,8 @@
         "contactFailed": "Impossible de contacter ce transporteur.",
         "listingNotFound": "Cette demande est introuvable."
       },
-      "truncated": "{shown} transporteurs affichés sur {total}."
+      "truncated": "{shown} transporteurs affichés sur {total}.",
+      "tailLift": "Hayon"
     },
     "summary": {
       "pickup": "Retrait",
@@ -1982,7 +2024,33 @@
     },
     "unread": "{count, plural, one {# message non lu} other {# messages non lus}}",
     "unreadOpen": "{count, plural, one {Lire le message non lu} other {Lire les # messages non lus}}",
-    "awaitsChoice": "Offres closes · à choisir"
+    "awaitsChoice": "Offres closes · à choisir",
+    "import": {
+      "button": "Importer",
+      "title": "Importer un fichier de demandes",
+      "description": "Choisissez un fichier CSV exporté de votre logiciel. Nous le lisons, vous le montrons ligne par ligne, puis nous créons des brouillons que vous publiez vous-même.",
+      "pick": "Choisir un fichier CSV",
+      "limits": "CSV, 200 lignes et 1 Mo au plus. Titre, poids, villes, date de retrait et budget sont nécessaires.",
+      "reading": "Lecture du fichier…",
+      "summary": "{valid, plural, =0 {Aucune ligne prête} one {# ligne prête} other {# lignes prêtes}} · {invalid, plural, =0 {aucune à corriger} one {# à corriger} other {# à corriger}}",
+      "ignored": "Colonnes ignorées : {columns}",
+      "line": "Ligne {n}",
+      "untitled": "Sans titre",
+      "more": "… et {n} autres lignes à corriger.",
+      "download": "Télécharger le fichier corrigé",
+      "create": "{n, plural, =0 {Créer les brouillons} one {Créer # brouillon} other {Créer # brouillons}}",
+      "fixHint": "Les lignes à corriger ne sont pas créées. Corrigez-les dans le fichier téléchargé (colonne « remarque ») puis importez-le de nouveau.",
+      "done": "{n, plural, =0 {Aucun brouillon créé} one {# brouillon créé} other {# brouillons créés}}. Ouvrez-les dans « Mes demandes » pour les vérifier et les publier.",
+      "close": "Fermer",
+      "errors": {
+        "FILE_TOO_LARGE": "Ce fichier dépasse 1 Mo.",
+        "FILE_EMPTY": "Ce fichier ne contient pas de ligne de demande.",
+        "TOO_MANY_ROWS": "Ce fichier dépasse 200 lignes. Coupez-le en plusieurs fichiers.",
+        "NOT_OWN_FORMAT": "Ce fichier n'est pas au format Expeditop. Importez-le d'abord pour obtenir la version corrigée.",
+        "RATE_LIMITED": "Trop d'essais. Réessayez dans un moment.",
+        "generic": "L'import a échoué. Réessayez."
+      }
+    }
   },
   "driver": {
     "panelTitle": "Espace chauffeur",
@@ -2243,8 +2311,8 @@
       "guides": "Guides",
       "routes": "Trajets fréquents",
       "blog": "Blog et guides",
-      "groupSend": "Expédier",
-      "groupCarry": "Transporter",
+      "groupSend": "J'expédie",
+      "groupCarry": "Je transporte",
       "groupResources": "Ressources",
       "auctionHouses": "Maisons de vente",
       "verification": "Vérification des transporteurs",
@@ -3045,7 +3113,8 @@
       "file": {
         "title": "Ce qu'il faut préparer",
         "body": "Un SIRET, une pièce d'identité, une attestation d'assurance et les papiers du véhicule. Vos documents sont conservés dans un stockage privé et ne sont jamais montrés à un demandeur.",
-        "link": "Voir le détail de la vérification"
+        "link": "Voir le détail de la vérification",
+        "notice": "L'inscription comme transporteur professionnel fait l'objet d'une demande spécifique et de l'envoi de justificatifs avant validation."
       },
       "cta": "Déposer mon dossier",
       "ctaSecondary": "Lire le guide du transporteur occasionnel"
@@ -4101,7 +4170,8 @@
         "requests": "Demandes publiées ({count})",
         "offers": "Offres faites ({count})",
         "conversations": "Conversations ({count})",
-        "contacts": "Contacts ({count})"
+        "contacts": "Contacts ({count})",
+        "file": "Dossier chauffeur ({count})"
       },
       "requests": {
         "emptyTitle": "Aucune demande publiée",
@@ -4157,6 +4227,36 @@
         "loadError": "Impossible de charger les contacts.",
         "backToUsers": "Retour aux utilisateurs",
         "line": "{conversations, plural, one {# conversation} other {# conversations}} · {jobs, plural, =0 {aucune demande liée} one {# demande liée} other {# demandes liées}} · {messages, plural, =0 {aucun message} one {# message} other {# messages}}"
+      },
+      "file": {
+        "emptyTitle": "Aucun historique",
+        "emptyDescription": "Rien n'est enregistré sur le dossier de ce compte. L'historique commence au jour de sa mise en service : les événements plus anciens n'y sont pas.",
+        "loadError": "Impossible de charger l'historique du dossier.",
+        "backToUsers": "Retour aux utilisateurs",
+        "change": "{field} : {from} → {to}",
+        "empty": "vide",
+        "types": {
+          "created": "Dossier créé",
+          "submitted": "Dossier envoyé",
+          "resubmitted": "Dossier renvoyé",
+          "withdrawn": "Envoi retiré",
+          "approved": "Dossier approuvé",
+          "rejected": "Dossier refusé",
+          "suspended": "Compte suspendu",
+          "reinstated": "Compte rétabli",
+          "deregistered": "Désinscription",
+          "document_uploaded": "Document ajouté",
+          "document_replaced": "Document remplacé",
+          "details_changed": "Informations modifiées"
+        },
+        "fields": {
+          "company": "Société",
+          "siret": "SIRET",
+          "phone": "Téléphone",
+          "address": "Adresse",
+          "postalCode": "Code postal",
+          "city": "Ville"
+        }
       }
     }
   },
@@ -4286,7 +4386,8 @@
           "locked": "Le type ne peut plus changer une fois le dossier approuvé. Pour le modifier, contactez le support."
         },
         "siretNearMiss": "Vous avez saisi {count} chiffres ; un SIRET en compte 14. Vérifiez le numéro s'il s'agit d'une société française.",
-        "phoneSavedAs": "Sera enregistré comme {phone}. Pour un numéro étranger, commencez par l'indicatif (+32, +41, +31…)."
+        "phoneSavedAs": "Sera enregistré comme {phone}. Pour un numéro étranger, commencez par l'indicatif (+32, +41, +31…).",
+        "proNotice": "L'inscription comme transporteur professionnel fait l'objet d'une demande spécifique et de l'envoi de justificatifs avant validation."
       },
       "banner": {
         "reasonLabel": "Motif",
@@ -4368,8 +4469,8 @@
         }
       },
       "banking": {
-        "title": "Coordonnées bancaires",
-        "description": "Nous ne conservons que les 4 derniers caractères de l'IBAN et du BIC saisis, pour que vous reconnaissiez votre compte. Vos gains vous sont virés à votre demande, sur le compte de votre RIB : si vous changez de banque, déposez aussi un nouveau RIB.",
+        "title": "Coordonnées bancaires pour recevoir l'argent des missions réalisées",
+        "description": "Saisissez le titulaire du compte, l'IBAN et le BIC. Ils sont chiffrés et lus uniquement par l'équipe qui effectue le virement de vos gains ; vous ne voyez ensuite que les 4 derniers caractères. Si vous changez de banque, saisissez-les à nouveau et déposez aussi un nouveau RIB.",
         "onFile": "Enregistré : IBAN ····{iban} · BIC ····{bic}",
         "iban": "IBAN",
         "bic": "BIC",
@@ -4378,8 +4479,10 @@
         "saving": "Enregistrement…",
         "errors": {
           "iban": "Saisissez un IBAN valide",
-          "bic": "Saisissez un BIC valide"
-        }
+          "bic": "Saisissez un BIC valide",
+          "holder": "Saisissez le nom du titulaire du compte"
+        },
+        "accountHolder": "Titulaire du compte"
       },
       "checklist": {
         "title": "À compléter avant de faire vos premières offres",
@@ -4411,6 +4514,42 @@
         "deregisterReasonLabel": "Pourquoi partez-vous ? (facultatif)",
         "confirmDeregister": "Confirmer ma désinscription",
         "cancel": "Annuler"
+      },
+      "updateHint": "Pensez à mettre vos informations à jour à chaque changement.",
+      "tripsHint": "Déclarez dès maintenant vos trajets dans « Mes trajets » : vous serez prévenu au plus vite des demandes de transport qui vous concernent.",
+      "declareTrips": "Déclarer mes trajets",
+      "extras": {
+        "summary": "Plus de détails (facultatif)",
+        "hint": "Rien ici n'est obligatoire pour envoyer votre dossier. Ces informations aident l'équipe à vous connaître ; elles ne sont pas montrées aux demandeurs.",
+        "languages": "Langues parlées",
+        "areasServed": "Zones desservies",
+        "areasPlaceholder": "Ex. Île-de-France, Normandie, Lyon et alentours",
+        "experienceYears": "Années d'expérience",
+        "experiencePlaceholder": "Ex. 5",
+        "yearsValue": "{count, plural, =0 {Moins d'un an} one {# an} other {# ans}}",
+        "insured": "Assurance transport de marchandises",
+        "insuredOptions": {
+          "yes": "Oui",
+          "no": "Non",
+          "unset": "Je ne précise pas"
+        },
+        "insuredAmount": "Oui, jusqu'à {amount}",
+        "insuranceAmount": "Montant couvert (€)",
+        "insurancePlaceholder": "Ex. 50000",
+        "languageNames": {
+          "fr": "Français",
+          "en": "Anglais",
+          "es": "Espagnol",
+          "de": "Allemand",
+          "it": "Italien",
+          "pt": "Portugais",
+          "nl": "Néerlandais",
+          "ar": "Arabe",
+          "ro": "Roumain",
+          "pl": "Polonais",
+          "tr": "Turc",
+          "zh": "Chinois"
+        }
       }
     },
     "onboarding": {
@@ -4640,7 +4779,15 @@
         "stopsHint": "Les villes par lesquelles vous passez, dans l'ordre. Trois au plus. Vous seul les voyez.",
         "stopPlaceholder": "Étape {n}",
         "addStop": "Ajouter une étape",
-        "removeStop": "Supprimer l'étape {n}"
+        "removeStop": "Supprimer l'étape {n}",
+        "vehicleType": "Type de véhicule",
+        "vehicleTypeUse": "Utiliser « {type} », comme votre véhicule",
+        "tailLift": "Hayon élévateur",
+        "driverCount": "Nombre de chauffeurs",
+        "maxVolume": "Volume de chargement maximum (m³)",
+        "maxVolumePlaceholder": "Ex. 12",
+        "vehicleFieldsHint": "Le type de véhicule et le hayon sont visibles des personnes dont la demande suit votre trajet. Le nombre de chauffeurs et le volume restent pour vous.",
+        "countries": "Pays du départ et de l'arrivée (France par défaut)"
       },
       "completed": {
         "searchPlaceholder": "Rechercher par désignation, référence, ville…",
@@ -4726,7 +4873,17 @@
         }
       },
       "capacitySizeUpTo": "Jusqu'à {size}",
-      "via": "Via {stops}"
+      "via": "Via {stops}",
+      "vehicleTypes": {
+        "little_car": "Petite voiture",
+        "berline": "Berline",
+        "break": "Break",
+        "small_van": "Petit fourgon",
+        "van": "Fourgon",
+        "truck": "Camion"
+      },
+      "tailLift": "Hayon",
+      "drivers": "{count} chauffeurs"
     },
     "planner": {
       "title": "Planificateur de tournée",
@@ -4786,7 +4943,7 @@
       "action": "Ouvrir la course"
     },
     "cardNudge": {
-      "title": "Enregistrez une carte pour aller plus vite",
+      "title": "Enregistrez une carte pour faciliter le paiement de votre demande de transport",
       "description": "Vous paierez au moment d'accepter une offre, en saisissant votre carte. Une carte enregistrée vous permet de le faire en un clic.",
       "action": "Enregistrer une carte"
     },
@@ -4865,7 +5022,9 @@
       "clear": "Effacer",
       "departureMissing": "Indiquez la ville de départ : une destination seule ne suffit pas à tracer un trajet.",
       "hintAround": "Autour de votre ville de départ : les missions dont le retrait est à proximité. Ajoutez une destination pour chercher sur votre trajet.",
-      "hintRoute": "Sur votre trajet : les missions entre le départ et la destination, dans le même sens."
+      "hintRoute": "Sur votre trajet : les missions entre le départ et la destination, dans le même sens.",
+      "collapsedPlaceholder": "Départ, arrivée, date : rechercher un transport",
+      "collapsedDays": "{count, plural, one {# jour} other {# jours}}"
     },
     "availability": {
       "empty": "Mes disponibilités",
@@ -4925,6 +5084,15 @@
       "noTripsDescription": "Déclarez les trajets que vous faites : ce filtre vous montrera les missions qui se trouvent sur votre route.",
       "declare": "Déclarer un trajet",
       "showAll": "Voir toutes les missions"
+    },
+    "lead": "Je recherche des transports",
+    "chips": {
+      "label": "Affichage de la liste",
+      "all": "Voir tout",
+      "mine": "Mes trajets",
+      "urgent": "Urgentes",
+      "near": "Autour de moi",
+      "instant": "Résa instantanée"
     }
   },
   "impersonation": {
@@ -4978,7 +5146,8 @@
       "generic": "Une erreur est survenue. Veuillez réessayer.",
       "WITHDRAWAL_HAS_INVALID_PAYOUT": "Ce retrait comprend une course remboursée, annulée ou pas encore livrée, et ne peut donc être ni approuvé ni enregistré comme payé. Refusez-le : ce qui reste dû au transporteur redeviendra disponible et il pourra refaire une demande.",
       "WITHDRAWAL_BALANCE_CHANGED": "Votre solde vient de changer. Rechargez la page, puis refaites votre demande.",
-      "WITHDRAWAL_STATUS_CHANGED": "Ce retrait a changé entre-temps : la liste est à jour, vérifiez-le avant de décider."
+      "WITHDRAWAL_STATUS_CHANGED": "Ce retrait a changé entre-temps : la liste est à jour, vérifiez-le avant de décider.",
+      "BANK_ACCOUNT_REQUIRED": "Ajoutez d'abord votre IBAN et votre BIC dans votre dossier chauffeur, puis refaites votre demande."
     },
     "loadFailed": "Gains indisponibles",
     "loadFailedHint": "Impossible de charger votre solde. Réessayez dans un instant — si le problème persiste, contactez le support.",
@@ -5006,7 +5175,17 @@
     },
     "payTo": "Virement vers l’IBAN •••• {iban} · BIC •••• {bic} — vérifiez-le sur le RIB du dossier du chauffeur.",
     "payToMissing": "Aucun IBAN renseigné : demandez-le au chauffeur avant tout virement.",
-    "held": "{amount} retenus : un problème a été signalé sur {count, plural, one {# livraison} other {# livraisons}}. Ce montant sera disponible dès que le support l'aura résolu."
+    "held": "{amount} retenus : un problème a été signalé sur {count, plural, one {# livraison} other {# livraisons}}. Ce montant sera disponible dès que le support l'aura résolu.",
+    "bank": {
+      "show": "Afficher l'IBAN",
+      "hide": "Masquer",
+      "holder": "Titulaire",
+      "logged": "Chaque affichage est inscrit à l'historique du dossier.",
+      "missing": "Aucun compte complet enregistré : utilisez le RIB du dossier.",
+      "failed": "Le compte n'a pas pu être lu. Réessayez."
+    },
+    "bankRequired": "Pour recevoir vos gains, renseignez d'abord votre IBAN et votre BIC : c'est sur ce compte que nous faisons le virement.",
+    "bankRequiredCta": "Ajouter mon IBAN"
   },
   "platformSettings": {
     "title": "Paramètres",
@@ -5248,13 +5427,13 @@
   },
   "incidents": {
     "section": {
-      "title": "Incidents",
-      "subtitle": "Signalez un problème sur cette mission, ou consultez ce qui a déjà été signalé."
+      "title": "Un problème sur cette mission ?",
+      "subtitle": "Écrivez au support depuis « J'ai un problème », ou consultez ce qui a déjà été signalé."
     },
     "report": {
-      "trigger": "Signaler un incident",
-      "title": "Signaler un incident",
-      "description": "Dites-nous ce qui s'est passé. Un opérateur est prévenu immédiatement, et une conversation avec le support s'ouvre pour assurer le suivi.",
+      "trigger": "J'ai un problème",
+      "title": "J'ai un problème",
+      "description": "Dites-nous ce qui ne va pas, avec des photos si vous le pouvez. Un opérateur est prévenu immédiatement, et une conversation avec le support s'ouvre pour assurer le suivi.",
       "submit": "Envoyer le signalement",
       "submitting": "Envoi…",
       "cancel": "Annuler"
@@ -5271,7 +5450,7 @@
       "delay": "Retard",
       "access": "Accès au site impossible",
       "vehicle": "Problème de véhicule",
-      "cargo_mismatch": "Marchandise non conforme",
+      "cargo_mismatch": "La taille ou le poids ne correspondent pas à l'annonce",
       "safety": "Problème de sécurité",
       "other": "Autre chose"
     },
@@ -5613,5 +5792,37 @@
         "cta": "Voir mes courses"
       }
     }
+  },
+  "carrierSearch": {
+    "title": "Trouver un transporteur",
+    "intro": "Indiquez un départ, une arrivée et, si vous voulez, un jour : vous verrez les transporteurs qui ont déclaré faire ce trajet et accepté d'être contactés.",
+    "from": "Départ",
+    "fromPlaceholder": "Ville de départ",
+    "to": "Arrivée",
+    "toPlaceholder": "Ville d'arrivée",
+    "date": "Jour (facultatif)",
+    "submit": "Rechercher",
+    "truncated": "{shown} transporteurs affichés sur {total}.",
+    "empty": {
+      "title": "Aucun transporteur sur ce trajet pour le moment",
+      "description": "Publiez votre demande : les transporteurs qui passent par là vous feront une offre.",
+      "create": "Publier une demande"
+    },
+    "loadError": {
+      "title": "La recherche a échoué",
+      "description": "Réessayez dans un instant.",
+      "retry": "Réessayer"
+    },
+    "errors": {
+      "fromNotFound": "Nous ne trouvons pas la ville de départ. Vérifiez son nom.",
+      "toNotFound": "Nous ne trouvons pas la ville d'arrivée. Vérifiez son nom.",
+      "dateInPast": "Ce jour est passé. Choisissez aujourd'hui ou plus tard.",
+      "matchNotFound": "Ce transporteur ne fait plus ce trajet.",
+      "rateLimited": "Trop de demandes. Réessayez dans une heure.",
+      "contactFailed": "Impossible de contacter ce transporteur."
+    },
+    "vehicleType": "Type de véhicule",
+    "anyVehicle": "Tous les véhicules",
+    "tailLift": "Avec hayon"
   }
 }

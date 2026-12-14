@@ -160,6 +160,10 @@ const candidate = (
   radiusKm: 100,
   capacityKg: 800,
   capacitySize: null,
+  vehicleType: null,
+  tailLift: false,
+  driverCount: 1,
+  maxVolumeM3: null,
   dates: [],
   ...over,
 });
@@ -474,6 +478,9 @@ describe("listForListing — the match", () => {
       // Not stated: this candidate declared no legal form, and the projection
       // says so rather than guessing « Particulier » (spec §4.5).
       legalForm: null,
+      // V15: the candidate states neither (spec §4.6).
+      vehicleType: null,
+      tailLift: false,
       originCity: "Bordeaux",
       destinationCity: "Paris",
       // The calendar day, not an instant: `toISOString()` on the local

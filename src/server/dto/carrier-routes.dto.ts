@@ -2,6 +2,7 @@ import { z } from "zod";
 import { SIZE_PRESET_IDS } from "@/lib/cargo-size";
 import { countryCodeFrom, isValidPostalCode } from "@/lib/countries";
 import { MAX_PATH_POINTS } from "@/lib/route-corridor";
+import { MAX_TRIP_DRIVERS, MAX_TRIP_VOLUME_M3, TRIP_VEHICLE_TYPES } from "@/lib/trip-vehicle";
 import { carrierRouteKindEnum } from "@/db/schema/carrier-routes";
 
 // ========================================
@@ -92,6 +93,14 @@ const baseRouteSchema = z.object({
   capacityKg: z.number().positive().max(100_000).optional(),
   /** The free space as a `/create` size preset (T15). */
   capacitySize: z.enum(SIZE_PRESET_IDS).optional(),
+  /** What the trip is driven in (V15): little car … truck. Optional. */
+  vehicleType: z.enum(TRIP_VEHICLE_TYPES).optional(),
+  /** A tail lift on the vehicle (V15). */
+  tailLift: z.boolean().default(false),
+  /** How many drivers run the trip (V19); private to the carrier. */
+  driverCount: z.number().int().min(1).max(MAX_TRIP_DRIVERS).default(1),
+  /** The largest load in m³ (V19); private to the carrier. */
+  maxVolumeM3: z.number().positive().max(MAX_TRIP_VOLUME_M3).optional(),
   notifyOnMatch: z.boolean().default(true),
   isActive: z.boolean().default(true),
   /**
@@ -252,6 +261,8 @@ export const updateCarrierRouteSchema = baseRouteSchema.partial().extend({
   vehicleId: z.string().min(1).nullable().optional(),
   capacityKg: z.number().positive().max(100_000).nullable().optional(),
   capacitySize: z.enum(SIZE_PRESET_IDS).nullable().optional(),
+  vehicleType: z.enum(TRIP_VEHICLE_TYPES).nullable().optional(),
+  maxVolumeM3: z.number().positive().max(MAX_TRIP_VOLUME_M3).nullable().optional(),
   validFrom: z.coerce.date().nullable().optional(),
   validUntil: z.coerce.date().nullable().optional(),
 });

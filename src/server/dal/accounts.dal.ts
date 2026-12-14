@@ -15,3 +15,17 @@ export async function deleteCredentialAccounts(userId: string): Promise<number> 
 
   return deleted.length;
 }
+
+/**
+ * Does this person sign in with an e-mail and password? A Google-only account
+ * has no credential row, and its address is Google's to change, not ours
+ * (change_email_spec.md §3).
+ */
+export async function hasCredentialAccount(userId: string): Promise<boolean> {
+  const [row] = await db
+    .select({ id: account.id })
+    .from(account)
+    .where(and(eq(account.userId, userId), eq(account.providerId, "credential")))
+    .limit(1);
+  return Boolean(row);
+}

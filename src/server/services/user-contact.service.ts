@@ -37,6 +37,7 @@ function toView(row: NonNullable<Awaited<ReturnType<typeof userContactDal.get>>>
     lastName: row.lastName,
     alias: row.alias,
     phone: row.phone,
+    phone2: row.phone2,
     relativeName: row.relativeName,
     relativePhone: row.relativePhone,
     relativePhone2: row.relativePhone2,
@@ -65,6 +66,7 @@ function nameColumns(input: UpdateUserContactInput, current: UserContactView) {
 function detailColumns(input: UpdateUserContactInput) {
   return {
     ...(input.phone !== undefined && { phone: cleared(input.phone) }),
+    ...(input.phone2 !== undefined && { phone2: cleared(input.phone2) }),
     ...(input.relativeName !== undefined && { relativeName: cleared(input.relativeName) }),
     ...(input.relativePhone !== undefined && { relativePhone: cleared(input.relativePhone) }),
     ...(input.relativePhone2 !== undefined && { relativePhone2: cleared(input.relativePhone2) }),

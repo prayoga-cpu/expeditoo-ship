@@ -78,8 +78,8 @@ describe("AccessSwitcher", () => {
   });
 
   it.each([
-    ["en", en, "Driver"],
-    ["fr", fr, "Chauffeur"],
+    ["en", en, "I carry"],
+    ["fr", fr, "Je transporte"],
   ] as const)("labels a driver-or-carrier account's badge in %s", (locale, messages, label) => {
     auth.user = { roles: ["shipper", "carrier"] };
     auth.isLoading = false;
@@ -96,7 +96,7 @@ describe("AccessSwitcher", () => {
 
     // Defaults to Driver for someone who drives: the board is there, and the
     // back office is one click away in this very menu.
-    expect(screen.getByText("Driver")).toBeInTheDocument();
+    expect(screen.getByText("I carry")).toBeInTheDocument();
     expect(screen.getByRole("button")).toBeInTheDocument();
   });
 
@@ -109,8 +109,8 @@ describe("AccessSwitcher", () => {
     expect(
       await screen.findByRole("menuitem", { name: "Admin" })
     ).toBeInTheDocument();
-    expect(screen.getByRole("menuitem", { name: "Driver" })).toBeInTheDocument();
-    expect(screen.getByRole("menuitem", { name: "User" })).toBeInTheDocument();
+    expect(screen.getByRole("menuitem", { name: "I carry" })).toBeInTheDocument();
+    expect(screen.getByRole("menuitem", { name: "I ship" })).toBeInTheDocument();
     expect(screen.queryByText("Become a driver")).not.toBeInTheDocument();
     expect(screen.queryByText("My driver application")).not.toBeInTheDocument();
   });
@@ -140,7 +140,7 @@ describe("AccessSwitcher", () => {
 
     renderWith({ defaultOpen: true });
 
-    fireEvent.click(await screen.findByRole("menuitem", { name: "User" }));
+    fireEvent.click(await screen.findByRole("menuitem", { name: "I ship" }));
 
     expect(window.localStorage.getItem("expeditoo-active-access")).toBe("user");
     expect(push).toHaveBeenCalledWith("/home");

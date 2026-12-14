@@ -1,5 +1,6 @@
 import { api } from "@/lib/fetcher";
 import type {
+  ActivityFileEventView,
   ActivityContactView,
   ActivityConversationView,
   ActivityJobView,
@@ -18,6 +19,7 @@ import type {
  */
 
 export type {
+  ActivityFileEventView,
   ActivityContactView,
   ActivityConversationView,
   ActivityJobView,
@@ -47,6 +49,9 @@ export const userActivityApi = {
 
   contacts: (userId: string) =>
     api.get<ActivityContactView[]>(`${base(userId)}/contacts`),
+
+  fileHistory: (userId: string) =>
+    api.get<ActivityFileEventView[]>(`${base(userId)}/file-history`),
 
   thread: (userId: string, conversationId: string, page: number) =>
     api.get<ActivityThreadView>(

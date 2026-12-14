@@ -175,7 +175,16 @@ export function WithdrawalPanel() {
             </Button>
           )}
 
-          {!open && !data.canRequest && data.availableCents > 0 && (
+          {!open && data.needsBankAccount && data.availableCents > 0 && (
+            <div className="space-y-2 rounded-lg border border-border bg-input p-3 text-sm">
+              <p>{t("bankRequired")}</p>
+              <Button asChild size="sm" variant="outline">
+                <Link href="/carrier/application">{t("bankRequiredCta")}</Link>
+              </Button>
+            </div>
+          )}
+
+          {!open && !data.canRequest && !data.needsBankAccount && data.availableCents > 0 && (
             <p className="text-sm text-muted-foreground">
               {t("belowMinimum", {
                 minimum: formatCurrency(data.minimumCents),

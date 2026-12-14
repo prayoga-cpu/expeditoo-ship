@@ -8,7 +8,9 @@ import { RowList } from "@/components/ui/row-list";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PageLoader } from "@/components/ui/page-loader";
 import { CenteredEmptyState } from "@/components/ui/centered-empty-state";
+import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
+import { matchesStage, stagesFor, type Stage } from "../lib/stage-filter";
 import { DeliveriesCalendar } from "./DeliveriesCalendar";
 import { DeliveryCard } from "./DeliveryCard";
 import type { DeliverySummaryView, DeliveryTab } from "../types";
@@ -33,6 +35,11 @@ export function Deliveries({
 }: DeliveriesProps) {
   const t = useTranslations("deliveries");
   const next = useTranslations("common.nextSteps");
+  const [stage, setStage] = useState<Stage>("all");
+  // A stage belongs to a tab: leaving the tab leaves its filter.
+  useEffect(() => setStage("all"), [activeTab]);
+  const stages = stagesFor(activeTab);
+  const shown = deliveries.filter((d) => matchesStage(d.status, stage));
 
   return (
     <div className="mx-auto flex h-full w-full max-w-3xl flex-col p-0 sm:p-6">
@@ -50,6 +57,22 @@ export function Deliveries({
         </TabsList>
 
         <TabsContent value={activeTab} className="flex flex-1 flex-col gap-3 pt-4">
+          {stages.length > 0 && !isLoading && !error && deliveries.length > 0 && (
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label={t("filters.label")}>
+              {stages.map((value) => (
+                <Button
+                  key={value}
+                  type="button"
+                  size="sm"
+                  variant={stage === value ? "default" : "outline"}
+                  aria-pressed={stage === value}
+                  onClick={() => setStage(value)}
+                >
+                  {t(`filters.${value}`)}
+                </Button>
+              ))}
+            </div>
+          )}
           {activeTab === "calendar" ? (
             <DeliveriesCalendar />
           ) : isLoading ? (
@@ -61,13 +84,20 @@ export function Deliveries({
               description={error}
               onRetry={onRetry}
             />
-          ) : deliveries.length > 0 ? (
+          ) : shown.length > 0 ? (
             // Rows edge to edge on a phone, cards from `sm` (RowList).
             <RowList className="flex flex-col gap-3">
-              {deliveries.map((delivery) => (
+              {shown.map((delivery) => (
                 <DeliveryCard key={delivery.id} delivery={delivery} />
               ))}
             </RowList>
+          ) : deliveries.length > 0 ? (
+            // A filter that matches nothing leads back to the whole list.
+            <CenteredEmptyState variant="page" icon={PackageOpen} title={t("filters.none")}>
+              <Button variant="outline" onClick={() => setStage("all")}>
+                {t("filters.all")}
+              </Button>
+            </CenteredEmptyState>
           ) : (
             <CenteredEmptyState
               variant="page"

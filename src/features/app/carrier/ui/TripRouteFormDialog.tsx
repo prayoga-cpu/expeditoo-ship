@@ -44,6 +44,7 @@ import {
 import type { Vehicle } from "../api/carrier.api";
 import { CityField, type CityValue } from "@/components/ui/city-field";
 import { MAX_PATH_POINTS } from "@/lib/route-corridor";
+import { MAX_TRIP_DRIVERS, TRIP_VEHICLE_TYPES, type TripVehicleType } from "@/lib/trip-vehicle";
 import type {
   CarrierRoute,
   CarrierRouteInput,
@@ -84,6 +85,13 @@ export interface FormState {
   /** « Jusqu'à … », first: the client asked for sizes rather than weight (T15). */
   capacitySize: SizePresetId | "";
   capacityKg: string;
+  /** What the trip is driven in; pre-filled from the chosen vehicle (V15). */
+  vehicleType: TripVehicleType | "";
+  tailLift: boolean;
+  /** Text, like every number on a form (gotcha 18); `1` by default (V19). */
+  driverCount: string;
+  /** m³, optional (V19). */
+  maxVolumeM3: string;
   notifyOnMatch: boolean;
   isActive: boolean;
   isDiscoverable: boolean;
@@ -103,6 +111,10 @@ export const blankForm = (): FormState => ({
   vehicleId: NO_VEHICLE,
   capacitySize: "",
   capacityKg: "",
+  vehicleType: "",
+  tailLift: false,
+  driverCount: "1",
+  maxVolumeM3: "",
   notifyOnMatch: true,
   isActive: true,
   isDiscoverable: true,
@@ -135,6 +147,10 @@ function formFromRoute(route: CarrierRoute): FormState {
     vehicleId: route.vehicleId ?? NO_VEHICLE,
     capacitySize: route.capacitySize ?? "",
     capacityKg: route.capacityKg === null ? "" : String(route.capacityKg),
+    vehicleType: route.vehicleType ?? "",
+    tailLift: route.tailLift ?? false,
+    driverCount: String(route.driverCount ?? 1),
+    maxVolumeM3: route.maxVolumeM3 == null ? "" : String(route.maxVolumeM3),
     notifyOnMatch: route.notifyOnMatch,
     isActive: route.isActive,
     isDiscoverable: route.isDiscoverable,
@@ -170,6 +186,8 @@ export function toInput(form: FormState): CarrierRouteInput {
 
   // « 45,5 » is 45.5: `parseFloat` stopped at the comma (gotcha 18).
   const capacity = parseDecimal(form.capacityKg);
+  const volume = parseDecimal(form.maxVolumeM3);
+  const drivers = Math.round(parseDecimal(form.driverCount) ?? 1);
 
   return {
     label: form.label.trim() || undefined,
@@ -193,6 +211,10 @@ export function toInput(form: FormState): CarrierRouteInput {
     vehicleId: form.vehicleId === NO_VEHICLE ? null : form.vehicleId,
     capacitySize: form.capacitySize || null,
     capacityKg: capacity !== null && capacity > 0 ? capacity : null,
+    vehicleType: form.vehicleType || null,
+    tailLift: form.tailLift,
+    driverCount: Math.min(MAX_TRIP_DRIVERS, Math.max(1, drivers)),
+    maxVolumeM3: volume !== null && volume > 0 ? volume : null,
     notifyOnMatch: form.notifyOnMatch,
     isActive: form.isActive,
     isDiscoverable: form.isDiscoverable,
@@ -288,14 +310,43 @@ export function TripRouteFormDialog({
             </ToggleGroup>
           </div>
 
+          {/* V14: a trip is « ville de départ / ville d'arrivée / date », the way
+              the client sketched it. The countries, which are France for almost
+              everyone, fold away — and stay open for a trip that leaves it. */}
+          <details
+            className="rounded-lg border border-border p-3"
+            open={form.originCountry !== DEFAULT_COUNTRY || form.destinationCountry !== DEFAULT_COUNTRY}
+          >
+            <summary className="cursor-pointer text-sm font-medium">{t("countries")}</summary>
+            <div className="mt-3 grid gap-4 md:grid-cols-2">
+              <div className="space-y-1">
+                <Label htmlFor="trip-origin-country" className="text-xs text-muted-foreground">
+                  {t("origin")}
+                </Label>
+                <CountrySelect
+                  id="trip-origin-country"
+                  value={form.originCountry}
+                  onChange={(originCountry) => patch({ originCountry, origin: EMPTY_POINT })}
+                />
+              </div>
+              <div className="space-y-1">
+                <Label htmlFor="trip-destination-country" className="text-xs text-muted-foreground">
+                  {t("destination")}
+                </Label>
+                <CountrySelect
+                  id="trip-destination-country"
+                  value={form.destinationCountry}
+                  onChange={(destinationCountry) =>
+                    patch({ destinationCountry, destination: EMPTY_POINT })
+                  }
+                />
+              </div>
+            </div>
+          </details>
+
           <div className="grid gap-4 md:grid-cols-2">
             <div className="space-y-2">
               <Label>{t("origin")}</Label>
-              <CountrySelect
-                id="trip-origin-country"
-                value={form.originCountry}
-                onChange={(originCountry) => patch({ originCountry, origin: EMPTY_POINT })}
-              />
               <LocationPickerField
                 // Remounted per country: the map opens on, and is held to, it.
                 key={form.originCountry}
@@ -309,13 +360,6 @@ export function TripRouteFormDialog({
             </div>
             <div className="space-y-2">
               <Label>{t("destination")}</Label>
-              <CountrySelect
-                id="trip-destination-country"
-                value={form.destinationCountry}
-                onChange={(destinationCountry) =>
-                  patch({ destinationCountry, destination: EMPTY_POINT })
-                }
-              />
               <LocationPickerField
                 key={form.destinationCountry}
                 id="trip-destination"
@@ -404,6 +448,12 @@ export function TripRouteFormDialog({
               />
             </div>
           </div>
+
+          <VehicleTypeFields
+            form={form}
+            vehicles={vehicles}
+            onChange={patch}
+          />
 
           <div className="flex items-center justify-between rounded-lg border border-border p-4">
             <div className="space-y-0.5 pr-4">
@@ -640,4 +690,117 @@ function StopList({
       </Button>
     </div>
   );
+}
+
+/**
+ * What the trip is driven in, the tail lift, how many drivers and the largest
+ * load (V15, V19). The type is pre-filled from the registered vehicle the first
+ * time one is chosen and stays the driver's to change; the type and the tail
+ * lift are shown to a requester on the carrier card, the driver count and the
+ * volume are not (carriers_on_route_spec.md §4.6).
+ */
+function VehicleTypeFields({
+  form,
+  vehicles,
+  onChange,
+}: {
+  form: FormState;
+  vehicles: Vehicle[];
+  onChange: (next: Partial<FormState>) => void;
+}) {
+  const t = useTranslations("carrier.trips.form");
+  const types = useTranslations("carrier.trips.vehicleTypes");
+  // The chosen vehicle's own type, offered as a one-tap pre-fill rather than
+  // applied silently: « petit fourgon » and « fourgon » share a vehicle row.
+  const registered = vehicles.find((v) => v.id === form.vehicleId);
+  const suggestion = registered ? typeOfVehicle(registered.type) : null;
+
+  return (
+    <div className="space-y-3">
+      <div className="space-y-2">
+        <Label id="trip-vehicle-type">{t("vehicleType")}</Label>
+        <ToggleGroup
+          type="single"
+          variant="outline"
+          aria-labelledby="trip-vehicle-type"
+          value={form.vehicleType}
+          onValueChange={(next) => onChange({ vehicleType: (next as TripVehicleType) || "" })}
+          className="grid w-full grid-cols-2 sm:grid-cols-3"
+        >
+          {TRIP_VEHICLE_TYPES.map((id) => (
+            <ToggleGroupItem key={id} value={id} className="text-xs sm:text-sm">
+              {types(id)}
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
+        {suggestion && form.vehicleType === "" && (
+          <Button
+            type="button"
+            variant="link"
+            size="sm"
+            className="h-auto p-0 text-xs"
+            onClick={() =>
+              onChange({
+                vehicleType: suggestion,
+                ...(registered?.type === "hayon_tailgate" ? { tailLift: true } : {}),
+              })
+            }
+          >
+            {t("vehicleTypeUse", { type: types(suggestion) })}
+          </Button>
+        )}
+      </div>
+
+      <div className="flex items-center justify-between rounded-lg border border-border p-3 sm:p-4">
+        <Label htmlFor="trip-tail-lift">{t("tailLift")}</Label>
+        <Switch
+          id="trip-tail-lift"
+          checked={form.tailLift}
+          onCheckedChange={(tailLift) => onChange({ tailLift })}
+        />
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <div className="space-y-2">
+          <Label htmlFor="trip-drivers">{t("driverCount")}</Label>
+          <NumericInput
+            id="trip-drivers"
+            rules={NUMERIC_RULES.COUNT}
+            value={form.driverCount}
+            onChange={(e) => onChange({ driverCount: e.target.value })}
+          />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="trip-volume">{t("maxVolume")}</Label>
+          <NumericInput
+            id="trip-volume"
+            rules={NUMERIC_RULES.VOLUME}
+            value={form.maxVolumeM3}
+            onChange={(e) => onChange({ maxVolumeM3: e.target.value })}
+            placeholder={t("maxVolumePlaceholder")}
+          />
+        </div>
+      </div>
+      <p className="text-xs text-muted-foreground">{t("vehicleFieldsHint")}</p>
+    </div>
+  );
+}
+
+/** A registered vehicle's body type read as the trip's type (V15). */
+export function typeOfVehicle(type: string): TripVehicleType | null {
+  switch (type) {
+    case "little_car":
+    case "berline":
+    case "break":
+    case "van":
+    case "truck":
+      return type;
+    // A 20 m³ lorry and a tail-lift lorry are both a « camion » here; the
+    // tail lift is its own switch.
+    case "truck_20m3":
+    case "hayon_tailgate":
+      return "truck";
+    default:
+      return null;
+  }
 }

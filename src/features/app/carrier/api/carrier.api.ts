@@ -47,6 +47,12 @@ export interface CarrierApplication {
   postalCode: string;
   /** « À propos » — the applicant's own words; read back into the form. */
   bio?: string | null;
+  /** I1: optional extras the reviewer reads (0062). */
+  languages?: string[];
+  areasServed?: string | null;
+  experienceYears?: number | null;
+  insured?: boolean | null;
+  insuranceAmountEur?: number | null;
   status: CarrierStatus;
   ibanLast4: string | null;
   bicLast4: string | null;
@@ -75,7 +81,7 @@ export type CarrierProfileInput =
       city: string;
       postalCode: string;
       bio?: string;
-    }
+    } & CarrierExtrasInput
   | {
       kind: "private";
       contactPhone: string;
@@ -83,7 +89,16 @@ export type CarrierProfileInput =
       city: string;
       postalCode: string;
       bio?: string;
-    };
+    } & CarrierExtrasInput;
+
+/** I1: the optional extras; `null` or `[]` clears one, absent leaves it. */
+export interface CarrierExtrasInput {
+  languages?: string[];
+  areasServed?: string | null;
+  experienceYears?: number | null;
+  insured?: boolean | null;
+  insuranceAmountEur?: number | null;
+}
 
 export interface VehicleInput {
   type: string;
@@ -121,8 +136,8 @@ export const carrierApi = {
   deregister: (reason: string | null) =>
     api.post<CarrierApplication>("/api/carrier/deregister", { reason }),
 
-  setBanking: (iban: string, bic: string) =>
-    api.post<CarrierApplication>("/api/carrier/banking", { iban, bic }),
+  setBanking: (accountHolder: string, iban: string, bic: string) =>
+    api.post<CarrierApplication>("/api/carrier/banking", { accountHolder, iban, bic }),
 
   /**
    * Sends the file itself rather than a URL: KYC documents must never transit

@@ -32,6 +32,8 @@ vi.mock("../../hooks/useMyRequests", () => ({
 
 const searchParams = new URLSearchParams();
 
+// The import dialog owns mutations; the screen test has no query client.
+vi.mock("../ImportRequestsDialog", () => ({ ImportRequestsDialog: () => null }));
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ replace: vi.fn() }),
   useSearchParams: () => searchParams,

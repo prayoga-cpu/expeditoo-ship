@@ -47,7 +47,7 @@ const err = (code: string, status: number, message?: string) =>
 type ListingRow = NonNullable<Awaited<ReturnType<typeof listingsDal.getById>>>;
 
 /** One trajet that covers the job, with what the predicate found. */
-interface RankedMatch {
+export interface RankedMatch {
   row: MatchCandidateRow;
   match: RouteMatch;
 }
@@ -164,7 +164,7 @@ async function matchesFor(
  * cards for one driver would read as three drivers. The smallest `detourKm`
  * wins the seat, and ties go to the better-rated carrier.
  */
-function rank(matches: RankedMatch[]): RankedMatch[] {
+export function rank(matches: RankedMatch[]): RankedMatch[] {
   const best = new Map<string, RankedMatch>();
 
   for (const entry of matches) {
@@ -207,7 +207,7 @@ const toDayString = (run: Date) =>
  * absent column as "not stated" rather than throwing, so the tab loses a badge
  * instead of 500ing (§4.4).
  */
-function toMatch(entry: RankedMatch): CarrierMatch {
+export function toMatch(entry: RankedMatch): CarrierMatch {
   return carrierMatchSchema.parse({
     ...entry.row,
     matchId: entry.row.routeId,

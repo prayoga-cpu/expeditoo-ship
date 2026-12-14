@@ -31,21 +31,23 @@ interface BankingSectionProps {
 }
 
 /**
- * Full IBAN/BIC go straight to the API and are never echoed back:
- * the server keeps only the last 4 of each (carrier_kyc_spec.md §4.3).
+ * The IBAN, BIC and holder go straight to the API and are never echoed back:
+ * the server keeps them encrypted for the person who makes the transfer, and
+ * shows the driver only the last 4 of each (bank_details_spec.md).
  */
 export function BankingSection({ application }: BankingSectionProps) {
   const t = useTranslations("carrier.application.banking");
   const setBanking = useSetBanking();
 
   const schema = z.object({
+    accountHolder: z.string().trim().min(2, t("errors.holder")).max(80, t("errors.holder")),
     iban: z.string().refine(isValidIban, t("errors.iban")),
     bic: z.string().refine(isValidBic, t("errors.bic")),
   });
 
   const form = useForm<z.infer<typeof schema>>({
     resolver: zodResolver(schema),
-    defaultValues: { iban: "", bic: "" },
+    defaultValues: { accountHolder: "", iban: "", bic: "" },
   });
 
   function onSubmit(values: z.infer<typeof schema>) {
@@ -77,6 +79,19 @@ export function BankingSection({ application }: BankingSectionProps) {
             onSubmit={form.handleSubmit(onSubmit)}
             className="grid grid-cols-1 gap-4 md:grid-cols-2"
           >
+            <FormField
+              control={form.control}
+              name="accountHolder"
+              render={({ field }) => (
+                <FormItem className="md:col-span-2">
+                  <FormLabel>{t("accountHolder")}</FormLabel>
+                  <FormControl>
+                    <Input autoComplete="name" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
             <FormField
               control={form.control}
               name="iban"

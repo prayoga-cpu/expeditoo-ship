@@ -22,9 +22,11 @@ import {
   Headset,
   Heart,
   HelpCircle,
+  IdCard,
   LogOut,
   Receipt,
   Route,
+  Search,
   Settings,
   Shield,
   Star,
@@ -37,6 +39,7 @@ import Link from "next/link";
 import { useProfile } from "../hooks/useProfile";
 import { SavedAddressesCard } from "./SavedAddressesCard";
 import { ContactDetailsCard } from "./ContactDetailsCard";
+import { ChangeEmailCard } from "./ChangeEmailCard";
 import { RequestActivityCard } from "./RequestActivityCard";
 import type { LucideIcon } from "lucide-react";
 import { VerifiedBadge } from "@/components/VerifiedBadge";
@@ -243,8 +246,9 @@ export function Profile() {
           to reach you, where you are, what you drive, and your account
           (client feedback 2026-11-06, U04). The header card above is « Identité ». */}
       <div className="space-y-8">
-        <ProfileSection title={t("sections.contact")}>
+        <ProfileSection id="contact" title={t("sections.contact")}>
           <ContactDetailsCard />
+          <ChangeEmailCard />
         </ProfileSection>
 
         <ProfileSection title={t("sections.addresses")}>
@@ -317,6 +321,10 @@ type QuickLink = {
 // v1 goods-marketplace leftovers. Bids now live at /carrier/offers, which the
 // nav already carries.
 const ACCOUNT_LINKS: QuickLink[] = [
+  // V2 (13 Dec): the person's own details, one tap from the list of links.
+  { href: "/profile#contact", labelKey: "myInfo", icon: IdCard },
+  // V21: the search by two towns and a day (carrier_search_spec.md).
+  { href: "/carriers", labelKey: "findCarrier", icon: Search },
   { href: "/profile/reviews", labelKey: "myReviews", icon: Star },
   { href: "/profile/favourites", labelKey: "myFavourites", icon: Heart },
   { href: "/profile/payment-methods", labelKey: "paymentMethods", icon: CreditCard },
@@ -405,9 +413,17 @@ export function quickLinkGroups({
   return { driver, account };
 }
 
-function ProfileSection({ title, children }: { title: string; children: React.ReactNode }) {
+function ProfileSection({
+  title,
+  children,
+  id,
+}: {
+  title: string;
+  children: React.ReactNode;
+  id?: string;
+}) {
   return (
-    <section className="space-y-3">
+    <section id={id} className="scroll-mt-20 space-y-3">
       <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">{title}</h2>
       {children}
     </section>

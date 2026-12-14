@@ -48,6 +48,8 @@ vi.mock("../../hooks/useUserRoles", () => ({
   useUserRoles: () => ({ data: nav.roles, isLoading: false }),
 }));
 vi.mock("@/features/app/feedback/ui", () => ({ FeedbackDialog: () => null }));
+// The e-mail card reads the session; it has its own suite (V3).
+vi.mock("../ChangeEmailCard", () => ({ ChangeEmailCard: () => null }));
 vi.mock("@/components/ui/page-loader", () => ({
   PageLoader: () => <div data-testid="loader" />,
   InlineLoader: () => <div data-testid="inline-loader" />,

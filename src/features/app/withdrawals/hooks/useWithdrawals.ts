@@ -33,6 +33,7 @@ export function useRequestWithdrawal() {
         "WITHDRAWAL_ALREADY_OPEN",
         "NOTHING_TO_WITHDRAW",
         "BELOW_MINIMUM",
+        "BANK_ACCOUNT_REQUIRED",
         // The balance moved between the read and the claim (a refund, or a
         // second request) — payout_safety_spec.md §4.
         "WITHDRAWAL_BALANCE_CHANGED",

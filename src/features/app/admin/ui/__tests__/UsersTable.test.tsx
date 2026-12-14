@@ -89,14 +89,21 @@ describe("UsersTable role column", () => {
       { ...ONE_MANAGEABLE, id: "u4", email: "c@example.com", roles: ["shipper", "carrier"] },
     ]);
 
-    expect(screen.getByText("In-house driver")).toBeInTheDocument();
-    expect(screen.getByText("Carrier")).toBeInTheDocument();
+    // The client's vocabulary (V12): a private driver and a professional one.
+    expect(screen.getByText("Private driver")).toBeInTheDocument();
+    expect(screen.getByText("Professional driver")).toBeInTheDocument();
+  });
+
+  it("marks every requester, beside whatever driver kind they also are", () => {
+    renderTable([SHIPPER_ONLY]);
+
+    expect(screen.getByText("Requester")).toBeInTheDocument();
   });
 
   it("shows every manageable role the account holds", () => {
     renderTable([MULTI]);
 
-    expect(screen.getByText("Carrier")).toBeInTheDocument();
+    expect(screen.getByText("Professional driver")).toBeInTheDocument();
     expect(screen.getByText("Admin")).toBeInTheDocument();
   });
 
@@ -109,13 +116,13 @@ describe("UsersTable role column", () => {
     expect(screen.queryByLabelText(/Remove/)).not.toBeInTheDocument();
   });
 
-  it("removing the Carrier chip calls back with that role", async () => {
+  it("removing the professional-driver chip calls back with that role", async () => {
     const onRemoveRole = vi
       .fn()
       .mockResolvedValue({ success: true, message: "" });
     renderTable([MULTI], onRemoveRole);
 
-    fireEvent.click(screen.getByLabelText("Remove Carrier"));
+    fireEvent.click(screen.getByLabelText("Remove Professional driver"));
 
     expect(onRemoveRole).toHaveBeenCalledWith(MULTI, "carrier");
   });

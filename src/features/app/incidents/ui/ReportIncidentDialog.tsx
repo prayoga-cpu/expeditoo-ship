@@ -30,13 +30,17 @@ import {
 } from "../api/incidents.api";
 import { useReportIncident } from "../hooks/useIncidents";
 
-/** Mirrors the DTO. Kept in declaration order so the list reads worst-first. */
+/**
+ * Mirrors the DTO. « The size or weight is not what the request said » comes
+ * first and is the default: it is the case the client named when he asked for
+ * a « J'ai un problème » button (V24, 13 Dec), the rest follow worst-first.
+ */
 const CATEGORIES: IncidentCategory[] = [
+  "cargo_mismatch",
   "damage",
   "delay",
   "access",
   "vehicle",
-  "cargo_mismatch",
   "safety",
   "other",
 ];
@@ -84,7 +88,7 @@ export function ReportIncidentDialog({
     setUncontrolledOpen(next);
     onOpenChange?.(next);
   };
-  const [category, setCategory] = useState<IncidentCategory>("delay");
+  const [category, setCategory] = useState<IncidentCategory>("cargo_mismatch");
   const [severity, setSeverity] = useState<IncidentSeverity>("medium");
   const [description, setDescription] = useState("");
   const [photoUrls, setPhotoUrls] = useState<string[]>([]);

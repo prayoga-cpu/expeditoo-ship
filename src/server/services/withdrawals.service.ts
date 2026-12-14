@@ -93,6 +93,23 @@ export function payoutStanding(row: ClaimedPayoutFacts): PayoutStanding {
   return row.disputed ? "held" : "payable";
 }
 
+/**
+ * Whether a driver has said where to send the money (Evan, 13 December: « they
+ * need to set up their IBAN on Expeditop if the driver wants to receive their
+ * earning »). Payouts are paid by hand to the account on file, so a request with
+ * no account would reach an operator who has nowhere to send it.
+ *
+ * An in-house driver is paid by Expeditop and has no bank form to fill
+ * (driver_types_spec.md §3), so asking them for one would be a dead end.
+ */
+export function bankAccountMissing(
+  carrier: { ibanLast4?: string | null; kind?: string | null } | undefined
+) {
+  if (!carrier) return false;
+  if (carrier.kind === "private") return false;
+  return !carrier.ibanLast4;
+}
+
 async function requireOperator(actorUserId: string) {
   const [isOperator, isAdmin, isFinance] = await Promise.all([
     userHasRole(actorUserId, "operator"),
@@ -133,7 +150,12 @@ export const withdrawalsService = {
       heldCents: held.amountCents,
       heldDeliveries: held.deliveries,
       minimumCents: MIN_WITHDRAWAL_CENTS,
-      canRequest: !open && available.amountCents >= MIN_WITHDRAWAL_CENTS,
+      canRequest:
+        !open &&
+        available.amountCents >= MIN_WITHDRAWAL_CENTS &&
+        !bankAccountMissing(carrier),
+      // The screen sends the driver to « Coordonnées bancaires » first.
+      needsBankAccount: bankAccountMissing(carrier),
       openRequest: open ?? null,
       history,
       hasEverEarned,
@@ -156,6 +178,11 @@ export const withdrawalsService = {
   async request(carrierUserId: string) {
     const open = await withdrawalsDal.findOpenFor(carrierUserId);
     if (open) throw err("WITHDRAWAL_ALREADY_OPEN", 409);
+
+    // Before anything is claimed: a refusal here leaves every payout untouched.
+    if (bankAccountMissing(await carriersDal.getByUserId(carrierUserId))) {
+      throw err("BANK_ACCOUNT_REQUIRED", 409);
+    }
 
     return await db.transaction(async (tx) => {
       const rows = await withdrawalsDal.availableRows(carrierUserId, tx);

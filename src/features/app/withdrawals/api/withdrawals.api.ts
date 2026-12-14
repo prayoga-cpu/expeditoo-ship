@@ -22,6 +22,8 @@ export interface WithdrawalBalance {
   heldDeliveries: number;
   minimumCents: number;
   canRequest: boolean;
+  /** No IBAN on file: the screen asks for it before a withdrawal (Evan, 13 December). */
+  needsBankAccount?: boolean;
   openRequest: Withdrawal | null;
   history: Withdrawal[];
   /**
@@ -39,6 +41,9 @@ export interface ReviewRow extends Withdrawal {
   carrierEmail: string;
   ibanLast4: string | null;
   bicLast4: string | null;
+  /** The driver file's own id: what the bank-account read is keyed by. */
+  carrierRecordId: string | null;
+  accountHolder: string | null;
 }
 
 export interface DecideInput {

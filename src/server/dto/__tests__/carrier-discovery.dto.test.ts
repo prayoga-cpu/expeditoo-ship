@@ -19,7 +19,7 @@ import {
 // SIRET or a user id is not. The key-set assertions below are what made that
 // argument happen rather than be skipped.
 
-/** The ten fields of §4.3, and no others. */
+/** The twelve fields of §4.3 and §4.6, and no others. */
 const ALLOWED = [
   "avatarUrl",
   "destinationCity",
@@ -31,6 +31,8 @@ const ALLOWED = [
   "originCity",
   "rating",
   "reviewCount",
+  "tailLift",
+  "vehicleType",
 ] as const;
 
 /**
@@ -40,7 +42,9 @@ const ALLOWED = [
  * one, and a DAL read that does not select the column, must both cost a badge
  * rather than the whole list (§4.4).
  */
-const REQUIRED = ALLOWED.filter((field) => field !== "legalForm");
+const REQUIRED = ALLOWED.filter(
+  (field) => field !== "legalForm" && field !== "vehicleType" && field !== "tailLift"
+);
 
 /**
  * Named one by one rather than derived, so removing a column from the DAL read
@@ -60,6 +64,8 @@ const FORBIDDEN = [
   "destinationLng",
   "radiusKm",
   "capacityKg",
+  "driverCount",
+  "maxVolumeM3",
   "vehicleId",
   "vehicle",
   "plateNumber",
@@ -91,6 +97,8 @@ const RICH_ROW = {
   rating: 5,
   reviewCount: 1,
   legalForm: "SASU",
+  vehicleType: "van",
+  tailLift: true,
   originCity: "Vannes",
   destinationCity: "Montrouge",
   nextRuns: ["2026-09-08"],
@@ -120,6 +128,8 @@ const RICH_ROW = {
   destinationLng: 2.318,
   radiusKm: 40,
   capacityKg: 800,
+  driverCount: 2,
+  maxVolumeM3: 12.5,
   vehicleId: "vehicle-1",
   vehicle: { id: "vehicle-1", plateNumber: "AA-123-BB" },
   plateNumber: "AA-123-BB",
@@ -131,7 +141,7 @@ const RICH_ROW = {
 };
 
 describe("carrierMatchSchema", () => {
-  it("yields exactly the ten fields of §4.3", () => {
+  it("yields exactly the twelve fields of §4.3 and §4.6", () => {
     const parsed = carrierMatchSchema.parse(RICH_ROW);
 
     expect(Object.keys(parsed).sort()).toEqual([...ALLOWED]);
@@ -308,5 +318,33 @@ describe("carrierMatchListSchema", () => {
     expect(() =>
       carrierMatchListSchema.parse({ items: [], total: 1.5 })
     ).toThrow();
+  });
+});
+
+// V15 (§4.6): the vehicle type and the tail lift are public, the driver count
+// and the volume are not — and an unknown type costs a badge, not the list.
+describe("carrierMatchSchema, vehicle fields (§4.6)", () => {
+  it("carries the type and the tail lift, and nothing about drivers or volume", () => {
+    const parsed: Record<string, unknown> = carrierMatchSchema.parse(RICH_ROW);
+
+    expect(parsed.vehicleType).toBe("van");
+    expect(parsed.tailLift).toBe(true);
+    expect(parsed).not.toHaveProperty("driverCount");
+    expect(parsed).not.toHaveProperty("maxVolumeM3");
+    expect(JSON.stringify(parsed)).not.toContain("12.5");
+  });
+
+  it("reads a row that names neither as no type and no tail lift", () => {
+    const partial: Record<string, unknown> = { ...RICH_ROW };
+    delete partial.vehicleType;
+    delete partial.tailLift;
+
+    const parsed = carrierMatchSchema.parse(partial);
+    expect(parsed.vehicleType).toBeNull();
+    expect(parsed.tailLift).toBe(false);
+  });
+
+  it("refuses a type outside the list", () => {
+    expect(() => carrierMatchSchema.parse({ ...RICH_ROW, vehicleType: "tank" })).toThrow();
   });
 });

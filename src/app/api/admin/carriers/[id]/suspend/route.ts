@@ -20,7 +20,7 @@ export async function POST(req: Request, { params }: RouteParams) {
     const { id } = await params;
     const { reason } = suspendCarrierSchema.parse(await req.json());
 
-    return ok(await carrierService.suspend(id, reason));
+    return ok(await carrierService.suspend(id, reason, viewer.userId));
   } catch (error) {
     return handleError(error, "Suspend carrier");
   }

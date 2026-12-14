@@ -153,8 +153,8 @@ export function useSetBanking() {
   const t = useTranslations("carrier.toasts");
 
   return useMutation({
-    mutationFn: ({ iban, bic }: { iban: string; bic: string }) =>
-      carrierApi.setBanking(iban, bic),
+    mutationFn: ({ accountHolder, iban, bic }: { accountHolder: string; iban: string; bic: string }) =>
+      carrierApi.setBanking(accountHolder, iban, bic),
     onSuccess: () => {
       toast.success(t("bankingSaved"));
       queryClient.invalidateQueries({ queryKey: carrierKeys.application });

@@ -190,8 +190,8 @@ Neither existing flag is overloaded, and both were considered:
 
 ### 4.3 What a requester sees
 
-The projection is exactly these ten fields, and adding an eleventh is a spec
-change:
+The projection is exactly these twelve fields (ten here, two added by §4.6), and
+adding a thirteenth is a spec change:
 
 | Field | Source |
 |---|---|
@@ -315,6 +315,21 @@ product ever needs the distinction to be load-bearing rather than decorative. It
 is not collected anywhere today either.
 
 ---
+
+### 4.6 The vehicle type and the tail lift (V15, 2026-12-14)
+
+Two fields were added on the client's ask (13 December, « little - sedan - station
+wagon - car - little van - van - truck with tailgate optional button »): `vehicleType`
+(`little_car`, `berline`, `break`, `small_van`, `van`, `truck`, or null) and
+`tailLift` (boolean), both read off `carrier_routes` (migration `0061`). A
+requester choosing between two carriers needs to know a berline from a van, and
+neither field locates or addresses anybody; the plate, the vehicle id and the
+vehicle row stay off the wire. Both are `nullish` in the schema so a read that
+does not select them costs a badge, not the list. **`driver_count` and
+`max_volume_m3` (V19) are deliberately not on the projection**: they are the
+carrier's own planning and the board filter's, and a requester does not need the
+number of drivers. `carrier-discovery.dto.test.ts` pins the twelve and asserts
+those two stay off.
 
 ## 5. The surface
 

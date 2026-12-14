@@ -64,6 +64,7 @@ export function CarrierMatchCard({
   onContact,
 }: CarrierMatchCardProps) {
   const t = useTranslations("myJobs.carriers");
+  const vehicles = useTranslations("carrier.trips.vehicleTypes");
   const locale = useLocale();
   const dateLocale = locale === "fr" ? fr : enUS;
 
@@ -107,6 +108,21 @@ export function CarrierMatchCard({
             <p className="text-sm text-muted-foreground">
               {t("detour", { km: match.detourKm })}
             </p>
+
+            {(match.vehicleType || match.tailLift) && (
+              <div className="flex flex-wrap gap-1.5">
+                {match.vehicleType && (
+                  <Badge variant="outline" className="font-normal">
+                    {vehicles(match.vehicleType)}
+                  </Badge>
+                )}
+                {match.tailLift && (
+                  <Badge variant="outline" className="font-normal">
+                    {t("tailLift")}
+                  </Badge>
+                )}
+              </div>
+            )}
 
             {match.nextRuns.length > 0 && (
               <div className="pt-1">

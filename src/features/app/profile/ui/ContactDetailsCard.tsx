@@ -80,7 +80,9 @@ export function ContactSummary({ details }: { details: ContactDetails }) {
     <dl className="grid gap-3 text-sm sm:grid-cols-2">
       <SummaryRow label={t("fullName")}>{fullName || t("notSet")}</SummaryRow>
       <SummaryRow label={t("alias")}>{details.alias || t("notSet")}</SummaryRow>
-      <SummaryRow label={t("phone")}>{details.phone || t("notSet")}</SummaryRow>
+      <SummaryRow label={t("phone")}>
+        {[details.phone, details.phone2].filter(Boolean).join(" · ") || t("notSet")}
+      </SummaryRow>
       <SummaryRow label={t("relativeTitle")}>{relative || t("notSet")}</SummaryRow>
     </dl>
   );
@@ -162,7 +164,7 @@ function ContactFields({ values, errors, set }: FieldsProps) {
       />
     </FormRow>
   );
-  const phone = (key: "phone" | "relativePhone" | "relativePhone2", label: string) => (
+  const phone = (key: "phone" | "phone2" | "relativePhone" | "relativePhone2", label: string) => (
     <FormRow id={`contact-${key}`} label={label} error={errors[key]}>
       <PhoneInput
         id={`contact-${key}`}
@@ -182,6 +184,7 @@ function ContactFields({ values, errors, set }: FieldsProps) {
       </div>
       {text("alias", t("alias"))}
       {phone("phone", t("phone"))}
+      {phone("phone2", t("phone2"))}
       <fieldset className="space-y-3 rounded-lg border p-3">
         <legend className="px-1 text-sm font-medium">{t("relativeTitle")}</legend>
         <p className="text-xs text-muted-foreground">{t("relativeHint")}</p>

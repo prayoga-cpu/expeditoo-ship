@@ -5,6 +5,7 @@ import { payments, payouts } from "@/db/schema/payments";
 import { shipmentIncidents, shipments } from "@/db/schema/shipments";
 import { user } from "@/db/schema/users";
 import { carriers } from "@/db/schema/carriers";
+import { carrierBankAccounts } from "@/db/schema/carrier-bank-accounts";
 import {
   withdrawals,
   type InsertWithdrawal,
@@ -302,6 +303,10 @@ export const withdrawalsDal = {
         // check against the RIB in their file — never the full account.
         ibanLast4: carriers.ibanLast4,
         bicLast4: carriers.bicLast4,
+        // The driver file's own id, which the bank-account route is keyed by,
+        // and the holder's name; the account itself is read on demand.
+        carrierRecordId: carriers.id,
+        accountHolder: carrierBankAccounts.holderName,
         amountCents: withdrawals.amountCents,
         currency: withdrawals.currency,
         status: withdrawals.status,
@@ -314,6 +319,7 @@ export const withdrawalsDal = {
       .from(withdrawals)
       .innerJoin(user, eq(user.id, withdrawals.carrierId))
       .leftJoin(carriers, eq(carriers.userId, withdrawals.carrierId))
+      .leftJoin(carrierBankAccounts, eq(carrierBankAccounts.carrierId, carriers.id))
       .where(status ? eq(withdrawals.status, status) : undefined)
       .orderBy(withdrawals.createdAt);
   },

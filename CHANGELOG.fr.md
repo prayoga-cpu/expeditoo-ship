@@ -18,6 +18,38 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.128.0] - 2026-12-14 · feat
+
+La seconde moitié des messages du client du 13 décembre : l'import d'un fichier de demandes, les véhicules sur les trajets, des filtres rapides sur le tableau, un changement d'adresse e-mail et une recherche plus courte.
+
+- **Importer un fichier de demandes :** « Importer » sur « Mes demandes » lit un CSV venu de votre propre logiciel, montre ce qu'il a compris ligne par ligne et vous rend les mêmes lignes au format Expeditop pour les corriger. Seules les lignes complètes deviennent des brouillons, que vous publiez vous-même.
+- **Votre véhicule sur un trajet :** un trajet indique maintenant le véhicule que vous conduisez (de la petite voiture au camion), s'il a un hayon, le nombre de conducteurs et le plus grand volume. Les demandeurs voient le type de véhicule et le hayon quand ils cherchent un transporteur, et peuvent filtrer sur les deux.
+- **Filtres rapides sur le tableau :** « Voir tout », « Mes trajets », « Urgentes », « Autour de moi » et « Résa instantanée » se trouvent au-dessus de la liste des missions.
+- **Changer d'adresse e-mail :** une nouvelle carte de votre profil envoie un code à 6 chiffres à la nouvelle adresse ; l'ancienne adresse est prévenue et vos autres sessions sont fermées.
+- **Quelques détails de plus sur votre dossier chauffeur :** langues parlées, zones desservies, années d'expérience et assurance, tous facultatifs, montrés à l'équipe qui examine votre dossier.
+- **Une recherche plus courte :** sur téléphone, la recherche de missions se réduit à une ligne après une recherche, et le formulaire de trajet cache le choix du pays tant que vous n'en avez pas besoin.
+- **Un retrait demande des coordonnées bancaires :** un chauffeur qui n'a pas donné d'IBAN doit le renseigner avant de demander un retrait, avec un lien vers le formulaire.
+- **Mots et lecture :** le sélecteur de mode et le menu du site disent « Je transporte » et « J'expédie », et les pages légales et les guides sont en graisse plus forte avec plus d'espace entre les paragraphes.
+
+## [2.127.0] - 2026-12-14 · feat
+
+La première moitié des messages du client du 13 décembre : une recherche de transporteurs, les coordonnées bancaires pour les paiements, l'historique d'un dossier chauffeur et une dizaine de corrections de textes et d'écrans.
+
+- **Trouver un transporteur :** une nouvelle page « Trouver un transporteur », ouverte depuis « Mes demandes » et depuis votre profil. Indiquez une ville de départ, une ville d'arrivée et, si vous voulez, un jour : vous voyez les chauffeurs qui ont déclaré ce trajet et accepté d'être contactés, et vous pouvez écrire à l'un d'eux en un geste. Elle montre les mêmes quelques informations publiques que la liste d'une demande, jamais une adresse.
+- **Coordonnées bancaires des chauffeurs :** le formulaire demande maintenant le nom du titulaire et garde l'IBAN et le BIC en entier, chiffrés. Seuls l'équipe finance et les administrateurs peuvent les afficher, depuis la file des retraits, et chaque affichage est inscrit dans l'historique du dossier du chauffeur.
+- **Historique d'un dossier chauffeur :** les administrateurs voient, sur la page d'activité d'un chauffeur, chaque étape du dossier : envoyé, approuvé, refusé, suspendu, document remplacé, et les changements d'entreprise, de SIRET, de téléphone ou d'adresse avec l'ancienne et la nouvelle valeur, ainsi que qui a consulté les coordonnées bancaires.
+- **Livraisons :** la page, le menu latéral et la barre du téléphone disent maintenant « Livraisons ». La liste peut être réduite par étape : en préparation, retrait fait, en cours de livraison, livrée ou annulée.
+- **Un second numéro de téléphone :** vos coordonnées acceptent un autre numéro, aussi privé que le premier.
+- **« J'ai un problème » :** le bouton d'une course s'ouvre sur « la taille ou le poids ne correspondent pas à l'annonce » en premier, avec des photos, et ouvre une conversation avec le support.
+- **Listes d'administration :** la liste des chauffeurs montre le type de chauffeur à côté du nom, et celle des utilisateurs indique « Demandeur », « Chauffeur particulier » ou « Chauffeur professionnel ».
+- **Textes :** « Mes informations » vient en premier dans votre profil ; le tableau s'ouvre sur « Je recherche des transports » ; le rappel de carte et le texte des moyens de paiement sont ceux demandés par le client ; les candidats professionnels savent que leur dossier demande des justificatifs avant validation ; un chauffeur qui a envoyé son dossier est orienté vers « Mes trajets ».
+
+## [2.126.3] - 2026-12-14 · infra
+
+Les messages du client du 13 décembre sont consignés. Rien ne change dans l'application.
+
+- **Portail des retours:** STATUS.md contient maintenant les 26 points soulevés le 13 décembre, chacun avec ce qui a été trouvé dans le code, et les six réponses du client aux questions envoyées ce matin-là. 13 points sont prêts à être construits dans la prochaine mise à jour.
+
 ## [2.126.2] - 2026-12-13 · fix
 
 Les identifiants du prestataire de paiement ne quittent plus le serveur.

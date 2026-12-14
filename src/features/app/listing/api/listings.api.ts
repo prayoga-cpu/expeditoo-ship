@@ -4,6 +4,8 @@ import type { Job, BrowseResult, DraftJob, OffersResponse } from "../types";
 export interface BrowseParams {
   /** « Sur mes trajets »: the server reads the trips from the session. */
   mine?: "1";
+  /** « Urgentes »: collected within 48 h, decided on the server. */
+  urgent?: "1";
   categoryId?: string;
   q?: string;
   origin?: "direct" | "expedion";

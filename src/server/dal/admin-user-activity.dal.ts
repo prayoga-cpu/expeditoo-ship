@@ -9,6 +9,8 @@ import {
   messages,
 } from "@/db/schema/messages";
 import { threadOffers } from "@/db/schema/thread-offers";
+import { carriers } from "@/db/schema/carriers";
+import { carrierFileEvents } from "@/db/schema/carrier-file-events";
 
 // ========================================
 // A user's requests, offers and conversations — read only
@@ -257,5 +259,34 @@ export const adminUserActivityDal = {
       .orderBy(desc(messages.createdAt), desc(messages.id))
       .limit(limit)
       .offset(offset);
+  },
+
+  /** The history of this account's driver file, newest first (C18). */
+  async listFileEvents(userId: string, limit: number) {
+    return db
+      .select({
+        id: carrierFileEvents.id,
+        type: carrierFileEvents.type,
+        reason: carrierFileEvents.reason,
+        changes: carrierFileEvents.changes,
+        createdAt: carrierFileEvents.createdAt,
+        actorId: carrierFileEvents.actorId,
+        actorName: user.name,
+      })
+      .from(carrierFileEvents)
+      .innerJoin(carriers, eq(carriers.id, carrierFileEvents.carrierId))
+      .leftJoin(user, eq(user.id, carrierFileEvents.actorId))
+      .where(eq(carriers.userId, userId))
+      .orderBy(desc(carrierFileEvents.createdAt))
+      .limit(limit);
+  },
+
+  async countFileEvents(userId: string) {
+    const [row] = await db
+      .select({ value: count() })
+      .from(carrierFileEvents)
+      .innerJoin(carriers, eq(carriers.id, carrierFileEvents.carrierId))
+      .where(eq(carriers.userId, userId));
+    return row?.value ?? 0;
   },
 };

@@ -3,6 +3,8 @@ import { AdminError } from "@/server/services/admin.service";
 import { hasAnyRole } from "@/server/services/user.service";
 import {
   ACTIVITY_CONTACTS_LIMIT,
+  ACTIVITY_FILE_EVENTS_LIMIT,
+  type ActivityFileEventView,
   ACTIVITY_PAGE_SIZE,
   activityPageQuerySchema,
   toConversationView,
@@ -83,7 +85,7 @@ export const adminUserActivityService = {
   /** Who this is, and how much there is to read. */
   async summary(viewerId: string, userId: string): Promise<ActivitySummaryView> {
     const target = await authorise(viewerId, userId);
-    const [requests, offers, conversations, requestsAwarded, offersAccepted, contacts] =
+    const [requests, offers, conversations, requestsAwarded, offersAccepted, contacts, file] =
       await Promise.all([
         adminUserActivityDal.countRequests(userId),
         adminUserActivityDal.countOffers(userId),
@@ -91,10 +93,11 @@ export const adminUserActivityService = {
         adminUserActivityDal.countRequestsAwarded(userId),
         adminUserActivityDal.countOffersAccepted(userId),
         adminUserActivityDal.listContacts(userId, ACTIVITY_CONTACTS_LIMIT),
+        adminUserActivityDal.countFileEvents(userId),
       ]);
     return {
       user: { id: target.id, name: target.name, email: target.email },
-      counts: { requests, offers, conversations, contacts: contacts.length },
+      counts: { requests, offers, conversations, contacts: contacts.length, file },
       outcomes: { requestsAwarded, offersAccepted },
     };
   },
@@ -109,6 +112,20 @@ export const adminUserActivityService = {
       conversations: Number(row.conversations),
       jobs: Number(row.jobs),
       messages: Number(row.messages),
+    }));
+  },
+
+  /** What happened to this account's driver file, newest first (C18). Read-only. */
+  async fileHistory(viewerId: string, userId: string): Promise<ActivityFileEventView[]> {
+    await authorise(viewerId, userId);
+    const rows = await adminUserActivityDal.listFileEvents(userId, ACTIVITY_FILE_EVENTS_LIMIT);
+    return rows.map((row) => ({
+      id: row.id,
+      type: row.type,
+      reason: row.reason,
+      changes: row.changes,
+      at: row.createdAt.toISOString(),
+      actor: row.actorId && row.actorName ? { id: row.actorId, name: row.actorName } : null,
     }));
   },
 

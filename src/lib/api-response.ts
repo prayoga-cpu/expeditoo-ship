@@ -8,6 +8,10 @@ import { ConfirmationError } from "@/server/services/shipment-confirmations.serv
 import { CarrierError } from "@/server/services/carrier.service";
 import { CarrierRouteError } from "@/server/services/carrier-routes.service";
 import { CarrierDiscoveryError } from "@/server/services/carrier-discovery.service";
+import { CarrierSearchError } from "@/server/services/carrier-search.service";
+import { CarrierBankError } from "@/server/services/carrier-bank.service";
+import { ChangeEmailError } from "@/server/services/change-email.service";
+import { ListingImportError } from "@/server/services/listing-import.service";
 import { EarningsError } from "@/server/services/earnings.service";
 import { WithdrawalError } from "@/server/services/withdrawals.service";
 import { InvoiceError } from "@/server/services/invoices.service";
@@ -50,6 +54,8 @@ export const NEVER_SENT = new Set([
   "stripeAccountStatus",
   "stripeCustomerId",
   "stripeTransferId",
+  "ibanEnc",
+  "bicEnc",
   "password",
   "accessToken",
   "refreshToken",
@@ -99,6 +105,10 @@ export function handleError(error: unknown, context: string) {
     error instanceof CarrierError ||
     error instanceof CarrierRouteError ||
     error instanceof CarrierDiscoveryError ||
+    error instanceof CarrierSearchError ||
+    error instanceof CarrierBankError ||
+    error instanceof ChangeEmailError ||
+    error instanceof ListingImportError ||
     error instanceof EarningsError ||
     error instanceof WithdrawalError ||
     error instanceof InvoiceError ||

@@ -149,3 +149,17 @@ describe("the « Sur mes trajets » filter in the URL", () => {
     expect(filtersFromParams(new URLSearchParams("mine=true")).mine).toBe(false);
   });
 });
+
+// V22 — the chips live in the URL like every other filter.
+describe("the board's chips in the URL", () => {
+  it("round-trips « Urgentes » and « Résa instantanée »", () => {
+    for (const patch of [{ urgent: true }, { instant: true }] as const) {
+      const filters: JobFilters = { ...DEFAULT_JOB_FILTERS, ...patch };
+      expect(filtersFromParams(paramsFromFilters(filters))).toMatchObject(patch);
+    }
+  });
+
+  it("writes nothing for a board with no chip on", () => {
+    expect(paramsFromFilters(DEFAULT_JOB_FILTERS).toString()).toBe("");
+  });
+});

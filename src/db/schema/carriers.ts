@@ -3,6 +3,7 @@ import {
   text,
   timestamp,
   integer,
+  smallint,
   doublePrecision,
   boolean,
   jsonb,
@@ -132,6 +133,16 @@ export const carriers = pgTable(
     completedJobs: integer("completed_jobs").default(0).notNull(),
 
     bio: text("bio"),
+
+    // The optional extras of the application (I1, 0062). Read by the reviewer;
+    // never shown to a requester.
+    languages: jsonb("languages").$type<string[]>().default([]).notNull(),
+    areasServed: text("areas_served"),
+    experienceYears: smallint("experience_years"),
+    // `null` is « not said »; `false` is « no insurance ». The amount only means
+    // something when `insured` is true.
+    insured: boolean("insured"),
+    insuranceAmountEur: integer("insurance_amount_eur"),
 
     createdAt: timestamp("created_at").defaultNow().notNull(),
     updatedAt: timestamp("updated_at")

@@ -93,4 +93,36 @@ describe("the trip's free space as a size (T15)", () => {
     expect(input.capacitySize).toBeNull();
     expect(input.capacityKg).toBeNull();
   });
+
+  // V15 and V19 (client_feedback_2026_12_13_spec.md)
+  it("sends the vehicle type, the tail lift, the drivers and the volume as typed", () => {
+    const input = toInput({
+      ...blankForm(),
+      origin: place,
+      destination: place,
+      vehicleType: "small_van",
+      tailLift: true,
+      driverCount: "2",
+      maxVolumeM3: "12,5",
+    });
+
+    expect(input.vehicleType).toBe("small_van");
+    expect(input.tailLift).toBe(true);
+    expect(input.driverCount).toBe(2);
+    expect(input.maxVolumeM3).toBe(12.5);
+  });
+
+  it("falls back to one driver, no type and no volume when left blank", () => {
+    const input = toInput({ ...blankForm(), origin: place, destination: place, driverCount: "" });
+
+    expect(input.vehicleType).toBeNull();
+    expect(input.tailLift).toBe(false);
+    expect(input.driverCount).toBe(1);
+    expect(input.maxVolumeM3).toBeNull();
+  });
+
+  it("keeps the driver count within the 10 the server accepts", () => {
+    const input = toInput({ ...blankForm(), origin: place, destination: place, driverCount: "40" });
+    expect(input.driverCount).toBe(10);
+  });
 });

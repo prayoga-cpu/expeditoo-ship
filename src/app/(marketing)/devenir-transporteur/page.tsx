@@ -42,6 +42,7 @@ export default function BecomeCarrierPage() {
         <section className="flex max-w-[720px] flex-col gap-3">
           <h2 className={LP_H3}>{t("file.title")}</h2>
           <p className={LP_BODY}>{t("file.body")}</p>
+          <p className={LP_BODY}>{t("file.notice")}</p>
           <p className={LP_BODY}>
             <Link href="/verification" className="text-[var(--lp-bluelink)] underline">
               {t("file.link")}

@@ -582,6 +582,16 @@ export const browseListingsQuerySchema = z.object({
     .transform((value) => value === "1"),
 
   /**
+   * « Urgentes » (V22): only jobs that must be collected within 48 hours
+   * (`isUrgent`, src/lib/urgency.ts). Decided on the server so paging and the
+   * total stay right; a client-side filter would thin each page.
+   */
+  urgent: z
+    .enum(["1"])
+    .optional()
+    .transform((value) => value === "1"),
+
+  /**
    * The days the driver can drive, and the times of day within them. A job
    * matches when its pickup window overlaps any one of them — overlap, not
    * containment, because a fortnight-wide window is exactly what the driver is

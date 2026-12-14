@@ -43,6 +43,7 @@ export function TripRouteCard({
 }: TripRouteCardProps) {
   const t = useTranslations("carrier.trips");
   const sizes = useTranslations("create.what");
+  const types = useTranslations("carrier.trips.vehicleTypes");
 
   const title =
     route.label || `${route.originCity} → ${route.destinationCity}`;
@@ -118,7 +119,13 @@ export function TripRouteCard({
           <TripDates dates={route.dates.map((d) => d.date)} />
         )}
 
-        {(route.vehicle || route.capacityKg !== null || route.capacitySize) && (
+        {(route.vehicle ||
+          route.capacityKg !== null ||
+          route.capacitySize ||
+          route.vehicleType ||
+          route.tailLift ||
+          (route.driverCount ?? 1) > 1 ||
+          route.maxVolumeM3) && (
           <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground sm:text-sm">
             {route.vehicle && (
               <span className="flex items-center gap-1.5">
@@ -136,6 +143,14 @@ export function TripRouteCard({
             )}
             {route.capacityKg !== null && (
               <span className="font-mono">{route.capacityKg} kg</span>
+            )}
+            {route.maxVolumeM3 ? (
+              <span className="font-mono">{route.maxVolumeM3} m³</span>
+            ) : null}
+            {route.vehicleType && <span>{types(route.vehicleType)}</span>}
+            {route.tailLift && <span>{t("tailLift")}</span>}
+            {(route.driverCount ?? 1) > 1 && (
+              <span>{t("drivers", { count: route.driverCount ?? 1 })}</span>
             )}
           </div>
         )}

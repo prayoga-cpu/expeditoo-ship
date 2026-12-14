@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import {
   ArrowUpDown,
@@ -25,6 +25,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { cn } from "@/lib/utils";
 import { MAX_PATH_POINTS } from "@/lib/route-corridor";
 import { AvailabilityField } from "./AvailabilityField";
 import { useMyPosition } from "../hooks/useMyPosition";
@@ -90,19 +91,46 @@ export function RouteSearchBar({
   onShowMap,
 }: RouteSearchBarProps) {
   const t = useTranslations("jobBoard.route");
+  // V23: on a phone the card is one line until it is tapped, then the full form
+  // opens; a search that goes through folds it again. From `sm` up the card is
+  // always open, so this state changes nothing there.
+  const [expanded, setExpanded] = useState(false);
   const { draft, patch, submit, clear, departureMissing } = useSearchDraft(
     filters,
-    onSearch,
+    (search) => {
+      onSearch(search);
+      setExpanded(false);
+    },
     onClear
   );
   const radiusKm = draft.radiusKm ?? DEFAULT_RADIUS_KM;
+  const summary = searchSummary(filters, t("collapsedPlaceholder"), (count) => t("collapsedDays", { count }));
 
   return (
     <section
       aria-label={t("cardLabel")}
       data-testid="board-search-card"
-      className="bg-foreground/[0.07] dark:bg-black/30 text-card-foreground border-foreground/15 space-y-3 rounded-xl border-2 p-3 shadow-md sm:space-y-4 sm:p-5"
+      className="bg-foreground/[0.07] dark:bg-black/30 text-card-foreground border-foreground/15 rounded-xl border-2 p-3 shadow-md sm:p-5"
     >
+      {/* The closed state, phones only: where, where to, when — one line, and a
+          tap opens the whole card (V23). */}
+      <button
+        type="button"
+        data-testid="board-search-collapsed"
+        aria-expanded={expanded}
+        onClick={() => setExpanded(true)}
+        className={cn(
+          "flex min-h-10 w-full items-center gap-2 text-left text-sm sm:hidden",
+          expanded && "hidden"
+        )}
+      >
+        <Search className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+        <span className={cn("min-w-0 flex-1 truncate", !filters.from && "text-muted-foreground")}>
+          {summary}
+        </span>
+      </button>
+
+      <div className={cn("space-y-3 sm:space-y-4", !expanded && "max-sm:hidden")}>
       <div className="grid gap-2.5 sm:grid-cols-2 sm:gap-3">
         <DepartureField draft={draft} patch={patch} />
         <DestinationField draft={draft} patch={patch} />
@@ -137,8 +165,24 @@ export function RouteSearchBar({
           onOpen={onShowMap}
         />
       )}
+      </div>
     </section>
   );
+}
+
+/**
+ * The card's closed line: « Bordeaux → Paris · 2 jours », or the placeholder
+ * when nothing is searched. Read from the committed filters, so it says what the
+ * board is showing, not what is half typed.
+ */
+export function searchSummary(
+  filters: Pick<JobFilters, "from" | "to" | "days">,
+  placeholder: string,
+  daysLabel: (count: number) => string
+): string {
+  if (!filters.from) return placeholder;
+  const where = filters.to ? `${filters.from.label} → ${filters.to.label}` : filters.from.label;
+  return filters.days.length > 0 ? `${where} · ${daysLabel(filters.days.length)}` : where;
 }
 
 /** One labelled field of the card. */
