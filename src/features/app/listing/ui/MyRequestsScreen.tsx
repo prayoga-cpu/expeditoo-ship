@@ -37,9 +37,9 @@ export function MyRequestsScreen() {
 
   return (
     <div className="mx-auto w-full max-w-3xl space-y-4 p-0 sm:p-6">
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">{t("title")}</h1>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <ImportRequestsDialog />
           <Button asChild variant="outline" size="sm">
             <Link href="/carriers">{tSearch("title")}</Link>

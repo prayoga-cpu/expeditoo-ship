@@ -14,6 +14,14 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.128.1] - 2026-12-14 · fix
+
+Three phone layout fixes found by opening 2.128.0 in a browser at 390 px, light and dark.
+
+- **« Mes demandes »:** the « Importer » and « Trouver un transporteur » buttons sit on their own line under the title on a phone; the second one was cut off at the edge of the screen.
+- **Board chips:** the five filter chips have their own line on a phone, so more than two are visible at once.
+- **Import dialog:** the file button reads « Choisir un fichier CSV » instead of the browser's own English « Choose File ».
+
 ## [2.128.0] - 2026-12-14 · feat
 
 The second half of the client's messages of 13 December: importing a file of requests, vehicles on trips, filter chips on the board, a change of e-mail address and a shorter search.

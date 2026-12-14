@@ -220,7 +220,7 @@ export function JobBoard({ origin }: { origin?: "direct" | "expedion" } = {}) {
 
       {/* What narrows the answer rather than asks the question: budget,
           weight and the order. They apply as they change. */}
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         {/* « Voir tout · Mes trajets · Urgentes · Autour de moi · Résa instantanée »
             (V22). « Mes trajets » is the old « Sur mes trajets » switch, kept
             for whoever may bid (T1 / T3). */}
@@ -230,7 +230,7 @@ export function JobBoard({ origin }: { origin?: "direct" | "expedion" } = {}) {
           onChange={updateFilters}
           onPlaceChanged={() => setSearchKey((key) => key + 1)}
         />
-        <div className="flex gap-2">
+        <div className="flex justify-end gap-2">
           <Sheet>
             <SheetTrigger asChild>
               <Button variant="outline" className="shrink-0" aria-label={t("filters")}>

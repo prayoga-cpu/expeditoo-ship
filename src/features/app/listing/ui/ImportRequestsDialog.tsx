@@ -35,6 +35,7 @@ export function ImportRequestsDialog() {
   const [open, setOpen] = useState(false);
   const [analysis, setAnalysis] = useState<ImportAnalysis | null>(null);
   const [result, setResult] = useState<ImportResult | null>(null);
+  const [fileName, setFileName] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const analyse = useAnalyseImport();
   const confirm = useConfirmImport();
@@ -42,6 +43,7 @@ export function ImportRequestsDialog() {
   const reset = () => {
     setAnalysis(null);
     setResult(null);
+    setFileName("");
     analyse.reset();
     confirm.reset();
     if (input.current) input.current.value = "";
@@ -95,10 +97,22 @@ export function ImportRequestsDialog() {
               ref={input}
               type="file"
               accept=".csv,.txt,text/csv,text/plain"
-              className="block w-full text-base file:mr-3 file:rounded-md file:border file:bg-muted file:px-3 file:py-1.5 file:text-sm"
+              className="sr-only"
               aria-label={t("pick")}
-              onChange={(event) => onFile(event.target.files?.[0])}
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                setFileName(file?.name ?? "");
+                void onFile(file);
+              }}
             />
+            {/* The browser's own file button reads « Choose File » whatever the language. */}
+            <div className="flex flex-wrap items-center gap-2">
+              <Button type="button" variant="outline" onClick={() => input.current?.click()}>
+                <FileUp className="size-4" aria-hidden />
+                {t("pick")}
+              </Button>
+              {fileName && <span className="min-w-0 truncate text-sm">{fileName}</span>}
+            </div>
             <p className="text-xs text-muted-foreground">{t("limits")}</p>
             {analyse.isPending && <p className="text-sm">{t("reading")}</p>}
           </div>

@@ -1,6 +1,6 @@
 # STATUS.md
 
-## Client feedback portal: every open point, one list (as of 2026-12-14, on 2.128.0)
+## Client feedback portal: every open point, one list (as of 2026-12-14, on 2.128.1)
 
 _Owner: this section is for you, and it is the one place to follow client feedback. It merges every source into one list. **Only open
 points are listed**, except the December spreadsheet, which is here in full. Closed rows of the two WhatsApp batches were cleared on your
@@ -1149,6 +1149,18 @@ than leaving it in a chat message.
       Until then its application page says driver access is off.
 
 ---
+
+## ✅ 2026-12-14 — 2.128.0 opened in a browser: three phone layout fixes and the demo seed (2.128.1)
+
+**Why.** The owner asked for the browser check 2.128.0 never had. Done in Chromium at 390 px, light and dark, French, on a production build against a scratch database filled by the demo seed (never production).
+
+**Checked and fine.** Import dialog end to end (a foreign CSV: 1 row ready, 2 to fix with their reasons, the ignored column named, « Créer 1 brouillon » made a draft that shows in « Mes demandes »); `/carriers` with a real result (Lyon → Paris: « Fourgon » and « Hayon » badges, next days, « Contacter »); the board chips (« Urgentes » filters 8 → 1 job, reaches the URL, survives a reload); the trip form (countries folded, vehicle fields, the note on what is public); the e-mail card on `/profile`; the application's « Plus de détails (facultatif) »; a withdrawal with no IBAN (the notice with « Ajouter mon IBAN », the button disabled, and the API answers 409 `BANK_ACCOUNT_REQUIRED`); the admin « Dossier chauffeur » tab; the home page and `/terms`. No horizontal overflow and no console error on any of them, in either theme.
+
+**Fixed.** `MyRequestsScreen`: the title row wraps, so « Trouver un transporteur » is no longer cut at the right edge. `JobBoard`: chips take their own row below `sm` (only two were visible beside the filter and sort controls). `ImportRequestsDialog`: the native file input is `sr-only` behind a French button. `seed-demo-data.ts`: `carrierBankingSchema` has required `accountHolder` since 2.127.0 and the demo seed had not followed, so `pnpm db:seed:demo` failed.
+
+**Seen, not changed.** The « Dossier chauffeur » tab prints document kinds as stored (`kbis`, `insurance_certificate`). The bank notice on « Mes gains » is hidden while a withdrawal is already pending (by design of the panel). `/terms` still says no client posts a request directly: the legal text is stale in substance, as noted since 2.98.0. **Second pass, the same day.** *IBAN reveal*: a driver saved a full IBAN with a `BANK_DATA_KEY` set; the admin's « Afficher l'IBAN » in the withdrawals queue showed holder, IBAN and BIC in both themes, and an operator (neither admin nor finance) got 403 `FORBIDDEN` on the same endpoint. *E-mail change with a real mailbox* (a throwaway mail.tm inbox as `EMAIL_DEV_RECIPIENT`, sender `no-reply@expeditop.fr`): the code mail and the notice to the old address arrived, the code was accepted, the profile showed the new address, the « a changé » mail arrived, the old address answers 401 at sign-in and the new one 200. *V16 wording*: the access switcher lists « Je transporte » / « J'expédie » and the site menu shows both, in both themes. Still not checked: a real client export in the import (none exists yet), and nothing was checked on production itself. Seen: the admin header title « Panneau d'administration » wraps to two lines at 390 px (older than this release).
+
+**Gates.** `npx tsc --noEmit` 0 errors · the suites touched pass (import dialog, home) · `pnpm changelog:check` ok.
 
 ## ✅ 2026-12-14 — The rest of the 13 December list: trip vehicle, board chips, e-mail change, application extras, one-line search, file import (2.128.0)
 
