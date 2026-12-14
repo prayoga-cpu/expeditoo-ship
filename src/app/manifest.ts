@@ -9,7 +9,7 @@ export default function manifest(): MetadataRoute.Manifest {
     id: '/?source=pwa',
     display: 'standalone',
     display_override: ['window-controls-overlay'],
-    background_color: '#ffffff',
+    background_color: '#f0f4f9',
     theme_color: '#0052FF',
     orientation: 'portrait',
     scope: '/',

@@ -170,7 +170,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Header - Always visible like MainLayout */}
         <ChromeCollapse hidden={chrome.hidden}>
-        <header className="border-b border-border bg-card shrink-0 z-40">
+        <header className="border-b border-border bg-background shrink-0 z-40">
           <div className="flex items-center justify-between px-2 md:px-6 py-2 h-12">
             <div className="flex min-w-0 items-center gap-3">
               <SidebarToggle rail={rail} />

@@ -22,16 +22,19 @@
   --accent-orange: oklch(0.7 0.18 45);
   --accent-red: oklch(0.62 0.22 18);
 
-  /* Neutrals: Clean hierarchy */
-  --background: oklch(1 0 0);
+  /* Neutrals: Clean hierarchy. The page is a soft blue-grey (#F0F4F9, the
+     surface Google's dashboards sit on) and a card is white on top of it, so
+     a card is separated by its ground and not only by a hairline. Never put
+     the page back on pure white, nor the dark page on black (2.129.0). */
+  --background: oklch(0.965 0.008 250);
   --foreground: oklch(0.15 0.02 250);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.15 0.02 250);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.15 0.02 250);
-  --muted: oklch(0.95 0.004 250);
-  --muted-foreground: oklch(0.52 0.02 250);
-  --border: oklch(0.91 0.004 250);
+  --muted: oklch(0.93 0.008 250);
+  --muted-foreground: oklch(0.5 0.02 250);
+  --border: oklch(0.895 0.006 250);
   --input: oklch(0.97 0.003 250);
   /* Distinct from `--input` (a near-white fill token) on purpose: a form
      field's outline needs real contrast against `--card`/`--background` in
@@ -103,18 +106,20 @@
 
 .dark {
   color-scheme: dark;
-  --background: oklch(0.16 0.012 250);
+  /* A dark grey page (#121416, Google's dark surface), not black: a card and
+     a popover are each one step lighter. */
+  --background: oklch(0.19 0.006 250);
   --foreground: oklch(0.95 0.02 250);
-  --card: oklch(0.21 0.012 250);
+  --card: oklch(0.235 0.008 250);
   --card-foreground: oklch(0.95 0.02 250);
-  --popover: oklch(0.21 0.012 250);
+  --popover: oklch(0.255 0.008 250);
   --popover-foreground: oklch(0.95 0.02 250);
   --muted: oklch(0.35 0.02 250);
   --muted-foreground: oklch(0.65 0.02 250);
-  --border: oklch(0.3 0.01 250);
-  --input: oklch(0.25 0.012 250);
+  --border: oklch(0.32 0.01 250);
+  --input: oklch(0.28 0.012 250);
   --field-border: oklch(0.42 0.02 250);
-  --sidebar: oklch(0.21 0.012 250);
+  --sidebar: oklch(0.235 0.008 250);
   --sidebar-foreground: oklch(0.95 0.02 250);
   /* Lifted so the same utilities read on a near-black background. */
   --success: oklch(0.72 0.15 155);
@@ -141,7 +146,7 @@
    so it never leaks into the app tokens above. Every landing component
    root carries the class, so nesting is expected and harmless. */
 .lp {
-  --lp-bg: #f4f5f8;
+  --lp-bg: #f0f4f9;
   --lp-bg2: #ffffff;
   --lp-line: rgba(12, 18, 28, 0.1);
   --lp-line2: rgba(12, 18, 28, 0.18);
@@ -150,14 +155,14 @@
   --lp-dim: #69737f;
   --lp-faint: #8a93a0;
   --lp-chip: rgba(12, 18, 28, 0.04);
-  --lp-input: #f4f5f8;
+  --lp-input: #f0f4f9;
   --lp-headbg: rgba(255, 255, 255, 0.86);
   --lp-glow: radial-gradient(
     ellipse at center,
     rgba(0, 82, 255, 0.1),
-    rgba(244, 245, 248, 0) 70%
+    rgba(240, 244, 249, 0) 70%
   );
-  --lp-stripebg: #ebedf1;
+  --lp-stripebg: #e6ebf2;
   --lp-stripe: repeating-linear-gradient(
     135deg,
     rgba(12, 18, 28, 0.05) 0 2px,
@@ -181,8 +186,8 @@
 }
 
 .dark .lp {
-  --lp-bg: #08090b;
-  --lp-bg2: #0e1014;
+  --lp-bg: #121416;
+  --lp-bg2: #1b1e22;
   --lp-line: rgba(255, 255, 255, 0.08);
   --lp-line2: rgba(255, 255, 255, 0.14);
   --lp-text: #edeff3;
@@ -190,14 +195,14 @@
   --lp-dim: #6c7480;
   --lp-faint: #5a6270;
   --lp-chip: rgba(255, 255, 255, 0.04);
-  --lp-input: #08090b;
-  --lp-headbg: rgba(8, 9, 11, 0.82);
+  --lp-input: #121416;
+  --lp-headbg: rgba(18, 20, 22, 0.82);
   --lp-glow: radial-gradient(
     ellipse at center,
     rgba(0, 82, 255, 0.2),
-    rgba(8, 9, 11, 0) 70%
+    rgba(18, 20, 22, 0) 70%
   );
-  --lp-stripebg: #0b0d11;
+  --lp-stripebg: #16181b;
   --lp-stripe: repeating-linear-gradient(
     135deg,
     rgba(255, 255, 255, 0.045) 0 2px,

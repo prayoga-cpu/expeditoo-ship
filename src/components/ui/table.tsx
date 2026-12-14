@@ -8,7 +8,10 @@ function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
     <div
       data-slot="table-container"
-      className="relative w-full overflow-x-auto"
+      // A table is a surface: it stands on the card colour, never on the
+      // tinted page (page_surfaces_spec.md). `inherit` keeps a rounded frame's
+      // corners.
+      className="relative w-full overflow-x-auto rounded-[inherit] bg-card"
     >
       <table
         data-slot="table"

@@ -14,6 +14,14 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.129.0] - 2026-12-14 · ux
+
+The pages no longer sit on plain white, or on black in dark mode.
+
+- **Light mode:** the page is a soft blue-grey and cards, tables and menus are white on top of it, so each block stands out by its ground. The top bar and the side menu take the page's own tint.
+- **Dark mode:** the page is a dark grey instead of near-black, and cards and menus are each one step lighter.
+- **The site's pages** (journal, help, legal, guides) use the same two grounds, and secondary text is slightly darker in light mode so it stays easy to read.
+
 ## [2.128.1] - 2026-12-14 · fix
 
 Three phone layout fixes found by opening 2.128.0 in a browser at 390 px, light and dark.
