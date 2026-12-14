@@ -18,6 +18,14 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.129.0] - 2026-12-14 · ux
+
+Les pages ne sont plus sur un blanc uni, ni sur du noir en mode sombre.
+
+- **Mode clair :** la page est d'un gris-bleu doux et les cartes, tableaux, menus et la barre latérale sont blancs par-dessus, de sorte que chaque bloc se détache par son fond.
+- **Mode sombre :** la page est d'un gris foncé au lieu d'un quasi-noir, et les cartes et menus sont chacun un cran plus clairs.
+- **Les pages du site** (journal, aide, pages légales, guides) utilisent les deux mêmes fonds, et le texte secondaire est un peu plus foncé en mode clair pour rester facile à lire.
+
 ## [2.128.1] - 2026-12-14 · fix
 
 Trois corrections d'affichage sur téléphone, trouvées en ouvrant la 2.128.0 dans un navigateur à 390 px, en clair et en sombre.

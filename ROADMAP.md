@@ -130,13 +130,13 @@ This is the canonical source. Expedion mirrors it exactly.
 |---|---|---|
 | `primary` | `#076BE3` | `#076BE3` |
 | `primary-foreground` | `#FFFFFF` | `#FFFFFF` |
-| `background` | `#FCFCFC` | `#010408` |
+| `background` | `#F0F4F9` | `#121416` |
 | `foreground` | `#050C13` | `#E5F0FC` |
-| `card` | `#FFFFFF` | `#0B121A` |
-| `muted` | `#D3D8DE` | `#333C45` |
-| `muted-foreground` | `#606A74` | `#86909B` |
-| `border` | `#EAEFF5` | `#212A33` |
-| `input` | `#F4F9FF` | `#141B24` |
+| `card` | `#FFFFFF` | `#1B1E22` |
+| `muted` | `#E4E8ED` | `#333C45` |
+| `muted-foreground` | `#5B646F` | `#86909B` |
+| `border` | `#D9DDE0` | `#2F3338` |
+| `input` | `#F4F9FF` | `#25292F` |
 | `success` | `#3FB171` | `#3FB171` |
 | `warning` | `#D18500` | `#D18500` |
 | `accent-orange` | `#F6722B` | `#F6722B` |

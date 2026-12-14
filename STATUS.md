@@ -1,6 +1,6 @@
 # STATUS.md
 
-## Client feedback portal: every open point, one list (as of 2026-12-14, on 2.128.1)
+## Client feedback portal: every open point, one list (as of 2026-12-14, on 2.129.0)
 
 _Owner: this section is for you, and it is the one place to follow client feedback. It merges every source into one list. **Only open
 points are listed**, except the December spreadsheet, which is here in full. Closed rows of the two WhatsApp batches were cleared on your
@@ -1147,6 +1147,18 @@ than leaving it in a chat message.
       after approval (the 2.61.0 entry, "What was wrong" item 4). To restore them, open
       `/admin/users`, then the roles dialog for that account, and add both.
       Until then its application page says driver access is off.
+
+---
+
+## ✅ 2026-12-14 — A tinted page with lighter cards, in both themes (2.129.0)
+
+**Why.** The owner sent Google Search Console beside `/changelog`: no plain white page in light mode, no black page in dark mode. `docs/specs/page_surfaces_spec.md`.
+
+**What.** Tokens only, in `src/app/globals.css`: `--background` is `oklch(0.965 0.008 250)` (`#F0F4F9`) in light and `oklch(0.19 0.006 250)` (`#121416`) in dark; a dark card is `#1B1E22` and a dark popover `#202327`; a light card stays white. `--muted`, `--border` and `--muted-foreground` moved with the page, because the old `--muted` was the new page colour (secondary text: 5.4:1 on the page, 4.9:1 on `--muted`). The `.lp` palette of the site's inner pages follows (`--lp-bg`, `--lp-bg2`, header glass, glow, input, stripe). The `Table` primitive's container is `bg-card rounded-[inherit]`: an admin table used to stand on the page itself. `manifest.ts` `background_color` is `#f0f4f9`. `ROADMAP.md` §7's hex table was stale (`#FCFCFC` / `#010408`) and now matches.
+
+**Not changed.** The home page (`.home`: navy dark on purpose), the shell's top bar and sidebar (still `--card`), status tones, `opengraph-image.tsx`. Applies at every width: it is colour, not layout.
+
+**Checked.** Chromium at 390 px and 1280 px, light and dark, on a production build against a scratch database with the demo seed: 12 screens × 4 (site pages, sign-in, « Mes demandes », `/create`, profile, board, earnings, messages, admin users and settings): the tokens resolve as specified, no horizontal overflow, no page error. Screenshots in `~/Desktop/expeditop-check-2.129/`. Not looked at one by one: all 48 pictures (seven were), dialogs and menus open.
 
 ---
 
