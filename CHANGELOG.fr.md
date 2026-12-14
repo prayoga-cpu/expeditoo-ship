@@ -18,6 +18,14 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.128.1] - 2026-12-14 · fix
+
+Trois corrections d'affichage sur téléphone, trouvées en ouvrant la 2.128.0 dans un navigateur à 390 px, en clair et en sombre.
+
+- **« Mes demandes » :** les boutons « Importer » et « Trouver un transporteur » sont sur leur propre ligne sous le titre sur téléphone ; le second était coupé au bord de l'écran.
+- **Filtres du tableau :** les cinq filtres rapides ont leur propre ligne sur téléphone, on en voit donc plus de deux à la fois.
+- **Fenêtre d'import :** le bouton de fichier dit « Choisir un fichier CSV » au lieu du « Choose File » anglais du navigateur.
+
 ## [2.128.0] - 2026-12-14 · feat
 
 La seconde moitié des messages du client du 13 décembre : l'import d'un fichier de demandes, les véhicules sur les trajets, des filtres rapides sur le tableau, un changement d'adresse e-mail et une recherche plus courte.

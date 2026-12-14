@@ -1098,7 +1098,11 @@ async function applyAsCarrier(app: App, spec: CarrierSpec, userId: string): Prom
   if (spec.account) {
     await app.carrierService.setBanking(
       userId,
-      carrierBankingSchema.parse({ iban: demoIban(spec.account), bic: "DEMOFRPPXXX" })
+      carrierBankingSchema.parse({
+        accountHolder: spec.companyName ?? "Titulaire démo",
+        iban: demoIban(spec.account),
+        bic: "DEMOFRPPXXX",
+      })
     );
   }
 }
