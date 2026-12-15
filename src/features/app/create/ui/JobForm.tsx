@@ -190,7 +190,7 @@ export function JobForm(props: JobFormApi) {
         data-action-bar
         className={cn(
           "flex items-center justify-between gap-2 sm:flex-wrap sm:gap-3",
-          "max-lg:sticky max-lg:bottom-[var(--bottom-bar-reserve)] max-lg:z-20 max-lg:border-t max-lg:border-border max-lg:bg-background max-lg:py-2 max-sm:-mx-2 max-sm:px-2"
+          "max-lg:sticky max-lg:bottom-[var(--pinned-bottom,var(--bottom-bar-reserve))] max-lg:z-20 max-lg:border-t max-lg:border-border max-lg:bg-background max-lg:py-2 max-sm:-mx-2 max-sm:px-2"
         )}
       >
         <Button
@@ -205,7 +205,9 @@ export function JobForm(props: JobFormApi) {
           <span className="max-sm:hidden">{t("buttons.back")}</span>
         </Button>
 
-        <div className="flex min-w-0 justify-end gap-2 sm:flex-wrap">
+        {/* Each action in its own box, the same size, across the bottom
+            (Nicolas, 2026-12-15): on a phone the two share the row's width. */}
+        <div className="flex min-w-0 justify-end gap-2 max-sm:flex-1 max-sm:[&>button]:flex-1 sm:flex-wrap sm:[&>button]:min-w-48">
           {/* A draft lives in an account; a guest has one button, at the end. */}
           {!isGuest && (
             <Button

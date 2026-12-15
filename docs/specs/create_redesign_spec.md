@@ -57,10 +57,13 @@ link opens the fold; an apartment's floor is required, so it stays at rest.
 A new folded field must be added to its step's `held` expression.
 
 ### 3.3 The action bar
-Below `sm` the row of buttons is `sticky` at `--bottom-bar-reserve`, on one
+Below `lg` the row of buttons is `sticky` at `var(--pinned-bottom, var(--bottom-bar-reserve))`
+(`MainLayout`'s padded `<main>` sets `--pinned-bottom: 0px`, since a sticky box is pinned to the padded edge; 2.130.1), on one
 line: the way back is an arrow (named « Retour » for a screen reader), the
 draft is « Brouillon » (named « Enregistrer le brouillon »), the primary
-action carries `data-primary-action`. `GuestRequestFrame` sets the reserve to
+action carries `data-primary-action`. The draft and the primary action are
+the same size (2.130.1, the client on 2026-12-15): below `sm` each takes half
+of what the arrow leaves, from `sm` each is at least `12rem` wide. `GuestRequestFrame` sets the reserve to
 the safe-area inset, since `/demande` has no bottom navigation. Sticky, not
 fixed: it scrolls with `<main>` in the app shell and with the document on
 `/demande`, and it is never laid over the keyboard's field by a transform.

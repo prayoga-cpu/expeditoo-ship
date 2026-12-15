@@ -18,6 +18,13 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.130.1] - 2026-12-15 · ux
+
+Deux changements sur la première étape de « Demander un transport », demandés par le client.
+
+- **« Décrivez votre demande » :** le texte d'aide demande la ville ou le lieu de départ et la destination, au lieu de « d'où » et « vers où ».
+- **« Brouillon » et « Suivant » :** en bas du formulaire, chacun dans sa case, de même taille ; sur téléphone, les deux se partagent la largeur de la ligne, qui repose désormais directement sur le menu du bas au lieu de flotter au-dessus avec le formulaire visible entre les deux.
+
 ## [2.130.0] - 2026-12-14 · ux
 
 Le cadre de l'application n'a plus de traits fins : rien sous la barre du haut, rien le long du menu latéral.

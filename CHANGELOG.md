@@ -14,6 +14,13 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.130.1] - 2026-12-15 · ux
+
+Two changes on the first step of « Demander un transport », asked by the client.
+
+- **« Décrivez votre demande »:** the help text now asks for the departure town or place and the destination, instead of « d'où » and « vers où ».
+- **« Brouillon » and « Suivant »:** at the bottom of the form, each in its own box of the same size; on a phone the two share the width of the row, which now sits directly on the bottom menu instead of floating above it with the form showing in between.
+
 ## [2.130.0] - 2026-12-14 · ux
 
 The app's frame has no thin lines left: nothing under the top bar, nothing beside the side menu.
