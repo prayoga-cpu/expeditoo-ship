@@ -1239,7 +1239,7 @@
   "create": {
     "assistant": {
       "title": "Describe your request and the form fills itself in",
-      "hint": "Say in one sentence what you need moved, from where, to where and when. You check everything before posting.",
+      "hint": "Say in one sentence what you need moved, the departure town or place, the destination and when. You check everything before posting.",
       "label": "Your request",
       "placeholder": "Example: a 3-seater sofa from Lyon to Bordeaux, pickup on the 20th",
       "read": "Read it",
@@ -1249,7 +1249,7 @@
       "stopRecording": "Stop",
       "transcribing": "Transcribing…",
       "understood": "Here is what we understood:",
-      "nothing": "We did not recognise a transport request. Tell us what to move, from where and to where.",
+      "nothing": "We did not recognise a transport request. Tell us what to move, the departure town or place and the destination.",
       "fields": {
         "title": "Item",
         "size": "Size",

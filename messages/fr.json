@@ -1239,7 +1239,7 @@
   "create": {
     "assistant": {
       "title": "Décrivez votre demande, le formulaire se remplit",
-      "hint": "Dites en une phrase ce que vous faites transporter, d'où, vers où et quand. Vous vérifiez tout avant de publier.",
+      "hint": "Dites en une phrase ce que vous faites transporter, la ville ou le lieu de départ, la destination et quand. Vous vérifiez tout avant de publier.",
       "label": "Votre demande",
       "placeholder": "Exemple : un canapé 3 places de Lyon à Bordeaux, enlèvement le 20",
       "read": "Analyser",
@@ -1249,7 +1249,7 @@
       "stopRecording": "Arrêter",
       "transcribing": "Transcription…",
       "understood": "Voici ce que nous avons compris :",
-      "nothing": "Nous n'avons pas reconnu de demande de transport. Dites-nous quoi transporter, d'où et vers où.",
+      "nothing": "Nous n'avons pas reconnu de demande de transport. Dites-nous quoi transporter, la ville ou le lieu de départ et la destination.",
       "fields": {
         "title": "Objet",
         "size": "Taille",

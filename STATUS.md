@@ -1,6 +1,6 @@
 # STATUS.md
 
-## Client feedback portal: every open point, one list (as of 2026-12-14, on 2.130.0)
+## Client feedback portal: every open point, one list (as of 2026-12-15, on 2.130.1)
 
 _Owner: this section is for you, and it is the one place to follow client feedback. It merges every source into one list. **Only open
 points are listed**, except the December spreadsheet, which is here in full. Closed rows of the two WhatsApp batches were cleared on your
@@ -1147,6 +1147,22 @@ than leaving it in a chat message.
       after approval (the 2.61.0 entry, "What was wrong" item 4). To restore them, open
       `/admin/users`, then the roles dialog for that account, and add both.
       Until then its application page says driver access is off.
+
+---
+
+## ✅ 2026-12-15 — `/create` step 1: the assistant's wording and two equal action boxes (2.130.1)
+
+**Why.** Nicolas, 15 December 05:30: « Page "demander un transport" 1 — "Décrivez votre demande…" D'où à remplacer par ville de départ ou lieu de départ — Brouillon / Suivant à mettre tout en bas chacun dans une case ».
+
+**What.** `create.assistant.hint` and `.nothing` (FR and EN) name « la ville ou le lieu de départ » and « la destination » instead of « d'où, vers où ». In `JobForm`'s action bar the draft and the primary action are the same size: below `sm` each takes half of the row beside the back arrow (`flex-1`), from `sm` each is at least `12rem`. The bar was already at the bottom (pinned below `lg`, `create_redesign_spec.md` §3.3, amended). A guest has one button, which takes the row.
+
+**Read, not confirmed with him.** « Chacun dans une case » is read as two bordered buttons of equal size; « tout en bas » as the bar that is already pinned there. If he meant something else (two stacked full-width rows, or not pinned), it is a one-line change.
+
+**Found on the way: « tout en bas » was a real defect.** On a phone the pinned row floated 78 px above the bottom menu with the form showing through the gap: a sticky box is pinned to the scroller's *padded* edge, `<main>` already pads by `--bottom-bar-reserve`, and the row added the reserve again. `MainLayout`'s `<main>` now sets `--pinned-bottom: 0px` and the row reads `var(--pinned-bottom, var(--bottom-bar-reserve))`, so `/demande` (document scroller, no padding) keeps the reserve.
+
+**Checked.** Chromium, production build, scratch database with the demo seed, 360 / 390 / 1280 px, light and dark, signed in: the row's bottom edge went from 688 to 766 px on an 844 px screen (the menu starts at 774); the two boxes are 162 and 160 px at 390, 192 and 192 px at 1280; the new help text shows; no overflow, no page error. As a guest (`/demande`) the single button takes the row. Screenshots in `~/Desktop/expeditop-check-2.130.1/`. Not checked: a real phone, the keyboard open.
+
+**Gates.** `npx tsc --noEmit` 0 errors · `pnpm lint` 0 errors · 5,802 unit tests pass · `pnpm changelog:check` ok.
 
 ---
 
