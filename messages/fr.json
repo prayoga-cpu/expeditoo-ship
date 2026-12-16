@@ -815,8 +815,8 @@
       "button": "Faire une offre",
       "dialogTitle": "Faire une offre",
       "dialogDescriptionJob": "{title} — budget {price}",
-      "dialogDescriptionStandalone": "Proposez un prix, une date d'enlèvement et un délai de livraison.",
-      "pickupLabel": "Date d'enlèvement",
+      "dialogDescriptionStandalone": "Proposez un prix, une date de retrait et un délai de livraison.",
+      "pickupLabel": "Date de retrait",
       "pickupPlaceholder": "Choisir un jour",
       "periodLabel": "Moment de la journée",
       "cancel": "Annuler",
@@ -838,7 +838,7 @@
         "awaitingRequester": "En attente de la réponse du demandeur, qui choisit et valide l'offre.",
         "awaitingOther": "En attente de la réponse de votre interlocuteur.",
         "title": "Offre",
-        "pickup": "Enlèvement",
+        "pickup": "Retrait",
         "delivery": "Livraison",
         "accept": "Accepter",
         "decline": "Refuser",
@@ -879,9 +879,9 @@
         "THREAD_OFFER_LIVE": "Vous avez déjà une offre en cours dans cette conversation.",
         "NOT_YOUR_OFFER": "Vous ne pouvez pas répondre à votre propre offre.",
         "OFFER_NOT_PENDING": "Cette offre a déjà reçu une réponse.",
-        "SLOT_IN_PAST": "Ce créneau d'enlèvement est déjà passé.",
+        "SLOT_IN_PAST": "Ce créneau de retrait est déjà passé.",
         "PRICE_OUT_OF_RANGE": "Ce prix est en dehors des limites autorisées.",
-        "PICKUP_OUTSIDE_WINDOW": "Ce jour est en dehors de la fenêtre d'enlèvement de l'annonce.",
+        "PICKUP_OUTSIDE_WINDOW": "Ce jour est en dehors de la fenêtre de retrait de l'annonce.",
         "VEHICLE_NOT_OWNED": "Ce véhicule ne fait pas partie de votre flotte.",
         "CANNOT_BID_OWN_LISTING": "Vous ne pouvez pas faire d'offre sur votre propre annonce.",
         "PAYMENT_CHARGE_FAILED": "Le paiement n'a pas abouti. Votre carte n'a pas été débitée.",
@@ -1042,10 +1042,10 @@
       "today": "Aujourd'hui",
       "previous": "Mois précédent",
       "next": "Mois suivant",
-      "pickup": "Enlèvement",
+      "pickup": "Retrait",
       "delivery": "Livraison",
       "done": "fait",
-      "nothing": "Aucun enlèvement ni livraison prévu ce jour.",
+      "nothing": "Aucun retrait ni livraison prévu ce jour.",
       "newRequest": "Demander un transport",
       "loadFailed": "Le calendrier n'a pas pu être chargé",
       "untitled": "Transport",
@@ -1105,7 +1105,7 @@
         "vehicleTooSmall": "trop petit pour ce chargement",
         "vehicleInactive": "inactif",
         "price": "Votre prix (€)",
-        "pickupPreference": "Préférence du client pour l'enlèvement : {value}",
+        "pickupPreference": "Préférence du client pour le retrait : {value}",
         "message": "Message (facultatif)",
         "messagePlaceholder": "Dites au client pourquoi vous êtes le bon transporteur pour cette course.",
         "submit": "Envoyer l'offre",
@@ -1136,13 +1136,13 @@
         "deliveryLabel": "Livraison",
         "leadSameDay": "Le jour même",
         "leadDays": "J+{count}",
-        "deliveryHint": "Au plus tard à 22 h, le jour indiqué après l'enlèvement.",
+        "deliveryHint": "Au plus tard à 22 h, le jour indiqué après le retrait.",
         "datesHint": "Dates possibles pour cette demande : {dates} — les autres jours sont fermés."
       },
       "offerCard": {
         "selected": "Retenue",
         "lowest": "La moins chère",
-        "schedule": "Enlèvement {pickup} · Livraison {delivery}",
+        "schedule": "Retrait {pickup} · Livraison {delivery}",
         "deliveryBy": "{day} avant 22 h",
         "proposedSlots": "Créneaux proposés",
         "otherSlots": "{count, plural, one {+# autre créneau proposé} other {+# autres créneaux proposés}}",
@@ -1218,10 +1218,10 @@
         "notCarrierDesc": "Ce compte n'a pas l'accès transporteur. Consultez votre dossier ; s'il est déjà approuvé, déconnectez-vous puis reconnectez-vous, sinon contactez le support.",
         "application": "Mon dossier transporteur",
         "jobDates": "Dates demandées :",
-        "jobPickup": "enlèvement {dates}",
+        "jobPickup": "retrait {dates}",
         "jobDelivery": "livraison {dates}",
         "yourSlot": "Votre créneau :",
-        "slotPickup": "enlèvement {date}",
+        "slotPickup": "retrait {date}",
         "jobUnavailable": "Cette demande n'est plus disponible."
       },
       "makeOffer": "Faire une offre",
@@ -1241,7 +1241,7 @@
       "title": "Décrivez votre demande, le formulaire se remplit",
       "hint": "Dites en une phrase ce que vous faites transporter, la ville ou le lieu de départ, la destination et quand. Vous vérifiez tout avant de publier.",
       "label": "Votre demande",
-      "placeholder": "Exemple : un canapé 3 places de Lyon à Bordeaux, enlèvement le 20",
+      "placeholder": "Exemple : un canapé 3 places de Lyon à Bordeaux, retrait le 20",
       "read": "Analyser",
       "reading": "Analyse en cours…",
       "add": "Ajouter",
@@ -1254,7 +1254,7 @@
         "title": "Objet",
         "size": "Taille",
         "weight": "Poids",
-        "pickup": "Enlèvement",
+        "pickup": "Retrait",
         "dropoff": "Livraison",
         "when": "Dates",
         "budget": "Budget"
@@ -1292,8 +1292,8 @@
       },
       "retry": "Réessayer",
       "dates": {
-        "both": "Enlèvement {pickup} · livraison {delivery}",
-        "pickup": "Enlèvement {date}",
+        "both": "Retrait {pickup} · livraison {delivery}",
+        "pickup": "Retrait {date}",
         "delivery": "Livraison {date}"
       }
     },
@@ -1329,10 +1329,10 @@
     },
     "toast": {
       "draftSaved": "Brouillon enregistré",
-      "draftNote": "À noter : l'enlèvement est trop proche de la publication pour publier cette demande telle quelle.",
-      "draftNotePast": "À noter : le créneau d'enlèvement de ce brouillon est déjà passé.",
-      "pickupTooSoon": "L'enlèvement est trop proche de la publication : les transporteurs n'auraient pas le temps de faire une offre. Modifiez-le à l'étape « Quand ».",
-      "pickupInPast": "Ce créneau d'enlèvement est déjà passé. Modifiez-le à l'étape « Quand ».",
+      "draftNote": "À noter : le retrait est trop proche de la publication pour publier cette demande telle quelle.",
+      "draftNotePast": "À noter : le créneau de retrait de ce brouillon est déjà passé.",
+      "pickupTooSoon": "Le retrait est trop proche de la publication : les transporteurs n'auraient pas le temps de faire une offre. Modifiez-le à l'étape « Quand ».",
+      "pickupInPast": "Ce créneau de retrait est déjà passé. Modifiez-le à l'étape « Quand ».",
       "schedulePast": "Cette heure de publication est trop proche ou déjà passée. Choisissez-en une plus tardive.",
       "failed": "Impossible de publier votre demande. Veuillez réessayer.",
       "draftFailed": "Impossible d'enregistrer le brouillon. Veuillez réessayer.",
@@ -1586,11 +1586,11 @@
       "modeLabel": "Vos dates sont-elles fixes ?",
       "mode": {
         "exact": "Date précise",
-        "exactHint": "Choisissez le jour de l'enlèvement et de la livraison, et l'heure si vous en avez une.",
+        "exactHint": "Choisissez le jour du retrait et de la livraison, et l'heure si vous en avez une.",
         "flexible": "Flexible",
         "flexibleHint": "Donnez une plage de dates — les transporteurs peuvent aussi proposer en dehors."
       },
-      "pickupTitle": "Enlèvement",
+      "pickupTitle": "Retrait",
       "dropoffTitle": "Livraison",
       "dateLabel": "Date",
       "fromDateLabel": "Du",
@@ -1616,7 +1616,7 @@
         "6": "Sam",
         "7": "Dim"
       },
-      "clampedFrom": "Les créneaux déjà passés ne comptent pas : l'enlèvement commencera au plus tôt le {from}.",
+      "clampedFrom": "Les créneaux déjà passés ne comptent pas : le retrait commencera au plus tôt le {from}.",
       "detailsHint": "Plage horaire précise au retrait et à la livraison",
       "dropoffModeLabel": "Vos dates de livraison sont-elles fixes ?",
       "addDate": "Ajouter une autre date possible",
@@ -1625,11 +1625,11 @@
       "moreDatesHint": "Même horaire pour chaque date. Le transporteur en choisit une."
     },
     "publication": {
-      "pickupInPast": "Ce créneau d'enlèvement est déjà passé. Choisissez des dates à venir.",
-      "pickupTooSoon": "L'enlèvement est trop proche de la publication : les transporteurs n'auraient pas le temps de faire une offre. Choisissez un enlèvement qui commence au plus tôt le {earliest}.",
-      "biddingShort": "L'enlèvement est proche de la publication : les transporteurs pourront faire une offre jusqu'au {closesAt} seulement. Pour en recevoir davantage, prévoyez l'enlèvement plus tard.",
-      "scheduleTooClose": "La publication est trop proche de l'enlèvement : planifiez-la au plus tard le {latest}, ou choisissez un enlèvement plus tardif.",
-      "scheduleImpossible": "L'enlèvement est trop proche pour planifier la publication : publiez maintenant, ou choisissez un enlèvement plus tardif.",
+      "pickupInPast": "Ce créneau de retrait est déjà passé. Choisissez des dates à venir.",
+      "pickupTooSoon": "Le retrait est trop proche de la publication : les transporteurs n'auraient pas le temps de faire une offre. Choisissez un retrait qui commence au plus tôt le {earliest}.",
+      "biddingShort": "Le retrait est proche de la publication : les transporteurs pourront faire une offre jusqu'au {closesAt} seulement. Pour en recevoir davantage, prévoyez le retrait plus tard.",
+      "scheduleTooClose": "La publication est trop proche du retrait : planifiez-la au plus tard le {latest}, ou choisissez un retrait plus tardif.",
+      "scheduleImpossible": "Le retrait est trop proche pour planifier la publication : publiez maintenant, ou choisissez un retrait plus tardif.",
       "editDates": "Modifier les dates"
     },
     "budget": {
@@ -1653,7 +1653,7 @@
       "howItWorks": {
         "title": "Comment ça marche ?",
         "offers": "Les transporteurs vous font leurs offres et peuvent vous écrire dans la messagerie.",
-        "choose": "Vous choisissez celle qui vous convient et payez au moment de l'accepter, par paiement sécurisé.",
+        "choose": "Vous choisissez celle qui vous convient. Vous effectuerez le paiement après avoir validé l'offre du transporteur, par paiement sécurisé.",
         "payout": "Le transporteur est payé une fois la livraison effectuée."
       },
       "phone": {
@@ -1735,7 +1735,7 @@
         "offers": "Les transporteurs vous envoient leurs offres jusqu'au {date}.",
         "notify": "Vous êtes prévenu dans l'application à chaque nouvelle offre.",
         "choose": "Vous comparez les offres et choisissez votre transporteur.",
-        "pay": "Vous ne payez qu'au moment où vous acceptez une offre."
+        "pay": "Vous effectuerez le paiement après avoir validé l'offre du transporteur."
       },
       "actions": {
         "view": "Voir ma demande",
@@ -1757,7 +1757,7 @@
       "notFoundDesc": "Elle a peut-être été supprimée, ou ce lien n'est pas le bon.",
       "back": "Mes demandes",
       "snappedTime": {
-        "pickup": "L'heure d'enlèvement enregistrée, {saved}, ne fait pas partie des horaires proposés : l'heure sélectionnée est maintenant {selected}. Vérifiez-la avant de publier.",
+        "pickup": "L'heure de retrait enregistrée, {saved}, ne fait pas partie des horaires proposés : l'heure sélectionnée est maintenant {selected}. Vérifiez-la avant de publier.",
         "dropoff": "L'heure de livraison enregistrée, {saved}, ne fait pas partie des horaires proposés : l'heure sélectionnée est maintenant {selected}. Vérifiez-la avant de publier."
       }
     },
@@ -1898,7 +1898,7 @@
       "moveSize": "Taille",
       "estimatedWeight": "Poids estimé",
       "approxKg": "≈ {weight, number} kg",
-      "pickupDates": "Enlèvement {dates}",
+      "pickupDates": "Retrait {dates}",
       "photos": {
         "open": "Agrandir la photo {index} sur {count}",
         "title": "Photo {index} sur {count}",
@@ -2439,7 +2439,7 @@
           },
           {
             "title": "Les transporteurs font baisser le prix",
-            "desc": "Les transporteurs validés se disputent la course sur le prix, l'heure d'enlèvement et le véhicule. Ce que l'acheteur a déjà payé est un plafond, jamais un objectif."
+            "desc": "Les transporteurs validés se disputent la course sur le prix, l'heure de retrait et le véhicule. Ce que l'acheteur a déjà payé est un plafond, jamais un objectif."
           },
           {
             "title": "Un opérateur attribue",
@@ -2657,7 +2657,7 @@
           ],
           "items": [
             "Publication des courses escaladées",
-            "Mise en concurrence des transporteurs validés sur le prix, l'heure d'enlèvement et le véhicule",
+            "Mise en concurrence des transporteurs validés sur le prix, l'heure de retrait et le véhicule",
             "Attribution d'une course par un opérateur",
             "Suivi d'exécution, preuve de livraison et remontée des statuts vers Expedion",
             "Gestion des paiements et versements aux transporteurs"
@@ -2674,7 +2674,7 @@
           "title": "Attribution d'une course",
           "paragraphs": [
             "Une course porte le montant que le client a déjà réglé dans Expedion. Ce montant est un plafond et non un objectif : les transporteurs enchérissent en dessous, et l'écart entre le montant payé et l'offre retenue constitue la marge de la plateforme.",
-            "L'offre la moins chère ne l'emporte pas automatiquement. Un opérateur retient l'offre gagnante en mettant en balance le prix, l'heure d'enlèvement, le véhicule et l'historique du transporteur. Aucun transporteur n'a droit à se voir attribuer une course."
+            "L'offre la moins chère ne l'emporte pas automatiquement. Un opérateur retient l'offre gagnante en mettant en balance le prix, l'heure de retrait, le véhicule et l'historique du transporteur. Aucun transporteur n'a droit à se voir attribuer une course."
           ]
         },
         {
@@ -2750,7 +2750,7 @@
             "Données de compte — nom, adresse e-mail, numéro de téléphone, mot de passe (conservé sous forme de hachage, jamais en clair)",
             "Données de conformité transporteur — pièce d'identité, SIRET, assurance transport, catégorie de permis",
             "Données de véhicule — immatriculation, type et capacité du véhicule avec lequel vous enchérissez",
-            "Données d'activité — offres soumises, courses attribuées, horodatages d'enlèvement et de livraison, preuve de livraison",
+            "Données d'activité — offres soumises, courses attribuées, horodatages de retrait et de livraison, preuve de livraison",
             "Messages échangés via la plateforme, y compris les conversations de support",
             "Demande décrite à l'assistant — si vous utilisez « Décrivez votre demande », votre texte ou votre dictée est transmis à notre prestataire d'intelligence artificielle, OpenAI, le temps de remplir le formulaire ; l'enregistrement n'est pas conservé sur nos serveurs",
             "Données de paiement — les données de carte d'un client sont traitées par notre prestataire de paiement, Stripe, et ne sont jamais conservées sur nos serveurs. De l'IBAN et du BIC qu'un transporteur saisit, nous ne conservons que les quatre derniers caractères, pour qu'il reconnaisse son compte ; le RIB qu'il dépose est conservé avec ses documents de conformité",
@@ -3777,11 +3777,11 @@
         "bordereauNumber": "Bordereau {number}"
       },
       "blockers": {
-        "pickupCoords": "Coordonnées d'enlèvement",
+        "pickupCoords": "Coordonnées de retrait",
         "deliveryCoords": "Coordonnées de livraison",
-        "pickupAddress": "Adresse d'enlèvement",
-        "pickupCity": "Ville d'enlèvement",
-        "pickupPostalCode": "Code postal d'enlèvement",
+        "pickupAddress": "Adresse de retrait",
+        "pickupCity": "Ville de retrait",
+        "pickupPostalCode": "Code postal de retrait",
         "deliveryAddress": "Adresse de livraison",
         "deliveryCity": "Ville de livraison",
         "deliveryPostalCode": "Code postal de livraison",
@@ -3845,7 +3845,7 @@
         "title": "Qualité des données",
         "unowned": "Devis sans compte client",
         "unownedHint": "importés d'Airtable, sans compte client — à corriger et publier ici",
-        "missingCoords": "Sans coordonnées d'enlèvement",
+        "missingCoords": "Sans coordonnées de retrait",
         "missingCoordsHint": "bloque l'escalade",
         "missingDims": "Sans dimensions",
         "missingDimsHint": "empêche le calcul automatique du prix",
@@ -3946,7 +3946,7 @@
         "postalCode": "Code postal",
         "city": "Ville",
         "country": "Pays",
-        "pickup": "Enlèvement",
+        "pickup": "Retrait",
         "auctionHouse": "Maison de ventes",
         "saleDate": "Date de vente",
         "coordinates": "Coordonnées GPS",
@@ -4159,7 +4159,7 @@
       "readOnly": "Consultation seule : rien n'est marqué comme lu, et la personne n'est pas prévenue de votre lecture.",
       "loadMore": "Afficher la suite",
       "openJob": "Voir la demande",
-      "pickupOn": "Enlèvement le {date}",
+      "pickupOn": "Retrait le {date}",
       "offeredOn": "Offre du {date}",
       "offersCount": "{count, plural, =0 {Aucune offre} one {# offre} other {# offres}}",
       "unavailable": {
@@ -5709,7 +5709,7 @@
     "label": "Urgent",
     "hint": "Pas encore de chauffeur, et le retrait doit avoir lieu dans moins de {hours} h.",
     "immediate": "Immédiat",
-    "immediateHint": "Pas encore de chauffeur, et la fenêtre de retrait est déjà ouverte : l'enlèvement peut se faire tout de suite."
+    "immediateHint": "Pas encore de chauffeur, et la fenêtre de retrait est déjà ouverte : le retrait peut se faire tout de suite."
   },
   "negotiation": {
     "proposedBadge": "Choix Expeditop",

@@ -44,7 +44,7 @@ function LatestRequests({ items }: { items: CorridorDetail["latest"] }) {
               {townAsName(item.pickupCity, "fr")} → {townAsName(item.dropoffCity, "fr")}
             </span>
             <span className="text-[13px] text-[var(--lp-muted)]">
-              Enlèvement {window(item.pickupFrom, item.pickupUntil)}
+              Retrait {window(item.pickupFrom, item.pickupUntil)}
               {item.jobKind === "items" ? ` · ${item.weightKg} kg` : ""}
             </span>
           </li>

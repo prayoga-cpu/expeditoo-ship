@@ -225,7 +225,7 @@ without an `sk_live_` key, so an accept there takes real money.
 Every mock carries a `TODO(EXPEDITOO-TESTING)` marker; `grep -rn` it before shipping.
 
 **Gates — all green.** `npx tsc --noEmit` 0 errors · `pnpm lint` 0 errors ·
-5,802 unit tests pass (2.130.0) · `pnpm build` succeeds. The same gate runs inside
+5,805 unit tests pass (2.131.0) · `pnpm build` succeeds. The same gate runs inside
 every `dev` and production Vercel build before anything migrates (`AGENTS.md` §4a).
 
 **Done**
@@ -914,6 +914,11 @@ every `dev` and production Vercel build before anything migrates (`AGENTS.md` §
   `data-lifted` from `useScrollChrome`, read by `CHROME_LIFT` / `CHROME_BAR` — use those on a new frame, never a hairline. The
   hook also sets `<main>` to its top on a pathname change (layout effect; a page that places itself must do so in a passive
   effect, as `MessageDetail` does). `src/__tests__/page-surfaces.test.ts` holds it.
+
+- **A page form pins its actions with `PinnedActions`** (2.131.0, `create_redesign_spec.md` §3.3): sticky below `lg`, at
+  `--pinned-bottom` (the padded shells set `0px`), dropping by `--pinned-drop` when the bottom menu hides. Never a `fixed`
+  row, never the reserve added by hand. Date boxes have no native appearance (iOS overflow). French says « retrait » for a
+  pickup, never « enlèvement » — and also for a withdrawal of earnings.
 
 **Not done**
 - **`EXPEDION_APP_ORIGINS` is set in Vercel Production but not in `.env.local`**,

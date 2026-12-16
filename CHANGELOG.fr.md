@@ -18,6 +18,16 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.131.0] - 2026-12-16 · ux
+
+Les cinq points du client du 15 décembre sur les écrans de saisie.
+
+- **Boutons en bas d'un formulaire :** sur téléphone ou tablette, « Brouillon » et « Suivant » restent en bas de l'écran pendant le défilement, y compris quand le menu du bas se masque. Ils flottaient au-dessus du bas, le formulaire visible en dessous.
+- **Pareil sur les autres écrans de saisie :** le dossier chauffeur, l'ajout d'un véhicule et l'ajout d'une adresse gardent leur bouton « Enregistrer » en bas de l'écran.
+- **Champs de date :** sur iPhone ou iPad, les champs « Du » et « Au » restent dans leur carte, et ils sont plus étroits sur tablette.
+- **« Retrait » au lieu d'« Enlèvement » :** partout dans la version française.
+- **Texte sur le paiement :** le formulaire de demande et la page de remerciement indiquent « Vous effectuerez le paiement après avoir validé l'offre du transporteur ».
+
 ## [2.130.1] - 2026-12-15 · ux
 
 Deux changements sur la première étape de « Demander un transport », demandés par le client.

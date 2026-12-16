@@ -1,6 +1,6 @@
 # STATUS.md
 
-## Client feedback portal: every open point, one list (as of 2026-12-15, on 2.130.1)
+## Client feedback portal: every open point, one list (as of 2026-12-16, on 2.131.0)
 
 _Owner: this section is for you, and it is the one place to follow client feedback. It merges every source into one list. **Only open
 points are listed**, except the December spreadsheet, which is here in full. Closed rows of the two WhatsApp batches were cleared on your
@@ -30,6 +30,7 @@ built in 2.126.3. **2.127.0 (the same day)** built 16 rows (V1, V2, V4, V5, V7, 
 | WhatsApp, 11 December, passed on the same day (Nicolas; `required_contact_spec.md`) | `L1` | 1 | built in 2.124.0, live since 2026-12-11 |
 | WhatsApp, 11 December 21:38 and 12 December 01:06 (Nicolas; `account_deletion_spec.md`, `delivery_calendar_spec.md`) | `M1`, `M2` | 2 | both built in 2.125.0 |
 | WhatsApp group, 13 December 13:40–19:01, passed on 14 December (Nicolas, and Evan 16:28–16:32; 23 screenshots) | `V1` … `V26` | 26 | all 26 (§4.9): 15 built or closed in 2.127.0, 4 features and 2 designs with a suggestion each (§3b), 5 wait on the client or the lawyer |
+| WhatsApp, 15 December 05:30 and 22:28–23:05, passed on 15 and 16 December (Nicolas; 4 photos, the last one announced and not received) | `Y0` … `Y5` | 6 | §4.10: Y0 built in 2.130.1, Y1–Y5 in 2.131.0 |
 | The same thread: Nicolas's answers « 1 » … « 6 » to the follow-up of 13 December | §3a | 6 | all 6 saved: 2 are a yes, 3 give a direction, 1 is still to come |
 
 Two IDs joined by « = » are one point raised twice; they share a row. « Linked » names a related row that is not the same point.
@@ -46,7 +47,7 @@ column of §4: recount it when a state changes.
 
 ### At a glance
 
-**151 rows** (a row may carry two or three IDs of the same point). **126 are built or closed** and wait only for the client's eyes; production serves 2.126.2, and 2.127.0 and 2.128.0 are on the way. **25 are open.** **2.128.0 built nine more** (V3, V14, V15, V16, V19, V22, V23, I1, R15) and V18 in part; Evan's « no IBAN, no withdrawal » rule is in too. 2.127.0 built 16 rows from the 13 December messages (V1, V2, V4, V5, V7, V8, V10, V11, V12, V17, V20, V21, V24, U7, C18's tail) and closed V6 and V26 with the Connect removal. **Your decisions of 14 December:** V5 yes (built), V21 yes (built), V9 not built until the lawyer answers, and you take the suggestions of §3b for the rest. **Nothing is left to build without an answer.** **Seven wait on the client or the lawyer** (§3): V9, V13, V25, R3, B8, #HSNKRU1M, #DLGSIYBD; V18 is built for the text pages and waits for which others he means. **Q5 / S1 wait on your photo.** **Six need a hand or a device** (§6). **K1 is closed**: automatic payouts were withdrawn in 2.126.1.
+**157 rows** (a row may carry two or three IDs of the same point). **132 are built or closed** and wait only for the client's eyes; production serves 2.130.1 and 2.131.0 is on the way. **25 are open.** **The six points of 15 December (§4.10) are all built** (Y0 in 2.130.1, Y1–Y5 in 2.131.0); Y1 and Y3 still need his iPhone and tablet, and Y5 was applied to both candidate sentences because the photo did not arrive. **2.128.0 built nine more** (V3, V14, V15, V16, V19, V22, V23, I1, R15) and V18 in part; Evan's « no IBAN, no withdrawal » rule is in too. 2.127.0 built 16 rows from the 13 December messages (V1, V2, V4, V5, V7, V8, V10, V11, V12, V17, V20, V21, V24, U7, C18's tail) and closed V6 and V26 with the Connect removal. **Your decisions of 14 December:** V5 yes (built), V21 yes (built), V9 not built until the lawyer answers, and you take the suggestions of §3b for the rest. **Nothing is left to build without an answer.** **Seven wait on the client or the lawyer** (§3): V9, V13, V25, R3, B8, #HSNKRU1M, #DLGSIYBD; V18 is built for the text pages and waits for which others he means. **Q5 / S1 wait on your photo.** **Six need a hand or a device** (§6). **K1 is closed**: automatic payouts were withdrawn in 2.126.1.
 
 | Area | Rows | 🐞 | ✏️ | 🆕 | 📝 | 🟠 | ⚖️ | ❓ | 🔍 | ✅ |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -59,7 +60,8 @@ column of §4: recount it when a state changes.
 | 4.7 Admin | 6 | – | – | – | – | – | – | – | – | 6 |
 | 4.8 Phone layout and device checks | 7 | – | – | – | – | 2 | – | – | 3 | 2 |
 | 4.9 WhatsApp, 13 December | 26 | – | – | – | – | 1 | – | 3 | – | 22 |
-| **Total** | **151** | **0** | **1** | **0** | **0** | **10** | **1** | **7** | **6** | **126** |
+| 4.10 WhatsApp, 15 December | 6 | – | – | – | – | – | – | – | – | 6 |
+| **Total** | **157** | **0** | **1** | **0** | **0** | **10** | **1** | **7** | **6** | **132** |
 
 | What a row waits on | Where | Rows |
 |---|---|---|
@@ -445,6 +447,19 @@ You asked for a suggestion on each row that is not built. The detail of each is 
 | V24 | Nicolas 18:41 | For a job in transit: « create button "I've a problem" with issues - size or/and weight are not similar as defined in the add » · « send a message to support » · « Link and add Button for photo to add to the message » | ✅ 2.127.0 | **Built in 2.127.0**: the run's button reads « J'ai un problème », the first and default reason is « La taille ou le poids ne correspondent pas à l'annonce », photos were already there, and the report already opens a conversation with support (the dialog says so); no extra link was added. Before: Mostly there: the run page carries an incident report until delivery (`ShipmentIncidentsSection`, `ReportIncidentDialog`) with seven reasons, one of them « ce qui est là n'est pas ce que décrit l'annonce », photos, and a queue at `/admin/incidents`. Left: name the button « J'ai un problème », put the size-or-weight reason first, add a link to the support chat. The public contact form takes no photo; say if he wants one there too | S | V18 |
 | V25 | Nicolas 13:58 | « when a customer wants to set a price (no negotiation possible), they pay the chosen amount directly to the website … the driver only receives payment via Stripe at the latest a week later, whereas a standard delivery payment is processed within two days » | ❓ | The message it replies to is not in the screenshot. A fixed price a carrier takes at once exists for escalated jobs only; on a direct request the requester chooses and pays (gotcha 3). Asked back (§3) **Suggestion (2026-12-14):** do not build; answer him (§3). Today: a direct request is paid when the requester accepts an offer (the accept dialog), the driver's share is recorded and paid by hand after delivery since Connect left, and the fixed price he describes exists only as « prendre au prix » on escalated jobs. A « prix fixe, sans négociation » option on `/create` is possible later (the budget becomes the one price a driver may take, `TAKE_NOT_AVAILABLE` lifted for it) but it is a product decision, and the « within a week » promise would be ours to keep by hand. | — | V22, A5 |
 | V26 | Evan 16:28 | « Drivers are not supposed to have stripe. and this link is stripe access. You need to remove it » | ✅ 2.126.1 | **Built in 2.126.1**, the same afternoon: no Stripe card, link or route is left (`stripe_connect_removed_spec.md`). The rest of his message, a bank account typed by the driver, is V5 | — | K1, V5 |
+
+#### 4.10 WhatsApp, 15 December
+
+Read from code and from his photos on 2026-12-16, against `d12adab` (2.130.1, live). Y1 and Y3 are seen on his photos; neither was reproduced on an iPhone or an iPad, which we do not have. Times are those on the screenshots (the owner's clock).
+
+| ID | From | The point | State | Cause / what is left (at `d12adab`) | Size | Linked |
+|---|---|---|---|---|---|---|
+| Y0 | Nicolas 05:30 | « "Décrivez votre demande…" D'où à remplacer par ville de départ ou lieu de départ » and « Brouillon / Suivant à mettre tout en bas chacun dans une case » | ✅ 2.130.1 | Built and live: the help text, two equal boxes, and the 78 px gap at the top of the page closed | — | Y1 |
+| Y1 | Nicolas 22:28, two photos of an iPhone | « Zone de saisie brouillon suivant à laisser fixe en bas de la page » | ✅ 2.131.0 | **Built in 2.131.0** (see the release entry). Before: **2.130.1 fixed half of it.** His first photo (top of the page) shows the row resting on the bottom menu, as built. His second (scrolled down) shows it floating again with the size boxes visible under it. Cause: on a phone the bottom menu hides on a scroll down (`FLOATING_NAV_OUTER`, `group-data-[chrome=hidden]/shell:translate-y-full`), but `<main>` keeps its `pb-[var(--bottom-bar-reserve)]` (`MainLayout.tsx:349`), and the row is pinned to that padded edge: it stays 78 px above the screen's bottom with the form showing through. **Suggestion:** the row follows the menu. While `data-chrome=hidden`, translate the row down by the reserve (`max-lg:group-data-[chrome=hidden]/shell:translate-y-[var(--bottom-bar-reserve)]`, same 300 ms), so it sits on the menu when the menu shows and on the screen's edge when it hides; keep `env(safe-area-inset-bottom)` under it. Check on a real iPhone: Safari's own toolbar is not emulated | S | Y0, D3 |
+| Y2 | Nicolas 22:30 | « Pareil pour tous les écrans de saisie » | ✅ 2.131.0 | **Built in 2.131.0** (see the release entry). Before: Only the request form pins its actions (`JobForm.tsx:193`). No other form does: the driver application, « Mes trajets » (dialog), the profile's forms (identity, contact, addresses, e-mail, bank details), the offer form, the admin's forms. **Suggestion:** one `PinnedActions` primitive taken out of `JobForm` (sticky, `--pinned-bottom`, follows the menu as in Y1), then applied to the *page* forms a phone user fills: the driver application first (the longest), then profile edit and addresses. Not to dialogs, whose footer is already at the bottom of the sheet, and not to one-field cards. He named no screen: the list above is our reading | M | Y1 |
+| Y3 | Nicolas 22:32 and 22:33, two photos of a tablet | « Windows date size to be reduced » | ✅ 2.131.0 | **Built in 2.131.0** (see the release entry). Before: On his tablet the « Au » box is pushed off the card: « 17 déc. 2026 » fills its half and « 26 déc. » is cut at the right edge. The two inputs are `type="date"` in a two-column grid (`TimingField.tsx:323`, `:336`). iOS Safari gives a date input an intrinsic minimum width and centres its text, so a grid cell without `min-w-0` grows past its track. **Suggestion:** `min-w-0` on the cells and the inputs, `appearance-none` with the text left-aligned for `input[type=date]` (once, in the `Input` primitive, so every date box follows), and a narrower cap from `sm` (two boxes of about 11 rem instead of half the card each). Same check on the precise-date and delivery pickers (`:250`, `:429`). Chromium does not show it | S | — |
+| Y4 | Nicolas 22:33, finger on « Enlèvement » | « Change this by pickup / retrait » | ✅ 2.131.0 | **Built in 2.131.0** (see the release entry). Before: The « Quand » step titles the first end « Enlèvement » (`create.…pickupTitle`, `messages/fr.json:1593`). The catalogue says « retrait » 101 times and « enlèvement » 42 times; the run's status is already « En retrait » since the client's own relabelling. **Suggestion:** replace « Enlèvement » by « Retrait » everywhere a person reads it (labels, the assistant's summary, mails), in one patch, so the two words stop alternating; English stays « Pickup ». Server-written text in French follows (gotcha 27) | S | — |
+| Y5 | Nicolas 22:43–23:05 | « Change » → « Vous effectuerez le paiement après avoir validé l'offre du transporteur » — « voir photo ci dessous » | ✅ 2.131.0 | **Built in 2.131.0** (see the release entry). Before: **The photo did not reach us**, so the sentence to replace is not known. Two candidates on the request form: `create.howItWorks.choose` (« Vous choisissez celle qui vous convient et payez au moment de l'accepter, par paiement sécurisé. », `fr.json:1656`) and the thank-you page's « Vous ne payez qu'au moment où vous acceptez une offre. » (`:1738`). The card step of 2.5x no longer exists, so it is not that. **Suggestion:** ask for the photo; if none comes, put his sentence in both places, since both say the same thing | XS | — |
 
 ### 5. Order of work proposed
 
@@ -1147,6 +1162,23 @@ than leaving it in a chat message.
       after approval (the 2.61.0 entry, "What was wrong" item 4). To restore them, open
       `/admin/users`, then the roles dialog for that account, and add both.
       Until then its application page says driver access is off.
+
+---
+
+## ✅ 2026-12-16 — Form actions pinned on every entry screen, date boxes on iOS, « Retrait » (2.131.0)
+
+**Why.** Nicolas's messages of the evening of 15 December (portal §4.10, Y1–Y5), which the owner asked to build in full.
+
+**What.**
+- **Y1.** 2.130.1 fixed the pinned row at the top of the page only: once the bottom menu hides on a scroll down, `<main>` keeps its reserve and the row floated 78 px up again (his second photo). `PinnedActions` (`src/components/ui/pinned-actions.tsx`) drops by `--pinned-drop` while `data-chrome=hidden`, with the safe-area inset under its buttons. The three shells set `--pinned-bottom: 0px` and `--pinned-drop` with their padding (`DriverLayout` only when it shows a bottom bar).
+- **Y2.** The same primitive on the page forms a phone user fills: `JobForm`, `CarrierProfileForm`, `VehicleForm`, `AddressForm`. Sticky, so a row lets go when its form leaves the screen. Not on dialogs, nor on the short cards (bank details, contact, e-mail). **He named no screen; this list is our reading.**
+- **Y3.** `input[type=date|time|datetime-local]` lose the native appearance in `globals.css` (iOS sizes them from their inner parts and pushed « Au » off the card); the « Du / Au » pair is capped at `24rem` from `sm`.
+- **Y4.** « Enlèvement » → « Retrait » in all 42 French strings and on `CorridorPage`. **« Retrait » also names a withdrawal of earnings** (« Demander un retrait »): the two never share a screen, but it is one word for two things now.
+- **Y5.** His sentence replaces both candidates (`create.budget.howItWorks.choose`, `create.success.next.pay`), FR and EN, because the photo never arrived.
+
+**Checked.** Chromium, production build, scratch database with the demo seed, 390 and 820 px, light and dark. `/create`: the row's bottom is 766 px with the menu shown and 844 of 844 with it hidden (1098 and 1180 of 1180 on the tablet). `/carrier/application` (new applicant): « Enregistrer » pinned the same way. `/profile/addresses/create`: pinned. « Quand »: the title reads « Retrait », both date boxes end inside the card (356 of 369 px), `appearance: none`. No overflow, no page error. Screenshots in `~/Desktop/expeditop-check-2.131/`. **Not checked: Safari on an iPhone or iPad** (none here), which is where Y1 and Y3 were reported; the address form's row was re-toned to the page after the screenshot and not looked at again.
+
+**Gates.** `npx tsc --noEmit` 0 errors · `pnpm lint` 0 errors · 5,805 unit tests pass · `pnpm changelog:check` ok.
 
 ---
 

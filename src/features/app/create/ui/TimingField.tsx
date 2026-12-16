@@ -315,7 +315,7 @@ function EndpointTimingFields({
         <>
           {/* « Du » and « Au » side by side at every width: two dates fit a
               phone's half row (mobile_density_spec.md §9). */}
-          <div className="grid grid-cols-2 gap-2 sm:gap-3">
+          <div className="grid grid-cols-2 gap-2 sm:max-w-sm sm:gap-3">
             <div className="min-w-0">
               <Label htmlFor={`${side}-from`}>{t("fromDateLabel")}</Label>
               <Input

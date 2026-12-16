@@ -242,7 +242,7 @@ describe("RequestAssistant", () => {
     await say("un canapé de Lyon à Bruxelles, enlèvement le 20, livraison le 22");
 
     expect(
-      await screen.findByText("Enlèvement vendredi 20 novembre · livraison dimanche 22 novembre")
+      await screen.findByText("Retrait vendredi 20 novembre · livraison dimanche 22 novembre")
     ).toBeInTheDocument();
   });
 
@@ -255,7 +255,7 @@ describe("RequestAssistant", () => {
     renderBox();
 
     await say("un canapé de Lyon à Bruxelles le 20");
-    expect(await screen.findByText("Enlèvement vendredi 20 novembre")).toBeInTheDocument();
+    expect(await screen.findByText("Retrait vendredi 20 novembre")).toBeInTheDocument();
 
     await say("non, livré le 22", t.add);
     expect(await screen.findByText("Livraison dimanche 22 novembre")).toBeInTheDocument();

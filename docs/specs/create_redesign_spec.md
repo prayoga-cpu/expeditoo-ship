@@ -68,6 +68,11 @@ the safe-area inset, since `/demande` has no bottom navigation. Sticky, not
 fixed: it scrolls with `<main>` in the app shell and with the document on
 `/demande`, and it is never laid over the keyboard's field by a transform.
 
+**2.131.0.** The row is the `PinnedActions` primitive (`src/components/ui/pinned-actions.tsx`), shared with the
+driver application, the vehicle form and the address form. While the bottom menu is hidden (`data-chrome=hidden`)
+it drops by `--pinned-drop`, which the shells set to the reserve with their padding, so it rests on the screen's
+edge with the safe-area inset under its buttons. A form with a pinned row needs no other rule.
+
 ### 3.4 Progress
 The stepper's circles go back to any earlier step (`onStepClick`), and a line
 under them says « Étape 2 sur 4 — Quand » (`create.progress`, `aria-live`).

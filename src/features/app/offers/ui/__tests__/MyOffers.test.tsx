@@ -93,10 +93,10 @@ describe("MyOffers — what each bid is on", () => {
     expect(text).not.toContain("Lille (France)");
     // The requester's dates and the driver's own slot, labelled apart.
     expect(text).toContain(M.jobDates);
-    expect(text).toMatch(/enlèvement 5\s?[–-]\s?7 oct\./);
+    expect(text).toMatch(/retrait 5\s?[–-]\s?7 oct\./);
     expect(text).toMatch(/livraison 8\s?[–-]\s?9 oct\./);
     expect(text).toContain(M.yourSlot);
-    expect(text).toMatch(/enlèvement 6 oct\./);
+    expect(text).toMatch(/retrait 6 oct\./);
     expect(text).toContain("180,00");
   });
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { PinnedActions } from "@/components/ui/pinned-actions";
 import { useForm, type Control } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -138,14 +139,14 @@ export function VehicleForm({ onDone }: VehicleFormProps) {
               <TextField control={form.control} name="maxHeightCm" label={t("maxHeightCm")} placeholder="180" inputMode="numeric" />
             </div>
             <TailgateField control={form.control} t={t} />
-            <div className="flex justify-end gap-2">
+            <PinnedActions className="flex justify-end gap-2 max-sm:[&>button]:flex-1">
               <Button type="button" variant="ghost" onClick={onDone}>
                 {t("cancel")}
               </Button>
               <Button type="submit" disabled={add.isPending}>
                 {add.isPending ? t("saving") : t("submit")}
               </Button>
-            </div>
+            </PinnedActions>
           </form>
         </Form>
       </CardContent>

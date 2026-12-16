@@ -346,7 +346,7 @@ export function MainLayout({ children }: MainLayoutProps) {
           // form's actions) sticks to the edge of the *padded* box, so the
           // reserve is already counted; adding it again left a 78 px gap with
           // the form showing through (2.130.1).
-          className="relative flex-1 min-h-0 overflow-y-auto overflow-x-hidden pb-[var(--bottom-bar-reserve)] [--pinned-bottom:0px] lg:pb-0"
+          className="relative flex-1 min-h-0 overflow-y-auto overflow-x-hidden pb-[var(--bottom-bar-reserve)] [--pinned-bottom:0px] [--pinned-drop:var(--bottom-bar-reserve)] lg:pb-0"
           style={{ scrollbarGutter: "stable" }}
         >
           <div className="p-2 md:p-6">{children}</div>

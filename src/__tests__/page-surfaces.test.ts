@@ -138,3 +138,37 @@ describe("the shell's chrome", () => {
     }
   });
 });
+
+describe("pinned form actions (2.131.0)", () => {
+  const read = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
+  const primitive = read("src/components/ui/pinned-actions.tsx");
+
+  it("rests on the padded edge and follows the bottom menu", () => {
+    expect(primitive).toContain("max-lg:bottom-[var(--pinned-bottom,var(--bottom-bar-reserve))]");
+    expect(primitive).toContain("group-data-[chrome=hidden]/shell:translate-y-[var(--pinned-drop,0px)]");
+    expect(primitive).toContain("max-lg:sticky");
+  });
+
+  it("is told by every padded shell where its edge is", () => {
+    for (const p of [
+      "src/components/layouts/MainLayout.tsx",
+      "src/features/app/admin/ui/AdminLayout.tsx",
+      "src/features/app/driver/ui/DriverLayout.tsx",
+    ]) {
+      const src = read(p);
+      expect(src, p).toContain("[--pinned-bottom:0px]");
+      expect(src, p).toContain("[--pinned-drop:var(--bottom-bar-reserve)]");
+    }
+  });
+
+  it("carries the page forms a phone user fills", () => {
+    for (const p of [
+      "src/features/app/create/ui/JobForm.tsx",
+      "src/features/app/carrier/ui/CarrierProfileForm.tsx",
+      "src/features/app/carrier/ui/VehicleForm.tsx",
+      "src/features/app/profile/ui/AddressForm.tsx",
+    ]) {
+      expect(read(p), p).toContain("<PinnedActions");
+    }
+  });
+});
