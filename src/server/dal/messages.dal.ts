@@ -361,6 +361,7 @@ export const messagesDAL = {
             origin: true,
             shipperId: true,
             budgetCents: true,
+            isFixedPrice: true,
             expiresAt: true,
             isFlexible: true,
             pickupWindows: true,

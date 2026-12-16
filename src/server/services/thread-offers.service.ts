@@ -60,6 +60,7 @@ export interface ThreadOfferJob {
   id: string;
   title: string;
   budgetCents: number;
+  isFixedPrice: boolean;
   weightKg: number;
   lengthCm: number | null;
   widthCm: number | null;
@@ -653,6 +654,7 @@ function toJob(listing: ConversationRow["listing"]): ThreadOfferJob {
     id: row.id,
     title: row.title,
     budgetCents: row.budgetCents,
+    isFixedPrice: row.isFixedPrice,
     weightKg: row.weightKg,
     lengthCm: row.lengthCm,
     widthCm: row.widthCm,

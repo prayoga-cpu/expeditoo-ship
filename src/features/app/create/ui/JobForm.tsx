@@ -879,8 +879,20 @@ function BudgetStep({
           />
         </div>
         <FieldError message={formState.errors.budgetEuros?.message} />
-        <p className="mt-1.5 text-xs text-muted-foreground sm:mt-2 sm:text-sm">{t("hint")}</p>
+        <p className="mt-1.5 text-xs text-muted-foreground sm:mt-2 sm:text-sm">
+          {form.watch("isFixedPrice") ? t("fixedPrice.budgetHint") : t("hint")}
+        </p>
       </div>
+
+      {/* The budget becomes the price: transporters accept it or pass, and
+          nobody sends a counter-price (fixed_price_spec.md §2). */}
+      <ToggleRow
+        id="isFixedPrice"
+        label={t("fixedPrice.label")}
+        description={t("fixedPrice.hint")}
+        checked={Boolean(form.watch("isFixedPrice"))}
+        onChange={(v) => form.setValue("isFixedPrice", v, { shouldDirty: true })}
+      />
 
       <PublishTimingField form={form} scheduleIssue={publication.schedule} />
 

@@ -8,7 +8,8 @@ import {
 } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
-import { CreditCard, Lock } from "lucide-react";
+import Link from "next/link";
+import { CreditCard, Lock, Wallet } from "lucide-react";
 import {
   Elements,
   PaymentElement,
@@ -32,6 +33,7 @@ import { Label } from "@/components/ui/label";
 import { LottieLoader } from "@/components/ui/lottie-loader";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Separator } from "@/components/ui/separator";
+import { Switch } from "@/components/ui/switch";
 import { formatCurrency } from "@/lib/currency";
 import { ApiError } from "@/lib/fetcher";
 import { getStripe } from "@/lib/stripe-client";
@@ -48,7 +50,12 @@ interface AcceptPaymentDialogProps {
    * Awards the offer. `paymentIntentId` names the card authorised here, and is
    * absent when nothing is paid on this platform. Rejects when the award fails.
    */
-  onConfirm: (paymentIntentId?: string) => Promise<unknown>;
+  onConfirm: (paymentIntentId?: string, payWith?: "wallet") => Promise<unknown>;
+  /**
+   * Offer the requester's balance as a way to pay. Only the job page passes
+   * it: its accept call carries `payWith` (wallet_spec.md §4).
+   */
+  allowWallet?: boolean;
   /**
    * What is being booked — pickup, delivery and the requester's delivery
    * availability — shown before any card (client_feedback_2026_10_29_spec.md
@@ -118,6 +125,8 @@ type Refusal = { cause: unknown; afterPay: boolean };
 const KNOWN_ERRORS = [
   "PAYMENT_DECLINED",
   "PAYMENT_METHOD_REQUIRED",
+  "WALLET_INSUFFICIENT",
+  "WALLET_NOT_AVAILABLE",
   "PAYMENT_NOT_REQUIRED",
   "OFFER_NOT_PENDING",
   "OFFER_NOT_FOUND",
@@ -413,8 +422,10 @@ function ConfirmStep({
   busy,
   setBusy,
   close,
+  allowWallet,
 }: StepProps) {
   const t = useTranslations("acceptPayment");
+  const [fromWallet, setFromWallet] = useState(false);
   const { error, setError, unknown, report } = useAcceptFailure(
     { refused: t("acceptRefused"), unknown: t("acceptUnknown") },
     onRefused
@@ -424,7 +435,7 @@ function ConfirmStep({
     setBusy(true);
     setError(null);
     try {
-      await onConfirm();
+      await (fromWallet ? onConfirm(undefined, "wallet") : onConfirm());
       onOpenChange(false);
     } catch (cause) {
       report(cause);
@@ -439,6 +450,9 @@ function ConfirmStep({
       <p className="text-sm text-muted-foreground">
         {quote.reason === "prepaid" ? t("prepaid") : t("mock")}
       </p>
+      {allowWallet && quote.reason !== "prepaid" && (
+        <WalletChoice quote={quote} checked={fromWallet} onChange={setFromWallet} disabled={busy} />
+      )}
       {error && <ErrorLine message={error} />}
       <StepFooter
         unknown={unknown}
@@ -508,8 +522,10 @@ function PaymentForm({
   close,
   saveCard,
   setSaveCard,
+  allowWallet,
 }: StepProps & { saveCard: boolean; setSaveCard: (save: boolean) => void }) {
   const t = useTranslations("acceptPayment");
+  const [fromWallet, setFromWallet] = useState(false);
   const stripe = useStripe();
   const elements = useElements();
   const messageFor = useErrorMessage();
@@ -523,6 +539,20 @@ function PaymentForm({
   );
 
   const pay = async () => {
+    // From the balance: no card is authorised, the accept debits the wallet.
+    if (fromWallet) {
+      setBusy(true);
+      setError(null);
+      try {
+        await onConfirm(undefined, "wallet");
+        onOpenChange(false);
+      } catch (cause) {
+        report(cause);
+      } finally {
+        setBusy(false);
+      }
+      return;
+    }
     if (!stripe || !elements) return;
     setBusy(true);
     setError(null);
@@ -556,7 +586,11 @@ function PaymentForm({
     <>
       <Summary quote={quote} />
 
-      {quote.savedCard && (
+      {allowWallet && (
+        <WalletChoice quote={quote} checked={fromWallet} onChange={setFromWallet} disabled={busy} />
+      )}
+
+      {!fromWallet && quote.savedCard && (
         <CardChoice
           savedCard={quote.savedCard}
           value={method}
@@ -565,7 +599,7 @@ function PaymentForm({
         />
       )}
 
-      {method === "new" && (
+      {!fromWallet && method === "new" && (
         <NewCardFields saveCard={saveCard} setSaveCard={setSaveCard} disabled={busy} />
       )}
 
@@ -579,7 +613,7 @@ function PaymentForm({
       <StepFooter
         unknown={unknown}
         busy={busy}
-        disabled={!stripe || !elements}
+        disabled={!fromWallet && (!stripe || !elements)}
         label={t("pay", { amount: formatCurrency(quote.totalCents) })}
         onSubmit={pay}
         close={close}
@@ -732,6 +766,53 @@ function Row({ label, value, strong }: { label: string; value: string; strong?: 
       <dd className={`font-mono tabular-nums ${strong ? "text-base font-semibold" : ""}`}>
         {value}
       </dd>
+    </div>
+  );
+}
+
+/**
+ * The requester's balance as a way to pay (wallet_spec.md §4). Offered only
+ * when it covers the whole total; a short balance says so and where to top it
+ * up, and an empty one says nothing.
+ */
+function WalletChoice({
+  quote,
+  checked,
+  onChange,
+  disabled,
+}: {
+  quote: PaymentQuote;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+  disabled: boolean;
+}) {
+  const t = useTranslations("acceptPayment.wallet");
+  const balance = quote.walletBalanceCents ?? 0;
+  if (balance <= 0) return null;
+
+  if (balance < quote.totalCents) {
+    return (
+      <p className="text-xs text-muted-foreground">
+        {t("short", { balance: formatCurrency(balance) })}{" "}
+        <Link href="/profile/wallet" className="font-medium underline underline-offset-2">
+          {t("topUp")}
+        </Link>
+      </p>
+    );
+  }
+
+  return (
+    <div className="flex items-center justify-between gap-3 rounded-lg border p-3">
+      <Label htmlFor="accept-wallet" className="flex min-w-0 cursor-pointer items-center gap-3 font-normal">
+        <Wallet className="h-4 w-4 shrink-0 text-muted-foreground" />
+        <span className="min-w-0">
+          {t("use")}
+          <span className="block text-xs text-muted-foreground">
+            {t("balance", { balance: formatCurrency(balance) })}
+          </span>
+        </span>
+      </Label>
+      <Switch id="accept-wallet" checked={checked} onCheckedChange={onChange} disabled={disabled} />
     </div>
   );
 }

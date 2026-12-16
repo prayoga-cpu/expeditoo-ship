@@ -21,6 +21,7 @@ const BID_ERRORS = [
   "VEHICLE_CAPACITY_WEIGHT",
   "VEHICLE_CAPACITY_DIMENSIONS",
   "OFFER_ALREADY_EXISTS",
+  "PRICE_FIXED",
 ];
 
 /** Failures this surface is the first to name. */

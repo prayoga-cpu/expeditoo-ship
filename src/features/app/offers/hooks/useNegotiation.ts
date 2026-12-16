@@ -24,6 +24,7 @@ const KNOWN = [
   "COUNTER_NOT_AVAILABLE",
   "NO_COUNTER_PENDING",
   "PRICE_OUT_OF_RANGE",
+  "PRICE_FIXED",
 ];
 
 function useNegotiationMutation<TInput>(

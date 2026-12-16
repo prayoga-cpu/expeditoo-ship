@@ -1,4 +1,5 @@
 import { db } from "@/db";
+import { walletService } from "@/server/services/wallet.service";
 import { paymentsService } from "@/server/services/payments.service";
 import { expedionService } from "@/server/services/expedion.service";
 import { user } from "@/db/schema/users";
@@ -279,6 +280,10 @@ export const stripeService = {
       case "payment_intent.succeeded": {
         const paymentIntent = event.data.object as Stripe.PaymentIntent;
         const transferGroup = paymentIntent.transfer_group;
+
+        // A wallet top-up paid through Checkout (wallet_spec.md §3.1). First,
+        // and exclusive: it is neither a job's charge nor an Expedion quote.
+        if (await walletService.settleFromIntent(paymentIntent)) break;
 
         if (transferGroup) {
           // Through the service, never with a bare UPDATE here. This wrote no

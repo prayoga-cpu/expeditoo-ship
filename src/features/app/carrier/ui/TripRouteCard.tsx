@@ -125,6 +125,7 @@ export function TripRouteCard({
           route.vehicleType ||
           route.tailLift ||
           (route.driverCount ?? 1) > 1 ||
+          route.arrivalOffsetDays != null ||
           route.maxVolumeM3) && (
           <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground sm:text-sm">
             {route.vehicle && (
@@ -151,6 +152,9 @@ export function TripRouteCard({
             {route.tailLift && <span>{t("tailLift")}</span>}
             {(route.driverCount ?? 1) > 1 && (
               <span>{t("drivers", { count: route.driverCount ?? 1 })}</span>
+            )}
+            {route.arrivalOffsetDays != null && (
+              <span>{t("arrivalOn", { days: route.arrivalOffsetDays })}</span>
             )}
           </div>
         )}

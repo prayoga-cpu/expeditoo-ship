@@ -1,4 +1,4 @@
-import { isMockIntent } from "@/lib/stripe/mock-payments";
+import { isMockIntent, isMockPaymentsEnabled } from "@/lib/stripe/mock-payments";
 import { invoiceIssuer, vatMention, type InvoiceIssuer } from "@/lib/invoice-issuer";
 import type { InvoiceDocumentType } from "@/server/dto/invoices.dto";
 import type { InvoicePDFProps } from "@/server/pdf/InvoicePDF";
@@ -63,7 +63,10 @@ const fr = (value: Date | string | null | undefined) =>
  */
 function moneyReallyMoved(invoice: InvoiceForPdf): boolean {
   const payment = invoice.payment;
-  if (!payment || payment.source !== "stripe") return false;
+  if (!payment) return false;
+  // Paid from the balance: the money reached the platform at the top-up.
+  if (payment.source === "wallet") return !isMockPaymentsEnabled();
+  if (payment.source !== "stripe") return false;
 
   const intentId = payment.stripePaymentIntentId;
   return Boolean(intentId) && !isMockIntent(intentId as string);

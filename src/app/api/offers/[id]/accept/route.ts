@@ -28,7 +28,7 @@ export async function POST(req: Request, { params }: RouteParams) {
     // An offer carrying one slot has nothing to choose between, and the client
     // has always posted this with no body at all — so an unparseable body is an
     // empty one, not a 400.
-    const { slotId, paymentIntentId } = acceptOfferSchema.parse(
+    const { slotId, paymentIntentId, payWith } = acceptOfferSchema.parse(
       await req.json().catch(() => ({}))
     );
 
@@ -37,7 +37,7 @@ export async function POST(req: Request, { params }: RouteParams) {
     const result = await offersService.acceptOfferForCaller(
       session.user.id,
       offerId,
-      { slotId, paymentIntentId }
+      { slotId, paymentIntentId, payWith }
     );
 
     return ok(result, result.alreadyAccepted ? 200 : 201);

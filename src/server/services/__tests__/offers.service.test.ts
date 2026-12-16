@@ -232,6 +232,21 @@ describe("offersService.submitOffer", () => {
       .toBe("VEHICLE_NOT_OWNED");
   });
 
+  it("takes only the budget on a fixed-price request (fixed_price_spec.md §3)", async () => {
+    Object.assign(listingsDal, {
+      getById: vi.fn().mockResolvedValue(listing({ isFixedPrice: true })),
+    });
+
+    expect(
+      await codeFrom(() =>
+        offersService.submitOffer("carrier-1", "job-1", offerInput({ priceCents: 19_000 }))
+      )
+    ).toBe("PRICE_FIXED");
+    await expect(
+      offersService.submitOffer("carrier-1", "job-1", offerInput({ priceCents: 20_000 }))
+    ).resolves.toBeDefined();
+  });
+
   it("refuses to bid on a job that is not open", async () => {
     Object.assign(listingsDal, {
       getById: vi.fn().mockResolvedValue(listing({ status: "awarded" })),

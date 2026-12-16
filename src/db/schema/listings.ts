@@ -162,6 +162,9 @@ export const listings = pgTable(
     dropoffFrom: timestamp("dropoff_from").notNull(),
     dropoffUntil: timestamp("dropoff_until").notNull(),
     isFlexible: boolean("is_flexible").default(false).notNull(),
+    // The budget is the price, with no negotiation (0064, fixed_price_spec.md):
+    // an offer is at `budget_cents` or refused, and no counter-price is taken.
+    isFixedPrice: boolean("is_fixed_price").default(false).notNull(),
     // The delivery's own answer to « vos dates sont-elles fixes ? » (0055,
     // R12). NULL: it follows `is_flexible`, as every request did before.
     dropoffIsFlexible: boolean("dropoff_is_flexible"),

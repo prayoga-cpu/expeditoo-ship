@@ -35,6 +35,15 @@ describe("a trip's vehicle fields", () => {
     }
   });
 
+  it("takes an optional arrival day, 0 to 14 days after leaving (V13)", () => {
+    expect(createCarrierRouteSchema.parse(base).arrivalOffsetDays).toBeUndefined();
+    expect(createCarrierRouteSchema.parse({ ...base, arrivalOffsetDays: 0 }).arrivalOffsetDays).toBe(0);
+    expect(createCarrierRouteSchema.parse({ ...base, arrivalOffsetDays: 2 }).arrivalOffsetDays).toBe(2);
+    for (const arrivalOffsetDays of [-1, 15, 1.5]) {
+      expect(() => createCarrierRouteSchema.parse({ ...base, arrivalOffsetDays })).toThrow();
+    }
+  });
+
   it("keeps the volume above zero and within 120 m³", () => {
     expect(createCarrierRouteSchema.parse({ ...base, maxVolumeM3: 12.5 }).maxVolumeM3).toBe(12.5);
     for (const maxVolumeM3 of [0, -1, 121]) {

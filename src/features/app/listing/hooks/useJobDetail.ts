@@ -59,11 +59,13 @@ export function useAcceptOffer(listingId: string) {
       offerId,
       slotId,
       paymentIntentId,
+      payWith,
     }: {
       offerId: string;
       slotId?: string;
       paymentIntentId?: string;
-    }) => offersApi.accept(offerId, slotId, paymentIntentId),
+      payWith?: "wallet";
+    }) => offersApi.accept(offerId, slotId, paymentIntentId, payWith),
     onSuccess: (result) => {
       // Not "payment authorised": what happens next depends on the inlet. A
       // direct job is charged here, an escalated one was already paid in

@@ -206,6 +206,15 @@ describe("counterOffer (§B6)", () => {
     });
   });
 
+  it("is refused on a fixed-price request (fixed_price_spec.md §3)", async () => {
+    m.listings.getById.mockResolvedValue(
+      listing({ origin: "direct", shipperId: "requester-1", isFixedPrice: true })
+    );
+    await expect(offersService.counterOffer("requester-1", "o1", input)).rejects.toMatchObject({
+      code: "PRICE_FIXED",
+    });
+  });
+
   it("is refused on an escalated job, whose price was paid in Expedion", async () => {
     m.listings.getById.mockResolvedValue(listing({ origin: "expedion", shipperId: "requester-1" }));
     await expect(offersService.counterOffer("requester-1", "o1", input)).rejects.toMatchObject({

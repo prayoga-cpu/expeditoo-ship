@@ -25,6 +25,7 @@ import {
   IdCard,
   LogOut,
   Receipt,
+  Wallet,
   Route,
   Search,
   Settings,
@@ -328,6 +329,8 @@ const ACCOUNT_LINKS: QuickLink[] = [
   { href: "/profile/reviews", labelKey: "myReviews", icon: Star },
   { href: "/profile/favourites", labelKey: "myFavourites", icon: Heart },
   { href: "/profile/payment-methods", labelKey: "paymentMethods", icon: CreditCard },
+  // V9: the balance, its top-ups and its history (wallet_spec.md).
+  { href: "/profile/wallet", labelKey: "myWallet", icon: Wallet },
   // /profile/invoices existed but was linked from nowhere except an email
   // body, so the only way in was to know the URL.
   { href: "/profile/invoices", labelKey: "myInvoices", icon: Receipt },

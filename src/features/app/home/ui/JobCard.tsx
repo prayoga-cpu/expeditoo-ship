@@ -248,7 +248,9 @@ export function JobCard({
             <p className="font-mono text-base font-semibold tabular-nums sm:text-lg">
               {euros(job.budgetCents)}
             </p>
-            <p className="text-muted-foreground text-xs">{t("budget")}</p>
+            <p className="text-muted-foreground text-xs">
+              {job.isFixedPrice ? t("fixedPrice") : t("budget")}
+            </p>
           </div>
         </div>
       </Link>

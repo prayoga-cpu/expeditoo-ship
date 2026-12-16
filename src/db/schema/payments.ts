@@ -50,6 +50,9 @@ export const paymentStatusEnum = pgEnum("payment_status", [
 export const paymentSourceEnum = pgEnum("payment_source", [
   "stripe",
   "expedion",
+  // Paid from the requester's balance (0065, wallet_spec.md). The money
+  // reached this platform at the top-up; a refund goes back to the balance.
+  "wallet",
 ]);
 
 // ========================================

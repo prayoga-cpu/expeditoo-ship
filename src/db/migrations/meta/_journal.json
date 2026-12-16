@@ -435,6 +435,27 @@
       "when": 1789740000000,
       "tag": "0062_carrier_profile_extras",
       "breakpoints": true
+    },
+    {
+      "idx": 62,
+      "version": "7",
+      "when": 1789750000000,
+      "tag": "0063_carrier_route_arrival",
+      "breakpoints": true
+    },
+    {
+      "idx": 63,
+      "version": "7",
+      "when": 1789760000000,
+      "tag": "0064_listing_fixed_price",
+      "breakpoints": true
+    },
+    {
+      "idx": 64,
+      "version": "7",
+      "when": 1789770000000,
+      "tag": "0065_wallet",
+      "breakpoints": true
     }
   ]
 }

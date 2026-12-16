@@ -55,6 +55,8 @@ export interface Job {
   quantity: number;
   isFragile: boolean;
   needsHelp: boolean;
+  /** The budget is the price: no negotiation (fixed_price_spec.md). */
+  isFixedPrice?: boolean;
   packagingLevel: "protected" | "boxed" | null;
   needsProtection: boolean;
   needsPackaging: boolean;

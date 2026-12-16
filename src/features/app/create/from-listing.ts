@@ -345,6 +345,7 @@ export function fromListing(job: DraftJob, { locale, now }: FromListingOptions):
     pickup: endpointValues(job, "pickup"),
     dropoff: endpointValues(job, "dropoff"),
     budgetEuros: centsToInput(job.budgetCents, locale),
+    isFixedPrice: job.isFixedPrice ?? false,
     photos,
     ...publication(job, now),
   };

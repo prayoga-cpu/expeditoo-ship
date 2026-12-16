@@ -253,6 +253,8 @@ const baseListingSchema = z.object({
   dropoffTimeTo: clockTime.optional(),
 
   budgetCents: z.number().int().min(MIN_BUDGET_CENTS).max(MAX_BUDGET_CENTS),
+  /** The budget is the price; offers come at it or not at all (fixed_price_spec.md). */
+  isFixedPrice: z.boolean().optional(),
   photos: z.array(z.string().url()).max(10).default([]),
   publish: z.boolean().default(false),
   /**

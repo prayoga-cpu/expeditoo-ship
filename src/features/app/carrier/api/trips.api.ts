@@ -72,6 +72,8 @@ export interface CarrierRoute {
   /** Private to the carrier (V19). */
   driverCount?: number;
   maxVolumeM3?: number | null;
+  /** Days from leaving to arriving (V13); null says nothing. */
+  arrivalOffsetDays?: number | null;
   notifyOnMatch: boolean;
   isActive: boolean;
   /** Whether requesters whose job runs along this trajet may see and contact you. */
@@ -99,6 +101,7 @@ export interface CarrierRouteInput {
   tailLift: boolean;
   driverCount: number;
   maxVolumeM3?: number | null;
+  arrivalOffsetDays?: number | null;
   notifyOnMatch: boolean;
   isActive: boolean;
   isDiscoverable: boolean;

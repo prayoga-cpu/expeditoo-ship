@@ -355,6 +355,7 @@ export const jobFormSchema = z
       .max(300, "create.validation.fragileNoteMax")
       .optional(),
     needsHelp: z.boolean().default(false),
+    isFixedPrice: z.boolean().default(false),
     packagingLevel: z.enum(["protected", "boxed"]).optional(),
     // Services, beside the state above. `PackagingField` keeps the two from
     // contradicting each other (`isRedundantService`), so nothing here needs to.

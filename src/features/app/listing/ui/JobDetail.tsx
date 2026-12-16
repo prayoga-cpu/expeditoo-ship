@@ -145,7 +145,7 @@ export function JobDetail({
   const directOpen = job?.origin === "direct" && job?.status === "open";
   const negotiation = {
     canPropose: isOperator && directOpen,
-    canCounter: isShipper && directOpen,
+    canCounter: isShipper && directOpen && !job?.isFixedPrice,
   };
 
   // react-query dedupes this with the panel's own read, so the badge costs no
@@ -484,7 +484,7 @@ function JobIdentityBar({ job, back }: { job: Job; back: "requests" | "board" })
         <p className="shrink-0 pt-0.5 text-right font-mono text-base sm:text-lg font-semibold tabular-nums">
           {euros(job.budgetCents)}
           <span className="block text-[11px] font-normal text-muted-foreground">
-            {t("budgetLabel")}
+            {job.isFixedPrice ? t("fixedPriceLabel") : t("budgetLabel")}
           </span>
         </p>
       </div>
@@ -642,8 +642,9 @@ function JobOffers({
             if (!open && resume) clear();
           }}
           resume={resume?.offerId === accepting.offerId ? resume : undefined}
-          onConfirm={(paymentIntentId) =>
-            acceptOffer.mutateAsync({ ...accepting, paymentIntentId })
+          allowWallet
+          onConfirm={(paymentIntentId, payWith) =>
+            acceptOffer.mutateAsync({ ...accepting, paymentIntentId, payWith })
           }
           nextSteps={{
             editRequest: onEditRequest,

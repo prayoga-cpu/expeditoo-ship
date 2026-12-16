@@ -92,7 +92,8 @@ export function ThreadOfferDialog({
   }, [open, job, locale]);
 
   // Read on the digits, so « 40,05 » is 4005 cents and a blank box is none.
-  const priceCents = parseCents(priceEuros);
+  const fixed = Boolean(job?.isFixedPrice);
+  const priceCents = fixed && job ? job.budgetCents : parseCents(priceEuros);
   const canSubmit =
     priceCents !== null &&
     priceCents >= 100 &&
@@ -170,9 +171,13 @@ export function ThreadOfferDialog({
               <NumericInput
                 id="thread-offer-price"
                 rules={NUMERIC_RULES.MONEY}
-                value={priceEuros}
+                value={fixed && job ? centsToInput(job.budgetCents, locale) : priceEuros}
                 onChange={(e) => setPriceEuros(e.target.value)}
+                readOnly={fixed}
               />
+              {fixed && (
+                <p className="text-xs text-muted-foreground">{tForm("priceFixed")}</p>
+              )}
             </div>
 
             <ThreadOfferSlotField
