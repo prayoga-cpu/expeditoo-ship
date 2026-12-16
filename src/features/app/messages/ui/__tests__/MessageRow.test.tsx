@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import { describe, expect, it, vi } from "vitest";
 
@@ -6,7 +6,8 @@ import fr from "../../../../../../messages/fr.json";
 import type { Message } from "../../types";
 import { MessageRow } from "../MessageRow";
 
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
+const push = vi.hoisted(() => vi.fn());
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
 
 const base: Message = {
   id: "c1",
@@ -81,5 +82,24 @@ describe("MessageRow", () => {
     expect(screen.getByTestId("row-snippet")).toHaveClass("font-semibold");
     const content = screen.getByRole("heading", { name: "Nicolas Martin" }).closest("div.flex-1");
     expect(content?.children).toHaveLength(3);
+  });
+
+  /** B7: a selection left elsewhere on the page swallowed every tap. */
+  it("opens the conversation even while text is selected somewhere else", () => {
+    push.mockClear();
+    const outside = document.createElement("p");
+    outside.textContent = "du texte ailleurs";
+    document.body.appendChild(outside);
+    const range = document.createRange();
+    range.selectNodeContents(outside);
+    window.getSelection()?.removeAllRanges();
+    window.getSelection()?.addRange(range);
+
+    renderRow();
+    fireEvent.click(screen.getByRole("heading", { name: "Nicolas Martin" }));
+
+    expect(push).toHaveBeenCalledWith("/messages/c1");
+    window.getSelection()?.removeAllRanges();
+    outside.remove();
   });
 });

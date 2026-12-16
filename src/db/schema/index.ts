@@ -25,3 +25,4 @@ export * from "./saved-messages";
 export * from "./favourites";
 export * from "./carrier-file-events";
 export * from "./carrier-bank-accounts";
+export * from "./wallet";

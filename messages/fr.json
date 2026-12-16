@@ -400,7 +400,8 @@
       "myInvoices": "Historique des transactions",
       "myFavourites": "Mes favoris",
       "myInfo": "Mes informations",
-      "findCarrier": "Trouver un transporteur"
+      "findCarrier": "Trouver un transporteur",
+      "myWallet": "Mon portefeuille"
     },
     "address": {
       "title": "Adresses",
@@ -1091,7 +1092,8 @@
         "OFFER_ALREADY_EXISTS": "Vous avez déjà une offre en cours sur cette course.",
         "generic": "Impossible de prendre cette course. Veuillez réessayer.",
         "TAKE_NOT_AVAILABLE": "Ce client choisit lui-même son transporteur : faites-lui une offre.",
-        "CARRIER_ABSENT": "Vous êtes marqué absent : mettez fin à votre absence depuis votre dossier pour faire une offre."
+        "CARRIER_ABSENT": "Vous êtes marqué absent : mettez fin à votre absence depuis votre dossier pour faire une offre.",
+        "PRICE_FIXED": "Cette demande est à prix fixe : l'offre se fait au prix indiqué."
       },
       "form": {
         "title": "Faire une offre",
@@ -1117,7 +1119,9 @@
         "confirmDays": "Jours proposés",
         "confirmEdit": "Modifier",
         "confirm": "Confirmer l'offre",
-        "noVehicleFits": "Aucun de vos véhicules actifs ne peut prendre ce chargement."
+        "noVehicleFits": "Aucun de vos véhicules actifs ne peut prendre ce chargement.",
+        "priceFixed": "Prix fixé par le client : il ne se négocie pas.",
+        "fixedBudget": "Prix fixe {price}"
       },
       "slots": {
         "label": "Vos créneaux",
@@ -1183,7 +1187,8 @@
         "VEHICLE_CAPACITY_WEIGHT": "Ce véhicule ne peut pas transporter ce chargement.",
         "VEHICLE_CAPACITY_DIMENSIONS": "Ce véhicule est trop petit pour ce chargement.",
         "PICKUP_OUTSIDE_WINDOW": "Votre horaire de retrait sort du créneau du demandeur.",
-        "CARRIER_ABSENT": "Vous êtes marqué absent : mettez fin à votre absence depuis votre dossier pour faire une offre."
+        "CARRIER_ABSENT": "Vous êtes marqué absent : mettez fin à votre absence depuis votre dossier pour faire une offre.",
+        "PRICE_FIXED": "Cette demande est à prix fixe : l'offre se fait au prix indiqué."
       },
       "actions": {
         "availability": "Gérer ma disponibilité",
@@ -1663,6 +1668,11 @@
         "required": "Indiquez votre téléphone pour publier.",
         "invalid": "Ce numéro de téléphone n'est pas valide.",
         "saveFailed": "Votre téléphone n'a pas pu être enregistré. Réessayez."
+      },
+      "fixedPrice": {
+        "label": "Prix fixe, sans négociation",
+        "hint": "Les transporteurs acceptent ce prix ou passent leur tour. Vous choisissez ensuite parmi ceux qui l'acceptent.",
+        "budgetHint": "C'est le prix de la course : les transporteurs l'acceptent tel quel, sans négociation."
       }
     },
     "dropzone": {
@@ -1911,7 +1921,8 @@
       },
       "awaitsChoice": "Offres closes · à choisir",
       "backToRequests": "Retour à mes demandes",
-      "backToBoard": "Retour aux missions"
+      "backToBoard": "Retour aux missions",
+      "fixedPriceLabel": "Prix fixe"
     },
     "carriers": {
       "tab": "Transporteurs disponibles",
@@ -4787,7 +4798,11 @@
         "maxVolume": "Volume de chargement maximum (m³)",
         "maxVolumePlaceholder": "Ex. 12",
         "vehicleFieldsHint": "Le type de véhicule et le hayon sont visibles des personnes dont la demande suit votre trajet. Le nombre de chauffeurs et le volume restent pour vous.",
-        "countries": "Pays du départ et de l'arrivée (France par défaut)"
+        "countries": "Pays du départ et de l'arrivée (France par défaut)",
+        "arrival": "Arrivée (facultatif)",
+        "arrivalUnsaid": "Non précisée",
+        "arrivalAfter": "{days, plural, =0 {Le jour du départ} =1 {Le lendemain} other {# jours après le départ}}",
+        "arrivalHint": "À indiquer si le trajet dure plus d'une journée. Vous seul le voyez."
       },
       "completed": {
         "searchPlaceholder": "Rechercher par désignation, référence, ville…",
@@ -4883,7 +4898,8 @@
         "truck": "Camion"
       },
       "tailLift": "Hayon",
-      "drivers": "{count} chauffeurs"
+      "drivers": "{count} chauffeurs",
+      "arrivalOn": "{days, plural, =0 {Arrivée le jour même} =1 {Arrivée le lendemain} other {Arrivée # jours après}}"
     },
     "planner": {
       "title": "Planificateur de tournée",
@@ -5059,7 +5075,8 @@
       "needsPackaging": "À emballer",
       "sizeTitle": "Taille {size}",
       "moving": "Déménagement",
-      "makeOffer": "Faire une offre"
+      "makeOffer": "Faire une offre",
+      "fixedPrice": "Prix fixe"
     },
     "map": {
       "openJob": "Ouvrir la mission « {title} »",
@@ -5691,7 +5708,9 @@
       "CARRIER_ABSENT": "Ce transporteur s'est déclaré absent et ne peut pas être retenu pour le moment.",
       "PAYMENT_INTENT_MISMATCH": "Le prix de cette offre vient de changer. Fermez cette fenêtre et rouvrez l'offre pour payer le nouveau montant.",
       "PAYMENT_NOT_AUTHORISED": "Le paiement n'a pas été confirmé. Réessayez, avec ce moyen de paiement ou un autre.",
-      "cardNextStep": "Essayez une autre carte ou un autre moyen de paiement."
+      "cardNextStep": "Essayez une autre carte ou un autre moyen de paiement.",
+      "WALLET_INSUFFICIENT": "Le solde de votre portefeuille ne couvre pas ce paiement. Rien n'a été débité.",
+      "WALLET_NOT_AVAILABLE": "Le portefeuille ne peut pas régler cette offre. Utilisez une carte."
     },
     "notDebited": "Votre carte n'a pas été débitée.",
     "next": {
@@ -5703,7 +5722,13 @@
       "editRequest": "Modifier la demande"
     },
     "finishing": "Finalisation de la réservation…",
-    "redirectFailed": "Le paiement n'a pas été approuvé. Réessayez, avec ce moyen de paiement ou un autre."
+    "redirectFailed": "Le paiement n'a pas été approuvé. Réessayez, avec ce moyen de paiement ou un autre.",
+    "wallet": {
+      "use": "Payer avec mon portefeuille",
+      "balance": "Solde : {balance}",
+      "short": "Solde du portefeuille : {balance}, insuffisant pour ce paiement.",
+      "topUp": "Ajouter de l'argent"
+    }
   },
   "listingUrgency": {
     "label": "Urgent",
@@ -5751,7 +5776,8 @@
         "COUNTER_NOT_AVAILABLE": "Le prix de cette mission est déjà réglé : pas de contre-proposition.",
         "NO_COUNTER_PENDING": "Le client n'attend plus de réponse sur cette offre.",
         "PRICE_OUT_OF_RANGE": "Le prix doit être compris entre 1 € et 100 000 €.",
-        "generic": "Une erreur est survenue. Réessayez."
+        "generic": "Une erreur est survenue. Réessayez.",
+        "PRICE_FIXED": "Cette demande est à prix fixe : pas de contre-proposition."
       }
     },
     "minPrice": "Minimum {price}"
@@ -5824,5 +5850,69 @@
     "vehicleType": "Type de véhicule",
     "anyVehicle": "Tous les véhicules",
     "tailLift": "Avec hayon"
+  },
+  "wallet": {
+    "title": "Mon portefeuille",
+    "subtitle": "Un solde pour régler vos demandes sans ressaisir de carte.",
+    "balance": "Solde disponible",
+    "backToProfile": "Retour au profil",
+    "topup": {
+      "title": "Ajouter de l'argent",
+      "amount": "Montant",
+      "range": "Entre {min} et {max} par versement.",
+      "ceiling": "Le solde ne peut pas dépasser {max}.",
+      "method": "Moyen de versement",
+      "card": "Carte bancaire",
+      "cardHint": "Paiement sécurisé, crédité tout de suite.",
+      "transfer": "Virement bancaire",
+      "transferHint": "Crédité dès que nous recevons votre virement, sous 1 à 3 jours ouvrés.",
+      "payByCard": "Payer par carte",
+      "createTransfer": "Obtenir la référence du virement",
+      "credited": "Votre portefeuille a été crédité.",
+      "processing": "Votre paiement est en cours de traitement. Le solde sera mis à jour dès sa confirmation.",
+      "cancelled": "Le paiement a été annulé. Rien n'a été débité.",
+      "transferCreated": "Virement enregistré. Indiquez la référence ci-dessous sur votre virement."
+    },
+    "transfer": {
+      "title": "Virements en attente",
+      "hint": "Faites un virement du montant exact vers ce compte, avec la référence dans le libellé. Le solde est crédité à réception.",
+      "holder": "Titulaire",
+      "reference": "Référence :",
+      "cancel": "Annuler"
+    },
+    "history": {
+      "title": "Historique",
+      "empty": "Aucun mouvement pour l'instant. Ajoutez de l'argent ci-dessus pour commencer."
+    },
+    "kind": {
+      "topup": "Versement",
+      "payment": "Paiement d'une demande",
+      "refund": "Remboursement"
+    },
+    "method": {
+      "card": "carte",
+      "bank_transfer": "virement"
+    },
+    "status": {
+      "pending": "En attente",
+      "completed": "Effectué",
+      "cancelled": "Annulé"
+    },
+    "errors": {
+      "generic": "L'opération n'a pas abouti. Réessayez.",
+      "TOPUP_AMOUNT_OUT_OF_RANGE": "Ce montant est hors des limites d'un versement.",
+      "WALLET_BALANCE_LIMIT": "Ce versement ferait dépasser le solde maximum.",
+      "BANK_TRANSFER_UNAVAILABLE": "Le virement bancaire n'est pas disponible pour le moment. Utilisez une carte.",
+      "TOO_MANY_PENDING_TRANSFERS": "Vous avez déjà plusieurs virements en attente. Annulez-en un ou attendez sa réception.",
+      "TOPUP_NOT_FOUND": "Ce versement est introuvable.",
+      "TOPUP_ALREADY_SETTLED": "Ce versement a déjà été traité.",
+      "FORBIDDEN": "Cette action est réservée à l'administration et à la finance."
+    },
+    "queue": {
+      "title": "Virements vers les portefeuilles",
+      "subtitle": "Annoncés par des clients et pas encore constatés sur le relevé. « Reçu » crédite le solde du client.",
+      "received": "Reçu",
+      "notReceived": "Non reçu"
+    }
   }
 }

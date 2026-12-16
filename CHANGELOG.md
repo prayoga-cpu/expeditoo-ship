@@ -14,6 +14,23 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.133.0] - 2026-12-16 · feat
+
+A wallet for clients.
+
+- **My wallet:** from your profile, « Mon portefeuille » shows a balance you can add money to, by bank card or by bank transfer, with the history of every movement.
+- **Paying a request from the wallet:** when you accept an offer on the request's page, you can pay with your balance if it covers the whole amount.
+- **Refunds:** a request paid from the wallet and then cancelled is refunded to the wallet.
+- **Bank transfers:** you receive a reference to put on your transfer, and the balance is credited once we have received it.
+
+## [2.132.0] - 2026-12-16 · feat
+
+Two options the client asked for, and a fix in the message list.
+
+- **Fixed price on a request:** on the « Budget » step you can switch on « Prix fixe, sans négociation ». Transporters then offer at that price or not at all, and no counter-price is sent. You still choose your transporter and pay when you accept.
+- **Arrival day on a trip:** a transporter can say when a trip arrives (the same day, the next day, or up to 14 days after leaving). It is optional, and only the transporter sees it.
+- **Opening a conversation:** a tap on a conversation in the list could do nothing when some text was selected elsewhere on the page. It now opens.
+
 ## [2.131.0] - 2026-12-16 · ux
 
 The client's five points of 15 December on the entry screens.

@@ -2,7 +2,7 @@ import { z } from "zod";
 import { SIZE_PRESET_IDS } from "@/lib/cargo-size";
 import { countryCodeFrom, isValidPostalCode } from "@/lib/countries";
 import { MAX_PATH_POINTS } from "@/lib/route-corridor";
-import { MAX_TRIP_DRIVERS, MAX_TRIP_VOLUME_M3, TRIP_VEHICLE_TYPES } from "@/lib/trip-vehicle";
+import { MAX_TRIP_DRIVERS, MAX_TRIP_ARRIVAL_DAYS, MAX_TRIP_VOLUME_M3, TRIP_VEHICLE_TYPES } from "@/lib/trip-vehicle";
 import { carrierRouteKindEnum } from "@/db/schema/carrier-routes";
 
 // ========================================
@@ -101,6 +101,8 @@ const baseRouteSchema = z.object({
   driverCount: z.number().int().min(1).max(MAX_TRIP_DRIVERS).default(1),
   /** The largest load in m³ (V19); private to the carrier. */
   maxVolumeM3: z.number().positive().max(MAX_TRIP_VOLUME_M3).optional(),
+  /** Days from leaving to arriving (V13); 0 = the same day. Optional, private. */
+  arrivalOffsetDays: z.number().int().min(0).max(MAX_TRIP_ARRIVAL_DAYS).optional(),
   notifyOnMatch: z.boolean().default(true),
   isActive: z.boolean().default(true),
   /**
@@ -263,6 +265,7 @@ export const updateCarrierRouteSchema = baseRouteSchema.partial().extend({
   capacitySize: z.enum(SIZE_PRESET_IDS).nullable().optional(),
   vehicleType: z.enum(TRIP_VEHICLE_TYPES).nullable().optional(),
   maxVolumeM3: z.number().positive().max(MAX_TRIP_VOLUME_M3).nullable().optional(),
+  arrivalOffsetDays: z.number().int().min(0).max(MAX_TRIP_ARRIVAL_DAYS).nullable().optional(),
   validFrom: z.coerce.date().nullable().optional(),
   validUntil: z.coerce.date().nullable().optional(),
 });

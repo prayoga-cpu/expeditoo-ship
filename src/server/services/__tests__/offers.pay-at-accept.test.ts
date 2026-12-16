@@ -26,6 +26,8 @@ vi.mock("@/server/services/payments.service", () => ({
   paymentsService: {
     chargeForShipment: vi.fn(),
     quoteCharge: vi.fn(),
+    walletBalance: vi.fn().mockResolvedValue(2_500),
+    assertWalletCovers: vi.fn(),
     authoriseForAccept: vi.fn(),
     releaseAcceptIntent: vi.fn(),
     getForShipment: vi.fn(),
@@ -132,7 +134,8 @@ describe("offersService.paymentQuote", () => {
       amountCents: 18_000,
       stripeCustomerId: "cus_1",
     });
-    expect(quote).toEqual({ required: true });
+    // The requester's own balance rides on the quote (wallet_spec.md §4).
+    expect(quote).toEqual({ required: true, walletBalanceCents: 2_500 });
   });
 
   it("shows an operator the bid and nothing to pay on an escalated job", async () => {

@@ -116,6 +116,9 @@ export const carrierRoutes = pgTable(
     // run the trip and the largest load in m³. Never projected to a requester.
     driverCount: smallint("driver_count").default(1).notNull(),
     maxVolumeM3: numeric("max_volume_m3", { precision: 6, scale: 2, mode: "number" }),
+    // Days between leaving and arriving (V13, 0063): 0 is the same day, null
+    // says nothing. Private to the carrier; nothing matches on it.
+    arrivalOffsetDays: smallint("arrival_offset_days"),
 
     // Stored now, consumed by a later cron (carrier_trips_spec.md §9).
     notifyOnMatch: boolean("notify_on_match").default(true).notNull(),

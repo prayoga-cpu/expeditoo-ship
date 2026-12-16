@@ -60,6 +60,12 @@ from `document_sequences` rather than counted: the counter is the high-water
 mark and survives the rows it numbered, so a purge cannot make the next document
 re-use a number that was already issued.
 
+### Wallet top-ups (2.133.0)
+
+Under `MOCK_PAYMENTS` a card top-up opens no Checkout page: the ledger row is written `completed` with the note `mock`, so
+**a local balance has no money behind it**. Paying from the balance is not mocked — it only moves rows — and the receipt
+prints PAYÉ for a wallet payment only when the flag is off. `TODO(EXPEDITOO-TESTING)` in `wallet.service.ts`.
+
 ## 2. Expedion → Expeditoo escalation bridge
 
 **The bridge is live.** `POST /api/expedion/quotes/:id/paid` calls

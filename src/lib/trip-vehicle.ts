@@ -21,5 +21,8 @@ export type TripVehicleType = (typeof TRIP_VEHICLE_TYPES)[number];
 /** How many people drive one trip: a pair on a long run is common, a convoy is not. */
 export const MAX_TRIP_DRIVERS = 10;
 
+/** How long after leaving a trip may say it arrives, in days (V13): two weeks covers a tour abroad. */
+export const MAX_TRIP_ARRIVAL_DAYS = 14;
+
 /** Largest load a trip may declare, in m³ (a 20 m³ truck is the biggest the board names). */
 export const MAX_TRIP_VOLUME_M3 = 120;

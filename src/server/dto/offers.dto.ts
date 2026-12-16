@@ -115,6 +115,8 @@ export const acceptOfferSchema = z.object({
    * off-session path (pay_at_accept_spec.md §3.3).
    */
   paymentIntentId: z.string().startsWith("pi_").max(255).optional(),
+  /** Pay from the requester's balance instead of a card (wallet_spec.md §4). */
+  payWith: z.literal("wallet").optional(),
 });
 
 export type AcceptOfferInput = z.infer<typeof acceptOfferSchema>;

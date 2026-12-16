@@ -110,6 +110,8 @@ export interface ThreadOfferJob {
   id: string;
   title: string;
   budgetCents: number;
+  /** Offers come at the budget or not at all (fixed_price_spec.md). */
+  isFixedPrice?: boolean;
   weightKg: number;
   lengthCm: number | null;
   widthCm: number | null;

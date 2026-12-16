@@ -104,7 +104,9 @@ export function SubmitOfferForm({ job }: SubmitOfferFormProps) {
   };
 
   // Read on the digits, so « 40,05 » is 4005 cents and a blank box is none.
-  const priceCents = parseCents(priceEuros);
+  // On a fixed-price request the price is the budget, whatever the box held.
+  const fixed = Boolean(job.isFixedPrice);
+  const priceCents = fixed ? job.budgetCents : parseCents(priceEuros);
   // A driver with one vehicle that fits has nothing to choose: pick it for
   // them, or the button stays dark behind a dropdown they never opened
   // (client feedback 2026-11-06, B01).
@@ -127,7 +129,7 @@ export function SubmitOfferForm({ job }: SubmitOfferFormProps) {
       <div>
         <h2 className="font-semibold">{t("title")}</h2>
         <p className="text-sm text-muted-foreground">
-          {t("budget", { price: euros(job.budgetCents) })}
+          {t(job.isFixedPrice ? "fixedBudget" : "budget", { price: euros(job.budgetCents) })}
           {job.offersCount > 0 &&
             ` · ${t("rivals", { count: job.offersCount })}`}
         </p>
@@ -174,9 +176,16 @@ export function SubmitOfferForm({ job }: SubmitOfferFormProps) {
         <NumericInput
           id="price"
           rules={NUMERIC_RULES.MONEY}
-          value={priceEuros}
+          value={fixed ? centsToInput(job.budgetCents, locale) : priceEuros}
           onChange={(e) => setPriceEuros(e.target.value)}
+          readOnly={fixed}
+          aria-describedby={fixed ? "price-fixed" : undefined}
         />
+        {fixed && (
+          <p id="price-fixed" className="mt-1 text-xs text-muted-foreground">
+            {t("priceFixed")}
+          </p>
+        )}
       </div>
 
       {pickupPreference && (

@@ -34,6 +34,8 @@ export interface PaymentQuote {
   platformFeeCents: number;
   totalCents: number;
   savedCard: { brand: string; last4: string } | null;
+  /** The requester's own balance; absent or null for anyone else (wallet_spec.md §4). */
+  walletBalanceCents?: number | null;
 }
 
 export interface PreparePaymentInput {
@@ -77,10 +79,16 @@ export const offersApi = {
    * earliest. `paymentIntentId` is the card just authorised in the payment
    * dialog, which the award captures.
    */
-  accept: (offerId: string, slotId?: string, paymentIntentId?: string) =>
+  accept: (
+    offerId: string,
+    slotId?: string,
+    paymentIntentId?: string,
+    payWith?: "wallet"
+  ) =>
     api.post<AcceptOfferResult>(`/api/offers/${offerId}/accept`, {
       slotId,
       paymentIntentId,
+      payWith,
     }),
 
   paymentQuote: (offerId: string, slotId?: string) =>

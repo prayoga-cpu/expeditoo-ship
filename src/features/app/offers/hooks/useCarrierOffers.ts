@@ -34,6 +34,7 @@ const SUBMIT_CODES = [
   "VEHICLE_CAPACITY_WEIGHT",
   "VEHICLE_CAPACITY_DIMENSIONS",
   "PICKUP_OUTSIDE_WINDOW",
+  "PRICE_FIXED",
 ] as const;
 
 const isSubmitCode = (code: string): code is (typeof SUBMIT_CODES)[number] =>

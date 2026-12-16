@@ -87,7 +87,7 @@ export const invoicesService = {
         //    to receipt.
         //  - money Expedion took. That client was invoiced in the app that
         //    debited them; §3 of the spec is the whole argument.
-        if (payment.status !== "captured" || payment.source !== "stripe") {
+        if (payment.status !== "captured" || payment.source === "expedion") {
             return null;
         }
 

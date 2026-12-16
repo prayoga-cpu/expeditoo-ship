@@ -225,7 +225,7 @@ without an `sk_live_` key, so an accept there takes real money.
 Every mock carries a `TODO(EXPEDITOO-TESTING)` marker; `grep -rn` it before shipping.
 
 **Gates — all green.** `npx tsc --noEmit` 0 errors · `pnpm lint` 0 errors ·
-5,805 unit tests pass (2.131.0) · `pnpm build` succeeds. The same gate runs inside
+5,824 unit tests pass (2.133.0) · `pnpm build` succeeds. The same gate runs inside
 every `dev` and production Vercel build before anything migrates (`AGENTS.md` §4a).
 
 **Done**
@@ -919,6 +919,18 @@ every `dev` and production Vercel build before anything migrates (`AGENTS.md` §
   `--pinned-bottom` (the padded shells set `0px`), dropping by `--pinned-drop` when the bottom menu hides. Never a `fixed`
   row, never the reserve added by hand. Date boxes have no native appearance (iOS overflow). French says « retrait » for a
   pickup, never « enlèvement » — and also for a withdrawal of earnings.
+
+- **A fixed price and a trip's arrival day** (2.132.0, `fixed_price_spec.md`, `trip_arrival_spec.md`). `listings.is_fixed_price`
+  (`0064`, public): `submitOffer` takes the budget or answers `PRICE_FIXED`, `counterOffer` refuses; the requester still chooses
+  and pays in the accept dialog — never turn it into a take or a charge at publication. `carrier_routes.arrival_offset_days`
+  (`0063`) is private and nothing matches on it. A tap on `MessageRow` is ignored only for a selection inside that row.
+
+- **A wallet** (2.133.0, `wallet_spec.md`; built on the owner's word of 16 December, the lawyer not yet heard).
+  `wallet_transactions` (`0065`) is a ledger and the balance is its sum — never add a balance column. A card top-up is credited
+  by the webhook or the return page, whichever comes first (`walletDal.settle`, compare-and-set); **a bank transfer is credited
+  only by admin or finance, by hand**. Paying is `acceptOffer({ payWith: "wallet" })` → `chargeForShipment`, one transaction
+  behind the account's advisory lock, `payments.source = 'wallet'`; its refund goes back to the balance. `wallet.service` must
+  not import `stripe.service` (cycle). No cash-out, no transfer between accounts, no part-payment: do not add one without a spec.
 
 **Not done**
 - **`EXPEDION_APP_ORIGINS` is set in Vercel Production but not in `.env.local`**,

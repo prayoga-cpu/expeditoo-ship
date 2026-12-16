@@ -292,6 +292,7 @@ function toColumns(data: CreateListingInput, expiresAt: Date, now: Date) {
     dropoffTimeTo: data.dropoffTimeTo ?? null,
 
     budgetCents: data.budgetCents,
+    isFixedPrice: data.isFixedPrice ?? false,
     expiresAt,
     // The column means "while status is `scheduled`", and nothing publishes a
     // draft at its scheduled time — so a draft keeps none.

@@ -147,6 +147,7 @@ export function toCreatePayload(values: JobFormOutput, publish: boolean) {
     dropoffTimeTo: values.dropoffTimeTo,
     // The form works in euros; the API is cents throughout.
     budgetCents: Math.round(values.budgetEuros * 100),
+    isFixedPrice: values.isFixedPrice,
     photos: values.photos,
     // An illustration only ever stands in for a photo.
     illustration: values.photos.length === 0 ? values.illustration : undefined,

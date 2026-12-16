@@ -18,6 +18,23 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.133.0] - 2026-12-16 · feat
+
+Un portefeuille pour les clients.
+
+- **Mon portefeuille :** depuis votre profil, « Mon portefeuille » affiche un solde que vous pouvez alimenter par carte bancaire ou par virement, avec l'historique de chaque mouvement.
+- **Payer une demande avec le portefeuille :** quand vous acceptez une offre sur la page de la demande, vous pouvez régler avec votre solde s'il couvre la totalité du montant.
+- **Remboursements :** une demande payée avec le portefeuille puis annulée est remboursée sur le portefeuille.
+- **Virements bancaires :** vous recevez une référence à indiquer sur votre virement, et le solde est crédité dès que nous l'avons reçu.
+
+## [2.132.0] - 2026-12-16 · feat
+
+Deux options demandées par le client, et une correction dans la liste des messages.
+
+- **Prix fixe sur une demande :** à l'étape « Budget », vous pouvez activer « Prix fixe, sans négociation ». Les transporteurs font alors leur offre à ce prix ou n'en font pas, et aucune contre-proposition n'est envoyée. Vous choisissez toujours votre transporteur et payez au moment d'accepter.
+- **Jour d'arrivée d'un trajet :** un transporteur peut indiquer quand son trajet arrive (le jour même, le lendemain, ou jusqu'à 14 jours après le départ). C'est facultatif, et lui seul le voit.
+- **Ouvrir une conversation :** toucher une conversation dans la liste pouvait ne rien faire quand du texte était sélectionné ailleurs sur la page. Elle s'ouvre désormais.
+
 ## [2.131.0] - 2026-12-16 · ux
 
 Les cinq points du client du 15 décembre sur les écrans de saisie.

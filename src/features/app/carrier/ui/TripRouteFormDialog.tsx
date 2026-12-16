@@ -44,7 +44,7 @@ import {
 import type { Vehicle } from "../api/carrier.api";
 import { CityField, type CityValue } from "@/components/ui/city-field";
 import { MAX_PATH_POINTS } from "@/lib/route-corridor";
-import { MAX_TRIP_DRIVERS, TRIP_VEHICLE_TYPES, type TripVehicleType } from "@/lib/trip-vehicle";
+import { MAX_TRIP_ARRIVAL_DAYS, MAX_TRIP_DRIVERS, TRIP_VEHICLE_TYPES, type TripVehicleType } from "@/lib/trip-vehicle";
 import type {
   CarrierRoute,
   CarrierRouteInput,
@@ -68,7 +68,11 @@ const EMPTY_POINT: LocationPickerValue = {
 const NO_VEHICLE = "none";
 const ISO_WEEKDAYS = [1, 2, 3, 4, 5, 6, 7];
 
-export interface FormState {
+export /** « Not said »: Radix forbids an empty item value. */
+const ARRIVAL_UNSAID = "unsaid";
+const ARRIVAL_CHOICES = Array.from({ length: MAX_TRIP_ARRIVAL_DAYS + 1 }, (_, days) => days);
+
+interface FormState {
   label: string;
   kind: CarrierRouteKind;
   origin: LocationPickerValue;
@@ -92,6 +96,8 @@ export interface FormState {
   driverCount: string;
   /** m³, optional (V19). */
   maxVolumeM3: string;
+  /** Days from leaving to arriving, `""` when not said (V13). */
+  arrivalOffsetDays: string;
   notifyOnMatch: boolean;
   isActive: boolean;
   isDiscoverable: boolean;
@@ -115,6 +121,7 @@ export const blankForm = (): FormState => ({
   tailLift: false,
   driverCount: "1",
   maxVolumeM3: "",
+  arrivalOffsetDays: "",
   notifyOnMatch: true,
   isActive: true,
   isDiscoverable: true,
@@ -151,6 +158,7 @@ function formFromRoute(route: CarrierRoute): FormState {
     tailLift: route.tailLift ?? false,
     driverCount: String(route.driverCount ?? 1),
     maxVolumeM3: route.maxVolumeM3 == null ? "" : String(route.maxVolumeM3),
+    arrivalOffsetDays: route.arrivalOffsetDays == null ? "" : String(route.arrivalOffsetDays),
     notifyOnMatch: route.notifyOnMatch,
     isActive: route.isActive,
     isDiscoverable: route.isDiscoverable,
@@ -215,6 +223,7 @@ export function toInput(form: FormState): CarrierRouteInput {
     tailLift: form.tailLift,
     driverCount: Math.min(MAX_TRIP_DRIVERS, Math.max(1, drivers)),
     maxVolumeM3: volume !== null && volume > 0 ? volume : null,
+    arrivalOffsetDays: form.arrivalOffsetDays === "" ? null : Number(form.arrivalOffsetDays),
     notifyOnMatch: form.notifyOnMatch,
     isActive: form.isActive,
     isDiscoverable: form.isDiscoverable,
@@ -409,6 +418,30 @@ export function TripRouteFormDialog({
               onValueChange={([radiusKm]) => patch({ radiusKm })}
             />
             <p className="text-xs text-muted-foreground">{t("radiusHint")}</p>
+          </div>
+
+          {/* Optional (V13): only a trip that spans days has anything to say. */}
+          <div className="space-y-2">
+            <Label htmlFor="trip-arrival">{t("arrival")}</Label>
+            <Select
+              value={form.arrivalOffsetDays === "" ? ARRIVAL_UNSAID : form.arrivalOffsetDays}
+              onValueChange={(next) =>
+                patch({ arrivalOffsetDays: next === ARRIVAL_UNSAID ? "" : next })
+              }
+            >
+              <SelectTrigger id="trip-arrival" className="sm:max-w-xs">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value={ARRIVAL_UNSAID}>{t("arrivalUnsaid")}</SelectItem>
+                {ARRIVAL_CHOICES.map((days) => (
+                  <SelectItem key={days} value={String(days)}>
+                    {t("arrivalAfter", { days })}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <p className="text-xs text-muted-foreground">{t("arrivalHint")}</p>
           </div>
 
           <CapacitySizeField

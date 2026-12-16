@@ -502,6 +502,10 @@ export const offersService = {
     }
 
     assertVehicleFitsJob(listing, vehicle);
+    // A fixed-price request takes its budget or nothing (fixed_price_spec.md §3).
+    if (listing.isFixedPrice && data.priceCents !== listing.budgetCents) {
+      throw err("PRICE_FIXED", 422);
+    }
 
     const schedule = resolveSchedule(data, listing);
 
@@ -702,6 +706,7 @@ export const offersService = {
     const { offer, listing } = await loadNegotiable(offerId);
     if (listing.shipperId !== actorUserId) throw err("FORBIDDEN_NOT_SHIPPER", 403);
     if (listing.origin !== "direct") throw err("COUNTER_NOT_AVAILABLE", 409);
+    if (listing.isFixedPrice) throw err("PRICE_FIXED", 409);
     if (offer.counterPriceCents !== null) throw err("COUNTER_PENDING", 409);
     if (offer.counterRounds >= MAX_COUNTER_ROUNDS) throw err("COUNTER_LIMIT_REACHED", 409);
     if (input.priceCents === offer.priceCents) throw err("COUNTER_SAME_PRICE", 422);
@@ -798,7 +803,12 @@ export const offersService = {
   async acceptOffer(
     actorUserId: string,
     offerId: string,
-    opts: { selfAward?: boolean; slotId?: string; paymentIntentId?: string } = {}
+    opts: {
+      selfAward?: boolean;
+      slotId?: string;
+      paymentIntentId?: string;
+      payWith?: "wallet";
+    } = {}
   ) {
     const existing = await offersDal.getById(offerId);
     if (!existing) throw err("OFFER_NOT_FOUND", 404);
@@ -837,6 +847,17 @@ export const offersService = {
       listingId: listing.id,
       shipperId: listing.shipperId,
     };
+
+    // The balance debited is the requester's own, so only they may spend it,
+    // and only where something is paid here (wallet_spec.md §4). Checked
+    // before the award: a short balance must not award and un-award the job.
+    const useWallet = opts.payWith === "wallet";
+    if (useWallet && existing.status !== "accepted") {
+      if (listing.origin !== "direct" || listing.shipperId !== actorUserId) {
+        throw err("WALLET_NOT_AVAILABLE", 409);
+      }
+      await paymentsService.assertWalletCovers(listing.shipperId, existing.priceCents);
+    }
 
     // Idempotency: this offer already won, so return what that produced.
     if (existing.status === "accepted") {
@@ -891,6 +912,7 @@ export const offersService = {
         // rather than a saved card charged (pay_at_accept_spec.md §3.3).
         offerId,
         paymentIntentId: opts.paymentIntentId,
+        useWallet,
       });
     } catch (cause) {
       // The award is undone so the job returns to the marketplace with every
@@ -931,7 +953,7 @@ export const offersService = {
   async acceptOfferForCaller(
     actorUserId: string,
     offerId: string,
-    opts: { slotId?: string; paymentIntentId?: string } = {}
+    opts: { slotId?: string; paymentIntentId?: string; payWith?: "wallet" } = {}
   ) {
     return toAwardView(await this.acceptOffer(actorUserId, offerId, opts));
   },
@@ -956,10 +978,16 @@ export const offersService = {
       };
     }
 
-    return await paymentsService.quoteCharge({
+    const quote = await paymentsService.quoteCharge({
       amountCents: offer.priceCents,
       stripeCustomerId: listing.shipper?.stripeCustomerId ?? null,
     });
+    // The requester's own balance, shown only to them (wallet_spec.md §4).
+    const walletBalanceCents =
+      listing.shipperId === actorUserId
+        ? await paymentsService.walletBalance(actorUserId)
+        : null;
+    return { ...quote, walletBalanceCents };
   },
 
   /**

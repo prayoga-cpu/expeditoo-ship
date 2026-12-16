@@ -4,6 +4,7 @@ import { OfferError } from "@/server/services/offers.service";
 import { ListingError } from "@/server/services/listings.service";
 import { ShipmentError } from "@/server/services/shipment.service";
 import { PaymentError } from "@/server/services/payments.service";
+import { WalletError } from "@/server/services/wallet.service";
 import { ConfirmationError } from "@/server/services/shipment-confirmations.service";
 import { CarrierError } from "@/server/services/carrier.service";
 import { CarrierRouteError } from "@/server/services/carrier-routes.service";
@@ -107,6 +108,7 @@ export function handleError(error: unknown, context: string) {
     error instanceof CarrierDiscoveryError ||
     error instanceof CarrierSearchError ||
     error instanceof CarrierBankError ||
+    error instanceof WalletError ||
     error instanceof ChangeEmailError ||
     error instanceof ListingImportError ||
     error instanceof EarningsError ||

@@ -400,7 +400,8 @@
       "myInvoices": "Transaction history",
       "myFavourites": "My favourites",
       "myInfo": "My details",
-      "findCarrier": "Find a carrier"
+      "findCarrier": "Find a carrier",
+      "myWallet": "My wallet"
     },
     "address": {
       "title": "Addresses",
@@ -1091,7 +1092,8 @@
         "OFFER_ALREADY_EXISTS": "You already have a live offer on this job.",
         "generic": "Could not take this job. Please try again.",
         "TAKE_NOT_AVAILABLE": "This client chooses their carrier: make an offer instead.",
-        "CARRIER_ABSENT": "You are marked as away: end your absence from your application to make an offer."
+        "CARRIER_ABSENT": "You are marked as away: end your absence from your application to make an offer.",
+        "PRICE_FIXED": "This request has a fixed price: the offer is made at that price."
       },
       "form": {
         "title": "Make an offer",
@@ -1117,7 +1119,9 @@
         "confirmDays": "Days offered",
         "confirmEdit": "Edit",
         "confirm": "Confirm the offer",
-        "noVehicleFits": "None of your active vehicles can take this load."
+        "noVehicleFits": "None of your active vehicles can take this load.",
+        "priceFixed": "Price set by the client: it is not negotiable.",
+        "fixedBudget": "Fixed price {price}"
       },
       "slots": {
         "label": "Your time slots",
@@ -1183,7 +1187,8 @@
         "VEHICLE_CAPACITY_WEIGHT": "That vehicle cannot carry this load.",
         "VEHICLE_CAPACITY_DIMENSIONS": "That vehicle is too small for this load.",
         "PICKUP_OUTSIDE_WINDOW": "Your pickup time is outside the requester's window.",
-        "CARRIER_ABSENT": "You are marked as away: end your absence from your application to make an offer."
+        "CARRIER_ABSENT": "You are marked as away: end your absence from your application to make an offer.",
+        "PRICE_FIXED": "This request has a fixed price: the offer is made at that price."
       },
       "actions": {
         "availability": "Manage my availability",
@@ -1663,6 +1668,11 @@
         "required": "Add your phone to publish.",
         "invalid": "This phone number is not valid.",
         "saveFailed": "Your phone could not be saved. Try again."
+      },
+      "fixedPrice": {
+        "label": "Fixed price, no negotiation",
+        "hint": "Carriers take this price or pass. You then choose among those who take it.",
+        "budgetHint": "This is the price of the job: carriers take it as it is, with no negotiation."
       }
     },
     "dropzone": {
@@ -1911,7 +1921,8 @@
       },
       "awaitsChoice": "Offers closed · your choice",
       "backToRequests": "Back to my requests",
-      "backToBoard": "Back to the jobs"
+      "backToBoard": "Back to the jobs",
+      "fixedPriceLabel": "Fixed price"
     },
     "carriers": {
       "tab": "Available carriers",
@@ -4787,7 +4798,11 @@
         "maxVolume": "Maximum load volume (m³)",
         "maxVolumePlaceholder": "E.g. 12",
         "vehicleFieldsHint": "The vehicle type and tail lift are shown to people whose request follows your trip. The number of drivers and the volume stay with you.",
-        "countries": "Country of departure and arrival (France by default)"
+        "countries": "Country of departure and arrival (France by default)",
+        "arrival": "Arrival (optional)",
+        "arrivalUnsaid": "Not specified",
+        "arrivalAfter": "{days, plural, =0 {The day of departure} =1 {The next day} other {# days after departure}}",
+        "arrivalHint": "Fill it in if the trip takes more than a day. Only you see it."
       },
       "completed": {
         "searchPlaceholder": "Search by title, reference, city…",
@@ -4883,7 +4898,8 @@
         "truck": "Truck"
       },
       "tailLift": "Tail lift",
-      "drivers": "{count} drivers"
+      "drivers": "{count} drivers",
+      "arrivalOn": "{days, plural, =0 {Arrives the same day} =1 {Arrives the next day} other {Arrives # days later}}"
     },
     "planner": {
       "title": "Route planner",
@@ -5059,7 +5075,8 @@
       "needsPackaging": "Needs packaging",
       "sizeTitle": "Size {size}",
       "moving": "Move",
-      "makeOffer": "Make an offer"
+      "makeOffer": "Make an offer",
+      "fixedPrice": "Fixed price"
     },
     "map": {
       "openJob": "Open the “{title}” job",
@@ -5691,7 +5708,9 @@
       "CARRIER_ABSENT": "This carrier has said they are away and cannot be chosen for now.",
       "PAYMENT_INTENT_MISMATCH": "This offer's price has just changed. Close this window and open the offer again to pay the new amount.",
       "PAYMENT_NOT_AUTHORISED": "The payment was not confirmed. Try again, with this payment method or another.",
-      "cardNextStep": "Try another card or another payment method."
+      "cardNextStep": "Try another card or another payment method.",
+      "WALLET_INSUFFICIENT": "Your wallet balance does not cover this payment. Nothing was debited.",
+      "WALLET_NOT_AVAILABLE": "The wallet cannot pay for this offer. Use a card."
     },
     "notDebited": "Your card has not been charged.",
     "next": {
@@ -5703,7 +5722,13 @@
       "editRequest": "Edit the request"
     },
     "finishing": "Finishing the booking…",
-    "redirectFailed": "The payment was not approved. Try again, with this payment method or another."
+    "redirectFailed": "The payment was not approved. Try again, with this payment method or another.",
+    "wallet": {
+      "use": "Pay with my wallet",
+      "balance": "Balance: {balance}",
+      "short": "Wallet balance: {balance}, not enough for this payment.",
+      "topUp": "Add money"
+    }
   },
   "listingUrgency": {
     "label": "Urgent",
@@ -5751,7 +5776,8 @@
         "COUNTER_NOT_AVAILABLE": "This job's price is already paid: no counter-offer.",
         "NO_COUNTER_PENDING": "The client is no longer waiting for an answer on this offer.",
         "PRICE_OUT_OF_RANGE": "The price must be between €1 and €100,000.",
-        "generic": "Something went wrong. Try again."
+        "generic": "Something went wrong. Try again.",
+        "PRICE_FIXED": "This request has a fixed price: no counter-offer."
       }
     },
     "minPrice": "Minimum {price}"
@@ -5824,5 +5850,69 @@
     "vehicleType": "Vehicle type",
     "anyVehicle": "Any vehicle",
     "tailLift": "With tail lift"
+  },
+  "wallet": {
+    "title": "My wallet",
+    "subtitle": "A balance to pay for your requests without typing a card again.",
+    "balance": "Available balance",
+    "backToProfile": "Back to profile",
+    "topup": {
+      "title": "Add money",
+      "amount": "Amount",
+      "range": "Between {min} and {max} per top-up.",
+      "ceiling": "The balance cannot go above {max}.",
+      "method": "How to pay in",
+      "card": "Bank card",
+      "cardHint": "Secure payment, credited at once.",
+      "transfer": "Bank transfer",
+      "transferHint": "Credited once we receive your transfer, within 1 to 3 working days.",
+      "payByCard": "Pay by card",
+      "createTransfer": "Get the transfer reference",
+      "credited": "Your wallet has been credited.",
+      "processing": "Your payment is being processed. The balance will update once it is confirmed.",
+      "cancelled": "The payment was cancelled. Nothing was charged.",
+      "transferCreated": "Transfer recorded. Put the reference below on your transfer."
+    },
+    "transfer": {
+      "title": "Transfers awaited",
+      "hint": "Send the exact amount to this account, with the reference in the transfer label. The balance is credited on receipt.",
+      "holder": "Account holder",
+      "reference": "Reference:",
+      "cancel": "Cancel"
+    },
+    "history": {
+      "title": "History",
+      "empty": "No movement yet. Add money above to start."
+    },
+    "kind": {
+      "topup": "Top-up",
+      "payment": "Payment for a request",
+      "refund": "Refund"
+    },
+    "method": {
+      "card": "card",
+      "bank_transfer": "transfer"
+    },
+    "status": {
+      "pending": "Pending",
+      "completed": "Done",
+      "cancelled": "Cancelled"
+    },
+    "errors": {
+      "generic": "That did not go through. Try again.",
+      "TOPUP_AMOUNT_OUT_OF_RANGE": "This amount is outside the limits of a top-up.",
+      "WALLET_BALANCE_LIMIT": "This top-up would take the balance over its maximum.",
+      "BANK_TRANSFER_UNAVAILABLE": "Bank transfer is not available at the moment. Use a card.",
+      "TOO_MANY_PENDING_TRANSFERS": "You already have several transfers pending. Cancel one or wait for it to arrive.",
+      "TOPUP_NOT_FOUND": "This top-up cannot be found.",
+      "TOPUP_ALREADY_SETTLED": "This top-up has already been handled.",
+      "FORBIDDEN": "This action is for administration and finance only."
+    },
+    "queue": {
+      "title": "Transfers to wallets",
+      "subtitle": "Announced by clients and not yet seen on the statement. « Received » credits the client's balance.",
+      "received": "Received",
+      "notReceived": "Not received"
+    }
   }
 }

@@ -35,9 +35,19 @@ export function MessageRow({
   // « Paris → Lyon · 20 nov. – 22 nov. »: which job, readable from the list.
   const job = jobLine(message.route, message.dates);
 
-  const handleClick = (_e: React.MouseEvent) => {
-    // Prevent navigation if the user was likely swiping/selecting text
-    if (window.getSelection()?.toString().length) return;
+  const handleClick = (e: React.MouseEvent) => {
+    // Not a tap when the person was selecting text *in this row*. A selection
+    // left anywhere else on the page used to swallow every tap on the list
+    // (B7: « clicking a driver's message does nothing »).
+    const selection = window.getSelection();
+    if (
+      selection &&
+      !selection.isCollapsed &&
+      selection.anchorNode &&
+      e.currentTarget.contains(selection.anchorNode)
+    ) {
+      return;
+    }
 
     router.push(`${basePath}/${message.id}`);
   };

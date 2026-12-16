@@ -286,6 +286,7 @@ export function useJobForm(seed: JobFormSeed = {}) {
       quantity: 1,
       isFragile: false,
       needsHelp: false,
+      isFixedPrice: false,
       needsProtection: false,
       needsPackaging: false,
       photos: [],

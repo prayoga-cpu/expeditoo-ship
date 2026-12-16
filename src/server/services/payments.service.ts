@@ -17,6 +17,7 @@ import {
   isMockPaymentsEnabled,
 } from "@/lib/stripe/mock-payments";
 import { invoicesService } from "@/server/services/invoices.service";
+import { walletDal } from "@/server/dal/wallet.dal";
 import {
   platformSettingsService,
   platformFeeFor,
@@ -83,6 +84,8 @@ type ChargeParams = {
   source: PaymentSource;
   /** The award being paid for — what an authorised intent is checked against. */
   offerId?: string;
+  /** Pay from the requester's balance instead of a card (wallet_spec.md §4). */
+  useWallet?: boolean;
   /**
    * An intent the requester authorised in the payment dialog. Captured instead
    * of charging a saved card (pay_at_accept_spec.md §3.3).
@@ -279,6 +282,76 @@ async function mockChargeForShipment(
     .returning();
 
   return row;
+}
+
+/**
+ * Pays an award from the requester's balance (wallet_spec.md §4).
+ *
+ * One transaction, behind the account's wallet lock: the balance is read, the
+ * payment row and the ledger debit are written, or none of it is. The total —
+ * price plus the platform fee — must be covered in full; a balance never pays
+ * part of a job.
+ */
+async function walletChargeForShipment(params: ChargeParams, platformFeeCents: number) {
+  const totalCents = params.amountCents + platformFeeCents;
+
+  return await db.transaction(async (tx) => {
+    await walletDal.lock(params.shipperId, tx);
+    const balance = await walletDal.balance(params.shipperId, tx);
+    if (balance < totalCents) {
+      throw err("WALLET_INSUFFICIENT", 402, "The wallet balance does not cover this payment");
+    }
+
+    const [row] = await tx
+      .insert(payments)
+      .values({
+        ...baseRow(params, platformFeeCents),
+        status: "captured",
+        source: "wallet",
+        capturedAt: new Date(),
+      })
+      .returning();
+
+    await walletDal.insert(
+      {
+        id: nanoid(),
+        userId: params.shipperId,
+        kind: "payment",
+        amountCents: -totalCents,
+        status: "completed",
+        reference: `PAY-${row.id}`,
+        paymentId: row.id,
+        settledAt: new Date(),
+      },
+      tx
+    );
+    return row;
+  });
+}
+
+/**
+ * Puts a wallet payment back on the balance, once. The unique index on
+ * (payment, kind) is the idempotency: a retried cancellation finds the refund
+ * already written and adds nothing.
+ */
+async function refundToWallet(payment: Payment) {
+  await db.transaction(async (tx) => {
+    await walletDal.lock(payment.userId, tx);
+    if (await walletDal.findByPayment(payment.id, "refund", tx)) return;
+    await walletDal.insert(
+      {
+        id: nanoid(),
+        userId: payment.userId,
+        kind: "refund",
+        amountCents: payment.amountCents + payment.platformFeeCents,
+        status: "completed",
+        reference: `REF-${payment.id}`,
+        paymentId: payment.id,
+        settledAt: new Date(),
+      },
+      tx
+    );
+  });
 }
 
 /**
@@ -566,7 +639,8 @@ async function connectAccountFor(carrierUserId: string): Promise<string> {
  *    be un-taken.
  */
 async function afterCapture(payment: Payment): Promise<Payment> {
-  if (payment.source !== "stripe") return payment;
+  // A wallet payment is this platform's own money event too: it is receipted.
+  if (payment.source === "expedion") return payment;
 
   try {
     await invoicesService.createFromPayment(payment.id);
@@ -623,6 +697,12 @@ export const paymentsService = {
     // not just the ones taken while someone happens to be watching.
     const feeBasisPoints = await platformSettingsService.getFeeBasisPoints();
     const platformFeeCents = platformFeeFor(params.amountCents, feeBasisPoints);
+
+    // Ahead of the mock branch: a balance is real rows in this database
+    // whether or not Stripe is mocked, and must be debited either way.
+    if (params.useWallet) {
+      return await afterCapture(await walletChargeForShipment(params, platformFeeCents));
+    }
 
     // TODO(EXPEDITOO-TESTING): MOCK_PAYMENTS — replace with a real off-session charge against the card saved at posting (see docs/TESTING_MOCKS.md).
     // Before the customer check on purpose: a test shipper has no saved card.
@@ -702,6 +782,19 @@ export const paymentsService = {
         cause instanceof Error ? cause.message : "unknown"
       );
       throw err("PAYMENT_CHARGE_FAILED", 402, "Could not take payment");
+    }
+  },
+
+  async walletBalance(userId: string) {
+    return await walletDal.balance(userId);
+  },
+
+  /** Refuses before the award when the balance cannot pay price plus fee. */
+  async assertWalletCovers(userId: string, amountCents: number) {
+    const feeBasisPoints = await platformSettingsService.getFeeBasisPoints();
+    const totalCents = amountCents + platformFeeFor(amountCents, feeBasisPoints);
+    if ((await walletDal.balance(userId)) < totalCents) {
+      throw err("WALLET_INSUFFICIENT", 402, "The wallet balance does not cover this payment");
     }
   },
 
@@ -890,6 +983,13 @@ export const paymentsService = {
     // `refunded` would put a refund in front of an operator that never
     // happened; the row is left as it is.
     if (payment.status !== "captured") return payment;
+
+    // Paid from the balance, so it goes back to the balance — never to a card
+    // that was not debited for it (wallet_spec.md §5).
+    if (payment.source === "wallet") {
+      await refundToWallet(payment);
+      return await this.markRefunded(payment.id);
+    }
 
     // TODO(EXPEDITOO-TESTING): MOCK_PAYMENTS — a synthetic charge has nothing at Stripe to refund; only the row moves.
     if (
