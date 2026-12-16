@@ -14,6 +14,16 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.131.0] - 2026-12-16 · ux
+
+The client's five points of 15 December on the entry screens.
+
+- **Buttons at the bottom of a form:** on a phone or tablet, « Brouillon » and « Suivant » stay at the bottom of the screen while you scroll, including when the bottom menu hides. They used to float above the bottom with the form showing underneath.
+- **The same on the other entry screens:** the driver application, adding a vehicle and adding an address keep their « Enregistrer » button at the bottom of the screen.
+- **Date boxes:** on an iPhone or iPad the « Du » and « Au » boxes stay inside their card, and they are narrower on a tablet.
+- **« Retrait » instead of « Enlèvement »:** everywhere in the French version.
+- **Payment wording:** the request form and the thank-you page now say « Vous effectuerez le paiement après avoir validé l'offre du transporteur ».
+
 ## [2.130.1] - 2026-12-15 · ux
 
 Two changes on the first step of « Demander un transport », asked by the client.

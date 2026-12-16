@@ -22,6 +22,7 @@ import {
 import { Stepper } from "@/components/Stepper";
 import { InlineLoader } from "@/components/ui/page-loader";
 import { NUMERIC_RULES } from "@/lib/numeric-input";
+import { PinnedActions } from "@/components/ui/pinned-actions";
 import { cn } from "@/lib/utils";
 import { postalCodeExample, type JobCountry } from "@/lib/countries";
 import { floorRequired, hasFloors } from "@/lib/location-types";
@@ -186,12 +187,9 @@ export function JobForm(props: JobFormApi) {
           « Suivant » on the first scroll up (STATUS K2, 2026-12-10). On a
           phone it is one compact row, the way back as an arrow and the draft
           under a short name; from `lg` it is the row under the form. */}
-      <div
-        data-action-bar
-        className={cn(
-          "flex items-center justify-between gap-2 sm:flex-wrap sm:gap-3",
-          "max-lg:sticky max-lg:bottom-[var(--pinned-bottom,var(--bottom-bar-reserve))] max-lg:z-20 max-lg:border-t max-lg:border-border max-lg:bg-background max-lg:py-2 max-sm:-mx-2 max-sm:px-2"
-        )}
+      <PinnedActions
+        surface="page"
+        className="flex items-center justify-between gap-2 sm:flex-wrap sm:gap-3 max-sm:-mx-2 max-sm:px-2"
       >
         <Button
           type="button"
@@ -241,7 +239,7 @@ export function JobForm(props: JobFormApi) {
             </Button>
           )}
         </div>
-      </div>
+      </PinnedActions>
       {isGuest && isLastStep && (
         <p className="text-right text-xs text-muted-foreground">{t("guest.publishHint")}</p>
       )}

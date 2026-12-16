@@ -343,6 +343,24 @@
     @apply bg-background text-foreground;
   }
 
+  /* iOS Safari sizes a date box from its own inner parts and centres its
+     text: in a two-column row the second box was pushed off the card
+     (client, 2026-12-15). Without the native appearance it obeys its width;
+     the minimum height keeps an empty one from collapsing. */
+  input[type="date"],
+  input[type="time"],
+  input[type="datetime-local"] {
+    -webkit-appearance: none;
+    appearance: none;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 2.25rem;
+    text-align: left;
+  }
+  input::-webkit-date-and-time-value {
+    text-align: left;
+  }
+
   h1,
   h2,
   h3,

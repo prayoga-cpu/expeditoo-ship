@@ -53,7 +53,7 @@ export function VisitorFrame({ children }: { children: ReactNode }) {
           </div>
         </div>
       </header>
-      <main ref={chrome.mainRef} className="relative min-h-0 flex-1 overflow-y-auto overflow-x-hidden pb-[var(--bottom-bar-reserve)]">
+      <main ref={chrome.mainRef} className="relative min-h-0 flex-1 overflow-y-auto overflow-x-hidden pb-[var(--bottom-bar-reserve)] [--pinned-bottom:0px]">
         <div className="p-2 md:p-6">{children}</div>
       </main>
     </div>

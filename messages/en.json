@@ -1653,7 +1653,7 @@
       "howItWorks": {
         "title": "How does it work?",
         "offers": "Carriers send you their offers and can write to you in your messages.",
-        "choose": "You choose the one that suits you and pay when you accept it, by secure payment.",
+        "choose": "You choose the one that suits you. You pay after you have approved the carrier's offer, by secure payment.",
         "payout": "The carrier is paid once the delivery is done."
       },
       "phone": {
@@ -1735,7 +1735,7 @@
         "offers": "Carriers send you their offers until {date}.",
         "notify": "You are notified in the app of every new offer.",
         "choose": "You compare the offers and choose your carrier.",
-        "pay": "You only pay when you accept an offer."
+        "pay": "You pay after you have approved the carrier's offer."
       },
       "actions": {
         "view": "View my request",

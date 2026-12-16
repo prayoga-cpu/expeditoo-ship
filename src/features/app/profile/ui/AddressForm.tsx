@@ -1,5 +1,6 @@
 "use client";
 
+import { PinnedActions } from "@/components/ui/pinned-actions";
 import { useState, useRef, useCallback, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -544,7 +545,7 @@ export function AddressForm({ addressId }: AddressFormProps) {
             </div>
           </div>
 
-          <div className="pt-4">
+          <PinnedActions surface="page" className="pt-4">
             <Button
               onClick={handleSave}
               className="w-full h-12 text-lg font-semibold"
@@ -566,7 +567,7 @@ export function AddressForm({ addressId }: AddressFormProps) {
                 {t("form.pinLocation")}
               </p>
             )}
-          </div>
+          </PinnedActions>
         </div>
       </div>
     </div>

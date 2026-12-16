@@ -1,5 +1,6 @@
 "use client";
 
+import { PinnedActions } from "@/components/ui/pinned-actions";
 import { useForm, type Control } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -189,11 +190,11 @@ export function CarrierProfileForm({ application }: CarrierProfileFormProps) {
             )}
             <AddressFields control={form.control} t={t} inHouse={inHouse} />
             <ExtraFields form={form} application={application} />
-            <div className="flex justify-end">
+            <PinnedActions className="flex justify-end max-sm:[&>button]:flex-1">
               <Button type="submit" disabled={save.isPending}>
                 {save.isPending ? t("saving") : t("save")}
               </Button>
-            </div>
+            </PinnedActions>
           </form>
         </Form>
       </CardContent>

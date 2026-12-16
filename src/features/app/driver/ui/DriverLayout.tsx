@@ -164,8 +164,8 @@ export function DriverLayout({ children }: DriverLayoutProps) {
         <main
           ref={chrome.mainRef}
           className={cn(
-            "relative flex-1 min-h-0 overflow-y-auto overflow-x-hidden lg:pb-0",
-            !hideBottomNav && "pb-[var(--bottom-bar-reserve)]"
+            "relative flex-1 min-h-0 overflow-y-auto overflow-x-hidden [--pinned-bottom:0px] lg:pb-0",
+            !hideBottomNav && "pb-[var(--bottom-bar-reserve)] [--pinned-drop:var(--bottom-bar-reserve)]"
           )}
           style={{ scrollbarGutter: "stable" }}
         >

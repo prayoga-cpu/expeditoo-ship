@@ -70,7 +70,7 @@ describe("DeliveriesCalendar", () => {
     const items = await screen.findAllByTestId("calendar-appointment");
 
     expect(items).toHaveLength(2);
-    expect(items[0]).toHaveTextContent("Enlèvement · 09:00");
+    expect(items[0]).toHaveTextContent("Retrait · 09:00");
     expect(items[1]).toHaveTextContent("Livraison · 18:00");
     expect(items[0]).toHaveTextContent("Lyon → Paris");
     expect(items[0]).toHaveTextContent("Réf. 100042");
@@ -91,7 +91,7 @@ describe("DeliveriesCalendar", () => {
   it("says a day is free, with a way on", async () => {
     rows = [];
     mount();
-    expect(await screen.findByText("Aucun enlèvement ni livraison prévu ce jour.")).toBeTruthy();
+    expect(await screen.findByText("Aucun retrait ni livraison prévu ce jour.")).toBeTruthy();
     expect(screen.getByRole("link", { name: "Demander un transport" })).toBeTruthy();
   });
 
