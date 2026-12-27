@@ -71,7 +71,7 @@ L'application a trois **modes d'accès** (pastille en haut à gauche) : Utilisat
 | P20 | Demandeur | Demande déposée — page de remerciement | `/create/success/[id]` | Demandeur ; Transporteur ; Chauffeur interne ; Admin | 3 |
 | P21 | Demandeur | Mes demandes | `/listings/me` | Demandeur ; Transporteur ; Chauffeur interne ; Admin | 19 |
 | P22 | Demandeur | Page d'une demande (annonce) — onglets Détails / Transporteurs disponibles | `/listing/[id]` | Visiteur ; Demandeur ; Transporteur ; Chauffeur interne ; Admin | 38 |
-| P23 | Demandeur | Suivi d'expédition — « Expéditions » | `/deliveries` | Demandeur ; Transporteur ; Chauffeur interne ; Admin | 6 |
+| P23 | Demandeur | Suivi de transport — « Expéditions » | `/deliveries` | Demandeur ; Transporteur ; Chauffeur interne ; Admin | 6 |
 | P24 | Demandeur | Détail d'une livraison | `/deliveries/[id]` | Demandeur ; Transporteur ; Chauffeur interne ; Admin | 10 |
 | P25 | Demandeur | Messages | `/messages` | Demandeur ; Transporteur ; Chauffeur interne ; Admin | 10 |
 | P26 | Demandeur | Conversation | `/messages/[id]` | Demandeur ; Transporteur ; Chauffeur interne ; Admin | 12 |

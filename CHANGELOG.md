@@ -14,6 +14,12 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.134.0] - 2026-12-27 · ux
+
+A clearer name in the menu.
+
+- **Transport tracking:** the menu entry that opens your deliveries is now called « Suivi de transport » in French and "Transport tracking" in English. It used to say « Suivi d'expédition ». The help answer on how to track a transport uses the new name too, and now names the right tab on a phone: « Livraisons » in the bottom bar.
+
 ## [2.133.0] - 2026-12-16 · feat
 
 A wallet for clients.

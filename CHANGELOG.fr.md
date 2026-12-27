@@ -18,6 +18,12 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.134.0] - 2026-12-27 · ux
+
+Un nom plus clair dans le menu.
+
+- **Suivi de transport :** l'entrée du menu qui ouvre vos livraisons s'appelle désormais « Suivi de transport » en français et « Transport tracking » en anglais. Elle s'appelait « Suivi d'expédition ». La réponse de l'aide sur le suivi d'un transport reprend aussi le nouveau nom, et indique désormais le bon onglet sur téléphone : « Livraisons » dans la barre du bas.
+
 ## [2.133.0] - 2026-12-16 · feat
 
 Un portefeuille pour les clients.
