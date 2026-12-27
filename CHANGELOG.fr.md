@@ -22,7 +22,7 @@ lancé le virage vers le transport.
 
 Un nom plus clair dans le menu.
 
-- **Suivi de transport :** l'entrée du menu qui ouvre vos livraisons s'appelle désormais « Suivi de transport » en français et « Transport tracking » en anglais. Elle s'appelait « Suivi d'expédition ». La réponse de l'aide sur le suivi d'un transport reprend aussi le nouveau nom.
+- **Suivi de transport :** l'entrée du menu qui ouvre vos livraisons s'appelle désormais « Suivi de transport » en français et « Transport tracking » en anglais. Elle s'appelait « Suivi d'expédition ». La réponse de l'aide sur le suivi d'un transport reprend aussi le nouveau nom, et indique désormais le bon onglet sur téléphone : « Livraisons » dans la barre du bas.
 
 ## [2.133.0] - 2026-12-16 · feat
 

@@ -18,7 +18,7 @@ the first release below is the commit that began the transport pivot.
 
 A clearer name in the menu.
 
-- **Transport tracking:** the menu entry that opens your deliveries is now called « Suivi de transport » in French and "Transport tracking" in English. It used to say « Suivi d'expédition ». The help answer on how to track a transport uses the new name too.
+- **Transport tracking:** the menu entry that opens your deliveries is now called « Suivi de transport » in French and "Transport tracking" in English. It used to say « Suivi d'expédition ». The help answer on how to track a transport uses the new name too, and now names the right tab on a phone: « Livraisons » in the bottom bar.
 
 ## [2.133.0] - 2026-12-16 · feat
 

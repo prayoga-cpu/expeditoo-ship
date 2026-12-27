@@ -3158,7 +3158,7 @@
       "title": "Questions fréquentes",
       "q1": {
         "question": "Comment suivre mon transport ?",
-        "answer": "Ouvrez « Suivi de transport » dans le menu (« Suivi » sur téléphone), puis le transport concerné. Vous y voyez son statut — en préparation, en retrait, en cours de livraison, livré — et les photos prises par le transporteur au retrait et à la livraison."
+        "answer": "Ouvrez « Suivi de transport » dans le menu (« Livraisons » dans la barre du bas sur téléphone), puis le transport concerné. Vous y voyez son statut — en préparation, en retrait, en cours de livraison, livré — et les photos prises par le transporteur au retrait et à la livraison."
       },
       "q2": {
         "question": "Comment fonctionne une demande de transport ?",

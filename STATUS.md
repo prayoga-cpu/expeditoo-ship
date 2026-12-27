@@ -1178,14 +1178,15 @@ than leaving it in a chat message.
 **What.**
 - `common.navigation.shipmentTracking`, the sidebar entry to `/deliveries` in `MainLayout` (group « Mes envois »): FR « Suivi de transport ». EN "Shipment tracking" → "Transport tracking", changed with the French so the two languages name the same thing. That is my call, not his request; revert the EN line if he objects.
 - `help.faq.q1.answer` quoted the menu name (« Ouvrez « Suivi d'expédition » dans le menu… »). It follows in both languages. It renders on the public `/help` and on `/profile/help`.
-- The client's page sheet says the new name: `docs/site_pages_actions.csv` (23 mentions, BOM and CRLF kept byte for byte) and its `.md` twin (1).
+- **Found on the way past:** the same answer said « (« Suivi » sur téléphone) ». No bar label says « Suivi » any more: the user shell's bottom bar names `/deliveries` « Livraisons » (`BottomNav.tsx`, `labelKey: "shipments"`), seen on dev at 390 px. It now reads « (« Livraisons » dans la barre du bas sur téléphone) », EN "(“Deliveries” in the bottom bar on a phone)". The phone's drawer menu shows the sidebar items, so it says « Suivi de transport » like the desktop.
+- The client's page sheet says the new name: `docs/site_pages_actions.csv` (23 mentions, BOM and CRLF kept byte for byte) and its `.md` twin (1). The sheet's seven « barre du bas « Suivi » » are now « Livraisons », for the same reason.
 - Applied with `apply_i18n_canonical.py`: 2 keys per language, leaves 4382 → 4382, parity OK. No test pinned the old text.
 
 **Left as it is, on purpose.** The request names one phrase. The `/deliveries` page heading stays « Livraisons », the phone's bottom bar stays « Suivi », and the other uses of « expédition » stay (admin « Gestion des expéditions », « Expédition introuvable », the notification « Expéditions »). The same length (18 characters, both languages) means the sidebar row cannot wrap where it did not before. `docs/overview.md` « Shipment tracking » describes the v1 product and was left.
 
-**Checks.** `tsc` 0 errors · lint 0 errors (87 old warnings) · 5,824 tests in 442 files pass · `pnpm changelog:check` ok. Then the `gates` workflow and the Vercel build gate on `dev` and on `main`.
+**Checks.** `tsc` 0 errors · lint 0 errors (87 old warnings) · 5,824 tests in 442 files pass · `pnpm changelog:check` ok · `gates` and the Vercel build green on `dev` for the first commit. On dev.expeditop.fr (v2.134.0), headless Chromium signed in as `carrier@dev.local` in « J'expédie » mode, French: the sidebar link to `/deliveries` reads « Suivi de transport » at 1280 px in light and dark; at 390 px the bottom bar reads « Livraisons » and nothing overflows. The account's contact-details dialog was left unfilled, so nothing was written to the dev database.
 
-**Not checked.** Safari, and the phone's drawer menu: the label is the same length as before.
+**Not checked.** Safari, and the phone's drawer menu opened by hand (the dialog covered it; the drawer renders the same nav items as the sidebar).
 
 ## ✅ 2026-12-16 — A wallet: top up by card or bank transfer, pay a request from the balance (2.133.0)
 
