@@ -10,7 +10,7 @@
       "messages": "Messages",
       "profile": "Profile",
       "backToApp": "Back to the app",
-      "shipmentTracking": "Shipment tracking",
+      "shipmentTracking": "Transport tracking",
       "jobs": "Jobs",
       "browseJobs": "Browse jobs",
       "myOffers": "My offers",
@@ -3104,7 +3104,7 @@
       "title": "Frequently Asked Questions",
       "q1": {
         "question": "How do I track my transport?",
-        "answer": "Open “Shipment tracking” in the menu (“Tracking” on a phone), then the transport you want. You will see its status — being prepared, being collected, out for delivery, delivered — and the photos the carrier took at pickup and at delivery."
+        "answer": "Open “Transport tracking” in the menu (“Tracking” on a phone), then the transport you want. You will see its status — being prepared, being collected, out for delivery, delivered — and the photos the carrier took at pickup and at delivery."
       },
       "q2": {
         "question": "How does a transport request work?",
