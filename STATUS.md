@@ -1184,7 +1184,7 @@ than leaving it in a chat message.
 - Phones: 36 px steppers, 16 px inputs, 12 px card padding; the total stays in view at the bottom.
 - Spec `moving_volume_spec.md`, plan `plan_moving_volume_2_136_0.md`.
 
-**Verification.** `npx tsc --noEmit` 0 errors · `pnpm lint` 0 errors · `pnpm changelog:check` passes · 5,938 unit tests: the full run had 5,937 pass and one 5 s timeout in `BlogPages.test.tsx` while two halves ran at once; that file passes alone (37/37).
+**Verification.** `npx tsc --noEmit` 0 errors · `pnpm lint` 0 errors · `pnpm changelog:check` passes · 5,938 unit tests: all pass. The first push failed the Vercel gate on a 5 s timeout in `BlogPages.test.tsx`, which ran one accessibility query per guide; it now runs one for the whole page.
 
 **Known limits.** French only, like the guides. The list is not sent into the request by itself: the visitor copies it. No traffic is promised. Safari was not opened.
 
