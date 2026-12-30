@@ -10,6 +10,10 @@ import { article as etranger } from "./articles/envoyer-un-objet-a-l-etranger";
 import { article as encheres } from "./articles/transporter-un-lot-achete-aux-encheres";
 import { article as demenagement } from "./articles/petit-demenagement-utilitaire-ou-transporteur";
 import { article as transporteur } from "./articles/devenir-transporteur-occasionnel";
+import { article as prix } from "./articles/prix-du-transport-d-un-meuble";
+import { article as occasion } from "./articles/faire-livrer-un-meuble-achete-d-occasion";
+import { article as canape } from "./articles/transporter-un-canape";
+import { article as electromenager } from "./articles/transporter-un-refrigerateur-ou-un-lave-linge";
 
 /**
  * Every published guide (docs/specs/blog_guides_spec.md). Adding one is adding
@@ -28,6 +32,10 @@ export const ARTICLES: readonly Article[] = sortArticles([
   encheres,
   demenagement,
   transporteur,
+  prix,
+  occasion,
+  canape,
+  electromenager,
 ]);
 
 export const articleBySlug = (slug: string) => ARTICLES.find((a) => a.slug === slug);

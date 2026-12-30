@@ -18,6 +18,16 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.135.0] - 2026-12-30 · feat
+
+Quatre nouveaux guides pour qui a une seule chose à faire transporter.
+
+- **Ce qui fait le prix :** un guide sur ce qui fait monter ou baisser le prix du transport d'un meuble, et comment obtenir des offres que l'on peut comparer.
+- **Acheté d'occasion, loin de chez soi :** comment faire livrer un meuble quand le vendeur est à l'autre bout du pays, sans y aller soi-même.
+- **Un canapé :** comment savoir s'il passe par la porte, ce qu'il faut démonter et comment le protéger.
+- **Un réfrigérateur ou un lave-linge :** comment le préparer, dans quel sens il voyage, et combien de temps attendre avant de rebrancher un réfrigérateur.
+- **Plus faciles à trouver :** les résumés des guides sont plus courts, les résultats de recherche ne les coupent plus, et les guides renvoient les uns vers les autres quand c'est utile.
+
 ## [2.134.0] - 2026-12-27 · ux
 
 Un nom plus clair dans le menu.

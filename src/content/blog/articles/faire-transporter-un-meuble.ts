@@ -4,10 +4,10 @@ export const article: Article = {
   slug: "faire-transporter-un-meuble",
   title: "Faire transporter un meuble : les options, et comment choisir",
   description:
-    "Louer un utilitaire, appeler un déménageur, passer par un transporteur indépendant ou un réseau de transporteurs : ce que chaque option implique pour un meuble ou un objet volumineux.",
+    "Louer un utilitaire, appeler un déménageur ou passer par un transporteur : ce que chaque option implique pour un seul meuble, et comment choisir.",
   category: "particuliers",
   publishedAt: "2026-12-02",
-  updatedAt: "2026-12-02",
+  updatedAt: "2026-12-30",
   lead:
     "Vous avez acheté, hérité ou vendu un meuble, et il doit aller d'un point A à un point B. Quatre solutions existent. Aucune n'est la meilleure en toutes circonstances : tout dépend de la taille de l'objet, de la distance, des étages et de votre disponibilité.",
   blocks: [
@@ -41,7 +41,7 @@ export const article: Article = {
     },
     {
       type: "p",
-      text: "Cette solution est pensée pour les trajets où l'on ne trouve pas facilement un déménageur, et pour les objets seuls : un canapé, une armoire, un piano, une commode achetée d'occasion. Les transporteurs qui répondent ont été contrôlés avant leur première offre ([comment ils sont vérifiés](/verification)).",
+      text: "Cette solution est pensée pour les trajets où l'on ne trouve pas facilement un déménageur, et pour les objets seuls : [un canapé](/blog/transporter-un-canape), une armoire, [un piano](/blog/faire-transporter-un-piano), [une commode achetée d'occasion](/blog/faire-livrer-un-meuble-achete-d-occasion). Les transporteurs qui répondent ont été contrôlés avant leur première offre ([comment ils sont vérifiés](/verification)).",
     },
     { type: "h2", text: "Comment choisir, en quatre questions" },
     {
@@ -73,7 +73,7 @@ export const article: Article = {
     {
       question: "Combien coûte le transport d'un seul meuble ?",
       answer:
-        "Cela dépend de la distance, du volume, des étages et de la date. Il n'y a pas de tarif unique : c'est précisément pourquoi on compare plusieurs offres. Sur EXPEDITOP, publier la demande est gratuit et chaque transporteur indique son prix avant que vous ne décidiez.",
+        "Cela dépend de la distance, du volume, des étages et de la date. Il n'y a pas de tarif unique : c'est précisément pourquoi on compare plusieurs offres. Sur EXPEDITOP, publier la demande est gratuit et chaque transporteur indique son prix avant que vous ne décidiez. Voir [ce qui fait varier le prix du transport d'un meuble](/blog/prix-du-transport-d-un-meuble).",
     },
     {
       question: "Faut-il être présent au retrait et à la livraison ?",

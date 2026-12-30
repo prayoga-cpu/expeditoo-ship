@@ -54,8 +54,8 @@ function LatestRequests({ items }: { items: CorridorDetail["latest"] }) {
   );
 }
 
-/** The guides every route page points to: the three that prepare a request. */
-const GUIDE_SLUGS = ["mesurer-et-peser-un-objet-a-transporter", "comparer-les-offres-de-transport", "emballer-un-meuble-pour-le-transport"] as const;
+/** The guides every route page points to: measuring, comparing, and what makes the price. */
+const GUIDE_SLUGS = ["mesurer-et-peser-un-objet-a-transporter", "comparer-les-offres-de-transport", "prix-du-transport-d-un-meuble"] as const;
 
 const STEPS = [
   ["Vous décrivez", "Ce que vous transportez, d'où à où, et à quelle date. Publier est gratuit."],

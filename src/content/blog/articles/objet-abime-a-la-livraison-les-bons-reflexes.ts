@@ -4,7 +4,7 @@ export const article: Article = {
   slug: "objet-abime-a-la-livraison-les-bons-reflexes",
   title: "Objet abîmé à la livraison : les bons réflexes",
   description:
-    "Constater, photographier, noter les réserves, prévenir dans les délais : la marche à suivre quand un meuble ou un objet arrive endommagé, et pourquoi un délai court s'applique en droit du transport.",
+    "Constater, photographier, noter les réserves, prévenir à temps : la marche à suivre quand un meuble ou un objet arrive endommagé.",
   category: "particuliers",
   publishedAt: "2026-12-02",
   updatedAt: "2026-12-02",

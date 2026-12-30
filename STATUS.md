@@ -1171,6 +1171,23 @@ than leaving it in a chat message.
 
 ---
 
+## ✅ 2026-12-30 — Four guides close to a request, shorter descriptions (2.135.0)
+
+*The owner, 30 December: « you can have access to expeditop, epidom and this prionation project to do everything and push […] especially focus on the traffic and conversion ».*
+
+**Why.** The public pages were sound (23 sitemap URLs answer, canonicals and titles right), but the ten guides skipped the questions typed just before someone needs a carrier, and every guide description ran 166–199 characters, which search results cut.
+
+**What.**
+- Four guides (`src/content/blog/articles/`): `prix-du-transport-d-un-meuble`, `faire-livrer-un-meuble-achete-d-occasion`, `transporter-un-canape`, `transporter-un-refrigerateur-ou-un-lave-linge`. The price guide explains factors and gives no amount. The fridge guide quotes Haier and Liebherr with links; both pages were opened on 30 December.
+- The ten older descriptions, `/blog` and `/transport` are at 160 characters or fewer; `blog-content.test.ts` now refuses a longer guide description.
+- Links to the new guides from three older ones, and the price guide replaces the packing guide on every route page.
+- `/devenir-transporteur`: title « Devenir transporteur : des courses sur vos trajets » instead of two words.
+- Spec `blog_guides_spec.md` §4b, plan `plan_guides_2_135_0.md`.
+
+**Verification.** `tsc` 0 errors · lint 0 errors (87 old warnings) · full suite in two parallel shards: 5,876 tests in 442 files, one of which (`BlogPages`, the index test) ran past its 5 s limit while the machine was loaded and passes when run alone · `pnpm changelog:check` ok.
+
+**Known limits.** No traffic is promised: Search Console is what will say whether the guides are found. Safari was not opened.
+
 ## ✅ 2026-12-27 — « Suivi d'expédition » becomes « Suivi de transport » (2.134.0)
 
 *Nicolas, WhatsApp, 27 December 16:06: « Hdllo Darwin, can you change the words "suivi d'expédition" by "suivi de transport" », with a screenshot of the user-mode sidebar. The owner: « handle it then push to dev and merge to main ».*

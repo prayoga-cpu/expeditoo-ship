@@ -4,7 +4,7 @@ export const article: Article = {
   slug: "faire-transporter-un-piano",
   title: "Faire transporter un piano : ce qui change par rapport à un meuble",
   description:
-    "Poids, équilibre, escaliers, accord : ce qu'il faut savoir avant de faire déplacer un piano droit ou un piano à queue, et quoi préciser dans une demande de transport.",
+    "Poids, équilibre, escaliers, accord : ce qu'il faut savoir avant de déplacer un piano droit ou à queue, et quoi préciser dans votre demande.",
   category: "particuliers",
   publishedAt: "2026-12-02",
   updatedAt: "2026-12-02",

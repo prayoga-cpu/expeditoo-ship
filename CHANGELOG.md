@@ -14,6 +14,16 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.135.0] - 2026-12-30 · feat
+
+Four new guides for people who have one thing to move.
+
+- **What makes the price:** a guide on what raises or lowers the price of moving a piece of furniture, and how to get offers you can compare.
+- **Bought second-hand, far away:** how to have a piece of furniture delivered when the seller is at the other end of the country, without going there yourself.
+- **A sofa:** how to know whether it goes through the door, what to take apart and how to protect it.
+- **A fridge or a washing machine:** how to prepare it, which way up it travels, and how long to wait before plugging a fridge back in.
+- **Easier to find:** the guides have shorter summaries, so search results no longer cut them off, and they link to each other where it helps.
+
 ## [2.134.0] - 2026-12-27 · ux
 
 A clearer name in the menu.
