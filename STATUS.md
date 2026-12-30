@@ -1171,6 +1171,23 @@ than leaving it in a chat message.
 
 ---
 
+## ✅ 2026-12-30 — Eleven more guides (2.137.0)
+
+*The owner, 30 December: « more pages needed, increase the quantity and quality at the sametime ».*
+
+**Why.** Google's French suggestions show steady questions no guide answered: which van for a T2 or T3, a van with a driver, the parking permit, a moving checklist, and single objects (safe, billiard table, aquarium, bicycle, pallet, wine cabinet, plants).
+
+**What.**
+- Eleven files in `src/content/blog/articles/`, registered in `src/content/blog/index.ts`; sitemap, RSS and `llms.txt` follow by themselves.
+- Facts come from pages opened on 30 December and linked in the text: Service Public, justice.fr, Bpifrance Création, the cities of Paris, Toulouse, Nice and Strasbourg, La Poste, EPAL, JBL, Decathlon, Hellopro, Noovo Moi. Two pages refused automated reading (Carrefour Location for van sizes, Boulanger for the wine cabinet): their figures come from the search engine's extract of the same page.
+- The van guide's four homes are the calculator's own examples (`EXAMPLES`), so the two pages agree.
+- Seven older guides link to the new ones.
+- Spec `blog_guides_spec.md` §4d, plan `plan_guides_2_137_0.md`.
+
+**Verification.** `npx tsc --noEmit` 0 errors · `pnpm lint` 0 errors · `pnpm changelog:check` passes · 6,081 unit tests pass.
+
+**Known limits.** Permit delays change: the guide prints the date they were read. French only. No traffic is promised.
+
 ## ✅ 2026-12-30 — Moving-volume calculator, four more guides (2.136.0)
 
 *The owner, 30 December: « I didn't see much of work, go ahead works so we could get more traffic from SEO! ».*

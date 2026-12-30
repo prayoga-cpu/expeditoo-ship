@@ -18,6 +18,17 @@ import { article as matelas } from "./articles/transporter-un-matelas";
 import { article as armoire } from "./articles/deplacer-et-transporter-une-armoire";
 import { article as moto } from "./articles/faire-transporter-une-moto-ou-un-scooter";
 import { article as miroir } from "./articles/transporter-un-miroir-ou-un-tableau";
+import { article as camion } from "./articles/quel-camion-pour-demenager";
+import { article as coffreFort } from "./articles/transporter-un-coffre-fort";
+import { article as billard } from "./articles/transporter-un-billard";
+import { article as aquarium } from "./articles/transporter-un-aquarium";
+import { article as velo } from "./articles/envoyer-ou-transporter-un-velo";
+import { article as palette } from "./articles/envoyer-une-palette";
+import { article as stationnement } from "./articles/autorisation-de-stationnement-pour-un-demenagement";
+import { article as chauffeur } from "./articles/camion-avec-chauffeur-pour-un-demenagement";
+import { article as checklist } from "./articles/checklist-demenagement";
+import { article as caveAVin } from "./articles/transporter-une-cave-a-vin";
+import { article as plantes } from "./articles/transporter-des-plantes";
 
 /**
  * Every published guide (docs/specs/blog_guides_spec.md). Adding one is adding
@@ -44,6 +55,17 @@ export const ARTICLES: readonly Article[] = sortArticles([
   armoire,
   moto,
   miroir,
+  camion,
+  coffreFort,
+  billard,
+  aquarium,
+  velo,
+  palette,
+  stationnement,
+  chauffeur,
+  checklist,
+  caveAVin,
+  plantes,
 ]);
 
 export const articleBySlug = (slug: string) => ARTICLES.find((a) => a.slug === slug);

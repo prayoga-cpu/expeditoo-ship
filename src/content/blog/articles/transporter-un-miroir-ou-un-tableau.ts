@@ -79,6 +79,6 @@ export const article: Article = {
         "Oui, dites-le avant d'accepter une offre. Les assurances de transport ont des plafonds, et certaines œuvres demandent une couverture à part.",
     },
   ],
-  related: ["emballer-un-meuble-pour-le-transport", "transporter-un-lot-achete-aux-encheres", "objet-abime-a-la-livraison-les-bons-reflexes"],
+  related: ["transporter-un-aquarium", "emballer-un-meuble-pour-le-transport", "transporter-un-lot-achete-aux-encheres", "objet-abime-a-la-livraison-les-bons-reflexes"],
   ctaTitle: "Miroir ou tableau à transporter",
 };

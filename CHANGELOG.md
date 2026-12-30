@@ -14,6 +14,15 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.137.0] - 2026-12-30 · feat
+
+Eleven more guides for moving house and for awkward objects.
+
+- **Which van to choose:** inside dimensions, payload and the volume of four example homes, so you know what fits before you book.
+- **Moving day, organised:** a checklist week by week, the parking permit rules of four cities, and what a van with a driver includes.
+- **Heavy and awkward:** a safe, a slate billiard table, a pallet and a wine cabinet, with what to measure and what to tell the carrier.
+- **Living or fragile:** an aquarium, plants and a bicycle, step by step.
+
 ## [2.136.0] - 2026-12-30 · feat
 
 A free calculator for the volume of a move, and four more guides.

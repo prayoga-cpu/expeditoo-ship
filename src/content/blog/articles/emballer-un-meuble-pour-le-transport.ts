@@ -75,7 +75,7 @@ export const article: Article = {
         "Dans son carton d'origine si vous l'avez gardé, sinon dans une couverture épaisse et un carton rigide, debout, jamais couché sous d'autres charges. Évitez de presser sur la dalle.",
     },
   ],
-  related: ["transporter-un-miroir-ou-un-tableau", "transporter-un-matelas", 
+  related: ["transporter-des-plantes", "transporter-un-miroir-ou-un-tableau", "transporter-un-matelas", 
     "faire-transporter-un-piano",
     "objet-abime-a-la-livraison-les-bons-reflexes",
     "mesurer-et-peser-un-objet-a-transporter",

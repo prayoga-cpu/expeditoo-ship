@@ -67,6 +67,6 @@ export const article: Article = {
         "Le type, la marque si connue, le poids approximatif, les étages, la présence d'un ascenseur, la forme de l'escalier et la largeur des passages, avec des photos.",
     },
   ],
-  related: ["emballer-un-meuble-pour-le-transport", "transporter-un-lot-achete-aux-encheres", "comparer-les-offres-de-transport"],
+  related: ["transporter-un-billard", "emballer-un-meuble-pour-le-transport", "transporter-un-lot-achete-aux-encheres", "comparer-les-offres-de-transport"],
   ctaTitle: "Piano à transporter",
 };

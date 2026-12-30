@@ -44,12 +44,16 @@ export const article: Article = {
     },
     {
       type: "p",
+      text: "Entre les deux, il existe aussi le [camion avec chauffeur](/blog/camion-avec-chauffeur-pour-un-demenagement) : vous portez, un professionnel conduit. Quelle que soit la solution, la [checklist de déménagement](/blog/checklist-demenagement) rappelle les démarches dans l'ordre.",
+    },
+    {
+      type: "p",
       text: "Sur [EXPEDITOP](/), vous décrivez ce qu'il y a à déplacer et plusieurs transporteurs vous envoient leur prix, leurs créneaux et leur véhicule. Vous comparez ([ce qu'il faut vérifier](/blog/comparer-les-offres-de-transport)) et ne payez qu'en acceptant une offre. La demande peut aussi être un déménagement : le formulaire propose une surface ou un volume.",
     },
     {
       type: "callout",
       title: "Pour estimer sans se tromper",
-      text: "Notre [calculateur de volume](/calcul-volume-demenagement) additionne vos meubles et vos cartons en m³. Mesurez aussi les passages. Voir [comment mesurer et peser](/blog/mesurer-et-peser-un-objet-a-transporter).",
+      text: "Notre [calculateur de volume](/calcul-volume-demenagement) additionne vos meubles et vos cartons en m³, et le guide [quel camion pour déménager](/blog/quel-camion-pour-demenager) donne les dimensions des véhicules. Mesurez aussi les passages. Voir [comment mesurer et peser](/blog/mesurer-et-peser-un-objet-a-transporter).",
     },
   ],
   faq: [
