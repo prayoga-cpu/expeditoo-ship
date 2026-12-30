@@ -4,7 +4,7 @@ export const article: Article = {
   slug: "envoyer-un-objet-a-l-etranger",
   title: "Envoyer un meuble ou un objet à l'étranger : ce qu'il faut préparer",
   description:
-    "Dans l'Union européenne ou hors Union, avec un transporteur qui fait déjà la route : les questions à se poser et les informations à donner pour faire transporter un objet de France vers l'étranger.",
+    "Faire transporter un objet de France vers l'étranger, dans l'Union européenne ou hors Union : les questions à se poser et les informations à donner.",
   category: "particuliers",
   publishedAt: "2026-12-02",
   updatedAt: "2026-12-02",

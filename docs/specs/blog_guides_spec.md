@@ -41,8 +41,8 @@ description, category, `publishedAt`, `updatedAt`, lead, blocks (`p`, `h2`, `h3`
 no HTML, so the page, the RSS feed and `llms-full.txt` read one source.
 Adding a guide = one file under `articles/` + one line in `index.ts`.
 `updatedAt` moves only when the text changes (it feeds `dateModified` and the
-sitemap's `lastModified`). Ten guides in three categories: for individuals
-(8), auction houses (1), carriers (1).
+sitemap's `lastModified`). Fourteen guides in three categories: for
+individuals (12), auction houses (1), carriers (1).
 
 ## 3. Surfaces
 
@@ -55,7 +55,7 @@ sitemap's `lastModified`). Ten guides in three categories: for individuals
 | `/llms-full.txt` | Every guide as Markdown with its source URL |
 | `/llms.txt` | Gained a « Guides » section |
 | sitemap | `/blog` in `PUBLIC_PAGES`; each guide with **its own** `updatedAt` |
-| footer, route pages | « Guides » footer link; every route page points to the three guides that prepare a request |
+| footer, route pages | « Guides » footer link; every route page points to three guides: measuring, comparing, and what makes the price (2.135.0) |
 
 FAQPage is allowed here, unlike on route pages: the questions are written per
 guide and printed on it. Boilerplate repeated across pages is what the policy
@@ -63,8 +63,8 @@ targets.
 
 ## 4. Test coverage required
 
-- Content (each guide): clean slug; title 30–75 and description 110–200
-  characters; ≥ 380 words; sane dates (never future); known category; ≥ 3
+- Content (each guide): clean slug; title 30–75 and description 110–160
+  characters (2.135.0: longer ones were cut in search results); ≥ 380 words; sane dates (never future); known category; ≥ 3
   distinct h2 anchors, none named `faq`/`related`; 2–4 questions ending `?`;
   every related slug and internal link resolves (page on disk or guide);
   external links https only; no forbidden claim; no template residue. Across
@@ -79,6 +79,17 @@ targets.
   h1, contents, FAQ; head has canonical, `og:type=article`, a PNG share image,
   BlogPosting / FAQ / Breadcrumb; every internal link answers; unknown guide
   404; no sideways scroll.
+
+## 4b. Guides added in 2.135.0
+
+Chosen for the question typed just before a carrier is needed: what the
+transport of one piece of furniture costs, a second-hand purchase far away, a
+sofa, a fridge or washing machine. The price guide explains the **factors** and
+gives no amount: the no-price rule of §1 stands. Waiting times before plugging a
+fridge back in differ between makers, so the guide quotes Haier and Liebherr
+with links and puts the appliance's own manual first. The sentence on naming a
+contact at each address was checked against the request form
+(`contactName`, `contactPhone`).
 
 ## 5. Not done, on purpose
 

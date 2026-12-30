@@ -4,17 +4,17 @@ export const article: Article = {
   slug: "comparer-les-offres-de-transport",
   title: "Comparer des offres de transporteurs : 7 points à vérifier avant d'accepter",
   description:
-    "Le prix n'est qu'un critère. Créneaux, véhicule, profil du transporteur, ce qui est inclus, assurance : la liste de ce qu'il faut regarder avant d'accepter une offre de transport.",
+    "Le prix n'est qu'un critère : créneaux, véhicule, profil, assurance, ce qui est inclus. Les 7 points à vérifier avant d'accepter une offre de transport.",
   category: "particuliers",
   publishedAt: "2026-12-02",
-  updatedAt: "2026-12-02",
+  updatedAt: "2026-12-30",
   lead:
     "Vous avez reçu plusieurs offres pour le même transport, avec des prix différents. Le moins cher n'est pas toujours le plus adapté, et le plus cher n'est pas forcément mieux. Voici ce qu'il faut regarder, dans l'ordre.",
   blocks: [
     { type: "h2", text: "1. Le prix, et ce qu'il comprend" },
     {
       type: "p",
-      text: "Deux prix ne se comparent que s'ils couvrent la même chose. Vérifiez si le portage, le démontage, les étages et l'attente sont compris, ou facturés en plus. Un prix qui paraît bas peut ne pas inclure le portage. Sur EXPEDITOP, le prix de l'offre et les frais de service s'affichent avant que vous ne payiez : vous voyez le total avant d'accepter.",
+      text: "Deux prix ne se comparent que s'ils couvrent la même chose. Vérifiez si le portage, le démontage, les étages et l'attente sont compris, ou facturés en plus. Un prix qui paraît bas peut ne pas inclure le portage. Sur EXPEDITOP, le prix de l'offre et les frais de service s'affichent avant que vous ne payiez : vous voyez le total avant d'accepter. Pour comprendre les écarts, voir [ce qui fait le prix du transport d'un meuble](/blog/prix-du-transport-d-un-meuble).",
     },
     { type: "h2", text: "2. Les créneaux proposés" },
     {

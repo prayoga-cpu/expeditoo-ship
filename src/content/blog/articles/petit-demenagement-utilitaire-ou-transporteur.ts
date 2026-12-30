@@ -4,10 +4,10 @@ export const article: Article = {
   slug: "petit-demenagement-utilitaire-ou-transporteur",
   title: "Petit déménagement : louer un utilitaire ou passer par un transporteur ?",
   description:
-    "Studio, quelques meubles ou un seul gros objet : comment choisir entre louer un utilitaire, appeler un déménageur ou faire appel à un transporteur, selon le volume, la distance et votre temps.",
+    "Studio, quelques meubles ou un seul gros objet : louer un utilitaire, appeler un déménageur ou un transporteur, selon le volume et la distance.",
   category: "particuliers",
   publishedAt: "2026-12-02",
-  updatedAt: "2026-12-02",
+  updatedAt: "2026-12-30",
   lead:
     "Un petit déménagement tombe entre deux chaises : trop petit pour justifier un déménageur complet, trop encombrant pour se faire en voiture. Plusieurs critères aident à trancher.",
   blocks: [
@@ -66,7 +66,7 @@ export const article: Article = {
     {
       question: "Est-il possible de ne déplacer qu'un seul meuble ?",
       answer:
-        "Oui, c'est même le cas le plus courant : un canapé, une armoire ou un électroménager. Voir le guide [faire transporter un meuble](/blog/faire-transporter-un-meuble).",
+        "Oui, c'est même le cas le plus courant : [un canapé](/blog/transporter-un-canape), une armoire ou [un réfrigérateur](/blog/transporter-un-refrigerateur-ou-un-lave-linge). Voir le guide [faire transporter un meuble](/blog/faire-transporter-un-meuble).",
     },
   ],
   related: ["faire-transporter-un-meuble", "mesurer-et-peser-un-objet-a-transporter", "comparer-les-offres-de-transport"],

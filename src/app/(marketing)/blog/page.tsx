@@ -8,7 +8,7 @@ import { breadcrumbLd } from "@/lib/seo/structured-data";
 
 const TITLE = "Guides : faire transporter un objet, un meuble ou un déménagement";
 const DESCRIPTION =
-  "Emballer, mesurer, comparer des offres, transporter un piano ou un lot d'enchères, envoyer un objet à l'étranger : les guides d'EXPEDITOP pour préparer un transport sans mauvaise surprise.";
+  "Prix, emballage, mesures, canapé, frigo, piano, meuble acheté d'occasion : les guides d'EXPEDITOP pour préparer un transport et comparer les offres.";
 
 export const metadata: Metadata = {
   title: TITLE,

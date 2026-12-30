@@ -4,7 +4,7 @@ export const article: Article = {
   slug: "devenir-transporteur-occasionnel",
   title: "Rentabiliser vos trajets : devenir transporteur occasionnel",
   description:
-    "Vous faites déjà la route avec un véhicule utilitaire : ce qu'il faut pour proposer vos trajets à des clients, ce qui est vérifié, comment fonctionne la candidature et comment répondre à une demande.",
+    "Vous faites déjà la route avec un utilitaire : ce qu'il faut pour proposer vos trajets, ce qui est vérifié et comment répondre à une demande.",
   category: "transporteurs",
   publishedAt: "2026-12-02",
   updatedAt: "2026-12-02",

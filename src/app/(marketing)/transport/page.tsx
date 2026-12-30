@@ -14,7 +14,7 @@ import { breadcrumbLd } from "@/lib/seo/structured-data";
 
 const TITLE = "Trajets de transport : demandes et transporteurs";
 const DESCRIPTION =
-  "Les trajets sur lesquels des clients ont publié des demandes de transport d'objets, de meubles ou de déménagement : nombre de demandes, budget habituel, transporteurs.";
+  "Les trajets où des clients ont publié des demandes de transport de meubles, d'objets ou de déménagement : nombre de demandes, budget habituel, transporteurs.";
 
 export const metadata: Metadata = {
   title: TITLE,

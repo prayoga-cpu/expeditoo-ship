@@ -4,7 +4,7 @@ export const article: Article = {
   slug: "emballer-un-meuble-pour-le-transport",
   title: "Comment protéger un meuble ou un objet fragile pendant le transport",
   description:
-    "Matériel, méthode et erreurs courantes : comment emballer un meuble, un miroir, un tableau ou de la vaisselle pour qu'ils arrivent entiers, et quoi photographier avant le départ.",
+    "Matériel, méthode, erreurs courantes : emballer un meuble, un miroir, un tableau ou de la vaisselle pour qu'ils arrivent entiers, photos comprises.",
   category: "particuliers",
   publishedAt: "2026-12-02",
   updatedAt: "2026-12-02",

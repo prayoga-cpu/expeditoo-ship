@@ -34,7 +34,7 @@ describe("blog content", () => {
       expect(a.title.length).toBeGreaterThanOrEqual(30);
       expect(a.title.length).toBeLessThanOrEqual(75);
       expect(a.description.length).toBeGreaterThanOrEqual(110);
-      expect(a.description.length).toBeLessThanOrEqual(200);
+      expect(a.description.length).toBeLessThanOrEqual(160);
     });
 
     it("is substantial, not thin", () => {

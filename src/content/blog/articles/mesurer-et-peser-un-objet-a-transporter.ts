@@ -4,7 +4,7 @@ export const article: Article = {
   slug: "mesurer-et-peser-un-objet-a-transporter",
   title: "Mesurer et peser un objet à transporter pour obtenir des offres justes",
   description:
-    "Comment relever les dimensions, estimer le poids et décrire les passages (étages, escaliers, portes) pour que les transporteurs vous proposent un prix et un véhicule adaptés, sans mauvaise surprise.",
+    "Relever les dimensions, estimer le poids, décrire étages, escaliers et portes : la méthode pour recevoir un prix et un véhicule adaptés à votre objet.",
   category: "particuliers",
   publishedAt: "2026-12-02",
   updatedAt: "2026-12-02",

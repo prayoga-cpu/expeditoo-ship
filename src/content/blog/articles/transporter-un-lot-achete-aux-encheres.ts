@@ -4,7 +4,7 @@ export const article: Article = {
   slug: "transporter-un-lot-achete-aux-encheres",
   title: "Transporter un lot acheté aux enchères : mode d'emploi",
   description:
-    "Vous avez remporté un meuble, un tableau ou un objet de collection en salle des ventes ou en ligne : délai d'enlèvement, retrait, protection et transport, ce qu'il faut organiser et dans quel ordre.",
+    "Meuble, tableau ou objet de collection remporté aux enchères : délai de retrait, protection, transport, ce qu'il faut organiser et dans quel ordre.",
   category: "encheres",
   publishedAt: "2026-12-02",
   updatedAt: "2026-12-02",
