@@ -93,6 +93,7 @@ export const article: Article = {
     },
   ],
   related: [
+    "transporter-une-cave-a-vin",
     "mesurer-et-peser-un-objet-a-transporter",
     "prix-du-transport-d-un-meuble",
     "petit-demenagement-utilitaire-ou-transporteur",

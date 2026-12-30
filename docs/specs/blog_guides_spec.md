@@ -97,6 +97,14 @@ Mattress, wardrobe, motorbike or scooter, mirror or painting: single objects
 people ask Google how to move. They give method, and send the reader to the
 maker's notice where models differ.
 
+## 4d. Guides added in 2.137.0
+
+Van sizes, van with a driver, parking permit, checklist, safe, billiard table,
+aquarium, bicycle, pallet, wine cabinet, plants. A figure is printed only with
+the page it comes from. The permit guide names four cities, with the date read,
+and tells everyone else to ask their town hall. The van-with-a-driver guide
+lists what a carrier must hold and never says that EXPEDITOP verified it.
+
 ## 5. Not done, on purpose
 
 - **No invented authors, ratings or testimonials.**

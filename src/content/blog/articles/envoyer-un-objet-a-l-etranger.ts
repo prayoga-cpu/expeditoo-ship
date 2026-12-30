@@ -60,6 +60,6 @@ export const article: Article = {
         "Oui : le formulaire permet de choisir le pays de départ et celui d'arrivée, avec le format d'adresse correspondant.",
     },
   ],
-  related: ["faire-transporter-un-meuble", "comparer-les-offres-de-transport", "mesurer-et-peser-un-objet-a-transporter"],
+  related: ["envoyer-une-palette", "faire-transporter-un-meuble", "comparer-les-offres-de-transport", "mesurer-et-peser-un-objet-a-transporter"],
   ctaTitle: "Objet à envoyer à l'étranger",
 };

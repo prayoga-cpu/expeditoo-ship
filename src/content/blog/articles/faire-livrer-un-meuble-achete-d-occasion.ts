@@ -84,6 +84,7 @@ export const article: Article = {
     },
   ],
   related: [
+    "envoyer-ou-transporter-un-velo",
     "prix-du-transport-d-un-meuble",
     "transporter-un-canape",
     "emballer-un-meuble-pour-le-transport",

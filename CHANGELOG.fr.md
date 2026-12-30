@@ -18,6 +18,15 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.137.0] - 2026-12-30 · feat
+
+Onze guides de plus, pour les déménagements et les objets difficiles.
+
+- **Quel camion choisir :** dimensions intérieures, charge utile et volume de quatre logements types, pour savoir ce qui entre avant de réserver.
+- **Le jour du déménagement, organisé :** une checklist semaine par semaine, les règles de stationnement de quatre villes, et ce que comprend un camion avec chauffeur.
+- **Lourd et encombrant :** un coffre-fort, un billard en ardoise, une palette et une cave à vin, avec ce qu'il faut mesurer et dire au transporteur.
+- **Vivant ou fragile :** un aquarium, des plantes et un vélo, étape par étape.
+
 ## [2.136.0] - 2026-12-30 · feat
 
 Un calculateur gratuit pour le volume d'un déménagement, et quatre guides de plus.
