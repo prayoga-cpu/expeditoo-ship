@@ -49,7 +49,7 @@ export const article: Article = {
     {
       type: "callout",
       title: "Pour estimer sans se tromper",
-      text: "Faites la liste de ce que vous déplacez avec les dimensions des plus gros éléments, et mesurez les passages. Voir [comment mesurer et peser](/blog/mesurer-et-peser-un-objet-a-transporter).",
+      text: "Notre [calculateur de volume](/calcul-volume-demenagement) additionne vos meubles et vos cartons en m³. Mesurez aussi les passages. Voir [comment mesurer et peser](/blog/mesurer-et-peser-un-objet-a-transporter).",
     },
   ],
   faq: [

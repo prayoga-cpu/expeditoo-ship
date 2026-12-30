@@ -33,8 +33,11 @@ describe("/blog", () => {
   it("has one h1 and links every guide, grouped by category", () => {
     const { onError } = wrap(<BlogIndex articles={ARTICLES} />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    // One role query for all of them: one per guide grew with the blog until it hit the 5 s timeout.
+    const links = screen.getAllByRole("link");
     for (const a of ARTICLES) {
-      expect(screen.getByRole("link", { name: new RegExp(a.title.slice(0, 25)) })).toHaveAttribute("href", `/blog/${a.slug}`);
+      const named = links.filter((link) => link.textContent?.includes(a.title));
+      expect(named.map((link) => link.getAttribute("href")), a.title).toEqual([`/blog/${a.slug}`]);
     }
     expect(screen.getByRole("heading", { level: 2, name: "Conseils pour particuliers" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "Pour les transporteurs" })).toBeInTheDocument();

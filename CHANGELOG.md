@@ -14,6 +14,16 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.136.0] - 2026-12-30 · feat
+
+A free calculator for the volume of a move, and four more guides.
+
+- **How many cubic metres:** a new page adds up your furniture and boxes in m³, shows the dimensions behind every item, and says what size of van to plan for. No account and no email.
+- **From the volume to offers:** one button opens a moving request with the volume already in its title, and another copies your list so you can paste it into the description.
+- **A mattress, a wardrobe:** two guides on what can be folded or taken apart, how to carry it and how to protect it.
+- **A motorbike or a scooter:** what to tell the carrier, how to prepare it the day before and how it is tied down.
+- **A mirror or a painting:** why glass travels upright, and what must never touch the paint.
+
 ## [2.135.0] - 2026-12-30 · feat
 
 Four new guides for people who have one thing to move.

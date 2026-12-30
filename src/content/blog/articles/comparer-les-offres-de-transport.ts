@@ -74,6 +74,6 @@ export const article: Article = {
         "Oui, par la messagerie de la demande. C'est le bon endroit pour vérifier un détail du véhicule, de l'accès ou de ce qui est inclus.",
     },
   ],
-  related: ["faire-transporter-un-meuble", "objet-abime-a-la-livraison-les-bons-reflexes", "mesurer-et-peser-un-objet-a-transporter"],
+  related: ["faire-transporter-une-moto-ou-un-scooter", "faire-transporter-un-meuble", "objet-abime-a-la-livraison-les-bons-reflexes", "mesurer-et-peser-un-objet-a-transporter"],
   ctaTitle: "Transport à comparer",
 };

@@ -121,7 +121,7 @@ describe("LandingFooter", () => {
       Array.from(screen.getByRole("navigation", { name }).querySelectorAll("a")).map((link) => link.getAttribute("href"));
     // The blog has a column of its own (2.105.0): it sat as the last line of
     // « Send something », where a visitor looking for it did not find it.
-    expect(hrefsOf("Resources")).toEqual(["/blog", "/transport", "/help", "/changelog"]);
+    expect(hrefsOf("Resources")).toEqual(["/calcul-volume-demenagement", "/blog", "/transport", "/help", "/changelog"]);
     expect(hrefsOf("Contact and legal")).toEqual(["/contact", "/terms", "/legal-notice", "/privacy"]);
     expect(screen.getByRole("link", { name: "Blog & guides" })).toHaveAttribute("href", "/blog");
   });

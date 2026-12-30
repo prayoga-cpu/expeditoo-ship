@@ -18,6 +18,16 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.136.0] - 2026-12-30 · feat
+
+Un calculateur gratuit pour le volume d'un déménagement, et quatre guides de plus.
+
+- **Combien de mètres cubes :** une nouvelle page additionne vos meubles et vos cartons en m³, affiche les dimensions de chaque objet et dit quelle taille de véhicule prévoir. Sans compte ni e-mail.
+- **Du volume aux offres :** un bouton ouvre une demande de déménagement avec le volume déjà dans son titre, et un autre copie votre liste pour la coller dans la description.
+- **Un matelas, une armoire :** deux guides sur ce qui se plie ou se démonte, comment le porter et comment le protéger.
+- **Une moto ou un scooter :** ce qu'il faut dire au transporteur, la préparation la veille et la façon dont elle est arrimée.
+- **Un miroir ou un tableau :** pourquoi le verre voyage debout, et ce qui ne doit jamais toucher la peinture.
+
 ## [2.135.0] - 2026-12-30 · feat
 
 Quatre nouveaux guides pour qui a une seule chose à faire transporter.

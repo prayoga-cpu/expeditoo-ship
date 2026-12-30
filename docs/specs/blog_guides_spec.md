@@ -91,6 +91,12 @@ with links and puts the appliance's own manual first. The sentence on naming a
 contact at each address was checked against the request form
 (`contactName`, `contactPhone`).
 
+## 4c. Guides added in 2.136.0
+
+Mattress, wardrobe, motorbike or scooter, mirror or painting: single objects
+people ask Google how to move. They give method, and send the reader to the
+maker's notice where models differ.
+
 ## 5. Not done, on purpose
 
 - **No invented authors, ratings or testimonials.**

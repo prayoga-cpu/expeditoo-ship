@@ -143,7 +143,7 @@ describe("LandingNavbar, grouped (2.105.0)", () => {
     }
     expect(hrefs["I ship"]).toEqual(["/create", "/#how", "/#recent", "/transport", "/auction-houses"]);
     expect(hrefs["I carry"]).toEqual(["/devenir-transporteur", "/verification", "/blog/devenir-transporteur-occasionnel"]);
-    expect(hrefs.Resources).toEqual(["/blog", "/help", "/changelog", "/contact"]);
+    expect(hrefs.Resources).toEqual(["/calcul-volume-demenagement", "/blog", "/help", "/changelog", "/contact"]);
   });
 
   it("links the blog from the Resources group, signed out and signed in", () => {
