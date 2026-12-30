@@ -7,7 +7,7 @@ export const article: Article = {
     "Relever les dimensions, estimer le poids, décrire étages, escaliers et portes : la méthode pour recevoir un prix et un véhicule adaptés à votre objet.",
   category: "particuliers",
   publishedAt: "2026-12-02",
-  updatedAt: "2026-12-02",
+  updatedAt: "2026-12-30",
   lead:
     "Un transporteur ne voit pas votre objet : il juge sur votre description. Des dimensions approximatives donnent des offres approximatives, et une surprise le jour du retrait coûte du temps à tout le monde. Dix minutes de relevé suffisent à l'éviter.",
   blocks: [
@@ -50,7 +50,7 @@ export const article: Article = {
     { type: "h2", text: "Ce que cela change dans les offres" },
     {
       type: "p",
-      text: "Le poids et le volume déterminent le véhicule ; les étages et les passages déterminent le nombre de personnes et la durée du travail. Une description complète permet au transporteur de répondre avec un prix qu'il tiendra, au lieu d'ajouter des frais au retrait. C'est aussi plus agréable pour vous : vous comparez des offres qui parlent de la même chose.",
+      text: "Le poids et le volume déterminent le véhicule ; les étages et les passages déterminent le nombre de personnes et la durée du travail. Pour plusieurs meubles, [calculez le volume total en m³](/calcul-volume-demenagement). Une description complète permet au transporteur de répondre avec un prix qu'il tiendra, au lieu d'ajouter des frais au retrait. C'est aussi plus agréable pour vous : vous comparez des offres qui parlent de la même chose.",
     },
     {
       type: "callout",

@@ -86,7 +86,7 @@ export const article: Article = {
         "Oui, la demande peut préciser un pays de départ et d'arrivée. Pour les formalités, lisez [notre guide sur l'envoi à l'étranger](/blog/envoyer-un-objet-a-l-etranger).",
     },
   ],
-  related: [
+  related: ["deplacer-et-transporter-une-armoire", 
     "comparer-les-offres-de-transport",
     "emballer-un-meuble-pour-le-transport",
     "petit-demenagement-utilitaire-ou-transporteur",

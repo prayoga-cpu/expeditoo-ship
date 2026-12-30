@@ -1171,6 +1171,23 @@ than leaving it in a chat message.
 
 ---
 
+## ✅ 2026-12-30 — Moving-volume calculator, four more guides (2.136.0)
+
+*The owner, 30 December: « I didn't see much of work, go ahead works so we could get more traffic from SEO! ».*
+
+**Why.** « calcul volume déménagement », « combien de m3 pour un appartement » and « simulateur m3 » are typed by people who are about to ask for a price. No page here answered them. Google's suggestions also show steady questions about single objects no guide covered: mattress, wardrobe, motorbike, mirror.
+
+**What.**
+- `/calcul-volume-demenagement`: calculator (`src/content/moving-volume/`, `VolumeCalculator.tsx`). Volumes are computed from printed dimensions, never quoted. The 15 % loading margin is ours and the page says so. « Recevoir des offres » opens `/create?type=moving&title=…` through the existing prefill.
+- Four guides: `transporter-un-matelas`, `deplacer-et-transporter-une-armoire`, `faire-transporter-une-moto-ou-un-scooter`, `transporter-un-miroir-ou-un-tableau`.
+- Linked from the menu, the footer, `llms.txt`, the sitemap and two older guides.
+- Phones: 36 px steppers, 16 px inputs, 12 px card padding; the total stays in view at the bottom.
+- Spec `moving_volume_spec.md`, plan `plan_moving_volume_2_136_0.md`.
+
+**Verification.** `npx tsc --noEmit` 0 errors · `pnpm lint` 0 errors · `pnpm changelog:check` passes · 5,938 unit tests: the full run had 5,937 pass and one 5 s timeout in `BlogPages.test.tsx` while two halves ran at once; that file passes alone (37/37).
+
+**Known limits.** French only, like the guides. The list is not sent into the request by itself: the visitor copies it. No traffic is promised. Safari was not opened.
+
 ## ✅ 2026-12-30 — Four guides close to a request, shorter descriptions (2.135.0)
 
 *The owner, 30 December: « you can have access to expeditop, epidom and this prionation project to do everything and push […] especially focus on the traffic and conversion ».*

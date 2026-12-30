@@ -14,6 +14,10 @@ import { article as prix } from "./articles/prix-du-transport-d-un-meuble";
 import { article as occasion } from "./articles/faire-livrer-un-meuble-achete-d-occasion";
 import { article as canape } from "./articles/transporter-un-canape";
 import { article as electromenager } from "./articles/transporter-un-refrigerateur-ou-un-lave-linge";
+import { article as matelas } from "./articles/transporter-un-matelas";
+import { article as armoire } from "./articles/deplacer-et-transporter-une-armoire";
+import { article as moto } from "./articles/faire-transporter-une-moto-ou-un-scooter";
+import { article as miroir } from "./articles/transporter-un-miroir-ou-un-tableau";
 
 /**
  * Every published guide (docs/specs/blog_guides_spec.md). Adding one is adding
@@ -36,6 +40,10 @@ export const ARTICLES: readonly Article[] = sortArticles([
   occasion,
   canape,
   electromenager,
+  matelas,
+  armoire,
+  moto,
+  miroir,
 ]);
 
 export const articleBySlug = (slug: string) => ARTICLES.find((a) => a.slug === slug);
