@@ -14,6 +14,17 @@ The engineering half of each release lives in [`STATUS.md`](./STATUS.md).
 History before `2.0.0` belongs to the v1 goods marketplace and is not recorded:
 the first release below is the commit that began the transport pivot.
 
+## [2.138.0] - 2027-01-02 · feat
+
+Four free tools for people preparing a transport, and one page that lists them all.
+
+- **Moving inventory:** list your belongings online, or download an Excel file of 300 lines or a PDF to print. The page also says what French customs ask for when you move to or from a country outside the European Union.
+- **Floor metres for pallets:** choose your pallets and see how much of a lorry they take, with the formula carriers publish, a table and the number of pallets in a full trailer.
+- **Volumetric weight of a parcel:** see the weight a parcel carrier really counts, for express and for road transport.
+- **Labels for your boxes:** print numbered labels with one colour per room, and large « fragile » signs, on A4 sheets.
+- **What a free tool cannot do:** these pages, and the volume calculator, now say plainly where they stop and what posting a request adds.
+- **Easier to find:** « Free tools » in the menu and the footer opens the list, and two guides link to them.
+
 ## [2.137.0] - 2026-12-30 · feat
 
 Eleven more guides for moving house and for awkward objects.

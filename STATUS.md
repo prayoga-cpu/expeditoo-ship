@@ -1171,6 +1171,29 @@ than leaving it in a chat message.
 
 ---
 
+## ✅ 2027-01-02 — Four free tools that say where they stop (2.138.0)
+
+*The owner, 2 January: « do the same free tools formula for epidom and expeditop », then « give more free tools on each project ».*
+
+**Why.** On prionation.io the first search clicks went to free templates. Google's French suggestions show the same kind of question here: « inventaire déménagement pdf / excel / exemple / douane » and « calcul mètre plancher palette 80x120 / 100x120 / camion ». No page answered them.
+
+**What.**
+- `/inventaire-demenagement`: online list (20 lines), Excel file (300 lines) and A4 PDF in `public/modeles/`, built by `scripts/make-inventory-files.py`. Nothing typed is sent or stored. Customs rules are read from Service-Public F818 and douane.gouv.fr, both linked.
+- `/calcul-metre-plancher`: pallet calculator (6 formats) on DSV's published rule, length × width ÷ 2.4. Tables are computed by the same functions.
+- `/calcul-poids-volumetrique`: ÷ 5,000 for parcels (Sendcloud's list of carriers) and 333 kg per m³ by road (DSV).
+- `/etiquettes-carton-demenagement`: up to 48 numbered labels, eight to an A4 page, printed from a hidden frame (`print-html.ts`).
+- `/outils-gratuits`: the list (`src/content/free-tools.ts`), and the one menu entry for all of them.
+- DSV's page states 1,750 kg per floor metre and uses 1,800 in its example. The calculator uses the stated rule and the page says so.
+- `ToolLimits`: « Ce que cet outil gratuit ne fait pas », one row per limit, then « Recevoir des offres ». Also on `/calcul-volume-demenagement`, where it replaces the closing card.
+- The tools open `/create` with a checked title. The inventory's value never goes in that title, because a request is public.
+- Menu, footer, sitemap, `llms.txt`, and two guides link to them.
+- Phones: 16 px inputs, 12 px card padding, targets of 36 px or more.
+- Spec `free_tools_spec.md`, plan `plan_free_tools_2_138_0.md`.
+
+**Verification.** See the pull request.
+
+**Known limits.** French only. The site has no visitor counting, so downloads are not measured. No traffic is promised.
+
 ## ✅ 2026-12-30 — Eleven more guides (2.137.0)
 
 *The owner, 30 December: « more pages needed, increase the quantity and quality at the sametime ».*

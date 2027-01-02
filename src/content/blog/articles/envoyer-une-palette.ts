@@ -7,7 +7,7 @@ export const article: Article = {
     "Dimensions d'une palette Europe, poids, filmage, hayon et adresse sans quai : préparer et envoyer une palette en France quand on est un particulier.",
   category: "particuliers",
   publishedAt: "2026-12-30",
-  updatedAt: "2026-12-30",
+  updatedAt: "2027-01-02",
   lead:
     "Une palette sert à déplacer en une fois ce qui demanderait dix colis : du carrelage, des pièces, un moteur, des cartons. Un particulier peut en envoyer une. La difficulté n'est pas la route, mais le chargement et le déchargement.",
   blocks: [
@@ -27,7 +27,7 @@ export const article: Article = {
     },
     {
       type: "p",
-      text: "Au sol, elle occupe 0,96 m². La hauteur que vous annoncez doit compter la palette elle-même : un chargement de 1 m donne environ 1,15 m au total. Il existe aussi des palettes de 100 × 120 cm : mesurez la vôtre au lieu de supposer.",
+      text: "Au sol, elle occupe 0,96 m², soit 0,4 mètre plancher : le [calculateur de mètre plancher](/calcul-metre-plancher) fait le compte pour plusieurs palettes. La hauteur que vous annoncez doit compter la palette elle-même : un chargement de 1 m donne environ 1,15 m au total. Il existe aussi des palettes de 100 × 120 cm : mesurez la vôtre au lieu de supposer.",
     },
     { type: "h2", text: "Préparer une palette qui tient la route" },
     {

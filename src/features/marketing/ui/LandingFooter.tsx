@@ -49,6 +49,7 @@ const COLUMNS = [
     // « Expédier », where a visitor looking for it did not find it.
     title: "resources",
     links: [
+      { key: "tools", href: "/outils-gratuits" },
       { key: "volume", href: "/calcul-volume-demenagement" },
       { key: "guides", href: "/blog" },
       { key: "routes", href: "/transport" },
