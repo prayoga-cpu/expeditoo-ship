@@ -30,6 +30,7 @@ export const NAV_GROUPS = [
   {
     key: "groupResources",
     links: [
+      { key: "tools", href: "/outils-gratuits" },
       { key: "volume", href: "/calcul-volume-demenagement" },
       { key: "blog", href: "/blog" },
       { key: "help", href: "/help" },

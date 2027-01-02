@@ -5,6 +5,7 @@ import {
   EXAMPLES,
   FAQ,
   ITEMS,
+  LIMITS,
   PAGE_DESCRIPTION,
   PAGE_PATH,
   PAGE_TITLE,
@@ -17,7 +18,8 @@ import {
 } from "@/content/moving-volume";
 import { MarketingPageShell } from "@/features/marketing/ui/MarketingPageShell";
 import { VolumeCalculator } from "@/features/marketing/ui/VolumeCalculator";
-import { LP_BODY, LP_BTN_PRIMARY, LP_CARD, LP_CONTAINER, LP_H3 } from "@/features/marketing/ui/styles";
+import { ToolLimits } from "@/features/marketing/ui/ToolLimits";
+import { LP_BODY, LP_CONTAINER, LP_H3 } from "@/features/marketing/ui/styles";
 import { OG_BASE, SITE_NAME, absoluteUrl } from "@/lib/seo/site";
 import { breadcrumbLd, faqPageLd } from "@/lib/seo/structured-data";
 
@@ -63,6 +65,7 @@ export default function MovingVolumePage() {
       >
         <div className={`${LP_CONTAINER} flex flex-col gap-10 pb-4 sm:gap-14`}>
           <VolumeCalculator />
+          <ToolLimits rows={LIMITS} href="/create?type=moving" />
 
           <section className="flex max-w-[760px] flex-col gap-3">
             <h2 className={LP_H3}>Combien de m³ pour un studio, un appartement ou une maison ?</h2>
@@ -147,6 +150,10 @@ export default function MovingVolumePage() {
               <Link href="/blog/petit-demenagement-utilitaire-ou-transporteur" className={LINK}>
                 louer un utilitaire ou passer par un transporteur
               </Link>
+              , faites votre{" "}
+              <Link href="/inventaire-demenagement" className={LINK}>
+                inventaire de déménagement
+              </Link>
               , et lisez{" "}
               <Link href="/blog/prix-du-transport-d-un-meuble" className={LINK}>
                 ce qui fait le prix du transport d&apos;un meuble
@@ -163,17 +170,6 @@ export default function MovingVolumePage() {
                 <p className={LP_BODY}>{item.answer}</p>
               </div>
             ))}
-          </section>
-
-          <section className={`${LP_CARD} max-w-[760px] items-start gap-3`}>
-            <h2 className={LP_H3}>Votre volume est prêt ?</h2>
-            <p className={LP_BODY}>
-              Décrivez votre déménagement : des transporteurs vérifiés vous envoient leur prix. Publier est gratuit, vous ne payez
-              qu&apos;en acceptant une offre.
-            </p>
-            <Link href="/create?type=moving" className={`${LP_BTN_PRIMARY} px-7 py-3.5 text-[15px]`}>
-              Publier ma demande
-            </Link>
           </section>
         </div>
       </MarketingPageShell>

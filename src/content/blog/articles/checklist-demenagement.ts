@@ -7,7 +7,7 @@ export const article: Article = {
     "Préavis, cartons, compteurs, changement d'adresse, assurance : la liste des démarches d'un déménagement, de deux mois avant au lendemain.",
   category: "particuliers",
   publishedAt: "2026-12-30",
-  updatedAt: "2026-12-30",
+  updatedAt: "2027-01-02",
   lead:
     "Un déménagement échoue rarement sur les meubles. Il coince sur un préavis envoyé trop tard, un contrat oublié ou une place de parking occupée. Voici les étapes dans l'ordre, avec les démarches officielles.",
   blocks: [
@@ -23,6 +23,7 @@ export const article: Article = {
         "Demandez à votre employeur si votre convention collective prévoit un congé pour déménagement.",
         "Triez pièce par pièce. Ce qui part avant n'est ni emballé, ni porté, ni payé.",
         "Si vos enfants changent d'école, commencez l'inscription.",
+        "Listez vos meubles et vos cartons avec le [modèle d'inventaire](/inventaire-demenagement) : il servira aussi à l'arrivée.",
         "Estimez votre volume avec le [calculateur](/calcul-volume-demenagement) et choisissez : [location, chauffeur](/blog/camion-avec-chauffeur-pour-un-demenagement) ou déménageur.",
       ],
     },

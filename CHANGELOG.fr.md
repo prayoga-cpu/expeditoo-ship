@@ -18,6 +18,17 @@ L'historique antérieur à la `2.0.0` appartient à la place de marché de biens
 la v1 et n'est pas conservé : la première version ci-dessous est le commit qui a
 lancé le virage vers le transport.
 
+## [2.138.0] - 2027-01-02 · feat
+
+Quatre outils gratuits pour préparer un transport, et une page qui les réunit.
+
+- **Inventaire de déménagement :** listez vos biens en ligne, ou téléchargez un fichier Excel de 300 lignes ou un PDF à imprimer. La page dit aussi ce que la douane française demande quand vous venez d'un pays hors de l'Union européenne ou partez vers l'un d'eux.
+- **Mètres plancher pour palettes :** choisissez vos palettes et voyez la place qu'elles prennent dans un camion, avec la formule publiée par les transporteurs, un tableau et le nombre de palettes dans une semi-remorque.
+- **Poids volumétrique d'un colis :** voyez le poids qu'un transporteur compte vraiment, en express et par la route.
+- **Étiquettes pour vos cartons :** imprimez des étiquettes numérotées, une couleur par pièce, et de grandes étiquettes « fragile », sur des feuilles A4.
+- **Ce qu'un outil gratuit ne fait pas :** ces pages et le calculateur de volume disent maintenant clairement où ils s'arrêtent, et ce qu'ajoute une demande.
+- **Plus faciles à trouver :** « Outils gratuits » dans le menu et le pied de page ouvre la liste, et deux guides y renvoient.
+
 ## [2.137.0] - 2026-12-30 · feat
 
 Onze guides de plus, pour les déménagements et les objets difficiles.

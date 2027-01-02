@@ -185,6 +185,14 @@ export const PAGE_TITLE = "Calcul du volume d'un déménagement en m³ : simulat
 export const PAGE_DESCRIPTION =
   "Calculez en m³ le volume de votre déménagement, meuble par meuble, avec les dimensions affichées. Studio, deux pièces, maison : voyez quel véhicule prévoir.";
 
+/** Where the calculator stops, and what a request adds (free_tools_spec.md §1). */
+export const LIMITS = [
+  { stops: "Il additionne des m³, il ne donne pas de prix.", next: "Des transporteurs vérifiés vous envoient leur prix." },
+  { stops: "Il ne voit ni les étages, ni l'ascenseur, ni la rue.", next: "Vous les indiquez une fois dans la demande, avec vos photos." },
+  { stops: "Il ne réserve ni camion ni date.", next: "Chaque offre indique un créneau et un véhicule." },
+  { stops: "Il ne montre pas l'état des meubles au départ.", next: "Le transporteur les photographie au retrait, puis à la livraison." },
+] as const;
+
 export const FAQ = [
   {
     question: "Comment calculer le volume d'un meuble en m³ ?",
